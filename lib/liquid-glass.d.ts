@@ -5,6 +5,11 @@ export interface GlassOptions {
   width?: number;
   height?: number;
   radius?: number;
+  /** Cached map dimensions in CSS px. Zero follows the animated lens. */
+  mapWidth?: number;
+  mapHeight?: number;
+  /** Cached map corner radius. A negative value follows the lens. */
+  mapRadius?: number;
   /** Maximum bend at the rim, CSS px. */
   refraction?: number;
   /** Curved rim width as a fraction of the lens half-size; 1 = full dome. */
@@ -25,7 +30,7 @@ export interface GlassOptions {
   specularWidth?: number;
   /** Degrees; 0 = light from the right, -90 = from the top. */
   lightAngle?: number;
-  /** Map pixels per CSS px; 0 = devicePixelRatio capped at 2. */
+  /** Map pixels per CSS px; 0 = automatic, at most 2 with a lower cap for large surfaces. */
   mapScale?: number;
 }
 
@@ -72,7 +77,11 @@ export const DEFAULTS: Readonly<Required<GlassOptions>>;
 export const engine: 'blink' | 'webkit' | 'gecko' | 'unknown';
 export const reducedMotion: MediaQueryList | { matches: boolean };
 export function createGlass(target: HTMLElement, options?: CreateGlassOptions): Glass;
-export function renderLensMap(options?: GlassOptions, scale?: number): LensMap;
+export function renderLensMap(
+  options?: GlassOptions & { squircle?: boolean },
+  scale?: number,
+  encoding?: { opaque?: boolean; normalizedSpecular?: boolean },
+): LensMap;
 export function createSpring(
   initial: number,
   onUpdate: (value: number, velocity: number) => void,

@@ -201,18 +201,117 @@ test('pressed switch glass and shadow follow the thumb corners', async ({ page, 
       // The filter itself can still draw a capsule even when the CSS frames agree.
       const params = sw.glass.params;
       const scale = params.mapScale || Math.min(devicePixelRatio, 2);
-      const map = renderLensMap({ ...params, radius: outlines[0].radius, squircle: CSS.supports('corner-shape', 'squircle') }, scale);
+      const map = renderLensMap({ ...params, radius: outlines[0].radius, squircle: CSS.supports('corner-shape', 'squircle') }, scale, { normalizedSpecular: true });
       return { outlines, expected: map.canvas.toDataURL() };
     });
     assert.deepEqual(outlines[1], outlines[0]);
     assert.deepEqual(outlines[2], outlines[0]);
     await page.waitForFunction(expected => {
-      // The engine reissues the ID as each new map finishes decoding.
+      // The map can finish decoding after the press settles.
       const { filterId } = document.querySelectorAll('.cc lg-switch')[1].glass;
       return document.getElementById(filterId)?.querySelector('feImage')?.getAttribute('href') === expected;
     }, expected);
   } finally {
     await page.mouse.up();
+  }
+});
+
+test('fitted lenses keep the outside mask and reuse their map for highlight updates', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  await page.evaluate(() => {
+    const target = document.createElement('div');
+    target.style.cssText = 'width:120px;height:120px';
+    document.body.append(target);
+    window.lens = window.lg.createGlass(target, { fit: true, radius: 60, blur: 4, sync: true });
+  });
+  await page.waitForFunction(() => window.lens.filterId);
+  const result = await page.evaluate(() => {
+    const { lens } = window;
+    const filter = document.getElementById(lens.filterId);
+    const masked = !!filter.querySelector('[result="outside"][operator="out"]');
+    const initialId = lens.filterId;
+    const rim = filter.querySelector('[result="rim"]');
+    const original = rim.getAttribute('values');
+    const url = filter.querySelector('feImage').getAttribute('href');
+    const encode = HTMLCanvasElement.prototype.toDataURL;
+    let calls = 0;
+    HTMLCanvasElement.prototype.toDataURL = function (...args) {
+      calls++;
+      return encode.apply(this, args);
+    };
+    try {
+      for (let i = 1; i <= 10; i++) lens.update({ specular: i / 10 });
+      const changed = original !== rim.getAttribute('values');
+      const sameMap = url === filter.querySelector('feImage').getAttribute('href');
+      const stable = initialId === lens.filterId;
+      return { masked, changed, sameMap, stable, calls };
+    } finally {
+      HTMLCanvasElement.prototype.toDataURL = encode;
+      lens.destroy();
+    }
+  });
+  assert.deepEqual(result, { masked: true, changed: true, sameMap: true, stable: true, calls: 0 });
+});
+
+test('wide backdrops cap automatic maps but respect explicit scales', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  await page.evaluate(() => {
+    Object.defineProperty(window, 'devicePixelRatio', { value: 2 });
+    const bar = document.createElement('div');
+    bar.style.cssText = 'width:1300px;height:64px;border-radius:28px';
+    document.body.append(bar);
+    window.barGlass = window.lg.createGlass(bar, { mode: 'backdrop', fit: true, radius: 28, blur: 2, chroma: 0 });
+  });
+  await page.waitForFunction(() => window.barGlass.filterId);
+  const mapSize = () => page.evaluate(async () => {
+    const filter = document.getElementById(window.barGlass.filterId);
+    const image = new Image();
+    image.src = filter.querySelector('feImage').getAttribute('href');
+    await image.decode();
+    return [image.width, image.height, filter.children.length];
+  });
+  assert.deepEqual(await mapSize(), [1300, 64, 5]);
+  const oldMap = await page.evaluate(() => {
+    const filter = document.getElementById(window.barGlass.filterId);
+    window.barGlass.update({ mapScale: 2 });
+    return filter.querySelector('feImage').getAttribute('href');
+  });
+  await page.waitForFunction(old => {
+    const filter = document.getElementById(window.barGlass.filterId);
+    return filter.querySelector('feImage').getAttribute('href') !== old;
+  }, oldMap);
+  assert.deepEqual(await mapSize(), [2600, 128, 5]);
+});
+
+test('pressing a glass button at either page edge keeps the glass inside its frame', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  for (const dir of ['ltr', 'rtl']) {
+    await page.evaluate(dir => {
+      document.documentElement.dir = dir;
+      document.body.innerHTML = '<lg-button class="squircle" style="position:absolute;inset-inline-end:0;bottom:0">Test</lg-button>';
+    }, dir);
+    const button = page.locator('lg-button');
+    await button.hover();
+    await page.mouse.down();
+    try {
+      const result = await button.evaluate(el => {
+        const { layer, corner, pressLayer } = el.surface;
+        const html = document.documentElement;
+        return {
+          pressed: pressLayer.style.transform.includes('scale'),
+          framed: corner.contains(layer) && pressLayer.contains(corner),
+          overflow: [html.scrollWidth - html.clientWidth, html.scrollHeight - html.clientHeight],
+        };
+      });
+      assert.deepEqual(result, { pressed: true, framed: true, overflow: [0, 0] }, dir);
+    } finally {
+      await page.mouse.up();
+    }
   }
 });
 
