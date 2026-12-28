@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://liquidglass.dev/</loc></url>
+  <url><loc>https://liquidglass.dev/zh/</loc></url>
+  <url><loc>https://liquidglass.dev/ja/</loc></url>
+  <url><loc>https://liquidglass.dev/ko/</loc></url>
+  <url><loc>https://liquidglass.dev/es/</loc></url>
+  <url><loc>https://liquidglass.dev/fr/</loc></url>
+  <url><loc>https://liquidglass.dev/de/</loc></url>
+  <url><loc>https://liquidglass.dev/pt/</loc></url>
+  <url><loc>https://liquidglass.dev/it/</loc></url>
   <url><loc>https://liquidglass.dev/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/zh/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/ja/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/ko/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/es/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/fr/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/de/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/pt/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/it/docs/</loc></url>
 </urlset>

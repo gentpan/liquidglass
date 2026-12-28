@@ -1,3 +1,4 @@
+import { buildPages } from './pages.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { build, transform } from 'esbuild';
 
@@ -44,26 +45,4 @@ if (branded !== icon) {
   await writeFile('assets/favicon.svg', branded);
 }
 
-// Keep the static pages usable without JavaScript. Edit the two shared fragments in scripts/partials.
-const header = await readFile('scripts/partials/header.html', 'utf8');
-const footer = await readFile('scripts/partials/footer.html', 'utf8');
-for (const path of ['index.html', 'docs/index.html']) {
-  const docs = path === 'docs/index.html';
-  const html = await readFile(path, 'utf8');
-  let page = html;
-  for (const [name, fragment] of Object.entries({ header, footer })) {
-    const start = `<!-- shared ${name} -->`;
-    const end = `<!-- /shared ${name} -->`;
-    const from = page.indexOf(start);
-    const to = page.indexOf(end);
-    if (from < 0 || to < from) throw new Error(`Missing shared ${name} markers in ${path}`);
-    const content = fragment
-      .replaceAll('{{root}}', docs ? '../' : '')
-      .replaceAll('{{docs}}', docs ? './' : 'docs/')
-      .replaceAll('{{current}}', docs ? ' aria-current="page"' : '');
-    page = page.slice(0, from + start.length) + '\n' + content + page.slice(to);
-  }
-  if (page === html) continue;
-  if (process.argv.includes('--check')) throw new Error(`Shared layout in ${path} is stale. Run npm run build.`);
-  await writeFile(path, page);
-}
+await buildPages(pkg, repo);

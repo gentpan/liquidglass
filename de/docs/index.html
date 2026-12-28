@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Dokumentation | Komponenten und WebGL-API</title>
+<meta name="description" content="So bindest du Liquid Glass ein und legst Hintergrundbilder fest. Mit Attributen und Ereignissen für 11 Elemente, TypeScript-Typen und Beispielen für SVG und WebGL.">
+<meta name="keywords" content="Liquid Glass, Web Components, Custom Elements, JavaScript-API, WebGL-Rendering, TypeScript, Browserunterstützung">
+<link rel="canonical" href="https://liquidglass.dev/de/docs/">
+<link rel="alternate" hreflang="en" href="https://liquidglass.dev/docs/">
+<link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh/docs/">
+<link rel="alternate" hreflang="ja" href="https://liquidglass.dev/ja/docs/">
+<link rel="alternate" hreflang="ko" href="https://liquidglass.dev/ko/docs/">
+<link rel="alternate" hreflang="es" href="https://liquidglass.dev/es/docs/">
+<link rel="alternate" hreflang="fr" href="https://liquidglass.dev/fr/docs/">
+<link rel="alternate" hreflang="de" href="https://liquidglass.dev/de/docs/">
+<link rel="alternate" hreflang="pt-BR" href="https://liquidglass.dev/pt/docs/">
+<link rel="alternate" hreflang="it" href="https://liquidglass.dev/it/docs/">
+<link rel="alternate" hreflang="x-default" href="https://liquidglass.dev/docs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Liquid Glass for the Web">
+<meta property="og:url" content="https://liquidglass.dev/de/docs/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Liquid Glass Dokumentation | Komponenten und WebGL-API">
+<meta property="og:description" content="So bindest du Liquid Glass ein und legst Hintergrundbilder fest. Mit Attributen und Ereignissen für 11 Elemente, TypeScript-Typen und Beispielen für SVG und WebGL.">
+<meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Glass Dokumentation | Komponenten und WebGL-API">
+<meta name="twitter:description" content="So bindest du Liquid Glass ein und legst Hintergrundbilder fest. Mit Attributen und Ereignissen für 11 Elemente, TypeScript-Typen und Beispielen für SVG und WebGL.">
+<meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta name="twitter:image:alt" content="Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/de/docs/#page","url":"https://liquidglass.dev/de/docs/","name":"Liquid Glass Dokumentation | Komponenten und WebGL-API","headline":"Liquid Glass Dokumentation | Komponenten und WebGL-API","description":"So bindest du Liquid Glass ein und legst Hintergrundbilder fest. Mit Attributen und Ereignissen für 11 Elemente, TypeScript-Typen und Beispielen für SVG und WebGL.","inLanguage":"de","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, Custom Elements, JavaScript-API, WebGL-Rendering, TypeScript, Browserunterstützung","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/de/","description":"Erstelle Menüs, Schalter und Linsen mit 11 Webkomponenten ohne externe Abhängigkeiten. Passe die Brechung in Chrome, Safari oder Firefox an und kopiere das HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"isBasedOn":"https://liquidglass.dev/de/"}</script>
+<meta name="theme-color" content="#0a0a0a">
+<script src="/assets/theme.js?v=alpine-1"></script>
+<link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/toast/original-toast.css">
+<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="modulepreload" href="/lib/components.min.js">
+<script type="module" src="/assets/site.js?v=locales-1"></script>
+<script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
+</head>
+<body>
+
+<!-- shared header -->
+<header class="topbar">
+  <div class="topbar__row container">
+    <a class="brand" href="/de/" aria-label="Liquid Glass Startseite"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="topbar__links squircle" id="site-links" aria-label="Navigation">
+      <lg-navbar class="squircle" role="presentation" refraction="4" specular="0" blur="0">
+        <a class="squircle" href="../#components"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="nav.components">Komponenten</span></a>
+        <a class="squircle" href="../#playground"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="nav.playground">Labor</span></a>
+        <a class="squircle" href="../#how"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="how.eyebrow">Funktionsweise</span></a>
+        <a class="squircle" href="../#start"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="nav.start">Einstieg</span></a>
+        <a class="squircle" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#book"/></svg><span data-i18n="nav.docs">Doku</span></a>
+      </lg-navbar>
+    </nav>
+    <div class="topbar__actions">
+      <div class="preferences">
+        <button class="theme-toggle squircle t-icon-swap" type="button" aria-label="Design wechseln">
+          <svg class="icon-lg t-icon" data-icon="light" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sun"/></svg>
+          <svg class="icon-lg t-icon" data-icon="dark" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#moon"/></svg>
+        </button>
+        <div class="locale" id="lang-switch">
+          <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
+            <img class="locale__flag squircle" src="/assets/flags/de.svg" width="20" height="15" alt="">
+            <span>Deutsch</span>
+            <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Sprache" inert>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="en" hreflang="en" href="/docs/"><img class="locale__flag squircle" src="/assets/flags/us.svg" width="20" height="15" alt="">English<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="zh-CN" hreflang="zh-CN" href="/zh/docs/"><img class="locale__flag squircle" src="/assets/flags/cn.svg" width="20" height="15" alt="">简体中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="ja" hreflang="ja" href="/ja/docs/"><img class="locale__flag squircle" src="/assets/flags/jp.svg" width="20" height="15" alt="">日本語<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="ko" hreflang="ko" href="/ko/docs/"><img class="locale__flag squircle" src="/assets/flags/kr.svg" width="20" height="15" alt="">한국어<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="es" hreflang="es" href="/es/docs/"><img class="locale__flag squircle" src="/assets/flags/es.svg" width="20" height="15" alt="">Español<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="fr" hreflang="fr" href="/fr/docs/"><img class="locale__flag squircle" src="/assets/flags/fr.svg" width="20" height="15" alt="">Français<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="true" tabindex="-1" lang="de" hreflang="de" href="/de/docs/"><img class="locale__flag squircle" src="/assets/flags/de.svg" width="20" height="15" alt="">Deutsch<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="pt-BR" hreflang="pt-BR" href="/pt/docs/"><img class="locale__flag squircle" src="/assets/flags/br.svg" width="20" height="15" alt="">Português<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="it" hreflang="it" href="/it/docs/"><img class="locale__flag squircle" src="/assets/flags/it.svg" width="20" height="15" alt="">Italiano<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>
+        <span class="profile-tip squircle">X · @gentpan</span>
+      </a>
+      <a class="profile-link squircle" href="https://xifeng.net/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>
+        <span class="profile-tip squircle"><span data-i18n="nav.blog">Blog</span> · xifeng.net</span>
+      </a>
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · 59 stars" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#github"/></svg>
+        <span class="github-label">GitHub</span>
+        <span class="star-count" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.24 6.58 7.26 1.06-5.25 5.12 1.24 7.22L12 18.16l-6.49 3.42 1.24-7.22L1.5 9.24l7.26-1.06Z"/></svg>
+          <span data-stars>59</span>
+        </span>
+      </a>
+      <button class="nav-toggle squircle" type="button" aria-controls="site-links" aria-expanded="false">
+        <span class="visually-hidden" data-i18n="nav.menu">Menü</span>
+        <span class="t-morph-menu" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /shared header -->
+
+<div class="container docs">
+  <nav class="docs__nav squircle" id="doc-links" aria-label="Dokumentation">
+    <h4><span data-i18n="docs.start">Erste Schritte</span></h4>
+    <a href="#introduction" class="squircle"><span data-i18n="docs.intro">Einführung</span></a>
+    <a href="#install" class="squircle"><span data-i18n="docs.install">Installation</span></a>
+    <a href="#frameworks" class="squircle"><span data-i18n="docs.frameworks">Frameworks</span></a>
+    <a href="#backdrops" class="squircle"><span data-i18n="docs.images">Glas über Bildern</span></a>
+    <a href="#theming" class="squircle"><span data-i18n="docs.theme">Design</span></a>
+    <h4><span data-i18n="docs.components">Komponenten</span></h4>
+    <a href="#switch" class="squircle" data-i18n="docs.switch">Schalter</a>
+    <a href="#slider" class="squircle" data-i18n="docs.slider">Schieberegler</a>
+    <a href="#segmented" class="squircle" data-i18n="docs.segmented">Segmentauswahl</a>
+    <a href="#button" class="squircle" data-i18n="docs.button">Schaltfläche</a>
+    <a href="#panel" class="squircle" data-i18n="docs.panel">Panel</a>
+    <a href="#navbar" class="squircle" data-i18n="docs.navbar">Navigationsleiste</a>
+    <a href="#menubar" class="squircle" data-i18n="docs.menu">Menüleiste und Menü</a>
+    <a href="#toast" class="squircle" data-i18n="docs.toast">Mitteilung</a>
+    <a href="#dock" class="squircle">Dock</a>
+    <a href="#lens" class="squircle" data-i18n="docs.lens">Linse</a>
+    <a href="#optics" class="squircle"><span data-i18n="docs.optics">Optische Attribute</span></a>
+    <h4><span data-i18n="docs.reference">Referenz</span></h4>
+    <a href="#api" class="squircle"><span data-i18n="docs.api">Kern-API</span></a>
+    <a href="#webgl" class="squircle">WebGL</a>
+    <a href="#support" class="squircle"><span data-i18n="docs.support">Browserunterstützung</span></a>
+    <a href="#a11y" class="squircle"><span data-i18n="docs.a11y">Barrierefreiheit</span></a>
+    <a href="#skill" class="squircle"><span data-i18n="docs.skill">Skill für KI-Agenten</span></a>
+  </nav>
+
+  <main class="docs__main">
+    <!-- ======================================================== intro -->
+    <section id="introduction">
+      <h1><span data-i18n="docs.title">Dokumentation</span></h1>
+      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web bildet Apples Lichtbrechung mit eigenen HTML-Elementen in Chrome, Safari und Firefox in Echtzeit nach. Zwei ES-Module ohne Abhängigkeiten liefern die Engine <code>liquid-glass.js</code> und die Komponenten <code>components.js</code>.</p>
+      <p data-i18n="docs.technique">Nur Chromium unterstützt <code>backdrop-filter: url()</code>. Hier wendet die CSS-Eigenschaft <code>filter</code> eine SVG-Verschiebungskarte auf die Pixel des Elements an. Bei Fotos wird in jeder Engine eine ausgerichtete Kopie verwendet.</p>
+    </section>
+
+    <!-- ======================================================== install -->
+    <section id="install">
+      <h2><span data-i18n="docs.install">Installation</span></h2>
+      <p data-i18n="docs.load">Lade pro Seite einmal entweder die minimierte Datei <code>components.min.js</code> oder den Quellcode <code>components.js</code>. Beide aktivieren automatisch alle <code>lg-*</code>-Elemente.</p>
+      <script type="text/plain" data-code="html">
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+      </script>
+      <p data-i18n="docs.self">Zum Selbsthosten genügt <a href="/lib/components.min.js" download>components.min.js</a>. Die Engine ist enthalten. Für den unkomprimierten Quellcode speichere <a href="/lib/liquid-glass.js" download>liquid-glass.js</a> und <a href="/lib/components.js" download>components.js</a> im selben Ordner und importiere <code>components.js</code>. Dank CORS kannst du die gehosteten Dateien auch direkt importieren.</p>
+      <p data-i18n="docs.engine">Wenn du nur die Engine brauchst, importiere <code>createGlass</code> aus <code>liquid-glass.js</code> und lies die <a href="#api">Kern-API</a>.</p>
+    </section>
+
+    <section id="frameworks">
+      <h2><span data-i18n="docs.framework">Einbindung in Frameworks</span></h2>
+      <p data-i18n="docs.client">Funktioniert mit jedem Framework, das DOM erzeugt. Importiere das Modul einmal auf dem Client. Auf dem Server läuft nichts.</p>
+      <h3>React / Next.js</h3>
+      <script type="text/plain" data-code="js" data-title="Glass.jsx">
+'use client';
+import { useEffect, useRef } from 'react';
+
+export default function Settings() {
+  const ref = useRef(null);
+  useEffect(() => {
+    // webpackIgnore: let the browser load the URL instead of the bundler
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
+    // React 18 does not wire onChange on custom elements; listen directly
+    const el = ref.current;
+    const log = (e) => console.log(e.target.checked);
+    el.addEventListener('change', log);
+    return () => el.removeEventListener('change', log);
+  }, []);
+  return <lg-switch ref={ref} checked>Wi-Fi</lg-switch>;
+}
+      </script>
+      <h3>Vue (Vite)</h3>
+      <script type="text/plain" data-code="js" data-title="vite.config.js">
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+
+export default defineConfig({
+  plugins: [
+    // Tell Vue's template compiler that lg-* tags are custom elements
+    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('lg-') } } }),
+  ],
+});
+      </script>
+      <script type="text/plain" data-code="js" data-title="main.js">
+import { createApp } from 'vue';
+import App from './App.vue';
+
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js');
+createApp(App).mount('#app');
+      </script>
+    </section>
+
+    <!-- ======================================================== backdrops -->
+    <section id="backdrops">
+      <h2><span data-i18n="docs.images">Glas über Bildern</span></h2>
+      <p data-i18n="docs.source">Buttons, Panels, Leisten, Menüs, Mitteilungen und Dock beziehen den Hintergrund über <code>data-lg-backdrop</code> am Container. Ein leerer Wert nutzt den CSS-Hintergrund, ein Selektor ein enthaltenes Bild.</p>
+      <script type="text/plain" data-code="html">
+<div class="hero" data-lg-backdrop="img">
+  <img src="photo.jpg" alt="">
+  <lg-panel radius="24">Refracts photo.jpg in every browser</lg-panel>
+</div>
+
+<!-- or point one element at any image -->
+<lg-button backdrop="#wallpaper">Continue</lg-button>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th><span data-i18n="docs.backdrop">Hintergrund</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
+        <tbody>
+          <tr><td><span data-i18n="docs.marked">Markiertes Bild oder CSS-Hintergrund</span></td><td><span data-i18n="docs.refract">Brechung</span></td><td><span data-i18n="docs.refract">Brechung</span></td></tr>
+          <tr><td><span data-i18n="docs.other">Sonstiges DOM</span></td><td><span data-i18n="docs.chromium">Brechung über <code>backdrop-filter</code></span></td><td><span data-i18n="docs.frost">Milchglas (<code>--lg-fallback</code>)</span></td></tr>
+        </tbody>
+      </table></div>
+      <p data-i18n="docs.align">Die Kopie folgt beim Scrollen und beim Ändern der Größe. Nutze <code>transform: translate()</code> und vermeide <code>transform: scale()</code>.</p>
+    </section>
+
+    <!-- ======================================================== theming -->
+    <section id="theming">
+      <h2><span data-i18n="docs.theme">Design</span></h2>
+      <p data-i18n="docs.vars">Setze die CSS-Variablen auf <code>:root</code> oder einem Container.</p>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th><span data-i18n="docs.property">Eigenschaft</span></th><th><span data-i18n="docs.default">Standard</span></th><th><span data-i18n="docs.usage">Zweck</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Füllung, aktive Beschriftungen und Menüauswahl</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">Spur bei aktivem Schalter</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">Hintergrundfarbe. Auf Glas oder Fotos <code>transparent</code> verwenden</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">Reglerspur, Segmente und inaktiver Schalter</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Dunkle Tönung für gut lesbare weiße Schrift</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light">Tönung bei <code>tone="light"</code></span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">Auswahl in der Navigation</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">Text auf hellem und dunklem Glas</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>—</td><td><span data-i18n="docs.shadows">Schatten von Griff und Glas</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">backdrop-filter ohne Brechung</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">Abstand der Mitteilung vom oberen Rand</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== switch -->
+    <section id="switch">
+      <h2><span data-i18n="docs.switch">Schalter</span> <code>&lt;lg-switch&gt;</code></h2>
+      <p data-i18n="docs.checkbox">Native Checkbox mit weißem Griff. Beim Gedrückthalten wird er zu Glas und verzerrt die Spur darunter.</p>
+      <div class="demo squircle">
+        <div class="setting-list">
+          <lg-switch checked class="squircle">Wi-Fi</lg-switch>
+          <lg-switch class="squircle">Bluetooth</lg-switch>
+          <lg-switch checked disabled class="squircle">AirDrop</lg-switch>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-switch checked name="wifi">Wi-Fi</lg-switch>
+<lg-switch aria-label="Dark mode"></lg-switch>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>checked</code></td><td><span data-i18n="docs.checked">Attribut und Eigenschaft für den Schaltzustand.</span></td></tr>
+          <tr><td><code>disabled</code></td><td><span data-i18n="docs.disabled">Deaktiviert die Eingabe.</span></td></tr>
+          <tr><td><code>name</code>, <code>value</code></td><td><span data-i18n="docs.value">Nur aktive Schalter werden gesendet. Standardwert <code>on</code>.</span></td></tr>
+          <tr><td><code>aria-label</code></td><td><span data-i18n="docs.label">Beschriftung bei fehlendem Text.</span></td></tr>
+          <tr><td><code>change</code></td><td><span data-i18n="docs.change">Natives Ereignis mit Bubbling.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== slider -->
+    <section id="slider">
+      <h2><span data-i18n="docs.slider">Schieberegler</span> <code>&lt;lg-slider&gt;</code></h2>
+      <p data-i18n="docs.range">Nativer Regler. Der Glasgriff verzerrt die Füllung nur leicht, damit der Wert ablesbar bleibt.</p>
+      <div class="demo squircle">
+        <lg-slider value="40" label="Volume" class="squircle"></lg-slider>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-slider min="0" max="100" step="1" value="40" label="Volume"></lg-slider>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>min</code>, <code>max</code>, <code>step</code>, <code>name</code></td><td><span data-i18n="docs.limits">Grenzen, Schrittweite und Feldname.</span></td></tr>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.number">Numerisches Attribut und Eigenschaft.</span></td></tr>
+          <tr><td><code>label</code></td><td><span data-i18n="docs.name">Zugänglicher Name.</span></td></tr>
+          <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">Native Ereignisse mit Bubbling.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== segmented -->
+    <section id="segmented">
+      <h2><span data-i18n="docs.segmented">Segmentauswahl</span> <code>&lt;lg-segmented&gt;</code></h2>
+      <p data-i18n="docs.radios">Gruppe von Optionsfeldern mit einer federnden Linse, die sich bei schnellen Bewegungen stärker dehnt. Auswahl per Pfeiltaste.</p>
+      <div class="demo squircle">
+        <lg-segmented value="week" label="Range" class="squircle">
+          <button value="day" class="squircle"><span data-i18n="demo.Day">Tag</span></button>
+          <button value="week" class="squircle"><span data-i18n="demo.Week">Woche</span></button>
+          <button value="month" class="squircle"><span data-i18n="demo.Month">Monat</span></button>
+          <button value="year" class="squircle"><span data-i18n="demo.Year">Jahr</span></button>
+        </lg-segmented>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-segmented value="week" label="Range">
+  <button value="day">Day</button>
+  <button value="week">Week</button>
+  <button value="month">Month</button>
+</lg-segmented>
+
+<script type="module">
+  document.querySelector('lg-segmented')
+    .addEventListener('change', (e) => console.log(e.detail.value));
+<\/script>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.selection">Initiales Attribut und Eigenschaft für <code>value</code> oder den Text der aktiven Taste.</span></td></tr>
+          <tr><td><code>label</code></td><td><span data-i18n="docs.group">Zugänglicher Gruppenname.</span></td></tr>
+          <tr><td><code>change</code></td><td><span data-i18n="docs.detail">Ereignis mit <code>detail.value</code> und <code>detail.index</code>.</span></td></tr>
+          <tr><td><code>refresh()</code></td><td><span data-i18n="docs.refresh">Nach Änderung der Beschriftungen aufrufen.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== button -->
+    <section id="button">
+      <h2><span data-i18n="docs.button">Schaltfläche</span> <code>&lt;lg-button&gt;</code></h2>
+      <p data-i18n="docs.press">Glas, das beim Drücken nachgibt. Mit <code>href</code> entsteht ein Link.</p>
+      <div class="demo demo--photo stage--dark squircle" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/alpine.webp" alt="" loading="lazy">
+        <div class="demo__center">
+          <lg-button tone="tinted" class="squircle"><span data-i18n="demo.Continue">Weiter</span></lg-button>
+          <lg-button class="squircle"><span data-i18n="demo.Notnow">Später</span></lg-button>
+          <lg-button tone="light" class="squircle"><span data-i18n="demo.Details">Details</span></lg-button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div data-lg-backdrop="img">
+  <img src="photo.jpg" alt="">
+  <lg-button tone="tinted">Continue</lg-button>
+  <lg-button>Not now</lg-button>
+  <lg-button tone="light" href="/details">Details</lg-button>
+</div>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.tones"><code>clear</code> als Standard, <code>tinted</code> für Akzentfarbe oder <code>light</code> für dunkle Schrift auf weißem Glas.</span></td></tr>
+          <tr><td><code>href</code>, <code>target</code></td><td><span data-i18n="docs.link">Erzeugt einen Link.</span></td></tr>
+          <tr><td><code>type</code>, <code>disabled</code></td><td><span data-i18n="docs.pass">Wird an die Schaltfläche weitergegeben.</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">Eckradius (standardmäßig Kapsel) und Hintergrundselektor.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== panel -->
+    <section id="panel">
+      <h2><span data-i18n="docs.panel">Panel</span> <code>&lt;lg-panel&gt;</code></h2>
+      <p data-i18n="docs.card">Milchglaskarte für beliebige Inhalte. Verwende innen <code>--lg-surface: transparent</code> für Steuerelemente.</p>
+      <div class="demo demo--photo stage--dark squircle" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/city-1200.jpg" alt="" loading="lazy">
+        <div class="demo__center">
+          <lg-panel radius="24" class="demo-weather squircle">
+            <b data-i18n="demo.Shanghai">Shanghai</b><span data-i18n="demo.Cloudy24">Bewölkt · 24°</span>
+          </lg-panel>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-panel radius="24" blur="3">
+  <b>Shanghai</b>
+  <span>Cloudy · 24°</span>
+</lg-panel>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> zeigt dunklen Text auf weißem Glas.</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">Eckradius (Standard 24) und Hintergrundselektor.</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">Optik</span></a></td><td><span data-i18n="docs.blur">Für gute Lesbarkeit ist die Unschärfe auf 2 gesetzt. Für klares Glas nutze <code>blur="0"</code>.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== navbar -->
+    <section id="navbar">
+      <h2><span data-i18n="docs.navbar">Navigationsleiste</span> <code>&lt;lg-navbar&gt;</code></h2>
+      <p data-i18n="docs.current">Links oder Tasten mit einer Markierung, die dem Zeiger folgt und zum aktuellen Eintrag (<code>aria-current="page"</code>) zurückkehrt.</p>
+      <div class="demo demo--photo stage--dark squircle" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/game-1200.jpg" alt="" loading="lazy">
+        <div class="demo__center">
+          <lg-navbar aria-label="Beispiel" class="squircle">
+            <button aria-current="page" class="squircle"><span data-i18n="demo.Overview">Überblick</span></button>
+            <button class="squircle"><span data-i18n="demo.Specs">Daten</span></button>
+            <button class="squircle"><span data-i18n="demo.Compare">Vergleich</span></button>
+            <button class="squircle"><span data-i18n="demo.Buy">Kauf</span></button>
+          </lg-navbar>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-navbar>
+  <a href="/" aria-current="page">Overview</a>
+  <a href="/specs">Specs</a>
+  <a href="/buy">Buy</a>
+</lg-navbar>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> zeigt dunklen Text auf weißem Glas.</span></td></tr>
+          <tr><td><code>setCurrent(i)</code></td><td><span data-i18n="docs.select">Aktiviert Eintrag <code>i</code> und bewegt die Markierung.</span></td></tr>
+          <tr><td><code>refresh()</code></td><td><span data-i18n="docs.update">Nach Änderung des Textes aufrufen.</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><p data-i18n="docs.fixed">Bei einer fixierten Leiste über scrollendem Inhalt bricht Chromium das Licht. Safari und Firefox verwenden <code>--lg-fallback</code>.</p></div>
+    </section>
+
+    <!-- ======================================================== menubar -->
+    <section id="menubar">
+      <h2><span data-i18n="docs.menu">Menüleiste und Menü</span> <code>&lt;lg-menubar&gt;</code> <code>&lt;lg-menu&gt;</code></h2>
+      <p data-i18n="docs.menus">Menüs öffnen sich als Milchglaspanel mit gleitender Auswahl. Pfeiltasten, Eingabe und Escape werden unterstützt.</p>
+      <div class="demo demo--photo demo--menubar squircle" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+        <div class="demo__bar">
+          <lg-menubar class="squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <span class="menubar__brand"><img src="/assets/favicon.svg?v=optic-2" width="22" height="22" alt="">Glass</span>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.File" label="Datei" class="squircle"><button data-shortcut="⌘N" class="squircle"><span data-i18n="demo.NewWindow">Neues Fenster</span></button><button data-shortcut="⌘O" class="squircle"><span data-i18n="demo.Open">Öffnen…</span></button><hr><button data-shortcut="⌘W" class="squircle"><span data-i18n="demo.Close">Schließen</span></button></lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Edit" label="Bearbeiten" class="squircle"><button data-shortcut="⌘Z" class="squircle"><span data-i18n="demo.Undo">Rückgängig</span></button><hr><button data-shortcut="⌘C" class="squircle"><span data-i18n="demo.Copy">Kopieren</span></button><button data-shortcut="⌘V" class="squircle"><span data-i18n="demo.Paste">Einfügen</span></button></lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.View" label="Ansicht" class="squircle"><button class="squircle"><span data-i18n="demo.ShowSidebar">Seitenleiste zeigen</span></button><button class="squircle"><span data-i18n="demo.EnterFullScreen">Vollbild</span></button></lg-menu>
+          </lg-menubar>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-menubar blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+  <b>Glass</b>
+  <lg-menu label="File" blur="1" chroma="0" refraction="20">
+    <button data-shortcut="⌘N" value="new">New Window</button>
+    <button data-shortcut="⌘O">Open…</button>
+    <hr>
+    <button data-shortcut="⌘W">Close</button>
+  </lg-menu>
+  <lg-menu label="Edit" blur="1" chroma="0" refraction="20">…</lg-menu>
+</lg-menubar>
+
+<script type="module">
+  document.querySelector('lg-menubar')
+    .addEventListener('select', (e) => console.log(e.detail.value));
+<\/script>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>label</code></td><td><span data-i18n="docs.trigger">Text des Auslösers von <code>lg-menu</code>.</span></td></tr>
+          <tr><td><code>data-shortcut</code></td><td><span data-i18n="docs.shortcut">Tastenkürzel auf der rechten Seite.</span></td></tr>
+          <tr><td><code>select</code></td><td><span data-i18n="docs.item">Ereignis von <code>lg-menu</code> mit Bubbling, <code>detail.item</code> und <code>detail.value</code>.</span></td></tr>
+          <tr><td><code>show()</code>, <code>close()</code></td><td><span data-i18n="docs.open">Menü per Skript öffnen oder schließen.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== toast -->
+    <section id="toast">
+      <h2><span data-i18n="docs.toast">Mitteilung</span> <code>toast()</code></h2>
+      <p data-i18n="docs.notify">Sie federt von oben herein, dehnt sich beim Landen aus und verschwindet automatisch. Eine höfliche Live-Region informiert Screenreader.</p>
+      <div class="demo demo--photo stage--dark squircle" id="toast-demo" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/portrait-1200.jpg" alt="" loading="lazy">
+        <div class="demo__center demo__center--bottom">
+          <lg-button id="toast-demo-button" class="squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="demo.Showatoast">Mitteilung zeigen</span></lg-button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="js">
+import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+
+toast('Saved to Photos', { icon: 'check' });
+
+// inside a stage whose image is the backdrop
+toast('New message', { icon: 'bell', container: document.querySelector('.stage') });
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th><span data-i18n="docs.option">Option</span></th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>icon</code></td><td><span data-i18n="docs.icon"><code>check</code>, <code>info</code>, <code>alert</code>, <code>bell</code>, eigenes SVG oder <code>null</code>.</span></td></tr>
+          <tr><td><code>duration</code></td><td><span data-i18n="docs.duration">Dauer in ms (Standard 2600, 0 bleibt sichtbar). Klick schließt.</span></td></tr>
+          <tr><td><code>container</code></td><td><span data-i18n="docs.container">Zielcontainer, standardmäßig <code>document.body</code> mit fester Position im Fenster.</span></td></tr>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.tone">Standardmäßig weiß auf dunkel. <code>light</code> kehrt die Töne um.</span></td></tr>
+          <tr><td><code>backdrop</code></td><td><span data-i18n="docs.like">Wie bei Schaltflächen.</span></td></tr>
+          <tr><td><span data-i18n="docs.returns">Rückgabe</span></td><td><code>{ close(), element }</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== dock -->
+    <section id="dock">
+      <h2>Dock <code>&lt;lg-dock&gt;</code></h2>
+      <p data-i18n="docs.dock">Glasleiste für Symboltasten. Eine Lupe folgt dem Zeiger oder dem Tastaturfokus.</p>
+      <div class="demo demo--photo squircle" data-lg-backdrop=".demo__img">
+        <img class="demo__img" src="/images/alpine.webp" alt="" loading="lazy">
+        <div class="demo__center demo__center--bottom">
+          <lg-dock aria-label="Dock" class="squircle" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+            <button class="app-icon app-icon--mail squircle" aria-label="Mail"><svg><use href="/assets/icons.svg?v=alpine-1#mail"/></svg></button>
+            <button class="app-icon app-icon--music squircle" aria-label="Musik"><svg><use href="/assets/icons.svg?v=alpine-1#music"/></svg></button>
+            <button class="app-icon app-icon--photos squircle" aria-label="Fotos"><svg><use href="/assets/icons.svg?v=alpine-1#image"/></svg></button>
+            <button class="app-icon app-icon--maps squircle" aria-label="Karten"><svg><use href="/assets/icons.svg?v=alpine-1#map"/></svg></button>
+            <button class="app-icon app-icon--settings squircle" aria-label="Einstellungen"><svg><use href="/assets/icons.svg?v=alpine-1#settings"/></svg></button>
+          </lg-dock>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-dock aria-label="Apps" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+  <button aria-label="Mail"><img src="mail.png" alt=""></button>
+  <button aria-label="Music"><img src="music.png" alt=""></button>
+</lg-dock>
+      </script>
+    </section>
+
+    <!-- ======================================================== lens -->
+    <section id="lens">
+      <h2><span data-i18n="docs.lens">Linse</span> <code>&lt;lg-lens&gt;</code></h2>
+      <p data-i18n="docs.wrap">Umschließt Inhalte auf deckendem Hintergrund und folgt dem Zeiger. Außerhalb bleibt das DOM mit auswählbarem Text und anklickbaren Links erhalten.</p>
+      <div class="demo demo--photo demo--lens squircle">
+        <lg-lens width="200" height="130" radius="65" x="60" y="45">
+          <img src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+        </lg-lens>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-lens width="200" height="130" radius="65" refraction="30" x="60" y="45">
+  <img src="photo.jpg" alt="">
+</lg-lens>
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th>API</th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>width</code>, <code>height</code>, <code>size</code></td><td><span data-i18n="docs.size">Größe in px (160).</span></td></tr>
+          <tr><td><code>radius</code></td><td><span data-i18n="docs.corner">Radius, standardmäßig die halbe kurze Seite.</span></td></tr>
+          <tr><td><code>x</code>, <code>y</code></td><td><span data-i18n="docs.position">Ruheposition in % (50).</span></td></tr>
+          <tr><td><code>configure(options)</code></td><td><span data-i18n="docs.configure">Größe und Optik zur Laufzeit ändern.</span></td></tr>
+          <tr><td><code>moveTo(x, y)</code></td><td><span data-i18n="docs.move">Linse per Skript verschieben (px).</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== optics -->
+    <section id="optics">
+      <h2><span data-i18n="docs.optics">Optische Attribute</span></h2>
+      <p data-i18n="docs.try">Alle Glaselemente akzeptieren diese Einstellungen. Probiere sie im <a href="../#playground">Labor</a> aus.</p>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th><span data-i18n="docs.attribute">Attribut</span></th><th><span data-i18n="docs.rangeHead">Bereich</span></th><th><span data-i18n="docs.effect">Wirkung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">Versatz am Rand in px.</span></td></tr>
+          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Randbreite relativ zur halben Größe. 1 ergibt eine Kuppel.</span></td></tr>
+          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2 ergibt ein rundes Profil. Höhere Werte ergeben eine flachere Mitte und schärfere Kanten.</span></td></tr>
+          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">Brechungsindex für die Abnahme zur Mitte hin.</span></td></tr>
+          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">Farbsaum am Rand.</span></td></tr>
+          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">Unschärfe in px.</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Stärke und Breite des Glanzlichts.</span></td></tr>
+          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">Lichtrichtung in Grad. -90 bedeutet von oben.</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================== api -->
+    <section id="api">
+      <h2><span data-i18n="docs.api">Kern-API</span></h2>
+      <p data-i18n="docs.create"><code>createGlass(element, options)</code> verzerrt die Pixel des Elements. Verschieben kostet wenig. Die Karte wird nur bei geänderter Form oder Optik neu berechnet.</p>
+      <script type="text/plain" data-code="js">
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
+
+const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
+glass.update({ x: 120 });           // move (cheap)
+glass.update({ width: 200 });       // reshape (new map, cached)
+glass.update({ hidden: true });     // remove the lens without destroying it
+glass.destroy();
+
+// springs for press and drag animations; honours prefers-reduced-motion
+const press = createSpring(0, (value, velocity) => glass.update({ width: 180 + 20 * value }));
+press.set(1);
+      </script>
+      <div class="props-wrap"><table class="props">
+        <thead><tr><th><span data-i18n="docs.option">Option</span></th><th><span data-i18n="docs.description">Beschreibung</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">Rechteck in CSS-Pixeln relativ zur Rahmenbox.</span></td></tr>
+          <tr><td><span data-i18n="docs.opticsLabel">Optik</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
+          <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">Passt sich der Elementgröße an.</span></td></tr>
+          <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">Begrenzt die dekorative Kopie auf die Linsenform.</span></td></tr>
+          <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Bricht den Hintergrund in Chromium. Sonst greift <code>fallback</code>.</span></td></tr>
+          <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">Blendet die Linse aus. Umschalten mit <code>update({ hidden })</code>.</span></td></tr>
+        </tbody>
+      </table></div>
+      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> liefert die gemeinsame Verschiebungskarte beider Renderer als Canvas. <code>engine</code> meldet <code>blink</code>, <code>webkit</code> oder <code>gecko</code>.</p>
+    </section>
+
+    <section id="webgl">
+      <h2>WebGL <code>glass-webgl.js</code></h2>
+      <p data-i18n="docs.webgl">Safari filtert ein laufendes <code>&lt;video&gt;</code> nicht über SVG. Canvas hat kein DOM. Dafür nutzt <a href="/lib/glass-webgl.js">glass-webgl.js</a> dieselben Karten mit WebGL.</p>
+      <script type="text/plain" data-code="js">
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
+
+const renderer = createGlassRenderer(canvasOverVideo, video);
+renderer.setLenses([{ x: 24, y: 200, width: 56, height: 56, radius: 28, refraction: 14 }]);
+renderer.start();
+      </script>
+      <p data-i18n="docs.video">Videos werden bei Wiedergabe aktualisiert. Nach dem Zeichnen ins Canvas vor dem nächsten Frame <code>renderer.markSourceDirty()</code> aufrufen. Quelle mit <code>renderer.setSource(next)</code> wechseln, bei gestoppter Schleife mit <code>renderer.render()</code> einmal rendern und mit <code>renderer.destroy()</code> aufräumen.</p>
+    </section>
+
+    <!-- ======================================================== support -->
+    <section id="support">
+      <h2><span data-i18n="docs.support">Browserunterstützung</span></h2>
+      <ul>
+        <li data-i18n="docs.engines">Chrome, Edge und andere Chromium-Browser, Safari auf macOS und iOS sowie Firefox zeigen dieselbe Brechung bei Bedienelementen, Linsen und markierten Hintergründen.</li>
+        <li data-i18n="docs.arbitrary">Beliebiges DOM wird in Chromium gebrochen und sonst weichgezeichnet.</li>
+        <li data-i18n="docs.limit">Halte Filterflächen klein. WebKit begrenzt die Eingabegröße und kann große Flächen in Kacheln teilen.</li>
+      </ul>
+    </section>
+
+    <section id="a11y">
+      <h2><span data-i18n="docs.a11y">Barrierefreiheit</span></h2>
+      <ul>
+        <li data-i18n="docs.native">Native Eingaben und Optionsfelder bleiben erhalten. Die dekorative Kopie nutzt <code>aria-hidden</code> und <code>pointer-events: none</code>.</li>
+        <li data-i18n="docs.focus">Der Fokus ist am Griff sichtbar. Menüs und Segmente unterstützen die üblichen Tasten.</li>
+        <li data-i18n="docs.reduced"><code>prefers-reduced-motion</code> schaltet Federbewegungen ab und <code>prefers-reduced-transparency</code> macht das Glas undurchsichtig.</li>
+        <li data-i18n="docs.contrast">Prüfe den Kontrast und verdunkle <code>--lg-tint</code> hinter weißem Text auf hellen Fotos.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================== skill -->
+    <section id="skill">
+      <h2><span data-i18n="docs.skill">Skill für KI-Agenten</span></h2>
+      <p data-i18n="docs.agent">Das Repository enthält <code>liquid-glass-web</code> für Claude Code und Codex mit Technik, Anpassungen pro Engine, Komponentenmustern und einem Screenshot-Skript für Chrome, WebKit und Firefox.</p>
+      <script type="text/plain" data-code="bash">
+# one line: installs into ~/.claude/skills and/or ~/.codex/skills
+curl -fsSL https://liquidglass.dev/install-skill.sh | sh
+
+# or by hand
+git clone https://github.com/gentpan/liquidglass.git
+cp -r liquidglass/skill/liquid-glass-web ~/.claude/skills/   # Claude Code
+cp -r liquidglass/skill/liquid-glass-web ~/.codex/skills/    # Codex
+      </script>
+      <p data-i18n="docs.example">Bitte etwa um eine Glasnavigation über dem Titelbild. Der Agent lädt den Skill bei Bedarf.</p>
+    </section>
+
+    <section id="credits">
+      <h2><span data-i18n="docs.credits">Dank und Lizenz</span></h2>
+      <p data-i18n="docs.license">MIT-Lizenz. Eigenständige Umsetzung der von Aave Labs in <a href="https://aave.com/design/building-glass-for-the-web">Building Glass for the Web</a> beschriebenen DOM-Verschiebungstechnik. Symbole von <a href="https://lucide.dev">Lucide</a>.</p>
+    </section>
+  </main>
+</div>
+
+<!-- shared footer -->
+<footer class="footer container">
+  <div class="footer__row">
+    <a class="brand" href="/de/"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="footer__links" aria-label="Fußzeile">
+      <a href="./" data-i18n="nav.docs">Doku</a>
+      <a href="../#playground" data-i18n="nav.playground">Labor</a>
+      <a href="https://github.com/gentpan/liquidglass">GitHub</a>
+      <a href="/lib/components.js">components.js</a>
+      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <span class="footer__profiles">
+        <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
+        <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
+      </span>
+    </nav>
+  </div>
+  <p class="footer__note" data-i18n="footer.note">MIT-Lizenz. Eigenständige Umsetzung nach einer Idee aus „Building Glass for the Web“ von Aave Labs. Die Rechte an den Hintergrundbildern liegen bei den jeweiligen Inhabern.</p>
+</footer>
+<!-- /shared footer -->
+
+</body>
+</html>

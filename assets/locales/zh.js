@@ -103,6 +103,12 @@ export default {
     "dark": "切换至深色模式",
     "share": "复制链接",
     "labels": {
+      "Woman in a blue dress on a beach at sunset": "日落时分，身穿蓝裙的女子站在海滩上",
+      "Anime village street with a cherry tree": "动画村庄街道旁的樱花树",
+      "Fantasy archer in blue light": "蓝光中的奇幻弓箭手",
+      "Apps": "应用",
+      "Dark mode": "深色模式",
+      "Switch theme": "切换主题",
       "Mail": "邮件",
       "Messages": "信息",
       "Music": "音乐",

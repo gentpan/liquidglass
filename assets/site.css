@@ -292,7 +292,7 @@ header nav .lg-nav__copy > span { color: var(--nav-text); }
 
 .preferences { display: flex; align-items: center; gap: 4px; }
 .locale { position: relative; }
-.preferences button, .nav-toggle {
+.preferences button, .locale__menu a, .nav-toggle {
   --sq-r: 17px;
   display: flex;
   align-items: center;
@@ -308,7 +308,7 @@ header nav .lg-nav__copy > span { color: var(--nav-text); }
   white-space: nowrap;
 }
 .preferences .theme-toggle, .nav-toggle { width: 38px; padding: 0; }
-.locale__menu button:hover {
+.locale__menu a:hover {
   background: rgb(var(--ink) / 7%);
 }
 .locale__trigger .caret { width: 12px; height: 12px; }
@@ -328,11 +328,11 @@ header nav .lg-nav__copy > span { color: var(--nav-text); }
   box-shadow: 0 10px 24px rgb(0 0 0 / 12%);
 }
 .locale__flag { --sq-r: 3px; flex: none; box-shadow: 0 0 0 1px rgb(var(--ink) / 12%); }
-.locale__menu button { --sq-r: var(--sq-inner); width: 100%; gap: 12px; justify-content: flex-start; }
+.locale__menu a { --sq-r: var(--sq-inner); width: 100%; gap: 12px; justify-content: flex-start; }
 .locale__menu .icon { margin-left: auto; }
 .locale__menu [aria-checked="true"] { color: var(--color-primary); font-weight: 600; }
 .locale__menu [aria-checked="false"] .icon { visibility: hidden; }
-.locale__menu button:focus-visible { outline-offset: -2px; }
+.locale__menu a:focus-visible { outline-offset: -2px; }
 /* Equal side tracks keep the navigation centred, even as labels and stars change. */
 @media (width > 960px) {
   .topbar__row {

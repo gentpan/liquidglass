@@ -1,0 +1,33 @@
+# Liquid Glass for the Web
+
+> 外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。
+
+Chrome、Safari、Firefox で背景画像を屈折させるには、`data-lg-backdrop` で画像を指定します。背後の任意の DOM 要素を屈折させられるのは Chromium のみで、ほかのブラウザではすりガラス風のぼかしがかかります。
+
+## ドキュメント
+
+- [Liquid Glass｜Web 向けの 11 のコンポーネントとデモ](https://liquidglass.dev/ja/)
+- [Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API](https://liquidglass.dev/ja/docs/)
+- [実験室](https://liquidglass.dev/ja/#playground)
+- [インストール](https://liquidglass.dev/ja/docs/#install)
+- [画像上のガラス](https://liquidglass.dev/ja/docs/#backdrops)
+- [光学属性](https://liquidglass.dev/ja/docs/#optics)
+- [コア API](https://liquidglass.dev/ja/docs/#api)
+- [WebGL](https://liquidglass.dev/ja/docs/#webgl)
+- [ブラウザー対応](https://liquidglass.dev/ja/docs/#support)
+- [AI エージェントのスキル](https://liquidglass.dev/ja/docs/#skill)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [GitHub](https://github.com/gentpan/liquidglass)
+- [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
+
+## 言語
+
+- [English](https://liquidglass.dev/llms.txt)
+- [简体中文](https://liquidglass.dev/zh/llms.txt)
+- [日本語](https://liquidglass.dev/ja/llms.txt)
+- [한국어](https://liquidglass.dev/ko/llms.txt)
+- [Español](https://liquidglass.dev/es/llms.txt)
+- [Français](https://liquidglass.dev/fr/llms.txt)
+- [Deutsch](https://liquidglass.dev/de/llms.txt)
+- [Português](https://liquidglass.dev/pt/llms.txt)
+- [Italiano](https://liquidglass.dev/it/llms.txt)

@@ -2,7 +2,7 @@
 import './header.js';
 import { toast, renderLensMap } from '../lib/components.min.js';
 import { notifyCopy } from './toast/notify.js';
-import { t, localLabel, langListeners } from './i18n.js?v=alpine-1';
+import { t, localLabel } from './i18n.js?v=locales-1';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -89,7 +89,6 @@ function bindCopy(button, label, getText, fallback) {
     button.title = label();
     button.setAttribute('aria-label', button.title);
   };
-  langListeners.push(setLabel);
   setLabel();
   const icon = button.querySelector('svg');
   const check = icon.cloneNode(true);
@@ -168,7 +167,6 @@ if (lens) {
     input.removeAttribute('aria-label');
     const label = () => { $('label', row).textContent = t().params[key]; };
     label();
-    langListeners.push(label);
     slider.addEventListener('input', () => {
       output.value = slider.value;
       lens.configure({ [key]: slider.value });
@@ -226,13 +224,12 @@ if (player) {
     track = (track + direction + tracks.length) % tracks.length;
     const [title, art] = tracks[track];
     $('.player__meta b', player).textContent = title;
-    $('.player__art', player).src = `images/${art}-1200.jpg`;
+    $('.player__art', player).src = new URL(`../images/${art}-1200.jpg`, import.meta.url).href;
     progress.value = 0;
   };
   prev.addEventListener('click', () => skip(-1));
   next.addEventListener('click', () => skip(1));
   const labelPlayback = () => play.setAttribute('aria-label', localLabel(timer ? 'Pause' : 'Play'));
-  langListeners.push(labelPlayback);
   play.addEventListener('click', () => {
     if (timer) {
       clearInterval(timer);
@@ -329,7 +326,6 @@ function trackSection() {
 addEventListener('hashchange', trackSection);
 addEventListener('scroll', trackSection, { passive: true });
 addEventListener('resize', trackSection);
-langListeners.push(trackSection);
 trackSection();
 
 const brightness = $('#brightness');
@@ -347,7 +343,6 @@ if (clock) {
     const format = new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
     clock.textContent = format.format(new Date()).replace(',', '');
   };
-  langListeners.push(tick);
   tick();
   setInterval(tick, 30000);
 }
@@ -378,7 +373,6 @@ if (pgLens) {
     shareField.hidden = true;
     share.classList.remove('is-copied');
   }
-  langListeners.push(clearShare);
   bindCopy(share, () => t().share, () => {
     clearShare();
     const url = new URL(location.pathname, location.origin);
@@ -398,7 +392,6 @@ if (pgLens) {
   const map = $('#pg-map');
   const code = codeBlock('', 'html', 'HTML');
   $('#pg-code').append(code);
-  const labels = [];
 
   for (const [key, [min, max, step]] of Object.entries(RANGES)) {
     const row = document.createElement('div');
@@ -421,7 +414,7 @@ if (pgLens) {
     input.removeAttribute('aria-label');
     label.htmlFor = input.id;
     out.htmlFor.add(input.id);
-    labels.push(() => (label.textContent = t().params[key]));
+    label.textContent = t().params[key];
     out.textContent = params[key];
     slider.addEventListener('input', () => {
       params[key] = Number(slider.value);
@@ -429,8 +422,6 @@ if (pgLens) {
       update();
     });
   }
-  labels.forEach((f) => f());
-  langListeners.push(() => labels.forEach((f) => f()));
 
   $('#pg-reset').addEventListener('click', () => {
     Object.assign(params, defaults);

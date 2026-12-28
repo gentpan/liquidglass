@@ -104,6 +104,12 @@ export default {
     },
     "share": "リンクをコピー",
     "labels": {
+      "Woman in a blue dress on a beach at sunset": "夕暮れの浜辺に立つ青いドレスの女性",
+      "Anime village street with a cherry tree": "桜の木があるアニメの村の通り",
+      "Fantasy archer in blue light": "青い光に包まれた弓使い",
+      "Apps": "アプリ",
+      "Dark mode": "ダークモード",
+      "Switch theme": "テーマを切り替える",
       "Mail": "メール",
       "Messages": "メッセージ",
       "Music": "音楽",

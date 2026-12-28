@@ -16,6 +16,9 @@ $SSH "$SERVER" "mkdir -p $DEST"
 rsync -rlptz --delete --no-owner --no-group -e "$SSH" \
   --include='/index.html' --include='/robots.txt' --include='/sitemap.xml' --include='/install-skill.sh' \
   --include='/docs/***' --include='/lib/***' --include='/assets/***' --include='/images/***' \
+  --include='/zh/***' --include='/ja/***' --include='/ko/***' --include='/es/***' \
+  --include='/fr/***' --include='/de/***' --include='/pt/***' --include='/it/***' \
+  --include='/llms.txt' \
   --exclude='*' \
   ./ "$SERVER:$DEST/"
 

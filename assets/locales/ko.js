@@ -104,6 +104,12 @@ export default {
     },
     "share": "링크 복사",
     "labels": {
+      "Woman in a blue dress on a beach at sunset": "해 질 무렵 해변에 서 있는 파란 드레스 차림의 여성",
+      "Anime village street with a cherry tree": "벚나무가 있는 애니메이션 속 마을 거리",
+      "Fantasy archer in blue light": "푸른빛에 휩싸인 판타지 궁수",
+      "Apps": "앱",
+      "Dark mode": "다크 모드",
+      "Switch theme": "테마 전환",
       "Mail": "메일",
       "Messages": "메시지",
       "Music": "음악",

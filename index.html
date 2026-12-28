@@ -3,26 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass for the Web — interactive demos and web components</title>
-<meta name="description" content="Try 11 liquid glass web components in Chrome, Safari and Firefox. Adjust a live lens, copy the HTML and add refraction to your site with one script.">
+<title>Liquid Glass for the Web | 11 Web Components &amp; Live Playground</title>
+<meta name="description" content="Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML.">
+<meta name="keywords" content="liquid glass, web components, glassmorphism, interactive glass lens, SVG refraction">
 <link rel="canonical" href="https://liquidglass.dev/">
+<link rel="alternate" hreflang="en" href="https://liquidglass.dev/">
+<link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh/">
+<link rel="alternate" hreflang="ja" href="https://liquidglass.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://liquidglass.dev/ko/">
+<link rel="alternate" hreflang="es" href="https://liquidglass.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://liquidglass.dev/fr/">
+<link rel="alternate" hreflang="de" href="https://liquidglass.dev/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://liquidglass.dev/pt/">
+<link rel="alternate" hreflang="it" href="https://liquidglass.dev/it/">
+<link rel="alternate" hreflang="x-default" href="https://liquidglass.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Liquid Glass for the Web">
-<meta property="og:description" content="Try 11 zero-dependency web components with live refraction in Chrome, Safari and Firefox.">
+<meta property="og:site_name" content="Liquid Glass for the Web">
 <meta property="og:url" content="https://liquidglass.dev/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Liquid Glass for the Web | 11 Web Components &amp; Live Playground">
+<meta property="og:description" content="Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML.">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Liquid Glass for the Web with a live lens refracting white lettering over snow-covered mountains">
+<meta property="og:image:alt" content="A glass lens bends the word Glass and a snowy ridgeline in the live demo.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Glass for the Web | 11 Web Components &amp; Live Playground">
+<meta name="twitter:description" content="Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML.">
+<meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta name="twitter:image:alt" content="A glass lens bends the word Glass and a snowy ridgeline in the live demo.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/#page","url":"https://liquidglass.dev/","name":"Liquid Glass for the Web | 11 Web Components & Live Playground","headline":"Liquid Glass for the Web | 11 Web Components & Live Playground","description":"Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML.","inLanguage":"en","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"liquid glass, web components, glassmorphism, interactive glass lens, SVG refraction","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/","description":"Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"relatedLink":"https://liquidglass.dev/docs/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/toast/original-toast.css">
-<link rel="stylesheet" href="assets/site.css?v=alpine-1">
+<link rel="stylesheet" href="assets/site.css?v=locales-1">
 <link rel="stylesheet" href="assets/home.css?v=alpine-1">
 <link rel="modulepreload" href="lib/components.min.js">
-<script type="module" src="assets/site.js?v=alpine-1"></script>
+<script type="module" src="assets/site.js?v=locales-1"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body class="home">
@@ -52,7 +78,17 @@
             <span>English</span>
             <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
-          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Language" inert></div>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Language" inert>
+            <a class="squircle" role="menuitemradio" aria-checked="true" tabindex="-1" lang="en" hreflang="en" href="/"><img class="locale__flag squircle" src="/assets/flags/us.svg" width="20" height="15" alt="">English<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="zh-CN" hreflang="zh-CN" href="/zh/"><img class="locale__flag squircle" src="/assets/flags/cn.svg" width="20" height="15" alt="">简体中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="ja" hreflang="ja" href="/ja/"><img class="locale__flag squircle" src="/assets/flags/jp.svg" width="20" height="15" alt="">日本語<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="ko" hreflang="ko" href="/ko/"><img class="locale__flag squircle" src="/assets/flags/kr.svg" width="20" height="15" alt="">한국어<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="es" hreflang="es" href="/es/"><img class="locale__flag squircle" src="/assets/flags/es.svg" width="20" height="15" alt="">Español<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="fr" hreflang="fr" href="/fr/"><img class="locale__flag squircle" src="/assets/flags/fr.svg" width="20" height="15" alt="">Français<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="de" hreflang="de" href="/de/"><img class="locale__flag squircle" src="/assets/flags/de.svg" width="20" height="15" alt="">Deutsch<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="pt-BR" hreflang="pt-BR" href="/pt/"><img class="locale__flag squircle" src="/assets/flags/br.svg" width="20" height="15" alt="">Português<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" lang="it" hreflang="it" href="/it/"><img class="locale__flag squircle" src="/assets/flags/it.svg" width="20" height="15" alt="">Italiano<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+          </div>
         </div>
       </div>
       <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">

@@ -1,7 +1,7 @@
 {
   "name": "liquidglass-web",
   "version": "1.0.1",
-  "description": "Refractive liquid glass for the web: web components and a zero-dependency refraction engine that render in Chrome, Safari and Firefox.",
+  "description": "11 dependency-free Liquid Glass Web Components with SVG refraction, an optional WebGL renderer and TypeScript declarations.",
   "type": "module",
   "main": "./lib/components.js",
   "module": "./lib/components.js",
@@ -44,16 +44,31 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "parse5": "7.3.0",
     "playwright": "^1.48.0",
     "typescript": "^7.0.2"
   },
   "keywords": [
     "liquid-glass",
-    "glassmorphism",
     "web-components",
-    "svg-filter",
+    "glassmorphism",
     "refraction",
-    "custom-elements"
+    "svg-filters",
+    "webgl",
+    "custom-elements",
+    "javascript",
+    "typescript",
+    "css",
+    "ui-components",
+    "liquidglass",
+    "液态玻璃",
+    "リキッドグラス",
+    "리퀴드 글래스",
+    "vidrio líquido",
+    "verre liquide",
+    "Glaseffekt",
+    "vidro líquido",
+    "vetro liquido"
   ],
   "homepage": "https://liquidglass.dev",
   "repository": {

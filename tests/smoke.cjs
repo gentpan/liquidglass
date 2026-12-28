@@ -261,9 +261,8 @@ test('components render glass and keep state in sync', async ({ page, base }) =>
 test('desktop navigation stays centred and keeps its size across languages, widths and star counts', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const path of ['/', '/docs/']) {
-    await page.goto(base + path);
     for (const lang of ['en', 'zh', 'pt']) {
-      await page.locator(`#languages button[value="${lang}"]`).evaluate(button => button.click());
+      await page.goto(base + (lang === 'en' ? '' : '/' + lang) + path);
       await page.waitForSelector(`html[lang|="${lang}"]`);
       assert.equal(await page.locator('header nav a > svg[aria-hidden="true"]:visible').count(), 5);
       assert.equal(await page.locator('header .lg-nav__copy > span > svg').count(), 5);
@@ -463,11 +462,11 @@ test('docs separate adjacent highlights and align the content with the header', 
   assert.deepEqual(marker, ['2px', '0px', 'none']);
 });
 
-test('site and docs fit narrow screens and share language settings', async ({ page, base }) => {
+test('site and docs fit narrow screens and switch to Chinese paths', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const path of ['/', '/docs/']) {
     await page.goto(base + path);
-    if (path === '/docs/') assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     for (const width of [320, 390, 768, 961, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -475,8 +474,8 @@ test('site and docs fit narrow screens and share language settings', async ({ pa
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.locale__trigger').click();
-    await page.locator('#lang-switch [value="zh"]').click();
-    await page.waitForSelector('html[lang="zh-CN"]');
+    await page.locator('#lang-switch [hreflang="zh-CN"]').click();
+    await page.waitForURL(base + '/zh' + path);
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
     const toggle = page.locator('.nav-toggle');
     await toggle.click();
@@ -541,8 +540,9 @@ test('themes, flags and keyboard language selection persist across pages', async
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await page.waitForSelector('html[lang="ja"]');
-  await page.goto(base + '/docs/');
+  await page.waitForURL(base + '/ja/');
+  await page.locator('footer a[data-i18n="nav.docs"]').click();
+  await page.waitForURL(base + '/ja/docs/');
   await page.waitForSelector('html[lang="ja"]');
   assert.equal(await root.getAttribute('data-theme'), 'light');
   assert.equal(await page.locator('h1').textContent(), 'ドキュメント');
@@ -550,14 +550,79 @@ test('themes, flags and keyboard language selection persist across pages', async
   assert.equal(await options.count(), 9);
   for (const option of await options.all()) {
     await trigger.click();
-    const value = await option.getAttribute('value');
+    const value = await option.getAttribute('hreflang');
+    const target = await option.evaluate(link => link.href);
     await option.click();
-    await page.waitForSelector(`html[lang="${value === 'zh' ? 'zh-CN' : value}"]`);
+    await page.waitForURL(target);
+    await page.waitForSelector(`html[lang="${value}"]`);
     assert.equal(await option.getAttribute('aria-checked'), 'true');
-    assert.equal(await trigger.locator('img').getAttribute('src'), await option.locator('img').getAttribute('src'));
+    assert.equal(await trigger.locator('img').evaluate(el => el.src), await option.locator('img').evaluate(el => el.src));
     assert.ok(await trigger.locator('img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
     assert.equal(await page.locator('#install a[download]').count(), 3);
   }
+});
+
+test('English is the default and locale links preserve a shared lens URL', async ({ page, base }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'ja'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/?width=180#playground');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await page.locator('.locale__trigger').click();
+  await page.locator('#languages [hreflang="zh-CN"]').click();
+  await page.waitForURL(base + '/zh/?width=180#playground');
+  assert.equal(await page.locator('#pg-width input').inputValue(), '180');
+  await page.goto(base + '/zh/docs/#api');
+  await page.locator('.locale__trigger').click();
+  await page.locator('#languages [hreflang="fr"]').click();
+  await page.waitForURL(base + '/fr/docs/#api');
+  await page.locator('header .brand').click();
+  await page.waitForURL(base + '/fr/');
+});
+
+test('each localized route has static content, self-canonical metadata and reciprocal alternates', async ({ page, base }) => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const origin = 'https://liquidglass.dev';
+  const titles = new Set();
+  for (const docs of [false, true]) {
+    for (const [code, lang] of Object.entries(languages)) {
+      const pathname = route(code, docs);
+      const response = await page.request.get(base + pathname);
+      assert.equal(response.status(), 200);
+      const canonical = origin + pathname;
+      assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+      const info = await page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const content = selector => doc.querySelector(selector).content;
+        return {
+          images: [...doc.querySelectorAll('img[srcset]')].flatMap(image => image.srcset.split(',').map(source => source.trim().split(' ')[0])),
+          lang: doc.documentElement.lang, title: doc.title, description: content('[name=description]'),
+          canonical: doc.querySelector('link[rel=canonical]').href, url: content('[property="og:url"]'),
+          twitter: content('[name="twitter:title"]'), og: content('[property="og:description"]'),
+          data: JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent),
+          alternates: Object.fromEntries([...doc.querySelectorAll('link[hreflang]')].map(link => [link.hreflang, link.href])),
+          intro: doc.querySelector('[data-i18n="docs.lead"], [data-i18n="hero.lede"]').innerHTML,
+        };
+      }, await response.text());
+      for (const img of info.images) assert.equal(new URL(img, canonical).pathname.startsWith('/images/'), true, img);
+      assert.equal(info.lang, lang.tag);
+      assert.equal(info.canonical, canonical);
+      assert.equal(info.url, canonical);
+      assert.equal(info.twitter, info.title);
+      assert.equal(info.og, info.description);
+      assert.equal(info.data.inLanguage, lang.tag);
+      assert.equal(info.data.url, canonical);
+      assert.equal(info.data.description, info.description);
+      assert.equal(info.alternates['x-default'], origin + route('en', docs));
+      for (const [other, entry] of Object.entries(languages)) assert.equal(info.alternates[entry.tag], origin + route(other, docs));
+      if (code !== 'en') {
+        const dict = (await import(`../assets/locales/${code}${docs ? '.docs' : ''}.js`)).default;
+        assert.equal(info.intro, dict[docs ? 'docs.lead' : 'hero.lede']);
+      }
+      titles.add(info.title);
+    }
+  }
+  assert.equal(titles.size, 18);
 });
 
 test('all translations cover the site and preserve documentation links and API names', async () => {

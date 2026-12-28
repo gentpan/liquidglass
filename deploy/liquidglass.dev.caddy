@@ -21,7 +21,11 @@ liquidglass.dev {
 	@static path /assets/* /images/*
 	header @static Cache-Control "public, max-age=86400"
 
-	@pages path / /docs/ *.html
+	# Direct visits to JS source files do not inherit the page's encoding.
+	@javascript path /lib/*.js /assets/*.js
+	header @javascript Content-Type "text/javascript; charset=utf-8"
+
+	@pages path */ *.html */llms.txt /sitemap.xml
 	header @pages Cache-Control "no-cache"
 
 	root * /var/www/liquidglass.dev

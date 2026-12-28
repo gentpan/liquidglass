@@ -104,6 +104,12 @@ export default {
     },
     "share": "Copier le lien",
     "labels": {
+      "Woman in a blue dress on a beach at sunset": "Femme en robe bleue sur la plage au coucher du soleil",
+      "Anime village street with a cherry tree": "Rue d’un village de dessin animé avec un cerisier",
+      "Fantasy archer in blue light": "Archer fantastique dans une lumière bleue",
+      "Apps": "Applications",
+      "Dark mode": "Mode sombre",
+      "Switch theme": "Changer de thème",
       "Mail": "Courrier",
       "Messages": "Messages",
       "Music": "Musique",

@@ -18,11 +18,13 @@
         </button>
         <div class="locale" id="lang-switch">
           <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
-            <img class="locale__flag squircle" src="{{root}}assets/flags/us.svg" width="20" height="15" alt="">
-            <span>English</span>
+            <img class="locale__flag squircle" src="{{root}}assets/flags/{{flag}}.svg" width="20" height="15" alt="">
+            <span>{{language}}</span>
             <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
-          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Language" inert></div>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="{{languageLabel}}" inert>
+            {{languages}}
+          </div>
         </div>
       </div>
       <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
