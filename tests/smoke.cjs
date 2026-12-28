@@ -326,6 +326,28 @@ test('wide backdrops cap automatic maps but respect explicit scales', async ({ p
   assert.deepEqual(await mapSize(), [2600, 128, 5]);
 });
 
+test('full-width navigation never expands the page before or after surface layout', async ({ page, base }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  const widths = await page.evaluate(async () => {
+    document.body.style.margin = '0';
+    document.body.innerHTML = '<lg-navbar style="width:100%"><button>Menu</button><button>Next</button></lg-navbar>';
+    const nav = document.querySelector('lg-navbar');
+    const measure = () => document.documentElement.scrollWidth;
+    const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const first = measure();
+    await settle();
+    const laidOut = measure();
+    nav.remove();
+    document.body.append(nav);
+    const reattached = measure();
+    await settle();
+    return [first, laidOut, reattached, measure()];
+  });
+  assert.deepEqual(widths, [390, 390, 390, 390]);
+});
+
 test('pressing a glass button at either page edge keeps the glass inside its frame', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 640 });
