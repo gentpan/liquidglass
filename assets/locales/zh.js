@@ -48,7 +48,7 @@ export default {
   "how.f3.title": "适配不同的浏览器引擎",
   "how.f3.text": "Blink、WebKit 和 Gecko 将 SVG 位移量换算成像素的方式不同。组件库会针对各引擎调整比例，让相同参数呈现相近的折射效果。",
   "how.f4.title": "复用位移贴图",
-  "how.f4.text": "仅移动透镜时，引擎会复用缓存的位移贴图。改变透镜形状或边缘高光时，可能需要生成新贴图。",
+  "how.f4.text": "移动透镜或调整高光强度时，引擎会复用位移贴图。改变透镜形状或高光宽度时，可能需要生成新贴图。",
   "how.f5.title": "原生控件与无障碍支持",
   "how.f5.text": "开关和滑块采用原生输入控件，支持键盘操作和屏幕阅读器，并显示键盘焦点框。启用“减少动态效果”后，组件会跳过弹簧动画。",
   "how.f6.title": "零依赖",
@@ -138,6 +138,8 @@ export default {
     }
   },
   "sup.engine": "使用场景",
+  "example.saved": "已保存到「照片」",
+  "example.message": "新消息",
   "demo.File": "文件",
   "demo.Edit": "编辑",
   "demo.View": "显示",

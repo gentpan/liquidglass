@@ -43,7 +43,7 @@ export default {
   "how.f3.title": "Réglages par moteur",
   "how.f3.text": "Blink, WebKit et Gecko convertissent différemment les déplacements SVG en pixels. La bibliothèque ajuste l’échelle pour obtenir un rendu similaire avec les mêmes réglages.",
   "how.f4.title": "Réutilisation de la carte",
-  "how.f4.text": "La lentille réutilise la carte en cache quand elle se déplace. Modifier sa forme ou le reflet du bord peut nécessiter une nouvelle carte.",
+  "how.f4.text": "Le déplacement de la lentille et le réglage de l’intensité du reflet réutilisent la carte de déplacement. Modifier la forme de la lentille ou la largeur du reflet peut nécessiter une nouvelle carte.",
   "how.f5.title": "Commandes natives",
   "how.f5.text": "Les interrupteurs et les curseurs utilisent des champs natifs accessibles au clavier et aux lecteurs d’écran. Le focus reste visible et le réglage de réduction des animations désactive les rebonds.",
   "how.f6.title": "Aucune dépendance",
@@ -138,6 +138,8 @@ export default {
       "Demo": "Démo"
     }
   },
+  "example.saved": "Enregistré dans Photos",
+  "example.message": "Nouveau message",
   "demo.File": "Fichier",
   "demo.Edit": "Édition",
   "demo.View": "Affichage",

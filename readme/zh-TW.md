@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — 快取貼圖的寬度與高度，單位為 CSS 像素。兩者預設為 0，分別跟隨透鏡的寬度與高度。固定貼圖尺寸後，拉伸透鏡時就能重複使用貼圖。
+- `mapRadius` — 快取貼圖的圓角半徑，單位為 CSS 像素。預設值 −1 表示沿用透鏡的圓角半徑。
+- `mapScale` — 每個 CSS 像素對應的貼圖像素數。預設值 0 表示依裝置像素比自動設定，上限為 2。面積較大或邊長較長時會進一步降低上限。
+
+`renderLensMap(options, scale, encoding)` 返回 `{ canvas, width, height, scale }`。兩個算繪器都使用 `canvas` 中的位移貼圖。執行環境沒有 `document` 時，畫布為 `null`。`engine` 的值可能是 `blink`、`webkit`、`gecko` 或 `unknown`。
+
+`scale` 預設為 1。將 `options.squircle` 設為 `true`，即可讓貼圖的角落輪廓符合四次超橢圓。
+
+第三個參數可省略，兩個選項預設為 `false`。`opaque` 會以不透明的中性灰填滿透鏡外部。`normalizedSpecular` 會將正規化的反光值寫入藍色通道，讓算繪器直接調整反光強度，無須重新產生貼圖。
+
 ## [WebGL](https://liquidglass.dev/zh-TW/docs/#webgl)
 
 要對正在播放的 `<video>` 或畫布內容應用折射效果，請使用 [glass-webgl.js](../lib/glass-webgl.js)。它使用與 SVG 算繪器相同的位移貼圖，透過 WebGL 繪製透鏡。請讓輸出畫布與源畫面的寬高比保持一致，避免畫面拉伸。
@@ -106,6 +116,8 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 未指定背景時，元件在 Chromium 中透過 `backdrop-filter` 折射下方的頁面內容，在其他瀏覽器中預設顯示磨砂模糊效果。
 
 請控制濾鏡的作用範圍。WebKit 對濾鏡的輸入尺寸有限制，區域過大時可能出現分塊現象。
+
+[`lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel) — 折射模式的預設模糊半徑為 2 px，設定 `blur="0"` 即可關閉模糊效果。未指定背景時，Safari 和 Firefox 會改用 `--lg-fallback`，將它設為 `none` 即可關閉備用濾鏡。玻璃疊色由 `--lg-tint` 另行控制。
 
 ## AI 程式設計助手技能
 

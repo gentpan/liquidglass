@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=locales-1">
 <link rel="modulepreload" href="/lib/components.min.js">
-<script type="module" src="/assets/site.js?v=regions-1"></script>
+<script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -217,7 +217,7 @@ createApp(App).mount('#app');
   <img id="wallpaper" src="photo.jpg" alt=""
        style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
   <lg-panel radius="24">Liquid Glass</lg-panel>
-  <lg-button backdrop="#wallpaper">Continue</lg-button>
+  <lg-button backdrop="#wallpaper">계속</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -265,7 +265,7 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-switch checked name="wifi">Wi-Fi</lg-switch>
-<lg-switch aria-label="Dark mode"></lg-switch>
+<lg-switch aria-label="다크 모드"></lg-switch>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">설명</span></th></tr></thead>
@@ -287,7 +287,7 @@ createApp(App).mount('#app');
         <lg-slider value="40" label="음량" class="squircle"></lg-slider>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slider min="0" max="100" step="1" value="40" label="Volume"></lg-slider>
+<lg-slider min="0" max="100" step="1" value="40" label="음량"></lg-slider>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">설명</span></th></tr></thead>
@@ -313,10 +313,10 @@ createApp(App).mount('#app');
         </lg-segmented>
       </div>
       <script type="text/plain" data-code="html">
-<lg-segmented value="week" label="Range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
-  <button value="month">Month</button>
+<lg-segmented value="week" label="기간">
+  <button value="day">일</button>
+  <button value="week">주</button>
+  <button value="month">월</button>
 </lg-segmented>
 
 <script type="module">
@@ -349,9 +349,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
-  <lg-button tone="tinted">Continue</lg-button>
-  <lg-button>Not now</lg-button>
-  <lg-button tone="light" href="/details">Details</lg-button>
+  <lg-button tone="tinted">계속</lg-button>
+  <lg-button>나중에</lg-button>
+  <lg-button tone="light" href="/details">세부 정보</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -378,17 +378,19 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-panel radius="24" blur="3">
-  <b>Shanghai</b>
-  <span>Cloudy · 24°</span>
-</lg-panel>
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
+  <lg-panel radius="24" blur="2">
+    <b>상하이</b>
+    <span>흐림 · 24°</span>
+  </lg-panel>
+</div>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">설명</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code>는 흰 유리에 어두운 글자를 표시합니다.</span></td></tr>
           <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">모서리 반경(기본 24)과 배경 선택자.</span></td></tr>
-          <tr><td><a href="#optics"><span data-i18n="docs.optical">광학 속성</span></a></td><td><span data-i18n="docs.blur">가독성을 위해 기본 흐림 반경은 2px입니다. 흐림 효과를 끄려면 <code>blur="0"</code>을 지정하세요.</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">광학 속성</span></a></td><td><span data-i18n="docs.blur">굴절 모드에서는 기본적으로 2px의 흐림 효과를 적용합니다. <code>blur="0"</code>으로 끌 수 있습니다. 배경을 지정하지 않으면 Safari와 Firefox는 대신 <code>--lg-fallback</code>을 사용합니다. 이 필터를 끄려면 <code>none</code>으로 설정하세요. 유리 색조는 <code>--lg-tint</code>로 따로 조절합니다.</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -410,9 +412,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-navbar>
-  <a href="/" aria-current="page">Overview</a>
-  <a href="/specs">Specs</a>
-  <a href="/buy">Buy</a>
+  <a href="/" aria-current="page">개요</a>
+  <a href="/specs">사양</a>
+  <a href="/buy">구매</a>
 </lg-navbar>
       </script>
       <div class="props-wrap"><table class="props">
@@ -444,13 +446,13 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="html">
 <lg-menubar blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
   <b>Glass</b>
-  <lg-menu label="File" blur="1" chroma="0" refraction="20">
-    <button data-shortcut="⌘N" value="new">New Window</button>
-    <button data-shortcut="⌘O">Open…</button>
+  <lg-menu label="파일" blur="1" chroma="0" refraction="20">
+    <button data-shortcut="⌘N" value="new">새 창</button>
+    <button data-shortcut="⌘O" value="open">열기…</button>
     <hr>
-    <button data-shortcut="⌘W">Close</button>
+    <button data-shortcut="⌘W" value="close">닫기</button>
   </lg-menu>
-  <lg-menu label="Edit" blur="1" chroma="0" refraction="20">…</lg-menu>
+  <lg-menu label="편집" blur="1" chroma="0" refraction="20">…</lg-menu>
 </lg-menubar>
 
 <script type="module">
@@ -482,10 +484,10 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("사진 앱에 저장했습니다", { icon: 'check' });
 
 const stage = document.querySelector('.stage');
-if (stage) toast('New message', { icon: 'bell', container: stage });
+if (stage) toast("새 메시지", { icon: 'bell', container: stage });
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.option">옵션</span></th><th><span data-i18n="docs.description">설명</span></th></tr></thead>
@@ -517,9 +519,9 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-dock aria-label="Apps" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
-  <button aria-label="Mail"><img src="mail.png" alt=""></button>
-  <button aria-label="Music"><img src="music.png" alt=""></button>
+<lg-dock aria-label="앱" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+  <button aria-label="메일"><img src="mail.png" alt=""></button>
+  <button aria-label="음악"><img src="music.png" alt=""></button>
 </lg-dock>
       </script>
     </section>
@@ -578,7 +580,10 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
 const card = document.querySelector('.card');
-const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
+const glass = createGlass(card, {
+  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  mapWidth: 180, mapHeight: 120, mapRadius: 60
+});
 glass.update({ x: 120 });
 const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
@@ -587,14 +592,19 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">옵션</span></th><th><span data-i18n="docs.description">설명</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">요소의 테두리 상자 기준 렌즈 영역(CSS px).</span></td></tr>
-          <tr><td><span data-i18n="docs.opticsLabel">광학 설정</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
+          <tr><td><span data-i18n="docs.opticsLabel">광학 설정</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
+          <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">캐시할 맵의 너비와 높이를 CSS 픽셀 단위로 지정합니다. 기본값은 각각 0이며 렌즈의 너비와 높이를 따릅니다. 크기를 고정하면 렌즈를 늘릴 때 맵을 재사용할 수 있습니다.</span></td></tr>
+          <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">캐시할 맵의 모서리 반경을 CSS 픽셀 단위로 지정합니다. 기본값 −1은 렌즈의 모서리 반경을 따릅니다.</span></td></tr>
+          <tr><td><code>mapScale</code></td><td><span data-i18n="docs.mapScale">CSS 픽셀당 맵의 픽셀 수입니다. 기본값 0은 기기 픽셀 비율을 사용합니다. 상한은 2이며 표면이 크면 더 낮아집니다.</span></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">요소 크기에 맞춥니다.</span></td></tr>
           <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">대상 요소를 렌즈 모양으로 자릅니다. 컨트롤 위에 장식용 복사본을 겹칠 때 유용합니다.</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Chromium에서 배경을 굴절시키며 그 외에는 <code>fallback</code>을 사용합니다.</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">렌즈를 숨깁니다. <code>update({ hidden })</code>으로 전환합니다.</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code>은 <code>{ canvas, width, height, scale }</code> 객체를 반환합니다. 두 렌더러는 <code>canvas</code>에 그린 변위 맵을 사용합니다. <code>document</code>가 없는 환경에서는 캔버스 값이 <code>null</code>입니다. <code>engine</code>의 값은 <code>blink</code>, <code>webkit</code>, <code>gecko</code>, <code>unknown</code> 중 하나입니다.</p>
+      <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code>은 <code>{ canvas, width, height, scale }</code> 객체를 반환합니다. 두 렌더러는 <code>canvas</code>에 그린 변위 맵을 사용합니다. <code>document</code>가 없는 환경에서는 캔버스 값이 <code>null</code>입니다. <code>engine</code>의 값은 <code>blink</code>, <code>webkit</code>, <code>gecko</code>, <code>unknown</code> 중 하나입니다.</p>
+      <p data-i18n="docs.mapShape"><code>scale</code>의 기본값은 1입니다. <code>options.squircle</code>을 <code>true</code>로 설정하면 맵 모서리가 지수 4인 초타원 곡선을 따릅니다.</p>
+      <p data-i18n="docs.encoding">세 번째 인수는 생략할 수 있으며 두 옵션의 기본값은 <code>false</code>입니다. <code>opaque</code>는 렌즈 외부를 불투명한 중성 회색으로 채웁니다. <code>normalizedSpecular</code>는 정규화한 하이라이트를 파란색 채널에 저장합니다. 렌더러는 맵을 다시 생성하지 않고도 하이라이트 강도를 조절할 수 있습니다.</p>
     </section>
 
     <section id="webgl">

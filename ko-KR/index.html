@@ -385,7 +385,7 @@
         <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
         <div>
           <h3 data-i18n="how.f4.title">변위 맵 재사용</h3>
-          <p data-i18n="how.f4.text">렌즈를 이동할 때는 캐시된 맵을 재사용합니다. 모양이나 가장자리 하이라이트를 변경하면 새 맵이 필요할 수 있습니다.</p>
+          <p data-i18n="how.f4.text">렌즈를 이동하거나 하이라이트 강도를 조절할 때는 변위 맵을 재사용합니다. 렌즈 모양이나 하이라이트 너비를 바꾸면 맵을 다시 생성해야 할 수 있습니다.</p>
         </div>
       </div>
       <div class="bento-cell squircle">
@@ -468,10 +468,10 @@
         <p data-i18n="start.s2.text"><code>--lg-surface</code>를 컨트롤의 배경색과 맞추세요. 유리나 사진 위에서는 <code>transparent</code>로 설정하세요.</p>
         <script type="text/plain" data-code="html">
 <lg-switch checked>Wi-Fi</lg-switch>
-<lg-slider value="40" label="Volume"></lg-slider>
-<lg-segmented value="week" label="Time range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
+<lg-slider value="40" label="음량"></lg-slider>
+<lg-segmented value="week" label="기간">
+  <button value="day">일</button>
+  <button value="week">주</button>
 </lg-segmented>
         </script>
       </div>
@@ -492,8 +492,8 @@
 <div class="stage" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/docs">Docs</a>
+    <a href="/" aria-current="page">홈</a>
+    <a href="/docs">문서</a>
   </lg-navbar>
 </div>
         </script>
@@ -507,7 +507,7 @@
         <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("사진 앱에 저장했습니다", { icon: 'check' });
         </script>
       </div>
       <div class="step step--wide squircle">

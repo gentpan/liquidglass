@@ -88,6 +88,14 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Cached map dimensions in CSS pixels. Each defaults to 0 to follow the lens. Fix the dimensions to reuse the map while stretching the lens.
+- `mapRadius` — Corner radius of the cached map in CSS pixels. The default of −1 follows the lens radius.
+- `mapScale` — Map pixels per CSS pixel. The default of 0 uses the device pixel ratio, capped at 2 and reduced further for large surfaces.
+
+[`renderLensMap(options, scale, encoding)`](https://liquidglass.dev/docs/#render-lens-map) returns `{ canvas, width, height, scale }`. Without a DOM, `canvas` is `null`. The default `scale` is 1. Set `options.squircle` to `true` for corners that follow a fourth-power superellipse.
+
+The optional third argument accepts two flags, both `false` by default. `opaque` fills the area outside the lens with opaque neutral grey. `normalizedSpecular` stores a normalized highlight in the blue channel so the renderer can adjust its intensity without rebuilding the map.
+
 ## WebGL
 
 Use the [WebGL renderer](https://liquidglass.dev/docs/#webgl) for video and canvas content. Match the output canvas’s aspect ratio to the source to avoid stretching.
@@ -97,6 +105,8 @@ Use `renderer.start()` for continuous rendering or `renderer.render()` for a sin
 ## Does it work in Safari and Firefox?
 
 Controls, lenses and glass over a specified image support refraction in Chrome, Edge, Safari and Firefox. Without a specified backdrop, the library uses `backdrop-filter` to refract page content in Chromium and applies a frosted blur in other engines. Keep filtered areas small to avoid visible tiles when WebKit reaches its filter input size limit.
+
+[`lg-panel`](https://liquidglass.dev/docs/#panel) applies a 2 px blur by default in refraction mode. Set `blur="0"` to disable it. Without a marked backdrop, Safari and Firefox use `--lg-fallback`. Set it to `none` to turn off that filter. Adjust the tint separately with `--lg-tint`.
 
 ## Codex and Claude Code
 

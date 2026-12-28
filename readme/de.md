@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Breite und Höhe der zwischengespeicherten Karte in CSS-Pixeln. Beim Standardwert 0 folgt das jeweilige Maß der Linse. Mit festen Maßen lässt sich die Karte beim Dehnen der Linse wiederverwenden.
+- `mapRadius` — Eckradius der zwischengespeicherten Karte in CSS-Pixeln. Der Standardwert −1 übernimmt den Radius der Linse.
+- `mapScale` — Kartenpixel pro CSS-Pixel. Der Standardwert 0 nutzt das Pixelverhältnis des Geräts. Die Obergrenze von 2 sinkt bei großen Flächen.
+
+`renderLensMap(options, scale, encoding)` gibt `{ canvas, width, height, scale }` zurück. Beide Renderer nutzen die Verschiebungskarte in `canvas`. Ohne `document` ist der Wert dieses Felds `null`. `engine` hat den Wert `blink`, `webkit`, `gecko` oder `unknown`.
+
+Der Standardwert für `scale` ist 1. Setze `options.squircle` auf `true`, damit die Ecken der Karte einer Superellipse mit dem Exponenten 4 folgen.
+
+Das dritte Argument ist optional. Beide Optionen sind standardmäßig `false`. `opaque` füllt den Bereich außerhalb der Linse mit undurchsichtigem Neutralgrau. `normalizedSpecular` speichert das normalisierte Glanzlicht im Blaukanal. So kann der Renderer die Intensität anpassen, ohne die Karte neu zu erzeugen.
+
 ## [WebGL](https://liquidglass.dev/de-DE/docs/#webgl)
 
 Für laufende `<video>`-Elemente und Canvas-Inhalte kannst du [glass-webgl.js](../lib/glass-webgl.js) verwenden. Es zeichnet die Linse in WebGL mit denselben Verschiebungskarten wie der SVG-Renderer. Übernimm für die Ausgabe das Seitenverhältnis der Quelle, damit das Bild unverzerrt bleibt.
@@ -106,6 +116,8 @@ Steuerelemente, Linsen und Glaselemente mit angegebenem Hintergrund unterstütze
 Ohne angegebenen Hintergrund nutzt die Bibliothek in Chromium `backdrop-filter` für den Brechungseffekt auf dem Seiteninhalt. In anderen Browsern erscheint der Hintergrund wie hinter Milchglas.
 
 Halte Filterflächen klein. WebKit begrenzt die Eingabegröße und kann große Flächen in Kacheln teilen.
+
+[`lg-panel`](https://liquidglass.dev/de-DE/docs/#panel) — Bei der Lichtbrechung beträgt die Unschärfe standardmäßig 2 px. Mit `blur="0"` schaltest du sie aus. Ohne festgelegten Hintergrund verwenden Safari und Firefox stattdessen `--lg-fallback`. Setze den Wert auf `none`, um diesen Filter zu deaktivieren. Die Tönung regelst du separat mit `--lg-tint`.
 
 ## Skill für KI-Agenten
 

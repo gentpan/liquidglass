@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Ancho y alto del mapa en caché, en píxeles CSS. El valor predeterminado de cada dimensión es 0 y hace que siga a la lente. Fija las dimensiones para reutilizar el mapa al estirar la lente.
+- `mapRadius` — Radio de las esquinas del mapa en caché, en píxeles CSS. El valor predeterminado −1 usa el radio de la lente.
+- `mapScale` — Píxeles del mapa por píxel CSS. Con el valor predeterminado 0 se usa la relación de píxeles del dispositivo, con un máximo de 2 que se reduce en superficies grandes.
+
+`renderLensMap(options, scale, encoding)` devuelve `{ canvas, width, height, scale }`. Ambos motores de renderizado usan el mapa de desplazamiento de `canvas`. Si no existe `document`, ese campo vale `null`. El valor de `engine` puede ser `blink`, `webkit`, `gecko` o `unknown`.
+
+El valor predeterminado de `scale` es 1. Asigna `true` a `options.squircle` para ajustar las esquinas del mapa a una superelipse de exponente 4.
+
+El tercer argumento es opcional. Ambas opciones valen `false` por defecto. `opaque` rellena el exterior de la lente con gris neutro opaco. `normalizedSpecular` guarda el reflejo normalizado en el canal azul para que el motor pueda ajustar su intensidad sin regenerar el mapa.
+
 ## [WebGL](https://liquidglass.dev/es-ES/docs/#webgl)
 
 Para aplicar la refracción a un elemento `<video>` en reproducción o al contenido de un lienzo, usa [glass-webgl.js](../lib/glass-webgl.js). El módulo dibuja la lente en WebGL con los mismos mapas de desplazamiento que el motor SVG. Mantén la relación de aspecto de la fuente en el lienzo de salida para evitar que la imagen se estire.
@@ -106,6 +116,8 @@ Los controles, las lentes y los elementos de cristal con un fondo definido admit
 Si no indicas un fondo, la biblioteca usa `backdrop-filter` para refractar el contenido de la página en Chromium. En los demás navegadores se aplica un efecto de cristal esmerilado.
 
 Limita el área del filtro para evitar mosaicos al superar el límite de WebKit.
+
+[`lg-panel`](https://liquidglass.dev/es-ES/docs/#panel) — La refracción aplica un desenfoque de 2 px por defecto. Usa `blur="0"` para desactivarlo. Si no se especifica un fondo, Safari y Firefox usan `--lg-fallback`. Asígnale el valor `none` para desactivar ese filtro. El tinte se ajusta por separado con `--lg-tint`.
 
 ## Habilidad para IA
 

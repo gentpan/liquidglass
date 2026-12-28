@@ -385,7 +385,7 @@
         <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
         <div>
           <h3 data-i18n="how.f4.title">Karten wiederverwenden</h3>
-          <p data-i18n="how.f4.text">Beim Verschieben der Linse nutzt die Engine die Karte aus dem Cache. Änderungen an der Form oder am Glanzlicht können eine neue Karte erfordern.</p>
+          <p data-i18n="how.f4.text">Beim Verschieben der Linse und beim Anpassen der Glanzlichtstärke wird die Verschiebungskarte wiederverwendet. Änderungen an der Linsenform oder der Breite des Glanzlichts können eine neue Karte erfordern.</p>
         </div>
       </div>
       <div class="bento-cell squircle">
@@ -468,10 +468,10 @@
         <p data-i18n="start.s2.text">Setze <code>--lg-surface</code> auf die Hintergrundfarbe des Bedienelements. Über Glas oder Fotos verwende <code>transparent</code>.</p>
         <script type="text/plain" data-code="html">
 <lg-switch checked>Wi-Fi</lg-switch>
-<lg-slider value="40" label="Volume"></lg-slider>
-<lg-segmented value="week" label="Time range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
+<lg-slider value="40" label="Lautstärke"></lg-slider>
+<lg-segmented value="week" label="Zeitraum">
+  <button value="day">Tag</button>
+  <button value="week">Woche</button>
 </lg-segmented>
         </script>
       </div>
@@ -492,8 +492,8 @@
 <div class="stage" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/docs">Docs</a>
+    <a href="/" aria-current="page">Startseite</a>
+    <a href="/docs">Doku</a>
   </lg-navbar>
 </div>
         </script>
@@ -507,7 +507,7 @@
         <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("In „Fotos“ gesichert", { icon: 'check' });
         </script>
       </div>
       <div class="step step--wide squircle">

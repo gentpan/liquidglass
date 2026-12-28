@@ -385,7 +385,7 @@
         <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
         <div>
           <h3 data-i18n="how.f4.title">重複使用位移貼圖</h3>
-          <p data-i18n="how.f4.text">移動透鏡時，引擎會重複使用快取中的貼圖。變更透鏡形狀或邊緣反光時，可能需要產生新的貼圖。</p>
+          <p data-i18n="how.f4.text">移動透鏡或調整反光強度時，引擎會重複使用位移貼圖。變更透鏡形狀或反光寬度時，可能需要產生新的貼圖。</p>
         </div>
       </div>
       <div class="bento-cell squircle">
@@ -468,10 +468,10 @@
         <p data-i18n="start.s2.text">將 <code>--lg-surface</code> 設為控制元件所在區域的背景色。若疊在玻璃或照片上，請設為 <code>transparent</code>。</p>
         <script type="text/plain" data-code="html">
 <lg-switch checked>Wi-Fi</lg-switch>
-<lg-slider value="40" label="Volume"></lg-slider>
-<lg-segmented value="week" label="Time range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
+<lg-slider value="40" label="音量"></lg-slider>
+<lg-segmented value="week" label="時間範圍">
+  <button value="day">日</button>
+  <button value="week">週</button>
 </lg-segmented>
         </script>
       </div>
@@ -492,8 +492,8 @@
 <div class="stage" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/docs">Docs</a>
+    <a href="/" aria-current="page">首頁</a>
+    <a href="/docs">文件</a>
   </lg-navbar>
 </div>
         </script>
@@ -507,7 +507,7 @@
         <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("已儲存到「照片」", { icon: 'check' });
         </script>
       </div>
       <div class="step step--wide squircle">

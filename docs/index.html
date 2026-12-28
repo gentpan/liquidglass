@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="../assets/toast/original-toast.css">
 <link rel="stylesheet" href="../assets/site.css?v=locales-1">
 <link rel="modulepreload" href="../lib/components.min.js">
-<script type="module" src="../assets/site.js?v=regions-1"></script>
+<script type="module" src="../assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -378,17 +378,19 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-panel radius="24" blur="3">
-  <b>Shanghai</b>
-  <span>Cloudy · 24°</span>
-</lg-panel>
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
+  <lg-panel radius="24" blur="2">
+    <b>Shanghai</b>
+    <span>Cloudy · 24°</span>
+  </lg-panel>
+</div>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> for white glass with dark text.</span></td></tr>
           <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">Corner radius (default 24) and backdrop selector.</span></td></tr>
-          <tr><td><a href="#optics"><span data-i18n="docs.optical">Optics</span></a></td><td><span data-i18n="docs.blur">Default blur is 2 for legibility; set <code>blur="0"</code> for clear glass.</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">Optics</span></a></td><td><span data-i18n="docs.blur">Refraction uses a 2 px blur by default. Set <code>blur="0"</code> to disable it. Without a marked background, Safari and Firefox use <code>--lg-fallback</code> instead. Set it to <code>none</code> to disable the fallback filter. Adjust the tint separately with <code>--lg-tint</code>.</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -446,9 +448,9 @@ createApp(App).mount('#app');
   <b>Glass</b>
   <lg-menu label="File" blur="1" chroma="0" refraction="20">
     <button data-shortcut="⌘N" value="new">New Window</button>
-    <button data-shortcut="⌘O">Open…</button>
+    <button data-shortcut="⌘O" value="open">Open…</button>
     <hr>
-    <button data-shortcut="⌘W">Close</button>
+    <button data-shortcut="⌘W" value="close">Close</button>
   </lg-menu>
   <lg-menu label="Edit" blur="1" chroma="0" refraction="20">…</lg-menu>
 </lg-menubar>
@@ -578,7 +580,10 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
 const card = document.querySelector('.card');
-const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
+const glass = createGlass(card, {
+  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  mapWidth: 180, mapHeight: 120, mapRadius: 60
+});
 glass.update({ x: 120 });
 const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
@@ -587,14 +592,19 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">Option</span></th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">Lens rectangle in CSS px, relative to the element’s border box.</span></td></tr>
-          <tr><td><span data-i18n="docs.opticsLabel">optics</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
+          <tr><td><span data-i18n="docs.opticsLabel">optics</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
+          <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">Cached map dimensions in CSS pixels. Each defaults to 0 to follow the lens. Use fixed dimensions to reuse the map while stretching the lens.</span></td></tr>
+          <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">Corner radius of the cached map in CSS pixels. The default of −1 follows the lens radius.</span></td></tr>
+          <tr><td><code>mapScale</code></td><td><span data-i18n="docs.mapScale">Map pixels per CSS pixel. The default of 0 uses the device pixel ratio, capped at 2 and reduced further for large surfaces.</span></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">The lens follows the element’s own size.</span></td></tr>
           <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">Clip the target element to the lens shape. Useful for a decorative copy over a control.</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Bend what is behind the element; Chromium only, others get <code>fallback</code>.</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">No lens; toggle with <code>update({ hidden })</code>.</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> returns <code>{ canvas, width, height, scale }</code>. Both renderers use the displacement map in <code>canvas</code>, which is <code>null</code> if <code>document</code> is unavailable. <code>engine</code> identifies the browser engine as <code>blink</code>, <code>webkit</code>, <code>gecko</code> or <code>unknown</code>.</p>
+      <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code> returns <code>{ canvas, width, height, scale }</code>. Both renderers use the displacement map in <code>canvas</code>, which is <code>null</code> if <code>document</code> is unavailable. <code>engine</code> identifies the browser engine as <code>blink</code>, <code>webkit</code>, <code>gecko</code> or <code>unknown</code>.</p>
+      <p data-i18n="docs.mapShape">The default <code>scale</code> is 1. Set <code>options.squircle</code> to <code>true</code> to match the map to a fourth-power superellipse.</p>
+      <p data-i18n="docs.encoding">The third argument is optional. Both flags default to <code>false</code>. <code>opaque</code> fills the area outside the lens with opaque neutral grey. <code>normalizedSpecular</code> stores a normalized highlight in the blue channel so the renderer can adjust its intensity without rebuilding the map.</p>
     </section>
 
     <section id="webgl">

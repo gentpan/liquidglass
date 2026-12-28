@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Largura e altura do mapa em cache, em pixels CSS. O valor padrão de cada dimensão é 0 e acompanha a dimensão correspondente da lente. Fixe as dimensões para reutilizar o mapa ao esticar a lente.
+- `mapRadius` — Raio dos cantos do mapa em cache, em pixels CSS. O valor padrão −1 usa o raio da lente.
+- `mapScale` — Pixels do mapa por pixel CSS. O valor padrão 0 usa a proporção de pixels do dispositivo, com limite de 2. Em superfícies grandes, esse limite é menor.
+
+`renderLensMap(options, scale, encoding)` retorna `{ canvas, width, height, scale }`. Os dois renderizadores usam o mapa de deslocamento em `canvas`. Se `document` não existir, esse campo terá o valor `null`. Os valores possíveis de `engine` são `blink`, `webkit`, `gecko` e `unknown`.
+
+O valor padrão de `scale` é 1. Defina `options.squircle` como `true` para ajustar os cantos do mapa a uma superelipse de expoente 4.
+
+O terceiro argumento é opcional. As duas opções têm valor padrão `false`. `opaque` preenche a área externa à lente com cinza neutro opaco. `normalizedSpecular` armazena o reflexo normalizado no canal azul para que o renderizador ajuste a intensidade sem gerar o mapa novamente.
+
 ## [WebGL](https://liquidglass.dev/pt-BR/docs/#webgl)
 
 Para aplicar a refração a um elemento `<video>` em reprodução ou ao conteúdo de um canvas, use [glass-webgl.js](../lib/glass-webgl.js). O módulo desenha a lente em WebGL com os mesmos mapas de deslocamento do renderizador SVG. Mantenha a proporção da imagem original no canvas de saída para evitar distorções.
@@ -106,6 +116,8 @@ Controles, lentes e elementos de vidro com fundo definido oferecem refração no
 Se você não especificar um fundo, a biblioteca usa `backdrop-filter` para refratar o conteúdo da página no Chromium. Nos demais navegadores, aplica um efeito de vidro fosco.
 
 Limite a área do filtro para evitar divisões em blocos ao ultrapassar o limite do WebKit.
+
+[`lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel) — O desfoque padrão na refração é de 2 px. Use `blur="0"` para desativá-lo. Sem um fundo definido, o Safari e o Firefox usam `--lg-fallback`. Defina o valor como `none` para desativar esse filtro. Ajuste a tonalidade separadamente com `--lg-tint`.
 
 ## Skill para IA
 

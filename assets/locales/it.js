@@ -43,7 +43,7 @@ export default {
   "how.f3.title": "Ottimizzato per ogni motore",
   "how.f3.text": "Blink, WebKit e Gecko convertono lo spostamento SVG in pixel in modi diversi. La libreria regola la scala per ottenere un risultato simile a parità di impostazioni.",
   "how.f4.title": "Riutilizzo della mappa",
-  "how.f4.text": "Quando la lente si sposta, il motore riutilizza la mappa in cache. Le modifiche alla forma o al riflesso sul bordo possono richiedere una nuova mappa.",
+  "how.f4.text": "Quando sposti la lente o regoli l’intensità del riflesso, il motore riutilizza la mappa di spostamento. Se cambi la forma della lente o la larghezza del riflesso, potrebbe servire una nuova mappa.",
   "how.f5.title": "Controlli nativi",
   "how.f5.text": "Interruttori e cursori usano campi nativi accessibili da tastiera e con i lettori di schermo. Il focus resta visibile e l’opzione per ridurre il movimento disattiva le animazioni a molla.",
   "how.f6.title": "Nessuna dipendenza",
@@ -138,6 +138,8 @@ export default {
       "Demo": "Esempio"
     }
   },
+  "example.saved": "Salvato in Foto",
+  "example.message": "Nuovo messaggio",
   "demo.File": "File",
   "demo.Edit": "Modifica",
   "demo.View": "Vista",

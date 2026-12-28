@@ -1,7 +1,7 @@
 import { discovery, guide } from './guides.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { parse } from 'parse5';
+import { parse, parseFragment } from 'parse5';
 import { languages, route } from './languages.mjs';
 
 const editions = Object.entries(languages);
@@ -53,12 +53,71 @@ function languageMenu(code, docs) {
   ).join('\n            ');
 }
 
-// Replace the original source ranges so examples and code whitespace stay byte-for-byte intact.
+// Only translate visible text, accessible names and the two toast messages.
+// Keep identifiers, CSS, form values, shortcuts and JS event names intact.
+const sampleKeys = {
+  Home: 'nav.home', Docs: 'nav.docs', Day: 'demo.Day', Week: 'demo.Week', Month: 'demo.Month',
+  Continue: 'demo.Continue', 'Not now': 'demo.Notnow', Details: 'demo.Details',
+  Shanghai: 'demo.Shanghai', 'Cloudy · 24°': 'demo.Cloudy24',
+  Overview: 'demo.Overview', Specs: 'demo.Specs', Buy: 'demo.Buy',
+  File: 'demo.File', Edit: 'demo.Edit', 'New Window': 'demo.NewWindow', 'Open…': 'demo.Open', Close: 'demo.Close',
+  'Saved to Photos': 'example.saved', 'New message': 'example.message',
+};
+
+function translateSample(source, kind, messages) {
+  const lookup = value => {
+    const key = sampleKeys[value];
+    const text = key ? messages[key] : messages.ui.labels[value === 'Time range' ? 'Range' : value];
+    if (!text) throw new Error('Missing example translation for ' + value);
+    return text;
+  };
+  if (kind === 'js') {
+    return source.replace(/\btoast\('([^']+)'/g, (_, message) =>
+      'toast(' + JSON.stringify(lookup(message)).replaceAll('<', '\\u003c'));
+  }
+  if (kind !== 'html') return source;
+
+  const edits = [];
+  function visit(node) {
+    if (node.tagName === 'script' || node.tagName === 'style') return;
+    const loc = node.sourceCodeLocation;
+    for (const { name, value } of node.attrs ?? []) {
+      if (name !== 'label' && name !== 'aria-label') continue;
+      const attr = loc.attrs[name];
+      edits.push([attr.startOffset, attr.endOffset, `${name}="${escape(lookup(value))}"`]);
+    }
+    if (node.nodeName === '#text') {
+      const value = node.value.trim();
+      if (value && !['Liquid Glass', 'Glass', 'Wi-Fi', '…'].includes(value)) {
+        const text = node.value.replace(value, () => escape(lookup(value)));
+        edits.push([loc.startOffset, loc.endOffset, text]);
+      }
+    }
+    for (const child of node.childNodes ?? []) visit(child);
+  }
+  visit(parseFragment(source, { sourceCodeLocationInfo: true }));
+  return replaceRanges(source, edits);
+}
+
+function replaceRanges(source, edits) {
+  for (const [from, to, text] of edits.sort((a, b) => b[0] - a[0])) {
+    source = source.slice(0, from) + text + source.slice(to);
+  }
+  return source;
+}
+
+
 function translate(html, code, messages) {
   const edits = [];
   function visit(node) {
     const attrs = Object.fromEntries((node.attrs ?? []).map(({name, value}) => [name, value]));
     const loc = node.sourceCodeLocation;
+    if (node.tagName === 'script' && attrs['data-code']) {
+      const start = loc.startTag.endOffset;
+      const end = loc.endTag.startOffset;
+      edits.push([start, end, translateSample(html.slice(start, end), attrs['data-code'], messages)]);
+      return;
+    }
     function attr(name, value) {
       const {startOffset, endOffset} = loc.attrs[name];
       edits.push([startOffset, endOffset, `${name}="${escape(value)}"`]);
@@ -89,9 +148,7 @@ function translate(html, code, messages) {
     for (const child of node.childNodes ?? []) visit(child);
   }
   visit(parse(html, {sourceCodeLocationInfo: true}));
-  for (const [from, to, text] of edits.sort((a,b) => b[0] - a[0])) {
-    html = html.slice(0, from) + text + html.slice(to);
-  }
+  html = replaceRanges(html, edits);
   // Leave document-relative links such as docs/#lens and ../#playground within this language.
   return html.replace(/(href|src)="(?:\.\.\/)?(assets|images|lib)\//g, '$1="/$2/');
 }

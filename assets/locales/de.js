@@ -43,7 +43,7 @@ export default {
   "how.f3.title": "Pro Engine abgestimmt",
   "how.f3.text": "Blink, WebKit und Gecko rechnen den SVG-Versatz unterschiedlich in Pixel um. Die Bibliothek passt den Maßstab an die Engine an, damit dieselben Einstellungen ähnlich wirken.",
   "how.f4.title": "Karten wiederverwenden",
-  "how.f4.text": "Beim Verschieben der Linse nutzt die Engine die Karte aus dem Cache. Änderungen an der Form oder am Glanzlicht können eine neue Karte erfordern.",
+  "how.f4.text": "Beim Verschieben der Linse und beim Anpassen der Glanzlichtstärke wird die Verschiebungskarte wiederverwendet. Änderungen an der Linsenform oder der Breite des Glanzlichts können eine neue Karte erfordern.",
   "how.f5.title": "Native Bedienung",
   "how.f5.text": "Schalter und Schieberegler nutzen native Eingabefelder mit sichtbarem Fokus für Tastatur und Screenreader. Bei reduzierter Bewegung entfallen die Federanimationen.",
   "how.f6.title": "Keine Abhängigkeiten",
@@ -138,6 +138,8 @@ export default {
       "Demo": "Beispiel"
     }
   },
+  "example.saved": "In „Fotos“ gesichert",
+  "example.message": "Neue Nachricht",
   "demo.File": "Datei",
   "demo.Edit": "Bearbeiten",
   "demo.View": "Ansicht",

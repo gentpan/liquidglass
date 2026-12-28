@@ -385,7 +385,7 @@
         <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
         <div>
           <h3 data-i18n="how.f4.title">マップの再利用</h3>
-          <p data-i18n="how.f4.text">レンズを移動するときはキャッシュしたマップを再利用します。形状や縁のハイライトを変えると、新しいマップが必要になる場合があります。</p>
+          <p data-i18n="how.f4.text">レンズを移動したりハイライトの強さを調整したりするときは、変位マップを再利用します。レンズの形状やハイライトの幅を変えると、マップの再生成が必要になる場合があります。</p>
         </div>
       </div>
       <div class="bento-cell squircle">
@@ -468,10 +468,10 @@
         <p data-i18n="start.s2.text"><code>--lg-surface</code> をコントロールの背景色に合わせます。ガラスや写真の上では <code>transparent</code> を指定します。</p>
         <script type="text/plain" data-code="html">
 <lg-switch checked>Wi-Fi</lg-switch>
-<lg-slider value="40" label="Volume"></lg-slider>
-<lg-segmented value="week" label="Time range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
+<lg-slider value="40" label="音量"></lg-slider>
+<lg-segmented value="week" label="期間">
+  <button value="day">日</button>
+  <button value="week">週</button>
 </lg-segmented>
         </script>
       </div>
@@ -492,8 +492,8 @@
 <div class="stage" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/docs">Docs</a>
+    <a href="/" aria-current="page">ホーム</a>
+    <a href="/docs">ドキュメント</a>
   </lg-navbar>
 </div>
         </script>
@@ -507,7 +507,7 @@
         <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("「写真」に保存しました", { icon: 'check' });
         </script>
       </div>
       <div class="step step--wide squircle">

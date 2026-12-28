@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — キャッシュするマップの幅と高さを CSS ピクセルで指定します。既定値はどちらも 0 で、レンズの各寸法に追従します。寸法を固定すると、レンズを伸縮させてもマップを再利用できます。
+- `mapRadius` — キャッシュするマップの角の半径を CSS ピクセルで指定します。既定値の −1 ではレンズの角の半径を使います。
+- `mapScale` — CSS ピクセルあたりのマップのピクセル数です。既定値の 0 ではデバイスピクセル比を使います。上限は 2 で、大きな面ではさらに低くなります。
+
+`renderLensMap(options, scale, encoding)` は `{ canvas, width, height, scale }` を返します。両レンダラーは `canvas` の変位マップを使います。`document` がない環境では、キャンバスは `null` です。`engine` の値は `blink`、`webkit`、`gecko`、`unknown` のいずれかです。
+
+`scale` の既定値は 1 です。`options.squircle` を `true` にすると、マップの角が指数 4 の超楕円に沿います。
+
+第 3 引数は省略可能で、どちらのオプションも既定値は `false` です。`opaque` はレンズの外側を不透明なニュートラルグレーで塗りつぶします。`normalizedSpecular` は正規化したハイライトを青チャンネルに格納します。これにより、レンダラーはマップを再生成せずにハイライトの強さを調整できます。
+
 ## [WebGL](https://liquidglass.dev/ja-JP/docs/#webgl)
 
 再生中の `<video>` やキャンバスの内容に屈折効果を加えるには、[glass-webgl.js](../lib/glass-webgl.js) を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。
@@ -106,6 +116,8 @@ Chrome や Edge などの Chromium 系ブラウザー、macOS と iOS の Safari
 背景を指定しない場合、Chromium では `backdrop-filter` で背後のページに屈折効果を加えます。他のブラウザーではすりガラスのようにぼかします。
 
 WebKit ではフィルターの入力サイズに上限があります。大きな領域はタイル状に分割されることがあるため、処理範囲を小さくしてください。
+
+[`lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel) — 屈折時のぼかしは既定で 2 px です。`blur="0"` で無効にできます。背景を指定しない場合、Safari と Firefox は代わりに `--lg-fallback` を使います。このフィルターを無効にするには `none` を指定します。ガラスの色合いは `--lg-tint` で個別に調整できます。
 
 ## AI エージェントのスキル
 

@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Largeur et hauteur de la carte en cache, en pixels CSS. Chaque dimension suit celle de la lentille par défaut (0). Fixez ces dimensions pour réutiliser la carte quand la lentille s’étire.
+- `mapRadius` — Rayon des coins de la carte en cache, en pixels CSS. La valeur par défaut −1 reprend le rayon de la lentille.
+- `mapScale` — Nombre de pixels de la carte par pixel CSS. La valeur par défaut 0 utilise le rapport de pixels de l’appareil. Le plafond de 2 est réduit pour les grandes surfaces.
+
+`renderLensMap(options, scale, encoding)` renvoie `{ canvas, width, height, scale }`. Les deux moteurs de rendu utilisent la carte de déplacement contenue dans `canvas`. En l’absence de `document`, ce champ vaut `null`. `engine` vaut `blink`, `webkit`, `gecko` ou `unknown`.
+
+La valeur par défaut de `scale` est 1. Réglez `options.squircle` sur `true` pour que les coins de la carte suivent une superellipse d’exposant 4.
+
+Le troisième argument est facultatif. Les deux options valent `false` par défaut. `opaque` remplit l’extérieur de la lentille d’un gris neutre opaque. `normalizedSpecular` enregistre le reflet normalisé dans le canal bleu pour que le moteur puisse ajuster son intensité sans recréer la carte.
+
 ## [WebGL](https://liquidglass.dev/fr-FR/docs/#webgl)
 
 Pour appliquer la réfraction à un élément `<video>` en cours de lecture ou au contenu d’un canevas, utilisez [glass-webgl.js](../lib/glass-webgl.js). Le module dessine la lentille en WebGL avec les mêmes cartes de déplacement que le moteur SVG. Conservez les proportions de la source dans le canevas de sortie pour éviter d’étirer l’image.
@@ -106,6 +116,8 @@ Les contrôles, les lentilles et les éléments en verre dont le fond est défin
 Sans fond spécifié, la bibliothèque utilise `backdrop-filter` pour réfracter le contenu en arrière-plan dans Chromium. Les autres navigateurs affichent un effet de verre dépoli.
 
 Limitez la surface filtrée pour éviter le découpage en tuiles au-delà des limites de WebKit.
+
+[`lg-panel`](https://liquidglass.dev/fr-FR/docs/#panel) — En mode réfraction, le flou vaut 2 px par défaut. Utilisez `blur="0"` pour le désactiver. Sans arrière-plan spécifié, Safari et Firefox utilisent `--lg-fallback`. Donnez-lui la valeur `none` pour désactiver ce filtre. La teinte se règle séparément avec `--lg-tint`.
 
 ## Compétence pour agent IA
 

@@ -72,8 +72,15 @@ const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 
 lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 \`\`\``,
+    [
+      '- `mapWidth`, `mapHeight` — ' + h('mapSize'),
+      '- `mapRadius` — ' + h('mapRadius'),
+      '- `mapScale` — ' + h('mapScale'),
+    ].join('\n'),
+    h('map'), h('mapShape'), h('encoding'),
     '## ' + link('WebGL', docs + '#webgl'), h('webgl'), copy.video,
     '## ' + h('support'), h('engines'), h('arbitrary'), h('limit'),
+    link('`lg-panel`', docs + '#panel') + ' — ' + h('blur'),
     '## ' + h('skill'), h('agent'), copy.install,
     '```sh\ncurl -fsSL https://liquidglass.dev/install-skill.sh | sh\n```',
     copy.prompt,
@@ -91,7 +98,7 @@ export function discovery(code, messages, repo) {
   const home = site + route(code);
   const docs = site + route(code, true);
   const english = code === 'en';
-  const resources = [['install', 'Installation'], ['backdrops', 'Image backdrops'], ['optics', 'Lens parameters'],
+  const resources = [['install', 'Installation'], ['backdrops', 'Image backdrops'], ['panel', 'Glass panels'], ['optics', 'Lens parameters'],
     ['api', 'JavaScript API'], ['webgl', 'WebGL'], ['support', 'Browser support'], ['skill', 'Agent skill']];
   const sections = resources.map(([id, title]) => {
     const key = {backdrops: 'images', webgl: null}[id];
@@ -102,7 +109,9 @@ export function discovery(code, messages, repo) {
     lang.support,
     '', '## ' + (english ? 'Documentation' : text(messages, 'docs')), '',
     '- ' + link(lang.home, home), '- ' + link(lang.docs, docs), '- ' + link(english ? 'Playground' : messages['nav.playground'], home + '#playground'),
-    ...sections, '- ' + link('components.min.js', site + '/lib/components.min.js'),
+    ...sections, '- ' + link('createGlass · mapWidth, mapHeight, mapRadius, mapScale', docs + '#map-options'),
+    '- ' + link('renderLensMap(options, scale, encoding)', docs + '#render-lens-map'),
+    '- ' + link('components.min.js', site + '/lib/components.min.js'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + (english ? 'Languages' : messages.ui.language), '',
     ...entries.map(([id, entry]) => '- ' + link(entry.name, site + route(id) + 'llms.txt')), '',

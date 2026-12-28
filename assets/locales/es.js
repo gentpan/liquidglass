@@ -43,7 +43,7 @@ export default {
   "how.f3.title": "Ajustes por motor",
   "how.f3.text": "Blink, WebKit y Gecko convierten el desplazamiento SVG en píxeles de distinta manera. La biblioteca ajusta la escala para lograr un efecto similar con los mismos parámetros.",
   "how.f4.title": "Reutilización del mapa",
-  "how.f4.text": "Al mover la lente se reutiliza el mapa en caché. Cambiar la forma o el reflejo del borde puede requerir un mapa nuevo.",
+  "how.f4.text": "Al mover la lente o ajustar la intensidad del reflejo, se reutiliza el mapa de desplazamiento. Cambiar la forma de la lente o el ancho del reflejo puede requerir un mapa nuevo.",
   "how.f5.title": "Controles nativos",
   "how.f5.text": "Los interruptores y deslizadores usan campos nativos compatibles con teclados y lectores de pantalla. El foco permanece visible y la opción de reducir el movimiento desactiva los rebotes.",
   "how.f6.title": "Sin dependencias",
@@ -138,6 +138,8 @@ export default {
       "Demo": "Ejemplo"
     }
   },
+  "example.saved": "Guardado en Fotos",
+  "example.message": "Mensaje nuevo",
   "demo.File": "Archivo",
   "demo.Edit": "Editar",
   "demo.View": "Ver",

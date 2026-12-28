@@ -899,6 +899,36 @@ test('all translations preserve links and API names on the home page and in the 
   }
 });
 
+test('localized examples keep program values and translate controls, accessible names and messages', async () => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  for (const code of Object.keys(languages)) {
+    const read = docs => fs.readFileSync(path.join(ROOT, route(code, docs), 'index.html'), 'utf8');
+    const docs = read(true);
+    assert.match(docs, /renderLensMap\(options, scale, encoding\)/);
+    for (const key of ['mapWidth', 'mapHeight', 'mapRadius', 'mapScale', 'opaque', 'normalizedSpecular']) {
+      assert.ok(docs.includes('<code>' + key + '</code>'), code + ': ' + key);
+    }
+    assert.match(docs, /data-i18n="docs.blur">.*--lg-fallback.*--lg-tint/);
+    if (code === 'en') continue;
+    const messages = (await import(`../assets/locales/${code}.js`)).default;
+    const labels = messages.ui.labels;
+    const snippets = html => [...html.matchAll(/<script type="text\/plain" data-code="(?:html|js)"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(match => match[1]).join('\n');
+    for (const source of [snippets(read(false)), snippets(docs)]) {
+      assert.ok(source.includes(`label="${labels.Volume}"`));
+      assert.ok(source.includes(`label="${labels.Range}"`));
+      assert.ok(source.includes(`value="week">${messages['demo.Week']}</button>`));
+      assert.ok(source.includes(JSON.stringify(messages['example.saved'])));
+      assert.doesNotMatch(source, /Saved to Photos|New message|>Continue<|>Day<|>Week<|>New Window<|aria-label="Dark mode"/);
+    }
+    const source = snippets(docs);
+    assert.ok(source.includes(`aria-label="${labels['Dark mode']}"`));
+    assert.ok(source.includes(`value="new">${messages['demo.NewWindow']}</button>`));
+    assert.ok(source.includes(JSON.stringify(messages['example.message'])));
+    if (code === 'zh-TW') assert.doesNotMatch(docs, /data-i18n="docs\.(select|update)">.*專案/);
+  }
+});
+
 test('live lens, share links, reset and clipboard fallback', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {

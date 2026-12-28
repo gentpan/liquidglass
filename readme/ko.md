@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — 캐시할 맵의 너비와 높이를 CSS 픽셀 단위로 지정합니다. 기본값은 각각 0이며 렌즈의 너비와 높이를 따릅니다. 크기를 고정하면 렌즈를 늘릴 때 맵을 재사용할 수 있습니다.
+- `mapRadius` — 캐시할 맵의 모서리 반경을 CSS 픽셀 단위로 지정합니다. 기본값 −1은 렌즈의 모서리 반경을 따릅니다.
+- `mapScale` — CSS 픽셀당 맵의 픽셀 수입니다. 기본값 0은 기기 픽셀 비율을 사용합니다. 상한은 2이며 표면이 크면 더 낮아집니다.
+
+`renderLensMap(options, scale, encoding)`은 `{ canvas, width, height, scale }` 객체를 반환합니다. 두 렌더러는 `canvas`에 그린 변위 맵을 사용합니다. `document`가 없는 환경에서는 캔버스 값이 `null`입니다. `engine`의 값은 `blink`, `webkit`, `gecko`, `unknown` 중 하나입니다.
+
+`scale`의 기본값은 1입니다. `options.squircle`을 `true`로 설정하면 맵 모서리가 지수 4인 초타원 곡선을 따릅니다.
+
+세 번째 인수는 생략할 수 있으며 두 옵션의 기본값은 `false`입니다. `opaque`는 렌즈 외부를 불투명한 중성 회색으로 채웁니다. `normalizedSpecular`는 정규화한 하이라이트를 파란색 채널에 저장합니다. 렌더러는 맵을 다시 생성하지 않고도 하이라이트 강도를 조절할 수 있습니다.
+
 ## [WebGL](https://liquidglass.dev/ko-KR/docs/#webgl)
 
 재생 중인 `<video>`나 캔버스에 굴절 효과를 적용하려면 [glass-webgl.js](../lib/glass-webgl.js)를 사용하세요. SVG 렌더러와 같은 변위 맵으로 WebGL에서 렌즈를 그립니다. 화면이 늘어나지 않도록 출력 캔버스의 가로세로 비율을 원본과 맞추세요.
@@ -106,6 +116,8 @@ Chrome과 Edge 등 Chromium 기반 브라우저, macOS 및 iOS용 Safari, Firefo
 배경을 지정하지 않으면 Chromium에서는 `backdrop-filter`로 뒤쪽 페이지에 굴절 효과를 적용합니다. 다른 브라우저에서는 배경을 흐리게 처리합니다.
 
 WebKit 입력 크기 제한으로 타일이 생기지 않도록 필터 영역을 작게 유지하세요.
+
+[`lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel) — 굴절 모드에서는 기본적으로 2px의 흐림 효과를 적용합니다. `blur="0"`으로 끌 수 있습니다. 배경을 지정하지 않으면 Safari와 Firefox는 대신 `--lg-fallback`을 사용합니다. 이 필터를 끄려면 `none`으로 설정하세요. 유리 색조는 `--lg-tint`로 따로 조절합니다.
 
 ## AI 에이전트 스킬
 

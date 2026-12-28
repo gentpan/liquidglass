@@ -93,6 +93,16 @@ lens.update({ x: 120 })
 photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
+- `mapWidth`, `mapHeight` — Larghezza e altezza della mappa in cache, in pixel CSS. Il valore predefinito 0 fa seguire a ciascuna dimensione quella della lente. Imposta dimensioni fisse per riutilizzare la mappa quando la lente si allunga.
+- `mapRadius` — Raggio degli angoli della mappa in cache, in pixel CSS. Il valore predefinito −1 usa il raggio della lente.
+- `mapScale` — Pixel della mappa per pixel CSS. Il valore predefinito 0 usa il rapporto di pixel del dispositivo. Il limite massimo di 2 si riduce per le superfici grandi.
+
+`renderLensMap(options, scale, encoding)` restituisce `{ canvas, width, height, scale }`. Entrambi i renderer usano la mappa di spostamento in `canvas`. Se `document` non è disponibile, il campo vale `null`. I valori possibili di `engine` sono `blink`, `webkit`, `gecko` e `unknown`.
+
+Il valore predefinito di `scale` è 1. Imposta `options.squircle` su `true` per adattare gli angoli della mappa a una superellisse di esponente 4.
+
+Il terzo argomento è facoltativo. Entrambe le opzioni hanno valore predefinito `false`. `opaque` riempie l’area esterna alla lente con un grigio neutro opaco. `normalizedSpecular` salva il riflesso normalizzato nel canale blu, così il motore può regolarne l’intensità senza rigenerare la mappa.
+
 ## [WebGL](https://liquidglass.dev/it-IT/docs/#webgl)
 
 Per applicare la rifrazione a un elemento `<video>` in riproduzione o al contenuto di un canvas, usa [glass-webgl.js](../lib/glass-webgl.js). Il modulo disegna la lente in WebGL con le stesse mappe di spostamento del renderer SVG. Mantieni le proporzioni della sorgente nel canvas di uscita per evitare di deformare l’immagine.
@@ -106,6 +116,8 @@ La rifrazione per i controlli, le lenti e gli elementi in vetro con sfondo speci
 Se non specifichi uno sfondo, la libreria usa `backdrop-filter` per rifrangere il contenuto sottostante in Chromium. Negli altri browser applica un effetto vetro satinato.
 
 Limita l’area del filtro per evitare suddivisioni in riquadri oltre il limite di WebKit.
+
+[`lg-panel`](https://liquidglass.dev/it-IT/docs/#panel) — Nella modalità a rifrazione la sfocatura predefinita è di 2 px. Usa `blur="0"` per disattivarla. Se non specifichi uno sfondo, Safari e Firefox usano `--lg-fallback`. Imposta il valore su `none` per disattivare questo filtro. Regola la tinta separatamente con `--lg-tint`.
 
 ## Skill per agenti IA
 

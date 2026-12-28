@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=locales-1">
 <link rel="modulepreload" href="/lib/components.min.js">
-<script type="module" src="/assets/site.js?v=regions-1"></script>
+<script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -217,7 +217,7 @@ createApp(App).mount('#app');
   <img id="wallpaper" src="photo.jpg" alt=""
        style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
   <lg-panel radius="24">Liquid Glass</lg-panel>
-  <lg-button backdrop="#wallpaper">Continue</lg-button>
+  <lg-button backdrop="#wallpaper">続行</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -265,7 +265,7 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-switch checked name="wifi">Wi-Fi</lg-switch>
-<lg-switch aria-label="Dark mode"></lg-switch>
+<lg-switch aria-label="ダークモード"></lg-switch>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
@@ -287,7 +287,7 @@ createApp(App).mount('#app');
         <lg-slider value="40" label="音量" class="squircle"></lg-slider>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slider min="0" max="100" step="1" value="40" label="Volume"></lg-slider>
+<lg-slider min="0" max="100" step="1" value="40" label="音量"></lg-slider>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
@@ -313,10 +313,10 @@ createApp(App).mount('#app');
         </lg-segmented>
       </div>
       <script type="text/plain" data-code="html">
-<lg-segmented value="week" label="Range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
-  <button value="month">Month</button>
+<lg-segmented value="week" label="期間">
+  <button value="day">日</button>
+  <button value="week">週</button>
+  <button value="month">月</button>
 </lg-segmented>
 
 <script type="module">
@@ -349,9 +349,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
-  <lg-button tone="tinted">Continue</lg-button>
-  <lg-button>Not now</lg-button>
-  <lg-button tone="light" href="/details">Details</lg-button>
+  <lg-button tone="tinted">続行</lg-button>
+  <lg-button>あとで</lg-button>
+  <lg-button tone="light" href="/details">詳細</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -378,17 +378,19 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-panel radius="24" blur="3">
-  <b>Shanghai</b>
-  <span>Cloudy · 24°</span>
-</lg-panel>
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
+  <lg-panel radius="24" blur="2">
+    <b>上海</b>
+    <span>曇り · 24°</span>
+  </lg-panel>
+</div>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> で白いガラスに暗い文字。</span></td></tr>
           <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">角の半径（初期値 24）と背景セレクター。</span></td></tr>
-          <tr><td><a href="#optics"><span data-i18n="docs.optical">光学設定</span></a></td><td><span data-i18n="docs.blur">読みやすさを保つため、ぼかしの既定値は 2 px です。<code>blur="0"</code> でぼかしを無効にできます。</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">光学設定</span></a></td><td><span data-i18n="docs.blur">屈折時のぼかしは既定で 2 px です。<code>blur="0"</code> で無効にできます。背景を指定しない場合、Safari と Firefox は代わりに <code>--lg-fallback</code> を使います。このフィルターを無効にするには <code>none</code> を指定します。ガラスの色合いは <code>--lg-tint</code> で個別に調整できます。</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -410,9 +412,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-navbar>
-  <a href="/" aria-current="page">Overview</a>
-  <a href="/specs">Specs</a>
-  <a href="/buy">Buy</a>
+  <a href="/" aria-current="page">概要</a>
+  <a href="/specs">仕様</a>
+  <a href="/buy">購入</a>
 </lg-navbar>
       </script>
       <div class="props-wrap"><table class="props">
@@ -444,13 +446,13 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="html">
 <lg-menubar blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
   <b>Glass</b>
-  <lg-menu label="File" blur="1" chroma="0" refraction="20">
-    <button data-shortcut="⌘N" value="new">New Window</button>
-    <button data-shortcut="⌘O">Open…</button>
+  <lg-menu label="ファイル" blur="1" chroma="0" refraction="20">
+    <button data-shortcut="⌘N" value="new">新規ウインドウ</button>
+    <button data-shortcut="⌘O" value="open">開く…</button>
     <hr>
-    <button data-shortcut="⌘W">Close</button>
+    <button data-shortcut="⌘W" value="close">閉じる</button>
   </lg-menu>
-  <lg-menu label="Edit" blur="1" chroma="0" refraction="20">…</lg-menu>
+  <lg-menu label="編集" blur="1" chroma="0" refraction="20">…</lg-menu>
 </lg-menubar>
 
 <script type="module">
@@ -482,10 +484,10 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("「写真」に保存しました", { icon: 'check' });
 
 const stage = document.querySelector('.stage');
-if (stage) toast('New message', { icon: 'bell', container: stage });
+if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.option">オプション</span></th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
@@ -517,9 +519,9 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-dock aria-label="Apps" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
-  <button aria-label="Mail"><img src="mail.png" alt=""></button>
-  <button aria-label="Music"><img src="music.png" alt=""></button>
+<lg-dock aria-label="アプリ" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+  <button aria-label="メール"><img src="mail.png" alt=""></button>
+  <button aria-label="音楽"><img src="music.png" alt=""></button>
 </lg-dock>
       </script>
     </section>
@@ -578,7 +580,10 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
 const card = document.querySelector('.card');
-const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
+const glass = createGlass(card, {
+  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  mapWidth: 180, mapHeight: 120, mapRadius: 60
+});
 glass.update({ x: 120 });
 const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
@@ -587,14 +592,19 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">オプション</span></th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">境界ボックスを基準にした矩形（CSS px）。</span></td></tr>
-          <tr><td><span data-i18n="docs.opticsLabel">光学設定</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
+          <tr><td><span data-i18n="docs.opticsLabel">光学設定</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
+          <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">キャッシュするマップの幅と高さを CSS ピクセルで指定します。既定値はどちらも 0 で、レンズの各寸法に追従します。寸法を固定すると、レンズを伸縮させてもマップを再利用できます。</span></td></tr>
+          <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">キャッシュするマップの角の半径を CSS ピクセルで指定します。既定値の −1 ではレンズの角の半径を使います。</span></td></tr>
+          <tr><td><code>mapScale</code></td><td><span data-i18n="docs.mapScale">CSS ピクセルあたりのマップのピクセル数です。既定値の 0 ではデバイスピクセル比を使います。上限は 2 で、大きな面ではさらに低くなります。</span></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">要素の大きさに追従。</span></td></tr>
           <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">対象の要素をレンズの形に切り抜きます。コントロールに重ねる装飾用のコピーに適しています。</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Chromium で背後を屈折。他は <code>fallback</code>。</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">レンズを非表示。<code>update({ hidden })</code> で切り替え。</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> は <code>{ canvas, width, height, scale }</code> を返します。両レンダラーは <code>canvas</code> の変位マップを使います。<code>document</code> がない環境では、キャンバスは <code>null</code> です。<code>engine</code> の値は <code>blink</code>、<code>webkit</code>、<code>gecko</code>、<code>unknown</code> のいずれかです。</p>
+      <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code> は <code>{ canvas, width, height, scale }</code> を返します。両レンダラーは <code>canvas</code> の変位マップを使います。<code>document</code> がない環境では、キャンバスは <code>null</code> です。<code>engine</code> の値は <code>blink</code>、<code>webkit</code>、<code>gecko</code>、<code>unknown</code> のいずれかです。</p>
+      <p data-i18n="docs.mapShape"><code>scale</code> の既定値は 1 です。<code>options.squircle</code> を <code>true</code> にすると、マップの角が指数 4 の超楕円に沿います。</p>
+      <p data-i18n="docs.encoding">第 3 引数は省略可能で、どちらのオプションも既定値は <code>false</code> です。<code>opaque</code> はレンズの外側を不透明なニュートラルグレーで塗りつぶします。<code>normalizedSpecular</code> は正規化したハイライトを青チャンネルに格納します。これにより、レンダラーはマップを再生成せずにハイライトの強さを調整できます。</p>
     </section>
 
     <section id="webgl">

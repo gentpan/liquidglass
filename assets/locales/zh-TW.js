@@ -48,7 +48,7 @@ export default {
   "how.f3.title": "依瀏覽器引擎調整",
   "how.f3.text": "Blink、WebKit 和 Gecko 將 SVG 位移量換算成像素的方式各不相同。元件庫會依引擎調整比例，讓相同的設定呈現相近的效果。",
   "how.f4.title": "重複使用位移貼圖",
-  "how.f4.text": "移動透鏡時，引擎會重複使用快取中的貼圖。變更透鏡形狀或邊緣反光時，可能需要產生新的貼圖。",
+  "how.f4.text": "移動透鏡或調整反光強度時，引擎會重複使用位移貼圖。變更透鏡形狀或反光寬度時，可能需要產生新的貼圖。",
   "how.f5.title": "保留原生操作方式",
   "how.f5.text": "開關與滑桿使用原生輸入元件，支援鍵盤操作和螢幕閱讀器，並顯示焦點框。啟用「減少動態效果」後，元件會略過彈簧動畫。",
   "how.f6.title": "無須額外套件",
@@ -138,6 +138,8 @@ export default {
     }
   },
   "sup.engine": "使用情境",
+  "example.saved": "已儲存到「照片」",
+  "example.message": "新訊息",
   "demo.File": "檔案",
   "demo.Edit": "編輯",
   "demo.View": "顯示",

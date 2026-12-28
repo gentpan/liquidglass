@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=locales-1">
 <link rel="modulepreload" href="/lib/components.min.js">
-<script type="module" src="/assets/site.js?v=regions-1"></script>
+<script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -217,7 +217,7 @@ createApp(App).mount('#app');
   <img id="wallpaper" src="photo.jpg" alt=""
        style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
   <lg-panel radius="24">Liquid Glass</lg-panel>
-  <lg-button backdrop="#wallpaper">Continue</lg-button>
+  <lg-button backdrop="#wallpaper">Continuar</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -265,7 +265,7 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-switch checked name="wifi">Wi-Fi</lg-switch>
-<lg-switch aria-label="Dark mode"></lg-switch>
+<lg-switch aria-label="Modo escuro"></lg-switch>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
@@ -313,10 +313,10 @@ createApp(App).mount('#app');
         </lg-segmented>
       </div>
       <script type="text/plain" data-code="html">
-<lg-segmented value="week" label="Range">
-  <button value="day">Day</button>
-  <button value="week">Week</button>
-  <button value="month">Month</button>
+<lg-segmented value="week" label="Período">
+  <button value="day">Dia</button>
+  <button value="week">Semana</button>
+  <button value="month">Mês</button>
 </lg-segmented>
 
 <script type="module">
@@ -349,9 +349,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
-  <lg-button tone="tinted">Continue</lg-button>
-  <lg-button>Not now</lg-button>
-  <lg-button tone="light" href="/details">Details</lg-button>
+  <lg-button tone="tinted">Continuar</lg-button>
+  <lg-button>Agora não</lg-button>
+  <lg-button tone="light" href="/details">Detalhes</lg-button>
 </div>
       </script>
       <div class="props-wrap"><table class="props">
@@ -378,17 +378,19 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-panel radius="24" blur="3">
-  <b>Shanghai</b>
-  <span>Cloudy · 24°</span>
-</lg-panel>
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
+  <lg-panel radius="24" blur="2">
+    <b>Xangai</b>
+    <span>Nublado · 24°</span>
+  </lg-panel>
+</div>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> exibe texto escuro sobre vidro branco.</span></td></tr>
           <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">Raio (padrão 24) e seletor de fundo.</span></td></tr>
-          <tr><td><a href="#optics"><span data-i18n="docs.optical">Óptica</span></a></td><td><span data-i18n="docs.blur">O desfoque padrão é 2 para facilitar a leitura. Use <code>blur="0"</code> para vidro transparente.</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">Óptica</span></a></td><td><span data-i18n="docs.blur">O desfoque padrão na refração é de 2 px. Use <code>blur="0"</code> para desativá-lo. Sem um fundo definido, o Safari e o Firefox usam <code>--lg-fallback</code>. Defina o valor como <code>none</code> para desativar esse filtro. Ajuste a tonalidade separadamente com <code>--lg-tint</code>.</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -410,9 +412,9 @@ createApp(App).mount('#app');
       </div>
       <script type="text/plain" data-code="html">
 <lg-navbar>
-  <a href="/" aria-current="page">Overview</a>
-  <a href="/specs">Specs</a>
-  <a href="/buy">Buy</a>
+  <a href="/" aria-current="page">Resumo</a>
+  <a href="/specs">Ficha</a>
+  <a href="/buy">Comprar</a>
 </lg-navbar>
       </script>
       <div class="props-wrap"><table class="props">
@@ -444,13 +446,13 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="html">
 <lg-menubar blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
   <b>Glass</b>
-  <lg-menu label="File" blur="1" chroma="0" refraction="20">
-    <button data-shortcut="⌘N" value="new">New Window</button>
-    <button data-shortcut="⌘O">Open…</button>
+  <lg-menu label="Arquivo" blur="1" chroma="0" refraction="20">
+    <button data-shortcut="⌘N" value="new">Nova janela</button>
+    <button data-shortcut="⌘O" value="open">Abrir…</button>
     <hr>
-    <button data-shortcut="⌘W">Close</button>
+    <button data-shortcut="⌘W" value="close">Fechar</button>
   </lg-menu>
-  <lg-menu label="Edit" blur="1" chroma="0" refraction="20">…</lg-menu>
+  <lg-menu label="Editar" blur="1" chroma="0" refraction="20">…</lg-menu>
 </lg-menubar>
 
 <script type="module">
@@ -482,10 +484,10 @@ createApp(App).mount('#app');
       <script type="text/plain" data-code="js">
 import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
-toast('Saved to Photos', { icon: 'check' });
+toast("Salvo no app Fotos", { icon: 'check' });
 
 const stage = document.querySelector('.stage');
-if (stage) toast('New message', { icon: 'bell', container: stage });
+if (stage) toast("Nova mensagem", { icon: 'bell', container: stage });
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.option">Opção</span></th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
@@ -517,9 +519,9 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<lg-dock aria-label="Apps" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+<lg-dock aria-label="Aplicativos" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
   <button aria-label="Mail"><img src="mail.png" alt=""></button>
-  <button aria-label="Music"><img src="music.png" alt=""></button>
+  <button aria-label="Música"><img src="music.png" alt=""></button>
 </lg-dock>
       </script>
     </section>
@@ -578,7 +580,10 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
 const card = document.querySelector('.card');
-const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
+const glass = createGlass(card, {
+  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  mapWidth: 180, mapHeight: 120, mapRadius: 60
+});
 glass.update({ x: 120 });
 const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
@@ -587,14 +592,19 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">Opção</span></th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">Retângulo em px CSS relativo à caixa de borda.</span></td></tr>
-          <tr><td><span data-i18n="docs.opticsLabel">óptica</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
+          <tr><td><span data-i18n="docs.opticsLabel">óptica</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
+          <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">Largura e altura do mapa em cache, em pixels CSS. O valor padrão de cada dimensão é 0 e acompanha a dimensão correspondente da lente. Fixe as dimensões para reutilizar o mapa ao esticar a lente.</span></td></tr>
+          <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">Raio dos cantos do mapa em cache, em pixels CSS. O valor padrão −1 usa o raio da lente.</span></td></tr>
+          <tr><td><code>mapScale</code></td><td><span data-i18n="docs.mapScale">Pixels do mapa por pixel CSS. O valor padrão 0 usa a proporção de pixels do dispositivo, com limite de 2. Em superfícies grandes, esse limite é menor.</span></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">Acompanha o tamanho do elemento.</span></td></tr>
           <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">Recorta o elemento no formato da lente. É útil para sobrepor uma cópia decorativa a um controle.</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Refrata o fundo no Chromium. Os demais usam <code>fallback</code>.</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">Oculta a lente. Alterne com <code>update({ hidden })</code>.</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> retorna <code>{ canvas, width, height, scale }</code>. Os dois renderizadores usam o mapa de deslocamento em <code>canvas</code>. Se <code>document</code> não existir, esse campo terá o valor <code>null</code>. Os valores possíveis de <code>engine</code> são <code>blink</code>, <code>webkit</code>, <code>gecko</code> e <code>unknown</code>.</p>
+      <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code> retorna <code>{ canvas, width, height, scale }</code>. Os dois renderizadores usam o mapa de deslocamento em <code>canvas</code>. Se <code>document</code> não existir, esse campo terá o valor <code>null</code>. Os valores possíveis de <code>engine</code> são <code>blink</code>, <code>webkit</code>, <code>gecko</code> e <code>unknown</code>.</p>
+      <p data-i18n="docs.mapShape">O valor padrão de <code>scale</code> é 1. Defina <code>options.squircle</code> como <code>true</code> para ajustar os cantos do mapa a uma superelipse de expoente 4.</p>
+      <p data-i18n="docs.encoding">O terceiro argumento é opcional. As duas opções têm valor padrão <code>false</code>. <code>opaque</code> preenche a área externa à lente com cinza neutro opaco. <code>normalizedSpecular</code> armazena o reflexo normalizado no canal azul para que o renderizador ajuste a intensidade sem gerar o mapa novamente.</p>
     </section>
 
     <section id="webgl">
