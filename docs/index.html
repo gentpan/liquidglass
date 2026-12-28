@@ -47,7 +47,7 @@
 <script src="../assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="../assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/toast/original-toast.css">
-<link rel="stylesheet" href="../assets/site.css?v=locales-1">
+<link rel="stylesheet" href="../assets/site.css?v=mobile-1">
 <link rel="modulepreload" href="../lib/components.min.js">
 <script type="module" src="../assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -223,8 +223,8 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">Backdrop</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
         <tbody>
-          <tr><td><span data-i18n="docs.marked">Image or CSS background (marked)</span></td><td><span data-i18n="docs.refract">Refraction</span></td><td><span data-i18n="docs.refract">Refraction</span></td></tr>
-          <tr><td><span data-i18n="docs.other">Anything else (arbitrary DOM)</span></td><td><span data-i18n="docs.chromium">Refraction via <code>backdrop-filter</code></span></td><td><span data-i18n="docs.frost">Frosted blur (<code>--lg-fallback</code>)</span></td></tr>
+          <tr><td><span data-i18n="docs.marked">Image or CSS background (marked)</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.refract">Refraction</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.refract">Refraction</span></td></tr>
+          <tr><td><span data-i18n="docs.other">Anything else (arbitrary DOM)</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.chromium">Refraction via <code>backdrop-filter</code></span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.frost">Frosted blur (<code>--lg-fallback</code>)</span></td></tr>
         </tbody>
       </table></div>
       <p data-i18n="docs.align">The copy follows scroll and resize. Glass that moves with a CSS <code>transform: translate()</code> stays aligned; avoid scaling glass with <code>transform: scale()</code>.</p>
@@ -237,17 +237,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">Property</span></th><th><span data-i18n="docs.default">Default</span></th><th><span data-i18n="docs.usage">Used for</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Slider fill, selected segment label and menu highlight</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">Switch track when on</span></td></tr>
-          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">Colour behind a control; set <code>transparent</code> on glass or photos</span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">The first colour sets the slider track and segmented control background. The second sets the switch track when off.</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Colour overlay on the glass. A darker tint makes white text easier to read</span></td></tr>
-          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light">Tint for <code>tone="light"</code></span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">Navbar selection pill</span></td></tr>
-          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">Text on light and on dark glass</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">Thumb and glass shadows</span></td></tr>
-          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">backdrop-filter where refraction is impossible</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">Distance of toasts from the top</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>#0a84ff</span></td><td><span data-i18n="docs.accent">Slider fill, selected segment label and menu highlight</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>#34c759</span></td><td><span data-i18n="docs.on">Switch track when on</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>#ffffff</span></td><td><span data-i18n="docs.surface">Colour behind a control; set <code>transparent</code> on glass or photos</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>#e5e7eb, #d1d5db</span></td><td><span data-i18n="docs.track">The first colour sets the slider track and segmented control background. The second sets the switch track when off.</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>rgb(255 255 255 / .14)</span></td><td><span data-i18n="docs.tint">Colour overlay on the glass. A darker tint makes white text easier to read</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>rgb(255 255 255 / .5)</span></td><td><span data-i18n="docs.light">Tint for <code>tone="light"</code></span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>rgb(255 255 255 / .6)</span></td><td><span data-i18n="docs.indicator">Navbar selection pill</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>#111827, #ffffff</span></td><td><span data-i18n="docs.text">Text on light and on dark glass</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</span></td><td><span data-i18n="docs.shadows">Thumb and glass shadows</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>blur(16px) saturate(1.6)</span></td><td><span data-i18n="docs.fallback">backdrop-filter where refraction is impossible</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Default</span><span>16px</span></td><td><span data-i18n="docs.distance">Distance of toasts from the top</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -559,14 +559,14 @@ if (stage) toast('New message', { icon: 'bell', container: stage });
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.attribute">Attribute</span></th><th><span data-i18n="docs.rangeHead">Suggested range</span></th><th><span data-i18n="docs.effect">Effect</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">Maximum displacement of the content at the rim, in px.</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Width of the curved rim as a fraction of half the shorter side. At 1 the curve extends to the centre.</span></td></tr>
-          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">Rim profile: 2 is round, higher is a flatter top with a sharper edge.</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">Index of refraction; shapes how fast the bend fades inward.</span></td></tr>
-          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">Colour fringe at the rim.</span></td></tr>
-          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">Frost, in px.</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Intensity and width (px) of the rim highlight.</span></td></tr>
-          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">Light direction in degrees; -90 is from the top.</span></td></tr>
+          <tr><td><code>refraction</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>0–60</span></td><td><span data-i18n="docs.bend">Maximum displacement of the content at the rim, in px.</span></td></tr>
+          <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">Width of the curved rim as a fraction of half the shorter side. At 1 the curve extends to the centre.</span></td></tr>
+          <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>2–6</span></td><td><span data-i18n="docs.profile">Rim profile: 2 is round, higher is a flatter top with a sharper edge.</span></td></tr>
+          <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">Index of refraction; shapes how fast the bend fades inward.</span></td></tr>
+          <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">Colour fringe at the rim.</span></td></tr>
+          <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">Frost, in px.</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">Intensity and width (px) of the rim highlight.</span></td></tr>
+          <tr><td><code>light-angle</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Suggested range</span><span>-180–180</span></td><td><span data-i18n="docs.angle">Light direction in degrees; -90 is from the top.</span></td></tr>
         </tbody>
       </table></div>
     </section>

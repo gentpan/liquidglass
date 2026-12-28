@@ -47,7 +47,7 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/site.css?v=mobile-1">
 <link rel="modulepreload" href="/lib/components.min.js">
 <script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -223,8 +223,8 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">배경</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
         <tbody>
-          <tr><td><span data-i18n="docs.marked">지정된 이미지 또는 CSS 배경</span></td><td><span data-i18n="docs.refract">굴절</span></td><td><span data-i18n="docs.refract">굴절</span></td></tr>
-          <tr><td><span data-i18n="docs.other">기타 DOM</span></td><td><span data-i18n="docs.chromium"><code>backdrop-filter</code>를 통한 굴절</span></td><td><span data-i18n="docs.frost">흐림 효과(<code>--lg-fallback</code>)</span></td></tr>
+          <tr><td><span data-i18n="docs.marked">지정된 이미지 또는 CSS 배경</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.refract">굴절</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.refract">굴절</span></td></tr>
+          <tr><td><span data-i18n="docs.other">기타 DOM</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.chromium"><code>backdrop-filter</code>를 통한 굴절</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.frost">흐림 효과(<code>--lg-fallback</code>)</span></td></tr>
         </tbody>
       </table></div>
       <p data-i18n="docs.align">스크롤, 크기 변경, <code>transform: translate()</code>에 맞춰 정렬됩니다. <code>transform: scale()</code>는 피하세요.</p>
@@ -237,17 +237,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">속성</span></th><th><span data-i18n="docs.default">기본값</span></th><th><span data-i18n="docs.usage">용도</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">슬라이더 채움 영역, 선택한 구간의 글자색, 메뉴 강조 표시</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">켜진 스위치 트랙</span></td></tr>
-          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">배경색. 사진과 유리에서는 <code>transparent</code></span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">첫 번째는 슬라이더 트랙과 분할 컨트롤 배경, 두 번째는 꺼진 스위치의 트랙</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">유리에 덧입히는 색상. 어두운 색을 쓰면 흰 글자가 더 잘 보입니다</span></td></tr>
-          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light"><code>tone="light"</code> 색상</span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">탐색 막대에서 선택한 항목의 배경색</span></td></tr>
-          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">밝거나 어두운 유리의 글자색</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">손잡이와 유리의 그림자</span></td></tr>
-          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">굴절을 지원하지 않을 때의 backdrop-filter</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">상단에서 알림까지의 거리</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>#0a84ff</span></td><td><span data-i18n="docs.accent">슬라이더 채움 영역, 선택한 구간의 글자색, 메뉴 강조 표시</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>#34c759</span></td><td><span data-i18n="docs.on">켜진 스위치 트랙</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>#ffffff</span></td><td><span data-i18n="docs.surface">배경색. 사진과 유리에서는 <code>transparent</code></span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>#e5e7eb, #d1d5db</span></td><td><span data-i18n="docs.track">첫 번째는 슬라이더 트랙과 분할 컨트롤 배경, 두 번째는 꺼진 스위치의 트랙</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>rgb(255 255 255 / .14)</span></td><td><span data-i18n="docs.tint">유리에 덧입히는 색상. 어두운 색을 쓰면 흰 글자가 더 잘 보입니다</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>rgb(255 255 255 / .5)</span></td><td><span data-i18n="docs.light"><code>tone="light"</code> 색상</span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>rgb(255 255 255 / .6)</span></td><td><span data-i18n="docs.indicator">탐색 막대에서 선택한 항목의 배경색</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>#111827, #ffffff</span></td><td><span data-i18n="docs.text">밝거나 어두운 유리의 글자색</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</span></td><td><span data-i18n="docs.shadows">손잡이와 유리의 그림자</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>blur(16px) saturate(1.6)</span></td><td><span data-i18n="docs.fallback">굴절을 지원하지 않을 때의 backdrop-filter</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">기본값</span><span>16px</span></td><td><span data-i18n="docs.distance">상단에서 알림까지의 거리</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -559,14 +559,14 @@ if (stage) toast("새 메시지", { icon: 'bell', container: stage });
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.attribute">속성</span></th><th><span data-i18n="docs.rangeHead">권장 범위</span></th><th><span data-i18n="docs.effect">효과</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">가장자리의 변위(px).</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">짧은 변 길이의 절반에 대한 곡면 가장자리 너비의 비율입니다. 1이면 곡면이 중심까지 이어집니다.</span></td></tr>
-          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2는 둥글며 높을수록 중앙이 평평하고 가장자리가 날카롭습니다.</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">굴절률. 중심에 가까워질수록 굴절 효과가 약해지는 정도를 조절합니다.</span></td></tr>
-          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">가장자리 색수차.</span></td></tr>
-          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">흐림(px).</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">가장자리 하이라이트의 강도와 너비(px).</span></td></tr>
-          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">빛의 방향(도). -90은 위에서 비춥니다.</span></td></tr>
+          <tr><td><code>refraction</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>0–60</span></td><td><span data-i18n="docs.bend">가장자리의 변위(px).</span></td></tr>
+          <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">짧은 변 길이의 절반에 대한 곡면 가장자리 너비의 비율입니다. 1이면 곡면이 중심까지 이어집니다.</span></td></tr>
+          <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>2–6</span></td><td><span data-i18n="docs.profile">2는 둥글며 높을수록 중앙이 평평하고 가장자리가 날카롭습니다.</span></td></tr>
+          <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">굴절률. 중심에 가까워질수록 굴절 효과가 약해지는 정도를 조절합니다.</span></td></tr>
+          <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">가장자리 색수차.</span></td></tr>
+          <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">흐림(px).</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">가장자리 하이라이트의 강도와 너비(px).</span></td></tr>
+          <tr><td><code>light-angle</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">권장 범위</span><span>-180–180</span></td><td><span data-i18n="docs.angle">빛의 방향(도). -90은 위에서 비춥니다.</span></td></tr>
         </tbody>
       </table></div>
     </section>

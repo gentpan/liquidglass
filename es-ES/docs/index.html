@@ -47,7 +47,7 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/site.css?v=mobile-1">
 <link rel="modulepreload" href="/lib/components.min.js">
 <script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -223,8 +223,8 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">Fondo</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
         <tbody>
-          <tr><td><span data-i18n="docs.marked">Imagen o fondo CSS marcado</span></td><td><span data-i18n="docs.refract">Refracción</span></td><td><span data-i18n="docs.refract">Refracción</span></td></tr>
-          <tr><td><span data-i18n="docs.other">Cualquier otro DOM</span></td><td><span data-i18n="docs.chromium">Refracción con <code>backdrop-filter</code></span></td><td><span data-i18n="docs.frost">Desenfoque (<code>--lg-fallback</code>)</span></td></tr>
+          <tr><td><span data-i18n="docs.marked">Imagen o fondo CSS marcado</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.refract">Refracción</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.refract">Refracción</span></td></tr>
+          <tr><td><span data-i18n="docs.other">Cualquier otro DOM</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.chromium">Refracción con <code>backdrop-filter</code></span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.frost">Desenfoque (<code>--lg-fallback</code>)</span></td></tr>
         </tbody>
       </table></div>
       <p data-i18n="docs.align">La copia sigue el desplazamiento y los cambios de tamaño. Usa <code>transform: translate()</code> y evita <code>transform: scale()</code>.</p>
@@ -237,17 +237,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">Propiedad</span></th><th><span data-i18n="docs.default">Valor inicial</span></th><th><span data-i18n="docs.usage">Uso</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Relleno del deslizador, texto del segmento seleccionado y resaltado del menú</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">Pista del interruptor activo</span></td></tr>
-          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">Fondo del control. Usa <code>transparent</code> sobre fotos o cristal</span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">El primer color se aplica a la pista del deslizador y al fondo del control segmentado, el segundo a la pista del interruptor apagado</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Tinte del cristal. Un tono más oscuro facilita la lectura del texto blanco</span></td></tr>
-          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light">Tinte de <code>tone="light"</code></span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">Fondo de la opción seleccionada en la barra de navegación</span></td></tr>
-          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">Texto sobre cristal claro y oscuro</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">Sombras del control y del cristal</span></td></tr>
-          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">backdrop-filter sin refracción</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">Distancia del aviso al borde superior</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>#0a84ff</span></td><td><span data-i18n="docs.accent">Relleno del deslizador, texto del segmento seleccionado y resaltado del menú</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>#34c759</span></td><td><span data-i18n="docs.on">Pista del interruptor activo</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>#ffffff</span></td><td><span data-i18n="docs.surface">Fondo del control. Usa <code>transparent</code> sobre fotos o cristal</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>#e5e7eb, #d1d5db</span></td><td><span data-i18n="docs.track">El primer color se aplica a la pista del deslizador y al fondo del control segmentado, el segundo a la pista del interruptor apagado</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>rgb(255 255 255 / .14)</span></td><td><span data-i18n="docs.tint">Tinte del cristal. Un tono más oscuro facilita la lectura del texto blanco</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>rgb(255 255 255 / .5)</span></td><td><span data-i18n="docs.light">Tinte de <code>tone="light"</code></span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>rgb(255 255 255 / .6)</span></td><td><span data-i18n="docs.indicator">Fondo de la opción seleccionada en la barra de navegación</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>#111827, #ffffff</span></td><td><span data-i18n="docs.text">Texto sobre cristal claro y oscuro</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</span></td><td><span data-i18n="docs.shadows">Sombras del control y del cristal</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>blur(16px) saturate(1.6)</span></td><td><span data-i18n="docs.fallback">backdrop-filter sin refracción</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Valor inicial</span><span>16px</span></td><td><span data-i18n="docs.distance">Distancia del aviso al borde superior</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -559,14 +559,14 @@ if (stage) toast("Mensaje nuevo", { icon: 'bell', container: stage });
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.attribute">Atributo</span></th><th><span data-i18n="docs.rangeHead">Rango recomendado</span></th><th><span data-i18n="docs.effect">Efecto</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">Desplazamiento máximo del contenido en el borde de la lente, en px.</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Ancho del borde curvo en relación con la mitad del lado más corto. Con 1, la curva llega al centro.</span></td></tr>
-          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2 redondea el perfil. Valores mayores aplanan el centro y acentúan el borde.</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">Índice de refracción que controla la atenuación hacia dentro.</span></td></tr>
-          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">Franja de color en el borde.</span></td></tr>
-          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">Desenfoque en px.</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Intensidad y ancho (en px) del reflejo en el borde.</span></td></tr>
-          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">Dirección de la luz en grados. Con −90°, la luz llega desde arriba.</span></td></tr>
+          <tr><td><code>refraction</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>0–60</span></td><td><span data-i18n="docs.bend">Desplazamiento máximo del contenido en el borde de la lente, en px.</span></td></tr>
+          <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">Ancho del borde curvo en relación con la mitad del lado más corto. Con 1, la curva llega al centro.</span></td></tr>
+          <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>2–6</span></td><td><span data-i18n="docs.profile">2 redondea el perfil. Valores mayores aplanan el centro y acentúan el borde.</span></td></tr>
+          <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">Índice de refracción que controla la atenuación hacia dentro.</span></td></tr>
+          <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">Franja de color en el borde.</span></td></tr>
+          <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">Desenfoque en px.</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">Intensidad y ancho (en px) del reflejo en el borde.</span></td></tr>
+          <tr><td><code>light-angle</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Rango recomendado</span><span>-180–180</span></td><td><span data-i18n="docs.angle">Dirección de la luz en grados. Con −90°, la luz llega desde arriba.</span></td></tr>
         </tbody>
       </table></div>
     </section>

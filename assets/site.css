@@ -1029,6 +1029,7 @@ code.inline {
 .props td:first-child { white-space: nowrap; }
 .props td:first-child code { color: var(--text-primary); background: var(--border-subtle); }
 .props-wrap { overflow-x: auto; }
+.table-label { display: none; }
 
 .callout {
   display: flex;
@@ -1117,7 +1118,14 @@ code.inline {
   .section__head h2 { font-size: clamp(28px, 3.2vw, 42px); }
   .btn { padding-inline: var(--space-4); font-size: var(--text-sm); }
   .playground__stage { min-height: 320px; aspect-ratio: 16/9; width: 100%; }
+  h1, h2, h3 { text-wrap: balance; }
+  :is(h1, h2, h3, p, li, td):lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  .matrix td:first-child { text-wrap: balance; }
   .matrix th, .matrix td { padding: var(--space-3); }
+}
+@media (740px < width <= 960px) {
+  #theming .props td:nth-child(2) { min-width: 13em; }
+  #optics .props td:nth-child(2) { min-width: 9em; }
 }
 @media (max-width: 740px) {
   .btn { flex: 1 auto; padding-inline: var(--space-3); }
@@ -1140,11 +1148,50 @@ code.inline {
   .step, .bento-cell, .playground-card, .matrix-card { padding: var(--space-4); }
   .demo, .demo__center, .demo__bar { padding: var(--space-3); }
   .demo, .demo__center { gap: var(--space-3); }
-  .matrix th, .matrix td { padding: var(--space-2) var(--space-1); font-size: var(--text-xs); overflow-wrap: anywhere; }
-  .matrix { table-layout: fixed; }
-  .matrix th { text-transform: none; letter-spacing: normal; }
-  .status-pill { white-space: normal; font-size: var(--text-xs); flex-direction: column; align-items: flex-start; }
-  .status-pill--no .icon, .status-pill--partial .icon { display: none; }
+  .params .param { grid-template-rows: 1fr auto; column-gap: var(--space-1); align-items: end; }
+
+  /* Keep the column headers for screen readers. Repeat comparison labels next to the values. */
+  :is(.matrix, .props) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .matrix, .props, :is(.matrix, .props) tbody { display: block; }
+  :is(.matrix, .props) tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  :is(.matrix, .props) tr + tr {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+  }
+  :is(.matrix, .props) td { padding: 0; border: 0; text-wrap: pretty; }
+  :is(.matrix, .props) td:first-child {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .props td:first-child:has(code) { line-height: 2; }
+  .props td:first-child code { display: inline-block; max-width: 100%; font-weight: 500; line-height: 1.5; }
+  .matrix code, #backdrops td code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  .table-label { display: inline; color: var(--text-secondary); font-weight: 500; }
+  :is(.matrix, .props) td:has(.table-label) {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    color: var(--text-primary);
+  }
+  #backdrops td:has(.table-label) { display: grid; grid-template-columns: 8em minmax(0, 1fr); }
+  .matrix td:has(.table-label) { justify-content: space-between; font-size: var(--text-xs); }
+  .matrix .status-pill { font-size: inherit; gap: var(--space-1); white-space: normal; }
+  .matrix .status-pill .icon { width: 14px; height: 14px; }
 }
 @media (max-width: 510px) {
   .brand { font-size: var(--text-base); gap: var(--space-1); }

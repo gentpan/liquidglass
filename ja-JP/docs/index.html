@@ -47,7 +47,7 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/site.css?v=mobile-1">
 <link rel="modulepreload" href="/lib/components.min.js">
 <script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -223,8 +223,8 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">背景</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
         <tbody>
-          <tr><td><span data-i18n="docs.marked">指定した画像または CSS 背景</span></td><td><span data-i18n="docs.refract">屈折</span></td><td><span data-i18n="docs.refract">屈折</span></td></tr>
-          <tr><td><span data-i18n="docs.other">その他の DOM</span></td><td><span data-i18n="docs.chromium"><code>backdrop-filter</code> による屈折</span></td><td><span data-i18n="docs.frost">すりガラス（<code>--lg-fallback</code>）</span></td></tr>
+          <tr><td><span data-i18n="docs.marked">指定した画像または CSS 背景</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.refract">屈折</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.refract">屈折</span></td></tr>
+          <tr><td><span data-i18n="docs.other">その他の DOM</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.chromium"><code>backdrop-filter</code> による屈折</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.frost">すりガラス（<code>--lg-fallback</code>）</span></td></tr>
         </tbody>
       </table></div>
       <p data-i18n="docs.align">スクロールやリサイズ、<code>transform: translate()</code> に追従します。<code>transform: scale()</code> は避けてください。</p>
@@ -237,17 +237,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">プロパティ</span></th><th><span data-i18n="docs.default">初期値</span></th><th><span data-i18n="docs.usage">用途</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">スライダーの塗りつぶし、選択中のセグメントの文字、メニューのハイライト</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">スイッチがオンのときのトラック色</span></td></tr>
-          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">背景色。ガラスや写真では <code>transparent</code></span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">前者はスライダーのトラックとセグメントコントロールの背景、後者はオフのスイッチのトラック</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">ガラスに重ねる色。暗くすると白い文字が読みやすくなります</span></td></tr>
-          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light"><code>tone="light"</code> の色</span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">ナビゲーションバーの選択インジケーター</span></td></tr>
-          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">明暗のガラス上の文字色</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">つまみとガラスの影</span></td></tr>
-          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">屈折できないときの backdrop-filter</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">上端からトーストまでの距離</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>#0a84ff</span></td><td><span data-i18n="docs.accent">スライダーの塗りつぶし、選択中のセグメントの文字、メニューのハイライト</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>#34c759</span></td><td><span data-i18n="docs.on">スイッチがオンのときのトラック色</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>#ffffff</span></td><td><span data-i18n="docs.surface">背景色。ガラスや写真では <code>transparent</code></span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>#e5e7eb, #d1d5db</span></td><td><span data-i18n="docs.track">前者はスライダーのトラックとセグメントコントロールの背景、後者はオフのスイッチのトラック</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>rgb(255 255 255 / .14)</span></td><td><span data-i18n="docs.tint">ガラスに重ねる色。暗くすると白い文字が読みやすくなります</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>rgb(255 255 255 / .5)</span></td><td><span data-i18n="docs.light"><code>tone="light"</code> の色</span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>rgb(255 255 255 / .6)</span></td><td><span data-i18n="docs.indicator">ナビゲーションバーの選択インジケーター</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>#111827, #ffffff</span></td><td><span data-i18n="docs.text">明暗のガラス上の文字色</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</span></td><td><span data-i18n="docs.shadows">つまみとガラスの影</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>blur(16px) saturate(1.6)</span></td><td><span data-i18n="docs.fallback">屈折できないときの backdrop-filter</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">初期値</span><span>16px</span></td><td><span data-i18n="docs.distance">上端からトーストまでの距離</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -559,14 +559,14 @@ if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.attribute">属性</span></th><th><span data-i18n="docs.rangeHead">推奨範囲</span></th><th><span data-i18n="docs.effect">効果</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">縁の変位量（px）。</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">短辺の半分に対する曲面部分の幅の比率です。1 では曲面が中心まで広がります。</span></td></tr>
-          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2 は丸く、値を上げると中央が平らで縁が鋭くなります。</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">屈折率。中心に向かって屈折が弱まる度合いを調整します。</span></td></tr>
-          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">縁の色ずれ。</span></td></tr>
-          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">ぼかし（px）。</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">縁のハイライトの強さと幅（px）。</span></td></tr>
-          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">光の角度（度）。-90 は上から。</span></td></tr>
+          <tr><td><code>refraction</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–60</span></td><td><span data-i18n="docs.bend">縁の変位量（px）。</span></td></tr>
+          <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">短辺の半分に対する曲面部分の幅の比率です。1 では曲面が中心まで広がります。</span></td></tr>
+          <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>2–6</span></td><td><span data-i18n="docs.profile">2 は丸く、値を上げると中央が平らで縁が鋭くなります。</span></td></tr>
+          <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">屈折率。中心に向かって屈折が弱まる度合いを調整します。</span></td></tr>
+          <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">縁の色ずれ。</span></td></tr>
+          <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">ぼかし（px）。</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">縁のハイライトの強さと幅（px）。</span></td></tr>
+          <tr><td><code>light-angle</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>-180–180</span></td><td><span data-i18n="docs.angle">光の角度（度）。-90 は上から。</span></td></tr>
         </tbody>
       </table></div>
     </section>

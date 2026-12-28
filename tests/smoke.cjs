@@ -545,6 +545,54 @@ test('translated game navigation and actions fit beside the rank panel', async (
   }
 });
 
+test('mobile tables keep labels and values together in every language', async ({ page, base }) => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const code of Object.keys(languages)) {
+    for (const docs of [false, true]) {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(base + route(code, docs));
+      if (!docs) await page.waitForSelector('.params lg-slider', { state: 'attached' });
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 390, 740, 741]) {
+        await page.setViewportSize({ width, height: 800 });
+        const at = code + (docs ? ' docs ' : ' home ') + width;
+        const issues = await page.evaluate(() => {
+          const issues = [];
+          const tables = document.querySelectorAll('.matrix, .props');
+          if (!tables.length || document.documentElement.scrollWidth > innerWidth) issues.push('page');
+          for (const table of tables) {
+            const wrap = table.parentElement;
+            const section = table.closest('section').id;
+            if (wrap.scrollWidth > wrap.clientWidth + 1) issues.push(section + ' overflow');
+            const headers = table.tHead.rows[0].cells;
+            for (const row of table.tBodies[0].rows) {
+              for (const cell of row.cells) {
+                if (innerWidth <= 740 && cell.offsetWidth < table.offsetWidth - 1) issues.push(section + ' narrow cell');
+                const index = cell.cellIndex;
+                if (!index || headers.length === 2 || (index === 2 && ['theming', 'optics'].includes(section))) continue;
+                const label = cell.querySelector('.table-label');
+                if (label?.textContent !== headers[index].textContent || !!label.offsetWidth !== (innerWidth <= 740)) {
+                  issues.push(section + ' column ' + index);
+                }
+              }
+            }
+          }
+          for (const text of document.querySelectorAll('.status-pill span')) {
+            if (text.offsetHeight > parseFloat(getComputedStyle(text).lineHeight) + 1) issues.push(text.textContent);
+          }
+          const sliders = Array.from(document.querySelectorAll('.params lg-slider'), n => n.getBoundingClientRect().top);
+          for (let i = 1; i < sliders.length; i += 2) {
+            if (Math.abs(sliders[i] - sliders[i - 1]) > 1) issues.push('unaligned sliders');
+          }
+          return issues;
+        });
+        assert.deepEqual(issues, [], at);
+      }
+    }
+  }
+});
+
 test('Docs navbar fits long labels and tracks selection on narrow screens', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 640 });

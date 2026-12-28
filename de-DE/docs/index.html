@@ -47,7 +47,7 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/site.css?v=mobile-1">
 <link rel="modulepreload" href="/lib/components.min.js">
 <script type="module" src="/assets/site.js?v=regions-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -223,8 +223,8 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">Hintergrund</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
         <tbody>
-          <tr><td><span data-i18n="docs.marked">Markiertes Bild oder CSS-Hintergrund</span></td><td><span data-i18n="docs.refract">Brechung</span></td><td><span data-i18n="docs.refract">Brechung</span></td></tr>
-          <tr><td><span data-i18n="docs.other">Sonstiges DOM</span></td><td><span data-i18n="docs.chromium">Brechung über <code>backdrop-filter</code></span></td><td><span data-i18n="docs.frost">Milchglas (<code>--lg-fallback</code>)</span></td></tr>
+          <tr><td><span data-i18n="docs.marked">Markiertes Bild oder CSS-Hintergrund</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.refract">Brechung</span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.refract">Brechung</span></td></tr>
+          <tr><td><span data-i18n="docs.other">Sonstiges DOM</span></td><td><span class="table-label" aria-hidden="true">Chrome · Edge</span><span data-i18n="docs.chromium">Brechung über <code>backdrop-filter</code></span></td><td><span class="table-label" aria-hidden="true">Safari · Firefox</span><span data-i18n="docs.frost">Milchglas (<code>--lg-fallback</code>)</span></td></tr>
         </tbody>
       </table></div>
       <p data-i18n="docs.align">Die Kopie folgt beim Scrollen und beim Ändern der Größe. Nutze <code>transform: translate()</code> und vermeide <code>transform: scale()</code>.</p>
@@ -237,17 +237,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">Eigenschaft</span></th><th><span data-i18n="docs.default">Standard</span></th><th><span data-i18n="docs.usage">Zweck</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Füllung des Schiebereglers, Text des gewählten Segments und Hervorhebung im Menü</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">Spur bei aktivem Schalter</span></td></tr>
-          <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">Hintergrundfarbe. Auf Glas oder Fotos <code>transparent</code> verwenden</span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">Erster Wert für die Reglerspur und den Hintergrund der Segmentauswahl, zweiter für die Spur des ausgeschalteten Schalters</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Farbton über dem Glas. Eine dunklere Tönung macht weiße Schrift besser lesbar</span></td></tr>
-          <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light">Tönung bei <code>tone="light"</code></span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">Hintergrund des ausgewählten Eintrags in der Navigationsleiste</span></td></tr>
-          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">Text auf hellem und dunklem Glas</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">Schatten von Griff und Glas</span></td></tr>
-          <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">backdrop-filter ohne Brechung</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">Abstand der Mitteilung vom oberen Rand</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>#0a84ff</span></td><td><span data-i18n="docs.accent">Füllung des Schiebereglers, Text des gewählten Segments und Hervorhebung im Menü</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>#34c759</span></td><td><span data-i18n="docs.on">Spur bei aktivem Schalter</span></td></tr>
+          <tr><td><code>--lg-surface</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>#ffffff</span></td><td><span data-i18n="docs.surface">Hintergrundfarbe. Auf Glas oder Fotos <code>transparent</code> verwenden</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>#e5e7eb, #d1d5db</span></td><td><span data-i18n="docs.track">Erster Wert für die Reglerspur und den Hintergrund der Segmentauswahl, zweiter für die Spur des ausgeschalteten Schalters</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>rgb(255 255 255 / .14)</span></td><td><span data-i18n="docs.tint">Farbton über dem Glas. Eine dunklere Tönung macht weiße Schrift besser lesbar</span></td></tr>
+          <tr><td><code>--lg-tint-strong</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>rgb(255 255 255 / .5)</span></td><td><span data-i18n="docs.light">Tönung bei <code>tone="light"</code></span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>rgb(255 255 255 / .6)</span></td><td><span data-i18n="docs.indicator">Hintergrund des ausgewählten Eintrags in der Navigationsleiste</span></td></tr>
+          <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>#111827, #ffffff</span></td><td><span data-i18n="docs.text">Text auf hellem und dunklem Glas</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</span></td><td><span data-i18n="docs.shadows">Schatten von Griff und Glas</span></td></tr>
+          <tr><td><code>--lg-fallback</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>blur(16px) saturate(1.6)</span></td><td><span data-i18n="docs.fallback">backdrop-filter ohne Brechung</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.default">Standard</span><span>16px</span></td><td><span data-i18n="docs.distance">Abstand der Mitteilung vom oberen Rand</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -559,14 +559,14 @@ if (stage) toast("Neue Nachricht", { icon: 'bell', container: stage });
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.attribute">Attribut</span></th><th><span data-i18n="docs.rangeHead">Empfohlener Bereich</span></th><th><span data-i18n="docs.effect">Wirkung</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">Versatz am Rand in px.</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Breite des gewölbten Randes im Verhältnis zur halben Länge der kürzeren Seite. Bei 1 reicht die Wölbung bis zur Mitte.</span></td></tr>
-          <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2 ergibt ein rundes Profil. Höhere Werte ergeben eine flachere Mitte und schärfere Kanten.</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">Der Brechungsindex bestimmt, wie schnell die Verzerrung zur Mitte hin abnimmt.</span></td></tr>
-          <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">Farbsaum am Rand.</span></td></tr>
-          <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">Unschärfe in px.</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Stärke und Breite (in px) des Glanzlichts am Rand.</span></td></tr>
-          <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">Lichtrichtung in Grad. -90 bedeutet von oben.</span></td></tr>
+          <tr><td><code>refraction</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>0–60</span></td><td><span data-i18n="docs.bend">Versatz am Rand in px.</span></td></tr>
+          <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">Breite des gewölbten Randes im Verhältnis zur halben Länge der kürzeren Seite. Bei 1 reicht die Wölbung bis zur Mitte.</span></td></tr>
+          <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>2–6</span></td><td><span data-i18n="docs.profile">2 ergibt ein rundes Profil. Höhere Werte ergeben eine flachere Mitte und schärfere Kanten.</span></td></tr>
+          <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">Der Brechungsindex bestimmt, wie schnell die Verzerrung zur Mitte hin abnimmt.</span></td></tr>
+          <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">Farbsaum am Rand.</span></td></tr>
+          <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">Unschärfe in px.</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">Stärke und Breite (in px) des Glanzlichts am Rand.</span></td></tr>
+          <tr><td><code>light-angle</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">Empfohlener Bereich</span><span>-180–180</span></td><td><span data-i18n="docs.angle">Lichtrichtung in Grad. -90 bedeutet von oben.</span></td></tr>
         </tbody>
       </table></div>
     </section>
