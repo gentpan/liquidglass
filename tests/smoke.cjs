@@ -365,6 +365,8 @@ test('home and docs share header, content and footer boundaries', async ({ page,
   const home = new Map();
   for (const path of ['/', '/docs/']) {
     await page.goto(base + path);
+    const logos = page.locator('header .brand, footer .brand');
+    assert.deepEqual(await logos.evaluateAll(links => links.map(link => link.href)), [base + '/', base + '/']);
     for (const width of [1440, 1280, 961, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       const { edges, links } = await page.evaluate(() => ({
