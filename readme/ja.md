@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
 外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。
 
-[ホーム](https://liquidglass.dev/ja/) · [実験室](https://liquidglass.dev/ja/#playground) · [ドキュメント](https://liquidglass.dev/ja/docs/) · [コア API](https://liquidglass.dev/ja/docs/#api)
+[ホーム](https://liquidglass.dev/ja-JP/) · [実験室](https://liquidglass.dev/ja-JP/#playground) · [ドキュメント](https://liquidglass.dev/ja-JP/docs/) · [コア API](https://liquidglass.dev/ja-JP/docs/#api)
 
-[![ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。](../images/alpine-social.jpg)](https://liquidglass.dev/ja/)
+[![ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。](../images/alpine-social.jpg)](https://liquidglass.dev/ja-JP/)
 
 ## インストール
 
@@ -34,16 +34,16 @@
 
 ## コンポーネント
 
-- [`lg-switch`](https://liquidglass.dev/ja/docs/#switch) — 標準のチェックボックスを使ったスイッチです。押している間は白いつまみがガラスに変わり、下のトラックが屈折して見えます。
-- [`lg-slider`](https://liquidglass.dev/ja/docs/#slider) — 標準の範囲入力を使ったスライダーです。現在の値がわかるように、ガラスのつまみによるトラックの塗りつぶし部分の屈折を抑えています。
-- [`lg-segmented`](https://liquidglass.dev/ja/docs/#segmented) — ラジオグループです。矢印キーで選択すると、ガラスのレンズが速度に応じて伸びながら移動します。
-- [`lg-button`](https://liquidglass.dev/ja/docs/#button) — 押すと縮むガラスのボタンです。`href` を指定するとリンクになります。
-- [`lg-panel`](https://liquidglass.dev/ja/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
-- [`lg-navbar`](https://liquidglass.dev/ja/docs/#navbar) — リンクやボタンの上でガラスの表示がポインターを追い、現在の項目（`aria-current="page"`）に戻ります。
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja/docs/#menubar) — すりガラスのパネルで強調表示が滑らかに移動します。矢印、Enter、Escape で操作できます。
-- [`lg-toast` / `toast()`](https://liquidglass.dev/ja/docs/#toast) — トーストは上から滑り込み、弾むように伸び縮みします。既定では自動的に消えます。通知領域に `aria-live="polite"` を指定しているため、スクリーンリーダーは読み上げを中断せずに通知できます。
-- [`lg-dock`](https://liquidglass.dev/ja/docs/#dock) — アイコンボタンを並べるガラスのバーです。拡大レンズがポインターやキーボードフォーカスに合わせて移動します。
-- [`lg-lens`](https://liquidglass.dev/ja/docs/#lens) — 不透明な背景のコンテンツを囲みます。レンズはポインターを追い、外側の DOM では文字の選択やリンクの操作ができます。
+- [`lg-switch`](https://liquidglass.dev/ja-JP/docs/#switch) — 標準のチェックボックスを使ったスイッチです。押している間は白いつまみがガラスに変わり、下のトラックが屈折して見えます。
+- [`lg-slider`](https://liquidglass.dev/ja-JP/docs/#slider) — 標準の範囲入力を使ったスライダーです。現在の値がわかるように、ガラスのつまみによるトラックの塗りつぶし部分の屈折を抑えています。
+- [`lg-segmented`](https://liquidglass.dev/ja-JP/docs/#segmented) — ラジオグループです。矢印キーで選択すると、ガラスのレンズが速度に応じて伸びながら移動します。
+- [`lg-button`](https://liquidglass.dev/ja-JP/docs/#button) — 押すと縮むガラスのボタンです。`href` を指定するとリンクになります。
+- [`lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
+- [`lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar) — リンクやボタンの上でガラスの表示がポインターを追い、現在の項目（`aria-current="page"`）に戻ります。
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar) — すりガラスのパネルで強調表示が滑らかに移動します。矢印、Enter、Escape で操作できます。
+- [`lg-toast` / `toast()`](https://liquidglass.dev/ja-JP/docs/#toast) — トーストは上から滑り込み、弾むように伸び縮みします。既定では自動的に消えます。通知領域に `aria-live="polite"` を指定しているため、スクリーンリーダーは読み上げを中断せずに通知できます。
+- [`lg-dock`](https://liquidglass.dev/ja-JP/docs/#dock) — アイコンボタンを並べるガラスのバーです。拡大レンズがポインターやキーボードフォーカスに合わせて移動します。
+- [`lg-lens`](https://liquidglass.dev/ja-JP/docs/#lens) — 不透明な背景のコンテンツを囲みます。レンズはポインターを追い、外側の DOM では文字の選択やリンクの操作ができます。
 
 ## コア API
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[光学属性](https://liquidglass.dev/ja/docs/#optics) · [テーマ](https://liquidglass.dev/ja/docs/#theming) · [WebGL](https://liquidglass.dev/ja/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[光学属性](https://liquidglass.dev/ja-JP/docs/#optics) · [テーマ](https://liquidglass.dev/ja-JP/docs/#theming) · [WebGL](https://liquidglass.dev/ja-JP/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## ブラウザー対応
 

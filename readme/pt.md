@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
 
 Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.
 
-[Início](https://liquidglass.dev/pt/) · [Laboratório](https://liquidglass.dev/pt/#playground) · [Guia](https://liquidglass.dev/pt/docs/) · [API principal](https://liquidglass.dev/pt/docs/#api)
+[Início](https://liquidglass.dev/pt-BR/) · [Laboratório](https://liquidglass.dev/pt-BR/#playground) · [Guia](https://liquidglass.dev/pt-BR/docs/) · [API principal](https://liquidglass.dev/pt-BR/docs/#api)
 
-[![Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.](../images/alpine-social.jpg)](https://liquidglass.dev/pt/)
+[![Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.](../images/alpine-social.jpg)](https://liquidglass.dev/pt-BR/)
 
 ## Instalação
 
@@ -34,16 +34,16 @@ Para botões, painéis, barras de navegação, menus, avisos e o Dock, defina `d
 
 ## Componentes
 
-- [`lg-switch`](https://liquidglass.dev/pt/docs/#switch) — Caixa de seleção nativa. Ao manter o botão branco pressionado, ele vira vidro e refrata a trilha.
-- [`lg-slider`](https://liquidglass.dev/pt/docs/#slider) — O controle usa um campo nativo do tipo range. O botão de vidro distorce levemente a parte preenchida da trilha para manter a posição visível.
-- [`lg-segmented`](https://liquidglass.dev/pt/docs/#segmented) — Grupo de opções com uma lente elástica que se estica conforme a velocidade. Use as setas para selecionar.
-- [`lg-button`](https://liquidglass.dev/pt/docs/#button) — O vidro se comprime ao toque. Com `href` vira um link.
-- [`lg-panel`](https://liquidglass.dev/pt/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
-- [`lg-navbar`](https://liquidglass.dev/pt/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt/docs/#menubar) — Os menus abrem painéis foscos com destaque deslizante. Use as setas, Enter e Escape.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/pt/docs/#toast) — Os avisos deslizam de cima para baixo, se esticam com um efeito de mola e, por padrão, desaparecem sozinhos. Com `aria-live="polite"`, os leitores de tela podem anunciá-los sem interromper a leitura em andamento.
-- [`lg-dock`](https://liquidglass.dev/pt/docs/#dock) — Barra de vidro para botões com ícones. A lupa acompanha o ponteiro ou o foco do teclado.
-- [`lg-lens`](https://liquidglass.dev/pt/docs/#lens) — Envolva conteúdo com fundo opaco. A lente acompanha o ponteiro e preserva o DOM externo com texto selecionável e links ativos.
+- [`lg-switch`](https://liquidglass.dev/pt-BR/docs/#switch) — Caixa de seleção nativa. Ao manter o botão branco pressionado, ele vira vidro e refrata a trilha.
+- [`lg-slider`](https://liquidglass.dev/pt-BR/docs/#slider) — O controle usa um campo nativo do tipo range. O botão de vidro distorce levemente a parte preenchida da trilha para manter a posição visível.
+- [`lg-segmented`](https://liquidglass.dev/pt-BR/docs/#segmented) — Grupo de opções com uma lente elástica que se estica conforme a velocidade. Use as setas para selecionar.
+- [`lg-button`](https://liquidglass.dev/pt-BR/docs/#button) — O vidro se comprime ao toque. Com `href` vira um link.
+- [`lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
+- [`lg-navbar`](https://liquidglass.dev/pt-BR/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt-BR/docs/#menubar) — Os menus abrem painéis foscos com destaque deslizante. Use as setas, Enter e Escape.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/pt-BR/docs/#toast) — Os avisos deslizam de cima para baixo, se esticam com um efeito de mola e, por padrão, desaparecem sozinhos. Com `aria-live="polite"`, os leitores de tela podem anunciá-los sem interromper a leitura em andamento.
+- [`lg-dock`](https://liquidglass.dev/pt-BR/docs/#dock) — Barra de vidro para botões com ícones. A lupa acompanha o ponteiro ou o foco do teclado.
+- [`lg-lens`](https://liquidglass.dev/pt-BR/docs/#lens) — Envolva conteúdo com fundo opaco. A lente acompanha o ponteiro e preserva o DOM externo com texto selecionável e links ativos.
 
 ## API principal
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[Atributos ópticos](https://liquidglass.dev/pt/docs/#optics) · [Temas](https://liquidglass.dev/pt/docs/#theming) · [WebGL](https://liquidglass.dev/pt/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[Atributos ópticos](https://liquidglass.dev/pt-BR/docs/#optics) · [Temas](https://liquidglass.dev/pt-BR/docs/#theming) · [WebGL](https://liquidglass.dev/pt-BR/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## Compatibilidade
 

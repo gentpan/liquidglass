@@ -11,7 +11,7 @@ const trigger = picker.querySelector('button');
 const menu = picker.querySelector('[role="menu"]');
 const links = [...menu.querySelectorAll('a[hreflang]')];
 const active = menu.querySelector('[aria-checked="true"]');
-const code = root.lang.split('-')[0];
+const code = active.dataset.locale;
 const ui = code === 'en' ? defaults : (await import(`./locales/${code}.js?v=locales-2`)).default.ui;
 export const t = () => ui;
 export const localLabel = text => ui.labels?.[text] ?? text;

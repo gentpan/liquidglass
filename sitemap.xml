@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://liquidglass.dev/</loc></url>
-  <url><loc>https://liquidglass.dev/zh/</loc></url>
-  <url><loc>https://liquidglass.dev/ja/</loc></url>
-  <url><loc>https://liquidglass.dev/ko/</loc></url>
-  <url><loc>https://liquidglass.dev/es/</loc></url>
-  <url><loc>https://liquidglass.dev/fr/</loc></url>
-  <url><loc>https://liquidglass.dev/de/</loc></url>
-  <url><loc>https://liquidglass.dev/pt/</loc></url>
-  <url><loc>https://liquidglass.dev/it/</loc></url>
+  <url><loc>https://liquidglass.dev/zh-CN/</loc></url>
+  <url><loc>https://liquidglass.dev/zh-TW/</loc></url>
+  <url><loc>https://liquidglass.dev/ja-JP/</loc></url>
+  <url><loc>https://liquidglass.dev/ko-KR/</loc></url>
+  <url><loc>https://liquidglass.dev/es-ES/</loc></url>
+  <url><loc>https://liquidglass.dev/fr-FR/</loc></url>
+  <url><loc>https://liquidglass.dev/de-DE/</loc></url>
+  <url><loc>https://liquidglass.dev/pt-BR/</loc></url>
+  <url><loc>https://liquidglass.dev/it-IT/</loc></url>
   <url><loc>https://liquidglass.dev/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/zh/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/ja/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/ko/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/es/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/fr/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/de/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/pt/docs/</loc></url>
-  <url><loc>https://liquidglass.dev/it/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/zh-CN/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/zh-TW/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/ja-JP/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/ko-KR/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/es-ES/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/fr-FR/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/de-DE/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/pt-BR/docs/</loc></url>
+  <url><loc>https://liquidglass.dev/it-IT/docs/</loc></url>
 </urlset>

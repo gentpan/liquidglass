@@ -22,9 +22,20 @@ export const languages = {
     api: '自定义元素, JavaScript 接口, WebGL 渲染, TypeScript 类型, 浏览器兼容性',
     alt: '演示中的玻璃透镜让 Glass 字样和雪山轮廓发生折射。',
   },
+  'zh-TW': {
+    support: '在 Chrome、Safari 和 Firefox 中，用 `data-lg-backdrop` 指定背景圖片就能呈現折射效果。只有 Chromium 能折射元件後方的任意 DOM 內容，其他瀏覽器會顯示霧面玻璃效果。',
+    name: '繁體中文', tag: 'zh-TW', locale: 'zh_TW', flag: 'tw',
+    home: 'Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範',
+    intro: '用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。',
+    docs: 'Liquid Glass 繁體中文文件｜元件用法、SVG 折射與 WebGL 算繪',
+    summary: '從載入模組到指定背景圖片，逐步了解 11 個液態玻璃元件的屬性、事件與佈景主題。查看 JavaScript 範例、TypeScript 型別、WebGL 算繪與瀏覽器相容性說明。',
+    keywords: '液態玻璃, 網頁液態玻璃, Web 元件, 玻璃擬態, SVG 折射, 互動示範',
+    api: '自訂元素, JavaScript API, WebGL 算繪, TypeScript 型別, 瀏覽器相容性',
+    alt: '玻璃透鏡使 Glass 字樣與雪山稜線產生折射效果。',
+  },
   ja: {
     support: 'Chrome、Safari、Firefox で背景画像を屈折させるには、`data-lg-backdrop` で画像を指定します。背後の任意の DOM 要素を屈折させられるのは Chromium のみで、ほかのブラウザではすりガラス風のぼかしがかかります。',
-    name: '日本語', tag: 'ja', locale: 'ja_JP', flag: 'jp',
+    name: '日本語', tag: 'ja-JP', locale: 'ja_JP', flag: 'jp',
     home: 'Liquid Glass｜Web 向けの 11 のコンポーネントとデモ',
     intro: '外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。',
     docs: 'Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画',
@@ -35,7 +46,7 @@ export const languages = {
   },
   ko: {
     support: 'Chrome, Safari, Firefox에서 배경 이미지를 굴절시키려면 `data-lg-backdrop`으로 이미지를 지정하세요. 뒤에 있는 임의의 DOM 콘텐츠는 Chromium에서만 굴절되며 다른 브라우저에서는 흐리게 표시됩니다.',
-    name: '한국어', tag: 'ko', locale: 'ko_KR', flag: 'kr',
+    name: '한국어', tag: 'ko-KR', locale: 'ko_KR', flag: 'kr',
     home: 'Liquid Glass | 웹 컴포넌트 11개와 실시간 굴절 데모',
     intro: '외부 라이브러리 없이 웹페이지에 리퀴드 글래스 메뉴, 스위치, 렌즈를 추가하세요. Chrome, Safari, Firefox에서 굴절을 조절하고 HTML을 복사할 수 있습니다.',
     docs: 'Liquid Glass 한국어 문서 | 웹 컴포넌트와 SVG 및 WebGL 렌더링',
@@ -46,7 +57,7 @@ export const languages = {
   },
   es: {
     support: 'Indica la imagen de fondo con `data-lg-backdrop` para refractarla en Chrome, Safari y Firefox. Solo Chromium refracta el contenido DOM arbitrario que hay detrás del componente. Los demás motores aplican un desenfoque.',
-    name: 'Español', tag: 'es', locale: 'es_ES', flag: 'es',
+    name: 'Español', tag: 'es-ES', locale: 'es_ES', flag: 'es',
     home: 'Liquid Glass | 11 componentes web y demo de refracción',
     intro: 'Crea menús, interruptores y lentes con 11 componentes web sin dependencias. Ajusta la refracción en Chrome, Safari o Firefox y copia el HTML.',
     docs: 'Documentación de Liquid Glass | Componentes, SVG y WebGL',
@@ -57,7 +68,7 @@ export const languages = {
   },
   fr: {
     support: 'Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction dans Chrome, Safari et Firefox. Seul Chromium peut réfracter le contenu DOM quelconque situé derrière le composant. Les autres moteurs appliquent un flou.',
-    name: 'Français', tag: 'fr', locale: 'fr_FR', flag: 'fr',
+    name: 'Français', tag: 'fr-FR', locale: 'fr_FR', flag: 'fr',
     home: 'Liquid Glass | 11 composants web et démo de réfraction',
     intro: 'Créez des menus, des interrupteurs et des lentilles avec 11 composants web sans dépendances. Réglez la réfraction dans Chrome, Safari ou Firefox et copiez le HTML.',
     docs: 'Documentation de Liquid Glass | Composants, SVG et WebGL',
@@ -68,7 +79,7 @@ export const languages = {
   },
   de: {
     support: 'Mit `data-lg-backdrop` legst du das Hintergrundbild für die Lichtbrechung in Chrome, Safari und Firefox fest. Nur Chromium kann beliebige DOM-Inhalte hinter der Komponente verzerren. Andere Browser zeigen sie weichgezeichnet an.',
-    name: 'Deutsch', tag: 'de', locale: 'de_DE', flag: 'de',
+    name: 'Deutsch', tag: 'de-DE', locale: 'de_DE', flag: 'de',
     home: 'Liquid Glass | 11 Webkomponenten und interaktive Glasdemo',
     intro: 'Erstelle Menüs, Schalter und Linsen mit 11 Webkomponenten ohne externe Abhängigkeiten. Passe die Brechung in Chrome, Safari oder Firefox an und kopiere das HTML.',
     docs: 'Dokumentation zu Liquid Glass | Komponenten, SVG und WebGL',
@@ -90,7 +101,7 @@ export const languages = {
   },
   it: {
     support: 'Specifica l’immagine di sfondo con `data-lg-backdrop` per ottenere la rifrazione in Chrome, Safari e Firefox. Solo Chromium applica la rifrazione ai contenuti DOM arbitrari dietro il componente. Gli altri motori li sfocano.',
-    name: 'Italiano', tag: 'it', locale: 'it_IT', flag: 'it',
+    name: 'Italiano', tag: 'it-IT', locale: 'it_IT', flag: 'it',
     home: 'Liquid Glass | 11 componenti web e demo di rifrazione',
     intro: 'Crea menu, interruttori e lenti con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.',
     docs: 'Documentazione di Liquid Glass | Componenti, SVG e WebGL',
@@ -101,4 +112,4 @@ export const languages = {
   },
 };
 
-export const route = (code, docs = false) => (code === 'en' ? '/' : `/${code}/`) + (docs ? 'docs/' : '');
+export const route = (code, docs = false) => (code === 'en' ? '/' : `/${languages[code].tag}/`) + (docs ? 'docs/' : '');

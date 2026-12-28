@@ -2,7 +2,7 @@
 import './header.js?v=locales-2';
 import { toast, renderLensMap } from '../lib/components.min.js';
 import { notifyCopy } from './toast/notify.js';
-import { t, localLabel } from './i18n.js?v=locales-2';
+import { t, localLabel } from './i18n.js?v=regions-1';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];

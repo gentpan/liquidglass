@@ -1,0 +1,34 @@
+# Liquid Glass for the Web
+
+> Créez des menus, des interrupteurs et des lentilles avec 11 composants web sans dépendances. Réglez la réfraction dans Chrome, Safari ou Firefox et copiez le HTML.
+
+Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction dans Chrome, Safari et Firefox. Seul Chromium peut réfracter le contenu DOM quelconque situé derrière le composant. Les autres moteurs appliquent un flou.
+
+## Docs
+
+- [Liquid Glass | 11 composants web et démo de réfraction](https://liquidglass.dev/fr-FR/)
+- [Documentation de Liquid Glass | Composants, SVG et WebGL](https://liquidglass.dev/fr-FR/docs/)
+- [Atelier](https://liquidglass.dev/fr-FR/#playground)
+- [Installation](https://liquidglass.dev/fr-FR/docs/#install)
+- [Verre sur une image](https://liquidglass.dev/fr-FR/docs/#backdrops)
+- [Attributs optiques](https://liquidglass.dev/fr-FR/docs/#optics)
+- [API principale](https://liquidglass.dev/fr-FR/docs/#api)
+- [WebGL](https://liquidglass.dev/fr-FR/docs/#webgl)
+- [Navigateurs](https://liquidglass.dev/fr-FR/docs/#support)
+- [Compétence pour agent IA](https://liquidglass.dev/fr-FR/docs/#skill)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [GitHub](https://github.com/gentpan/liquidglass)
+- [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
+
+## Langue
+
+- [English](https://liquidglass.dev/llms.txt)
+- [简体中文](https://liquidglass.dev/zh-CN/llms.txt)
+- [繁體中文](https://liquidglass.dev/zh-TW/llms.txt)
+- [日本語](https://liquidglass.dev/ja-JP/llms.txt)
+- [한국어](https://liquidglass.dev/ko-KR/llms.txt)
+- [Español](https://liquidglass.dev/es-ES/llms.txt)
+- [Français](https://liquidglass.dev/fr-FR/llms.txt)
+- [Deutsch](https://liquidglass.dev/de-DE/llms.txt)
+- [Português](https://liquidglass.dev/pt-BR/llms.txt)
+- [Italiano](https://liquidglass.dev/it-IT/llms.txt)

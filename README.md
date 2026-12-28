@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-**English** · [简体中文](readme/zh.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
+**English** · [简体中文](readme/zh.md) · [繁體中文](readme/zh-TW.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
 
 **Liquid Glass** is a dependency-free JavaScript library for building refractive interfaces with 11 Web Components. Drag a lens across text, press a switch, or open a menu over a photo. The glass bends the pixels underneath as it moves.
 
@@ -109,7 +109,7 @@ npm test
 python3 skill/liquid-glass-web/scripts/serve.py . 4180
 ```
 
-English lives at `/` and `/docs/`. Open `/zh/` or `/ja/docs/` to test a translation. Edit the English HTML, shared templates in `scripts/partials/`, translations in `assets/locales/`, and search metadata in `scripts/languages.mjs`. Rebuild to generate the localized pages, README guides, sitemap and machine-readable guides. Run `npm run check:build` to catch stale output.
+English lives at `/` and `/docs/`. Open `/zh-CN/`, `/zh-TW/` or `/ja-JP/docs/` to test a translation. Edit the English HTML, shared templates in `scripts/partials/`, translations in `assets/locales/`, and search metadata in `scripts/languages.mjs`. Rebuild to generate the localized pages, README guides, sitemap and machine-readable guides. Run `npm run check:build` to catch stale output.
 
 After editing the library, run `scripts/sync-skill.sh` to update the skill’s copies. Run `npm run check:sync` and `npm run check:types` before submitting a change.
 

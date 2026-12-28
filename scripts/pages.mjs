@@ -47,7 +47,7 @@ function metadata(code, docs, pkg, repo) {
 
 function languageMenu(code, docs) {
   return editions.map(([id, lang]) =>
-    `<a class="squircle" role="menuitemradio" aria-checked="${code === id}" tabindex="-1" lang="${lang.tag}" hreflang="${lang.tag}" href="${route(id, docs)}">` +
+    `<a class="squircle" role="menuitemradio" aria-checked="${code === id}" tabindex="-1" data-locale="${id}" lang="${lang.tag}" hreflang="${lang.tag}" href="${route(id, docs)}">` +
     `<img class="locale__flag squircle" src="/assets/flags/${lang.flag}.svg" width="20" height="15" alt="">${lang.name}` +
     '<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>'
   ).join('\n            ');

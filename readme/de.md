@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Português](pt.md) · [Italiano](it.md)
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Português](pt.md) · [Italiano](it.md)
 
 Erstelle Menüs, Schalter und Linsen mit 11 Webkomponenten ohne externe Abhängigkeiten. Passe die Brechung in Chrome, Safari oder Firefox an und kopiere das HTML.
 
-[Startseite](https://liquidglass.dev/de/) · [Labor](https://liquidglass.dev/de/#playground) · [Doku](https://liquidglass.dev/de/docs/) · [Kern-API](https://liquidglass.dev/de/docs/#api)
+[Startseite](https://liquidglass.dev/de-DE/) · [Labor](https://liquidglass.dev/de-DE/#playground) · [Doku](https://liquidglass.dev/de-DE/docs/) · [Kern-API](https://liquidglass.dev/de-DE/docs/#api)
 
-[![Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.](../images/alpine-social.jpg)](https://liquidglass.dev/de/)
+[![Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.](../images/alpine-social.jpg)](https://liquidglass.dev/de-DE/)
 
 ## Installation
 
@@ -34,16 +34,16 @@ Lege den Hintergrund für Schaltflächen, Panels, Navigationsleisten, Menüs, Mi
 
 ## Komponenten
 
-- [`lg-switch`](https://liquidglass.dev/de/docs/#switch) — Native Checkbox mit weißem Griff. Beim Gedrückthalten wird er zu Glas und verzerrt die Spur darunter.
-- [`lg-slider`](https://liquidglass.dev/de/docs/#slider) — Nativer Regler. Der Glasgriff verzerrt die Füllung nur leicht, damit der Wert ablesbar bleibt.
-- [`lg-segmented`](https://liquidglass.dev/de/docs/#segmented) — Gruppe von Optionsfeldern mit einer federnden Linse, die sich bei schnellen Bewegungen stärker dehnt. Auswahl per Pfeiltaste.
-- [`lg-button`](https://liquidglass.dev/de/docs/#button) — Eine kapselförmige Schaltfläche aus Glas, die beim Drücken nachgibt. Mit `href` wird sie zum Link.
-- [`lg-panel`](https://liquidglass.dev/de/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
-- [`lg-navbar`](https://liquidglass.dev/de/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de/docs/#menubar) — Menüs öffnen sich als Milchglaspanel mit gleitender Auswahl. Pfeiltasten, Eingabe und Escape werden unterstützt.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/de/docs/#toast) — Mitteilungen gleiten von oben ins Bild, dehnen sich beim Einfedern und verschwinden standardmäßig von selbst. Dank `aria-live="polite"` können Screenreader sie vorlesen, ohne die laufende Ausgabe zu unterbrechen.
-- [`lg-dock`](https://liquidglass.dev/de/docs/#dock) — Glasleiste für Symboltasten. Eine Lupe folgt dem Zeiger oder dem Tastaturfokus.
-- [`lg-lens`](https://liquidglass.dev/de/docs/#lens) — Umschließe Inhalte mit undurchsichtigem Hintergrund. Die Linse folgt dem Zeiger und verzerrt den Inhalt unter ihr. Außerhalb der Linse bleibt das DOM erhalten. Du kannst Text auswählen und Links anklicken.
+- [`lg-switch`](https://liquidglass.dev/de-DE/docs/#switch) — Native Checkbox mit weißem Griff. Beim Gedrückthalten wird er zu Glas und verzerrt die Spur darunter.
+- [`lg-slider`](https://liquidglass.dev/de-DE/docs/#slider) — Nativer Regler. Der Glasgriff verzerrt die Füllung nur leicht, damit der Wert ablesbar bleibt.
+- [`lg-segmented`](https://liquidglass.dev/de-DE/docs/#segmented) — Gruppe von Optionsfeldern mit einer federnden Linse, die sich bei schnellen Bewegungen stärker dehnt. Auswahl per Pfeiltaste.
+- [`lg-button`](https://liquidglass.dev/de-DE/docs/#button) — Eine kapselförmige Schaltfläche aus Glas, die beim Drücken nachgibt. Mit `href` wird sie zum Link.
+- [`lg-panel`](https://liquidglass.dev/de-DE/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
+- [`lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar) — Menüs öffnen sich als Milchglaspanel mit gleitender Auswahl. Pfeiltasten, Eingabe und Escape werden unterstützt.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/de-DE/docs/#toast) — Mitteilungen gleiten von oben ins Bild, dehnen sich beim Einfedern und verschwinden standardmäßig von selbst. Dank `aria-live="polite"` können Screenreader sie vorlesen, ohne die laufende Ausgabe zu unterbrechen.
+- [`lg-dock`](https://liquidglass.dev/de-DE/docs/#dock) — Glasleiste für Symboltasten. Eine Lupe folgt dem Zeiger oder dem Tastaturfokus.
+- [`lg-lens`](https://liquidglass.dev/de-DE/docs/#lens) — Umschließe Inhalte mit undurchsichtigem Hintergrund. Die Linse folgt dem Zeiger und verzerrt den Inhalt unter ihr. Außerhalb der Linse bleibt das DOM erhalten. Du kannst Text auswählen und Links anklicken.
 
 ## Kern-API
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[Optische Attribute](https://liquidglass.dev/de/docs/#optics) · [Design](https://liquidglass.dev/de/docs/#theming) · [WebGL](https://liquidglass.dev/de/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[Optische Attribute](https://liquidglass.dev/de-DE/docs/#optics) · [Design](https://liquidglass.dev/de-DE/docs/#theming) · [WebGL](https://liquidglass.dev/de-DE/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## Browserunterstützung
 

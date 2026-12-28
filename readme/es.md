@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · [日本語](ja.md) · [한국어](ko.md) · **Español** · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · **Español** · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
 Crea menús, interruptores y lentes con 11 componentes web sin dependencias. Ajusta la refracción en Chrome, Safari o Firefox y copia el HTML.
 
-[Inicio](https://liquidglass.dev/es/) · [Laboratorio](https://liquidglass.dev/es/#playground) · [Guía](https://liquidglass.dev/es/docs/) · [API principal](https://liquidglass.dev/es/docs/#api)
+[Inicio](https://liquidglass.dev/es-ES/) · [Laboratorio](https://liquidglass.dev/es-ES/#playground) · [Guía](https://liquidglass.dev/es-ES/docs/) · [API principal](https://liquidglass.dev/es-ES/docs/#api)
 
-[![Una lente de cristal refracta la palabra Glass y la silueta de una montaña nevada.](../images/alpine-social.jpg)](https://liquidglass.dev/es/)
+[![Una lente de cristal refracta la palabra Glass y la silueta de una montaña nevada.](../images/alpine-social.jpg)](https://liquidglass.dev/es-ES/)
 
 ## Instalación
 
@@ -34,16 +34,16 @@ Para los botones, paneles, barras de navegación, menús, avisos y el Dock, defi
 
 ## Componentes
 
-- [`lg-switch`](https://liquidglass.dev/es/docs/#switch) — El interruptor usa una casilla de verificación nativa. Mientras lo mantienes pulsado, el botón blanco se vuelve de cristal y refracta la pista que hay debajo.
-- [`lg-slider`](https://liquidglass.dev/es/docs/#slider) — Control de rango nativo. El cristal refracta levemente el relleno para que el valor siga visible.
-- [`lg-segmented`](https://liquidglass.dev/es/docs/#segmented) — Grupo de opciones con una lente elástica que se estira según la velocidad. Usa las flechas para cambiar de opción.
-- [`lg-button`](https://liquidglass.dev/es/docs/#button) — El cristal se comprime al pulsarlo. Con `href` se crea un enlace.
-- [`lg-panel`](https://liquidglass.dev/es/docs/#panel) — Tarjeta de cristal esmerilado para cualquier contenido. Usa `--lg-surface: transparent` en los controles interiores.
-- [`lg-navbar`](https://liquidglass.dev/es/docs/#navbar) — Enlaces o botones con un indicador que sigue al puntero y vuelve a la opción actual (`aria-current="page"`).
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/es/docs/#menubar) — Los menús se abren en paneles translúcidos con selección deslizante. Funcionan las flechas, Intro y Escape.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/es/docs/#toast) — Los avisos se deslizan desde arriba, se estiran al rebotar y por defecto desaparecen solos. Con `aria-live="polite"`, los lectores de pantalla pueden anunciarlos sin interrumpir la lectura en curso.
-- [`lg-dock`](https://liquidglass.dev/es/docs/#dock) — Bandeja de cristal para iconos. La lupa sigue al puntero o al foco del teclado.
-- [`lg-lens`](https://liquidglass.dev/es/docs/#lens) — Envuelve contenido con fondo opaco. La lente sigue al puntero y fuera de ella se conserva el DOM con texto seleccionable y enlaces activos.
+- [`lg-switch`](https://liquidglass.dev/es-ES/docs/#switch) — El interruptor usa una casilla de verificación nativa. Mientras lo mantienes pulsado, el botón blanco se vuelve de cristal y refracta la pista que hay debajo.
+- [`lg-slider`](https://liquidglass.dev/es-ES/docs/#slider) — Control de rango nativo. El cristal refracta levemente el relleno para que el valor siga visible.
+- [`lg-segmented`](https://liquidglass.dev/es-ES/docs/#segmented) — Grupo de opciones con una lente elástica que se estira según la velocidad. Usa las flechas para cambiar de opción.
+- [`lg-button`](https://liquidglass.dev/es-ES/docs/#button) — El cristal se comprime al pulsarlo. Con `href` se crea un enlace.
+- [`lg-panel`](https://liquidglass.dev/es-ES/docs/#panel) — Tarjeta de cristal esmerilado para cualquier contenido. Usa `--lg-surface: transparent` en los controles interiores.
+- [`lg-navbar`](https://liquidglass.dev/es-ES/docs/#navbar) — Enlaces o botones con un indicador que sigue al puntero y vuelve a la opción actual (`aria-current="page"`).
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/es-ES/docs/#menubar) — Los menús se abren en paneles translúcidos con selección deslizante. Funcionan las flechas, Intro y Escape.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/es-ES/docs/#toast) — Los avisos se deslizan desde arriba, se estiran al rebotar y por defecto desaparecen solos. Con `aria-live="polite"`, los lectores de pantalla pueden anunciarlos sin interrumpir la lectura en curso.
+- [`lg-dock`](https://liquidglass.dev/es-ES/docs/#dock) — Bandeja de cristal para iconos. La lupa sigue al puntero o al foco del teclado.
+- [`lg-lens`](https://liquidglass.dev/es-ES/docs/#lens) — Envuelve contenido con fondo opaco. La lente sigue al puntero y fuera de ella se conserva el DOM con texto seleccionable y enlaces activos.
 
 ## API principal
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[Atributos ópticos](https://liquidglass.dev/es/docs/#optics) · [Temas](https://liquidglass.dev/es/docs/#theming) · [WebGL](https://liquidglass.dev/es/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[Atributos ópticos](https://liquidglass.dev/es-ES/docs/#optics) · [Temas](https://liquidglass.dev/es-ES/docs/#theming) · [WebGL](https://liquidglass.dev/es-ES/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## Compatibilidad
 

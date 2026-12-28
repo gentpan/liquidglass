@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass | 11 componentes web e demonstração de refração</title>
+<meta name="description" content="Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.">
+<meta name="keywords" content="vidro líquido, componentes web, efeito de vidro, lente interativa, refração SVG">
+<link rel="canonical" href="https://liquidglass.dev/pt-BR/">
+<link rel="alternate" hreflang="en" href="https://liquidglass.dev/">
+<link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/">
+<link rel="alternate" hreflang="zh-TW" href="https://liquidglass.dev/zh-TW/">
+<link rel="alternate" hreflang="ja-JP" href="https://liquidglass.dev/ja-JP/">
+<link rel="alternate" hreflang="ko-KR" href="https://liquidglass.dev/ko-KR/">
+<link rel="alternate" hreflang="es-ES" href="https://liquidglass.dev/es-ES/">
+<link rel="alternate" hreflang="fr-FR" href="https://liquidglass.dev/fr-FR/">
+<link rel="alternate" hreflang="de-DE" href="https://liquidglass.dev/de-DE/">
+<link rel="alternate" hreflang="pt-BR" href="https://liquidglass.dev/pt-BR/">
+<link rel="alternate" hreflang="it-IT" href="https://liquidglass.dev/it-IT/">
+<link rel="alternate" hreflang="x-default" href="https://liquidglass.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liquid Glass for the Web">
+<meta property="og:url" content="https://liquidglass.dev/pt-BR/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Liquid Glass | 11 componentes web e demonstração de refração">
+<meta property="og:description" content="Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.">
+<meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Glass | 11 componentes web e demonstração de refração">
+<meta name="twitter:description" content="Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.">
+<meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta name="twitter:image:alt" content="Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/pt-BR/#page","url":"https://liquidglass.dev/pt-BR/","name":"Liquid Glass | 11 componentes web e demonstração de refração","headline":"Liquid Glass | 11 componentes web e demonstração de refração","description":"Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.","inLanguage":"pt-BR","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"vidro líquido, componentes web, efeito de vidro, lente interativa, refração SVG","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/pt-BR/","description":"Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/pt-BR/docs/"}</script>
+<meta name="theme-color" content="#0a0a0a">
+<script src="/assets/theme.js?v=alpine-1"></script>
+<link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/toast/original-toast.css">
+<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/home.css?v=alpine-1">
+<link rel="modulepreload" href="/lib/components.min.js">
+<script type="module" src="/assets/site.js?v=regions-1"></script>
+<script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
+</head>
+<body class="home">
+
+<!-- shared header -->
+<header class="topbar">
+  <div class="topbar__row container">
+    <a class="brand" href="/pt-BR/" aria-label="Início do Liquid Glass"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="topbar__links squircle" id="site-links" aria-label="Navegação">
+      <lg-navbar class="squircle" role="presentation" refraction="4" specular="0" blur="0">
+        <a class="squircle" href="#components"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="nav.components">Componentes</span></a>
+        <a class="squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="nav.playground">Laboratório</span></a>
+        <a class="squircle" href="#how"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="how.eyebrow">Como funciona</span></a>
+        <a class="squircle" href="#start"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="nav.start">Começar</span></a>
+        <a class="squircle" href="docs/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#book"/></svg><span data-i18n="nav.docs">Guia</span></a>
+      </lg-navbar>
+    </nav>
+    <div class="topbar__actions">
+      <div class="preferences">
+        <button class="theme-toggle squircle t-icon-swap" type="button" aria-label="Alternar tema">
+          <svg class="icon-lg t-icon" data-icon="light" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sun"/></svg>
+          <svg class="icon-lg t-icon" data-icon="dark" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#moon"/></svg>
+        </button>
+        <div class="locale" id="lang-switch">
+          <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
+            <img class="locale__flag squircle" src="/assets/flags/br.svg" width="20" height="15" alt="">
+            <span>Português</span>
+            <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Idioma" inert>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="en" lang="en" hreflang="en" href="/"><img class="locale__flag squircle" src="/assets/flags/us.svg" width="20" height="15" alt="">English<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="zh" lang="zh-CN" hreflang="zh-CN" href="/zh-CN/"><img class="locale__flag squircle" src="/assets/flags/cn.svg" width="20" height="15" alt="">简体中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="zh-TW" lang="zh-TW" hreflang="zh-TW" href="/zh-TW/"><img class="locale__flag squircle" src="/assets/flags/tw.svg" width="20" height="15" alt="">繁體中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="ja" lang="ja-JP" hreflang="ja-JP" href="/ja-JP/"><img class="locale__flag squircle" src="/assets/flags/jp.svg" width="20" height="15" alt="">日本語<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="ko" lang="ko-KR" hreflang="ko-KR" href="/ko-KR/"><img class="locale__flag squircle" src="/assets/flags/kr.svg" width="20" height="15" alt="">한국어<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="es" lang="es-ES" hreflang="es-ES" href="/es-ES/"><img class="locale__flag squircle" src="/assets/flags/es.svg" width="20" height="15" alt="">Español<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="fr" lang="fr-FR" hreflang="fr-FR" href="/fr-FR/"><img class="locale__flag squircle" src="/assets/flags/fr.svg" width="20" height="15" alt="">Français<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="de" lang="de-DE" hreflang="de-DE" href="/de-DE/"><img class="locale__flag squircle" src="/assets/flags/de.svg" width="20" height="15" alt="">Deutsch<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="true" tabindex="-1" data-locale="pt" lang="pt-BR" hreflang="pt-BR" href="/pt-BR/"><img class="locale__flag squircle" src="/assets/flags/br.svg" width="20" height="15" alt="">Português<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="it" lang="it-IT" hreflang="it-IT" href="/it-IT/"><img class="locale__flag squircle" src="/assets/flags/it.svg" width="20" height="15" alt="">Italiano<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>
+        <span class="profile-tip squircle">X · @gentpan</span>
+      </a>
+      <a class="profile-link squircle" href="https://xifeng.net/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>
+        <span class="profile-tip squircle"><span data-i18n="nav.blog">Blog</span> · xifeng.net</span>
+      </a>
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · Estrelas: 59" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#github"/></svg>
+        <span class="github-label">GitHub</span>
+        <span class="star-count" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.24 6.58 7.26 1.06-5.25 5.12 1.24 7.22L12 18.16l-6.49 3.42 1.24-7.22L1.5 9.24l7.26-1.06Z"/></svg>
+          <span data-stars>59</span>
+        </span>
+      </a>
+      <button class="nav-toggle squircle" type="button" aria-controls="site-links" aria-expanded="false">
+        <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+        <span class="t-morph-menu" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /shared header -->
+
+<main id="top">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title" data-i18n="hero.title">Liquid Glass<br> para a web</h1>
+      <p class="hero__lede" data-i18n="hero.lede">11 componentes web com refração em tempo real no Chrome, Safari e Firefox. Um script, nenhuma dependência.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary squircle" href="#start"><span data-i18n="hero.cta1">Começar</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        <a class="btn btn--secondary squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="hero.cta2">Laboratório</span></a>
+      </div>
+    </div>
+    <div class="hero__stage squircle" id="hero">
+      <lg-lens class="hero__lens" width="238" height="238" x="66" y="51" refraction="38" chroma="0.18" specular="0.8">
+        <img class="hero__img" src="/images/alpine.webp" width="1920" height="819" fetchpriority="high" alt="">
+        <span class="glass-sample" aria-hidden="true">Glass</span>
+      </lg-lens>
+      <div class="hero__control">
+        <div class="studio-title">
+          <code>&lt;lg-lens&gt;</code>
+          <button class="squircle" type="button" data-i18n="pg.reset">Redefinir</button>
+        </div>
+        <div class="param" data-prop="refraction">
+          <label for="bend-input">Refraction</label><output for="bend-input">38</output>
+          <lg-slider class="squircle" id="bend" min="0" max="64" step="1" value="38"></lg-slider>
+        </div>
+        <div class="param" data-prop="chroma">
+          <label for="demo-chroma-input">Chroma</label><output for="demo-chroma-input">0.18</output>
+          <lg-slider class="squircle" id="demo-chroma" min="0" max="0.5" step="0.01" value="0.18"></lg-slider>
+        </div>
+        <div class="param" data-prop="blur">
+          <label for="demo-blur-input">Frost</label><output for="demo-blur-input">0</output>
+          <lg-slider class="squircle" id="demo-blur" min="0" max="8" step="0.5" value="0"></lg-slider>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ showcase -->
+  <section class="section container" id="components" aria-labelledby="components-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="sc.eyebrow">Componentes</span></span>
+      <h2 id="components-title" data-i18n="sc.title">Teste os componentes</h2>
+      <p class="section__lede" data-i18n="sc.lede">Abra o menu, arraste o controle ou mantenha o interruptor pressionado para ver como o vidro reage.</p>
+    </header>
+
+    <div class="showcase">
+      <!-- desktop -->
+      <article class="showcase__item showcase__item--wide squircle">
+        <div class="stage showcase__stage scene-desktop squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          <lg-menubar class="squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <span class="menubar__brand"><img src="/assets/favicon.svg?v=optic-2" width="22" height="22" alt="">Glass</span>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.File" label="Arquivo" class="squircle">
+              <button data-shortcut="⌘N" class="squircle"><span data-i18n="demo.NewWindow">Nova janela</span></button>
+              <button data-shortcut="⌘O" class="squircle"><span data-i18n="demo.Open">Abrir…</span></button>
+              <button data-shortcut="⇧⌘S" class="squircle"><span data-i18n="demo.SaveAs">Salvar como…</span></button>
+              <hr>
+              <button data-shortcut="⌘W" class="squircle"><span data-i18n="demo.CloseWindow">Fechar janela</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Edit" label="Editar" class="squircle">
+              <button data-shortcut="⌘Z" class="squircle"><span data-i18n="demo.Undo">Desfazer</span></button>
+              <button data-shortcut="⇧⌘Z" class="squircle"><span data-i18n="demo.Redo">Refazer</span></button>
+              <hr>
+              <button data-shortcut="⌘X" class="squircle"><span data-i18n="demo.Cut">Recortar</span></button>
+              <button data-shortcut="⌘C" class="squircle"><span data-i18n="demo.Copy">Copiar</span></button>
+              <button data-shortcut="⌘V" class="squircle"><span data-i18n="demo.Paste">Colar</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.View" label="Exibir" class="squircle">
+              <button data-shortcut="⌥⌘S" class="squircle"><span data-i18n="demo.ShowSidebar">Mostrar barra lateral</span></button>
+              <button data-shortcut="⌃⌘F" class="squircle"><span data-i18n="demo.EnterFullScreen">Tela cheia</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Window" label="Janela" class="squircle">
+              <button data-shortcut="⌘M" class="squircle"><span data-i18n="demo.Minimize">Minimizar</span></button>
+              <button class="squircle"><span data-i18n="demo.Zoom">Zoom</span></button>
+              <hr>
+              <button class="squircle"><span data-i18n="demo.BringAlltoFront">Trazer tudo para frente</span></button>
+            </lg-menu>
+          </lg-menubar>
+          <lg-panel class="menubar__status squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#wifi"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#battery"/></svg>
+            <span data-clock>Fri 9:41</span>
+          </lg-panel>
+          <lg-dock aria-label="Dock" class="squircle" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+            <button class="app-icon app-icon--mail squircle" aria-label="Mail"><svg><use href="/assets/icons.svg?v=alpine-1#mail"/></svg></button>
+            <button class="app-icon app-icon--messages squircle" aria-label="Mensagens"><svg><use href="/assets/icons.svg?v=alpine-1#message"/></svg></button>
+            <button class="app-icon app-icon--music squircle" aria-label="Música"><svg><use href="/assets/icons.svg?v=alpine-1#music"/></svg></button>
+            <button class="app-icon app-icon--photos squircle" aria-label="Fotos"><svg><use href="/assets/icons.svg?v=alpine-1#image"/></svg></button>
+            <button class="app-icon app-icon--maps squircle" aria-label="Mapas"><svg><use href="/assets/icons.svg?v=alpine-1#map"/></svg></button>
+            <button class="app-icon app-icon--calendar squircle" aria-label="Calendário"><svg><use href="/assets/icons.svg?v=alpine-1#calendar"/></svg></button>
+            <button class="app-icon app-icon--notes squircle" aria-label="Notas"><svg><use href="/assets/icons.svg?v=alpine-1#note"/></svg></button>
+            <button class="app-icon app-icon--settings squircle" aria-label="Ajustes"><svg><use href="/assets/icons.svg?v=alpine-1#settings"/></svg></button>
+          </lg-dock>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.desktop.title">Barra de menus e Dock</span> <code class="inline">&lt;lg-menubar&gt;</code> <code class="inline">&lt;lg-dock&gt;</code></h3>
+            <p data-i18n="sc.desktop.text">O destaque desliza entre as opções do menu de vidro. A lente do Dock amplia os ícones sob o ponteiro.</p>
+          </div>
+          <a href="docs/#menubar"><span data-i18n="sc.docs">Guia</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- notifications -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-notify stage--dark squircle" id="notify-stage" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/portrait-1200.jpg" srcset="/images/portrait-1200.jpg 1200w, /images/portrait.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Mulher de vestido azul na praia ao pôr do sol" loading="lazy">
+          <lg-button class="notify-trigger squircle" id="notify-trigger"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="sc.notify.send">Enviar notificação</span></lg-button>
+          <lg-panel class="player squircle" radius="0">
+            <div class="player__row">
+              <img class="player__art squircle" src="/images/anime-1200.jpg" alt="" loading="lazy">
+              <div class="player__meta"><b>Blue Hour</b><span data-i18n="sc.notify.preview">Player de demonstração · sem áudio</span></div>
+            </div>
+            <lg-slider value="38" label="Posição da reprodução" class="squircle"></lg-slider>
+            <div class="player__controls">
+              <button aria-label="Anterior" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#skip-back"/></svg></button>
+              <button aria-label="Reproduzir" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#play"/></svg></button>
+              <button aria-label="Próximo" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#skip-forward"/></svg></button>
+            </div>
+          </lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.notify.title">Avisos e painéis</span> <code class="inline">toast()</code></h3>
+            <p data-i18n="sc.notify.text">O aviso salta e se estica ao pousar. O painel desfoca e refrata a foto de fundo.</p>
+          </div>
+          <a href="docs/#toast"><span data-i18n="sc.docs">Guia</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- control centre -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-control stage--dark squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/anime-1200.jpg" srcset="/images/anime-1200.jpg 1200w, /images/anime.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Rua de uma vila de anime com uma cerejeira" loading="lazy">
+          <lg-panel class="cc squircle" radius="0">
+            <div class="cc__title" data-i18n="sc.control.heading">Central de Controle</div>
+            <div class="cc__rows">
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#wifi"/></svg>Wi-Fi</lg-switch>
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bluetooth"/></svg>Bluetooth</lg-switch>
+              <lg-switch class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#moon"/></svg><span data-i18n="demo.Focus">Foco</span></lg-switch>
+            </div>
+            <div class="cc__label"><span data-i18n="sc.control.display">Brilho</span><span data-brightness>70%</span></div>
+            <lg-slider value="70" label="Brilho" id="brightness" class="squircle"></lg-slider>
+            <lg-segmented label="Aparência" value="auto" class="squircle">
+              <button value="light" data-i18n="sc.control.light" class="squircle">Claro</button>
+              <button value="dark" data-i18n="sc.control.dark" class="squircle">Escuro</button>
+              <button value="auto" data-i18n="sc.control.auto" class="squircle">Auto</button>
+            </lg-segmented>
+          </lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.control.title">Interruptores, controles e segmentos</span></h3>
+            <p data-i18n="sc.control.text">Mantenha o botão branco pressionado para transformá-lo em vidro e comprimi-lo sob o dedo, como no iOS.</p>
+          </div>
+          <a href="docs/#switch"><span data-i18n="sc.docs">Guia</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- game -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-game stage--dark squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/game-1200.jpg" srcset="/images/game-1200.jpg 1200w, /images/game.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Arqueiro de fantasia sob uma luz azul" loading="lazy">
+          <lg-navbar aria-label="Menu do jogo" class="squircle">
+            <button aria-current="page" class="squircle"><span data-i18n="demo.Play">Jogar</span></button>
+            <button class="squircle"><span data-i18n="demo.Champions">Heróis</span></button>
+            <button class="squircle"><span data-i18n="demo.Store">Loja</span></button>
+            <button class="squircle"><span data-i18n="demo.Profile">Perfil</span></button>
+          </lg-navbar>
+          <div class="hud">
+            <lg-button tone="tinted" class="squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#play"/></svg><span data-i18n="demo.Findmatch">Buscar partida</span></lg-button>
+            <lg-button class="squircle"><span data-i18n="demo.Loadout">Equipamento</span></lg-button>
+          </div>
+          <lg-panel class="hud__mode squircle" radius="0"><b data-i18n="demo.RankedSolo">Ranqueada solo</b><span>5 vs 5</span></lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.game.title">Navegação e botões</span> <code class="inline">&lt;lg-navbar&gt;</code></h3>
+            <p data-i18n="sc.game.text">O indicador se estica conforme a velocidade do ponteiro. Os botões se comprimem ao toque.</p>
+          </div>
+          <a href="docs/#navbar"><span data-i18n="sc.docs">Guia</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- lens -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-lens squircle">
+          <lg-lens width="216" height="140" radius="70" x="26" y="70" refraction="34" chroma="0.1" specular="0.7">
+            <p class="lens-type" data-i18n="sc.lens.demo">Refração do texto<span>Você pode selecionar o texto sob a lente.</span></p>
+          </lg-lens>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.lens.title">Lente</span> <code class="inline">&lt;lg-lens&gt;</code></h3>
+            <p data-i18n="sc.lens.text">A lente acompanha o ponteiro sobre qualquer conteúdo. Fora dela, o DOM permanece intacto.</p>
+          </div>
+          <a href="docs/#lens"><span data-i18n="sc.docs">Guia</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ playground -->
+  <section class="section container" id="playground" aria-labelledby="playground-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="pg.eyebrow">Laboratório</span></span>
+      <h2 id="playground-title" data-i18n="pg.title">Dê forma ao vidro</h2>
+      <p class="section__lede" data-i18n="pg.lede">Ajuste a lente e copie o HTML ou compartilhe um link com as configurações.</p>
+    </header>
+    <div class="playground-card squircle">
+      <div class="playground__workbench">
+        <div class="stage playground__stage squircle">
+          <lg-lens id="pg-lens" width="240" height="160" radius="80">
+            <img src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          </lg-lens>
+        </div>
+        <div class="playground__studio">
+          <div class="studio__header">
+            <span class="studio__title" data-i18n="pg.map">Mapa de deslocamento</span>
+            <span class="studio__badge" data-i18n="pg.channels">R e G deslocam · B ilumina</span>
+            <div class="studio__actions">
+              <button class="code__copy squircle" id="pg-share" type="button" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#link"/></svg></button>
+              <button class="code__copy squircle" id="pg-reset" type="button" data-i18n="pg.reset">Redefinir</button>
+            </div>
+          </div>
+          <input class="share-url squircle" readonly hidden aria-label="URL do laboratório">
+          <canvas class="playground__map squircle" id="pg-map" aria-label="Prévia do mapa"></canvas>
+          <div class="params" id="pg-params"></div>
+        </div>
+      </div>
+      <div class="playground-code" id="pg-code"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ how it works -->
+  <section class="section container" id="how" aria-labelledby="how-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><span data-i18n="how.eyebrow">Como funciona</span></span>
+      <h2 id="how-title" data-i18n="how.title">Como a lente refrata a luz</h2>
+      <p class="section__lede" data-i18n="how.lede">Um mapa SVG desloca os pixels sob a lente. Sobre uma foto, o motor usa uma cópia alinhada.</p>
+    </header>
+    <div class="bento-grid">
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f1.title">Filtros SVG</h3>
+          <p data-i18n="how.f1.text">Todos os motores aceitam <code>feDisplacementMap</code> do SVG pela propriedade CSS <code>filter</code>.</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f2.title">Um mapa por forma</h3>
+          <p data-i18n="how.f2.text">Vermelho e verde indicam o deslocamento e azul o brilho da borda. Apenas um quadrante é calculado e armazenado em cache.</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f3.title">Ajustes por motor</h3>
+          <p data-i18n="how.f3.text">Compensamos as unidades relativas do WebKit e as diferenças de deslocamento medidas entre os motores.</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f4.title">Movimento fluido</h3>
+          <p data-i18n="how.f4.text">Só a área do filtro se move. O mapa é recalculado quando a forma muda.</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#accessibility"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f5.title">Controles nativos</h3>
+          <p data-i18n="how.f5.text">A camada decorativa mantém o foco, o teclado, os leitores de tela e o movimento reduzido.</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#package"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f6.title">Sem dependências</h3>
+          <p data-i18n="how.f6.text">Um módulo ES de cerca de 16 KB com gzip, compatível com HTML, React, Vue e Svelte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ support -->
+  <section class="section container" id="support" aria-labelledby="support-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg><span data-i18n="sup.eyebrow">Compatibilidade</span></span>
+      <h2 id="support-title" data-i18n="sup.title">Três motores testados</h2>
+      <p class="section__lede" data-i18n="sup.lede">Comparamos capturas de tela em resolução total da mesma página no Chrome 153, Safari 27 e Firefox 156.</p>
+    </header>
+    <div class="matrix-card squircle">
+      <table class="matrix">
+        <thead>
+          <tr><th data-i18n="sup.engine">Motor / Plataforma</th><th>Chrome · Edge (Blink)</th><th>Safari · iOS (WebKit)</th><th>Firefox (Gecko)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="sup.row1">Controles, lentes e fotos</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refração</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refração</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refração</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row2">Vidro sobre qualquer DOM</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refração</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">Desfoque</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">Desfoque</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row3">Demos de backdrop-filter: url()</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refração</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">Sem efeito</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">Sem efeito</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="matrix-note" data-i18n="sup.note">Indique a imagem com data-lg-backdrop no contêiner para obter refração em todos os motores.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ get started -->
+  <section class="section container" id="start" aria-labelledby="start-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="start.eyebrow">Começar</span></span>
+      <h2 id="start-title" data-i18n="start.title">Uma única tag script</h2>
+      <p class="section__lede" data-i18n="start.lede">Carregue o módulo e escreva HTML comum, sem compilação ou framework.</p>
+    </header>
+    <div class="steps">
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">1</span>
+          <h3 data-i18n="start.s1.title">Carregue os componentes</h3>
+        </div>
+        <p data-i18n="start.s1.text">Carregue o módulo de liquidglass.dev ou copie <code>components.min.js</code> para o projeto.</p>
+        <script type="text/plain" data-code="html">
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">2</span>
+          <h3 data-i18n="start.s2.title">Adicione os elementos</h3>
+        </div>
+        <p data-i18n="start.s2.text">Defina <code>--lg-surface</code> com a cor de fundo.</p>
+        <script type="text/plain" data-code="html">
+<lg-switch checked>Wi-Fi</lg-switch>
+<lg-slider value="40" label="Volume"></lg-slider>
+<lg-segmented value="week">
+  <button value="day">Day</button>
+  <button value="week">Week</button>
+</lg-segmented>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">3</span>
+          <h3 data-i18n="start.s3.title">Coloque vidro sobre uma foto</h3>
+        </div>
+        <p data-i18n="start.s3.text">Marque a imagem como fundo para refratá-la em todos os navegadores.</p>
+        <script type="text/plain" data-code="html">
+<style>
+  .stage { position: relative; padding: 2rem; }
+  .stage > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+</style>
+<div class="stage" data-lg-backdrop="img">
+  <img src="photo.jpg" alt="">
+  <lg-navbar>
+    <a href="/" aria-current="page">Home</a>
+    <a href="/docs">Docs</a>
+  </lg-navbar>
+</div>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">4</span>
+          <h3 data-i18n="start.s4.title">Mostre um aviso</h3>
+        </div>
+        <p data-i18n="start.s4.text">Passe um contêiner para a função para limitar o aviso a essa área.</p>
+        <script type="text/plain" data-code="js">
+import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+
+toast('Saved to Photos', { icon: 'check' });
+        </script>
+      </div>
+      <div class="step step--wide squircle">
+        <div class="step__header">
+          <span class="step__num squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#terminal"/></svg></span>
+          <h3 data-i18n="start.s5.title">Você programa com IA?</h3>
+        </div>
+        <p data-i18n="start.s5.text">Instale a skill liquid-glass-web no Claude Code ou Codex. Ela ensina a técnica, os ajustes por motor e os testes nos três navegadores.</p>
+        <script type="text/plain" data-code="bash">
+# installs into ~/.claude/skills and/or ~/.codex/skills
+curl -fsSL https://liquidglass.dev/install-skill.sh | sh
+        </script>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shared footer -->
+<footer class="footer container">
+  <div class="footer__row">
+    <a class="brand" href="/pt-BR/"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="footer__links" aria-label="Rodapé">
+      <a href="docs/" data-i18n="nav.docs">Guia</a>
+      <a href="#playground" data-i18n="nav.playground">Laboratório</a>
+      <a href="https://github.com/gentpan/liquidglass">GitHub</a>
+      <a href="/lib/components.js">components.js</a>
+      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <span class="footer__profiles">
+        <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
+        <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
+      </span>
+    </nav>
+  </div>
+  <p class="footer__note" data-i18n="footer.note">Licença MIT. Implementação independente inspirada em “Building Glass for the Web”, da Aave Labs. Os papéis de parede pertencem aos respectivos proprietários.</p>
+</footer>
+<!-- /shared footer -->
+
+</body>
+</html>

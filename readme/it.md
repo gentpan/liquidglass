@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · **Italiano**
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · **Italiano**
 
 Crea menu, interruttori e lenti con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.
 
-[Home](https://liquidglass.dev/it/) · [Laboratorio](https://liquidglass.dev/it/#playground) · [Guida](https://liquidglass.dev/it/docs/) · [API principale](https://liquidglass.dev/it/docs/#api)
+[Home](https://liquidglass.dev/it-IT/) · [Laboratorio](https://liquidglass.dev/it-IT/#playground) · [Guida](https://liquidglass.dev/it-IT/docs/) · [API principale](https://liquidglass.dev/it-IT/docs/#api)
 
-[![Una lente di vetro distorce la parola Glass e il profilo di una montagna innevata.](../images/alpine-social.jpg)](https://liquidglass.dev/it/)
+[![Una lente di vetro distorce la parola Glass e il profilo di una montagna innevata.](../images/alpine-social.jpg)](https://liquidglass.dev/it-IT/)
 
 ## Installazione
 
@@ -34,16 +34,16 @@ Per pulsanti, pannelli, barre di navigazione, menu, notifiche e Dock, imposta `d
 
 ## Componenti
 
-- [`lg-switch`](https://liquidglass.dev/it/docs/#switch) — L’interruttore usa una casella di controllo nativa. Quando lo tieni premuto, il pulsante bianco diventa di vetro e rifrange la traccia sottostante.
-- [`lg-slider`](https://liquidglass.dev/it/docs/#slider) — Il cursore usa un campo nativo di tipo range. Il pulsante di vetro deforma leggermente la parte riempita della traccia per mantenere visibile la posizione.
-- [`lg-segmented`](https://liquidglass.dev/it/docs/#segmented) — Gruppo di pulsanti di opzione con lente elastica che si allunga in base alla velocità. Usa le frecce per selezionare.
-- [`lg-button`](https://liquidglass.dev/it/docs/#button) — Il vetro si comprime alla pressione. Con `href` diventa un link.
-- [`lg-panel`](https://liquidglass.dev/it/docs/#panel) — Scheda di vetro satinato per qualsiasi contenuto. Usa `--lg-surface: transparent` nei controlli interni.
-- [`lg-navbar`](https://liquidglass.dev/it/docs/#navbar) — Link o pulsanti con un indicatore che segue il puntatore e torna alla voce corrente (`aria-current="page"`).
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/it/docs/#menubar) — I menu si aprono in pannelli satinati con evidenziazione scorrevole. Usa le frecce, Invio ed Esc.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/it/docs/#toast) — Le notifiche scendono dall’alto, si allungano con un effetto elastico e per impostazione predefinita scompaiono da sole. Grazie a `aria-live="polite"`, i lettori di schermo possono annunciarle senza interrompere la lettura in corso.
-- [`lg-dock`](https://liquidglass.dev/it/docs/#dock) — Barra di vetro per pulsanti con icone. La lente di ingrandimento segue il puntatore o il focus della tastiera.
-- [`lg-lens`](https://liquidglass.dev/it/docs/#lens) — Racchiudi contenuti con sfondo opaco. La lente segue il puntatore. All’esterno il DOM conserva testo selezionabile e link attivi.
+- [`lg-switch`](https://liquidglass.dev/it-IT/docs/#switch) — L’interruttore usa una casella di controllo nativa. Quando lo tieni premuto, il pulsante bianco diventa di vetro e rifrange la traccia sottostante.
+- [`lg-slider`](https://liquidglass.dev/it-IT/docs/#slider) — Il cursore usa un campo nativo di tipo range. Il pulsante di vetro deforma leggermente la parte riempita della traccia per mantenere visibile la posizione.
+- [`lg-segmented`](https://liquidglass.dev/it-IT/docs/#segmented) — Gruppo di pulsanti di opzione con lente elastica che si allunga in base alla velocità. Usa le frecce per selezionare.
+- [`lg-button`](https://liquidglass.dev/it-IT/docs/#button) — Il vetro si comprime alla pressione. Con `href` diventa un link.
+- [`lg-panel`](https://liquidglass.dev/it-IT/docs/#panel) — Scheda di vetro satinato per qualsiasi contenuto. Usa `--lg-surface: transparent` nei controlli interni.
+- [`lg-navbar`](https://liquidglass.dev/it-IT/docs/#navbar) — Link o pulsanti con un indicatore che segue il puntatore e torna alla voce corrente (`aria-current="page"`).
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/it-IT/docs/#menubar) — I menu si aprono in pannelli satinati con evidenziazione scorrevole. Usa le frecce, Invio ed Esc.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/it-IT/docs/#toast) — Le notifiche scendono dall’alto, si allungano con un effetto elastico e per impostazione predefinita scompaiono da sole. Grazie a `aria-live="polite"`, i lettori di schermo possono annunciarle senza interrompere la lettura in corso.
+- [`lg-dock`](https://liquidglass.dev/it-IT/docs/#dock) — Barra di vetro per pulsanti con icone. La lente di ingrandimento segue il puntatore o il focus della tastiera.
+- [`lg-lens`](https://liquidglass.dev/it-IT/docs/#lens) — Racchiudi contenuti con sfondo opaco. La lente segue il puntatore. All’esterno il DOM conserva testo selezionabile e link attivi.
 
 ## API principale
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[Attributi ottici](https://liquidglass.dev/it/docs/#optics) · [Temi](https://liquidglass.dev/it/docs/#theming) · [WebGL](https://liquidglass.dev/it/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[Attributi ottici](https://liquidglass.dev/it-IT/docs/#optics) · [Temi](https://liquidglass.dev/it-IT/docs/#theming) · [WebGL](https://liquidglass.dev/it-IT/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## Browser supportati
 

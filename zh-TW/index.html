@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範</title>
+<meta name="description" content="用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。">
+<meta name="keywords" content="液態玻璃, 網頁液態玻璃, Web 元件, 玻璃擬態, SVG 折射, 互動示範">
+<link rel="canonical" href="https://liquidglass.dev/zh-TW/">
+<link rel="alternate" hreflang="en" href="https://liquidglass.dev/">
+<link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/">
+<link rel="alternate" hreflang="zh-TW" href="https://liquidglass.dev/zh-TW/">
+<link rel="alternate" hreflang="ja-JP" href="https://liquidglass.dev/ja-JP/">
+<link rel="alternate" hreflang="ko-KR" href="https://liquidglass.dev/ko-KR/">
+<link rel="alternate" hreflang="es-ES" href="https://liquidglass.dev/es-ES/">
+<link rel="alternate" hreflang="fr-FR" href="https://liquidglass.dev/fr-FR/">
+<link rel="alternate" hreflang="de-DE" href="https://liquidglass.dev/de-DE/">
+<link rel="alternate" hreflang="pt-BR" href="https://liquidglass.dev/pt-BR/">
+<link rel="alternate" hreflang="it-IT" href="https://liquidglass.dev/it-IT/">
+<link rel="alternate" hreflang="x-default" href="https://liquidglass.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liquid Glass for the Web">
+<meta property="og:url" content="https://liquidglass.dev/zh-TW/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:title" content="Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範">
+<meta property="og:description" content="用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。">
+<meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="玻璃透鏡使 Glass 字樣與雪山稜線產生折射效果。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範">
+<meta name="twitter:description" content="用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。">
+<meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta name="twitter:image:alt" content="玻璃透鏡使 Glass 字樣與雪山稜線產生折射效果。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/zh-TW/#page","url":"https://liquidglass.dev/zh-TW/","name":"Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範","headline":"Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範","description":"用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。","inLanguage":"zh-TW","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"液態玻璃, 網頁液態玻璃, Web 元件, 玻璃擬態, SVG 折射, 互動示範","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/zh-TW/","description":"用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。"},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/zh-TW/docs/"}</script>
+<meta name="theme-color" content="#0a0a0a">
+<script src="/assets/theme.js?v=alpine-1"></script>
+<link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/toast/original-toast.css">
+<link rel="stylesheet" href="/assets/site.css?v=locales-1">
+<link rel="stylesheet" href="/assets/home.css?v=alpine-1">
+<link rel="modulepreload" href="/lib/components.min.js">
+<script type="module" src="/assets/site.js?v=regions-1"></script>
+<script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
+</head>
+<body class="home">
+
+<!-- shared header -->
+<header class="topbar">
+  <div class="topbar__row container">
+    <a class="brand" href="/zh-TW/" aria-label="Liquid Glass 首頁"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="topbar__links squircle" id="site-links" aria-label="網站導覽">
+      <lg-navbar class="squircle" role="presentation" refraction="4" specular="0" blur="0">
+        <a class="squircle" href="#components"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="nav.components">元件</span></a>
+        <a class="squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="nav.playground">調整</span></a>
+        <a class="squircle" href="#how"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="how.eyebrow">原理</span></a>
+        <a class="squircle" href="#start"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="nav.start">開始使用</span></a>
+        <a class="squircle" href="docs/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#book"/></svg><span data-i18n="nav.docs">文件</span></a>
+      </lg-navbar>
+    </nav>
+    <div class="topbar__actions">
+      <div class="preferences">
+        <button class="theme-toggle squircle t-icon-swap" type="button" aria-label="切換佈景主題">
+          <svg class="icon-lg t-icon" data-icon="light" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sun"/></svg>
+          <svg class="icon-lg t-icon" data-icon="dark" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#moon"/></svg>
+        </button>
+        <div class="locale" id="lang-switch">
+          <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
+            <img class="locale__flag squircle" src="/assets/flags/tw.svg" width="20" height="15" alt="">
+            <span>繁體中文</span>
+            <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="語言" inert>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="en" lang="en" hreflang="en" href="/"><img class="locale__flag squircle" src="/assets/flags/us.svg" width="20" height="15" alt="">English<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="zh" lang="zh-CN" hreflang="zh-CN" href="/zh-CN/"><img class="locale__flag squircle" src="/assets/flags/cn.svg" width="20" height="15" alt="">简体中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="true" tabindex="-1" data-locale="zh-TW" lang="zh-TW" hreflang="zh-TW" href="/zh-TW/"><img class="locale__flag squircle" src="/assets/flags/tw.svg" width="20" height="15" alt="">繁體中文<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="ja" lang="ja-JP" hreflang="ja-JP" href="/ja-JP/"><img class="locale__flag squircle" src="/assets/flags/jp.svg" width="20" height="15" alt="">日本語<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="ko" lang="ko-KR" hreflang="ko-KR" href="/ko-KR/"><img class="locale__flag squircle" src="/assets/flags/kr.svg" width="20" height="15" alt="">한국어<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="es" lang="es-ES" hreflang="es-ES" href="/es-ES/"><img class="locale__flag squircle" src="/assets/flags/es.svg" width="20" height="15" alt="">Español<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="fr" lang="fr-FR" hreflang="fr-FR" href="/fr-FR/"><img class="locale__flag squircle" src="/assets/flags/fr.svg" width="20" height="15" alt="">Français<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="de" lang="de-DE" hreflang="de-DE" href="/de-DE/"><img class="locale__flag squircle" src="/assets/flags/de.svg" width="20" height="15" alt="">Deutsch<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="pt" lang="pt-BR" hreflang="pt-BR" href="/pt-BR/"><img class="locale__flag squircle" src="/assets/flags/br.svg" width="20" height="15" alt="">Português<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+            <a class="squircle" role="menuitemradio" aria-checked="false" tabindex="-1" data-locale="it" lang="it-IT" hreflang="it-IT" href="/it-IT/"><img class="locale__flag squircle" src="/assets/flags/it.svg" width="20" height="15" alt="">Italiano<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#check"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>
+        <span class="profile-tip squircle">X · @gentpan</span>
+      </a>
+      <a class="profile-link squircle" href="https://xifeng.net/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>
+        <span class="profile-tip squircle"><span data-i18n="nav.blog">部落格</span> · xifeng.net</span>
+      </a>
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · 星號數 59" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#github"/></svg>
+        <span class="github-label">GitHub</span>
+        <span class="star-count" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.24 6.58 7.26 1.06-5.25 5.12 1.24 7.22L12 18.16l-6.49 3.42 1.24-7.22L1.5 9.24l7.26-1.06Z"/></svg>
+          <span data-stars>59</span>
+        </span>
+      </a>
+      <button class="nav-toggle squircle" type="button" aria-controls="site-links" aria-expanded="false">
+        <span class="visually-hidden" data-i18n="nav.menu">導覽選單</span>
+        <span class="t-morph-menu" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /shared header -->
+
+<main id="top">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title" data-i18n="hero.title">為網頁打造的<br>液態玻璃</h1>
+      <p class="hero__lede" data-i18n="hero.lede">11 個 Web 元件，讓網頁在 Chrome、Safari 和 Firefox 即時呈現折射效果。只需一行程式碼，無須額外套件。</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary squircle" href="#start"><span data-i18n="hero.cta1">開始使用</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        <a class="btn btn--secondary squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="hero.cta2">線上調整</span></a>
+      </div>
+    </div>
+    <div class="hero__stage squircle" id="hero">
+      <lg-lens class="hero__lens" width="238" height="238" x="66" y="51" refraction="38" chroma="0.18" specular="0.8">
+        <img class="hero__img" src="/images/alpine.webp" width="1920" height="819" fetchpriority="high" alt="">
+        <span class="glass-sample" aria-hidden="true">Glass</span>
+      </lg-lens>
+      <div class="hero__control">
+        <div class="studio-title">
+          <code>&lt;lg-lens&gt;</code>
+          <button class="squircle" type="button" data-i18n="pg.reset">重設</button>
+        </div>
+        <div class="param" data-prop="refraction">
+          <label for="bend-input">Refraction</label><output for="bend-input">38</output>
+          <lg-slider class="squircle" id="bend" min="0" max="64" step="1" value="38"></lg-slider>
+        </div>
+        <div class="param" data-prop="chroma">
+          <label for="demo-chroma-input">Chroma</label><output for="demo-chroma-input">0.18</output>
+          <lg-slider class="squircle" id="demo-chroma" min="0" max="0.5" step="0.01" value="0.18"></lg-slider>
+        </div>
+        <div class="param" data-prop="blur">
+          <label for="demo-blur-input">Frost</label><output for="demo-blur-input">0</output>
+          <lg-slider class="squircle" id="demo-blur" min="0" max="8" step="0.5" value="0"></lg-slider>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ showcase -->
+  <section class="section container" id="components" aria-labelledby="components-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="sc.eyebrow">元件</span></span>
+      <h2 id="components-title" data-i18n="sc.title">試試這些元件</h2>
+      <p class="section__lede" data-i18n="sc.lede">展開選單、拖曳滑桿，或按住開關，觀察玻璃如何隨動作變化。</p>
+    </header>
+
+    <div class="showcase">
+      <!-- desktop -->
+      <article class="showcase__item showcase__item--wide squircle">
+        <div class="stage showcase__stage scene-desktop squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          <lg-menubar class="squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <span class="menubar__brand"><img src="/assets/favicon.svg?v=optic-2" width="22" height="22" alt="">Glass</span>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.File" label="檔案" class="squircle">
+              <button data-shortcut="⌘N" class="squircle"><span data-i18n="demo.NewWindow">新增視窗</span></button>
+              <button data-shortcut="⌘O" class="squircle"><span data-i18n="demo.Open">開啟…</span></button>
+              <button data-shortcut="⇧⌘S" class="squircle"><span data-i18n="demo.SaveAs">另存新檔…</span></button>
+              <hr>
+              <button data-shortcut="⌘W" class="squircle"><span data-i18n="demo.CloseWindow">關閉視窗</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Edit" label="編輯" class="squircle">
+              <button data-shortcut="⌘Z" class="squircle"><span data-i18n="demo.Undo">還原</span></button>
+              <button data-shortcut="⇧⌘Z" class="squircle"><span data-i18n="demo.Redo">重做</span></button>
+              <hr>
+              <button data-shortcut="⌘X" class="squircle"><span data-i18n="demo.Cut">剪下</span></button>
+              <button data-shortcut="⌘C" class="squircle"><span data-i18n="demo.Copy">複製</span></button>
+              <button data-shortcut="⌘V" class="squircle"><span data-i18n="demo.Paste">貼上</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.View" label="顯示" class="squircle">
+              <button data-shortcut="⌥⌘S" class="squircle"><span data-i18n="demo.ShowSidebar">顯示側邊欄</span></button>
+              <button data-shortcut="⌃⌘F" class="squircle"><span data-i18n="demo.EnterFullScreen">進入全螢幕</span></button>
+            </lg-menu>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Window" label="視窗" class="squircle">
+              <button data-shortcut="⌘M" class="squircle"><span data-i18n="demo.Minimize">縮到最小</span></button>
+              <button class="squircle"><span data-i18n="demo.Zoom">縮放</span></button>
+              <hr>
+              <button class="squircle"><span data-i18n="demo.BringAlltoFront">全部移到最前面</span></button>
+            </lg-menu>
+          </lg-menubar>
+          <lg-panel class="menubar__status squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#wifi"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#battery"/></svg>
+            <span data-clock>Fri 9:41</span>
+          </lg-panel>
+          <lg-dock aria-label="Dock" class="squircle" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+            <button class="app-icon app-icon--mail squircle" aria-label="郵件"><svg><use href="/assets/icons.svg?v=alpine-1#mail"/></svg></button>
+            <button class="app-icon app-icon--messages squircle" aria-label="訊息"><svg><use href="/assets/icons.svg?v=alpine-1#message"/></svg></button>
+            <button class="app-icon app-icon--music squircle" aria-label="音樂"><svg><use href="/assets/icons.svg?v=alpine-1#music"/></svg></button>
+            <button class="app-icon app-icon--photos squircle" aria-label="照片"><svg><use href="/assets/icons.svg?v=alpine-1#image"/></svg></button>
+            <button class="app-icon app-icon--maps squircle" aria-label="地圖"><svg><use href="/assets/icons.svg?v=alpine-1#map"/></svg></button>
+            <button class="app-icon app-icon--calendar squircle" aria-label="行事曆"><svg><use href="/assets/icons.svg?v=alpine-1#calendar"/></svg></button>
+            <button class="app-icon app-icon--notes squircle" aria-label="備忘錄"><svg><use href="/assets/icons.svg?v=alpine-1#note"/></svg></button>
+            <button class="app-icon app-icon--settings squircle" aria-label="設定"><svg><use href="/assets/icons.svg?v=alpine-1#settings"/></svg></button>
+          </lg-dock>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.desktop.title">選單列和 Dock</span> <code class="inline">&lt;lg-menubar&gt;</code> <code class="inline">&lt;lg-dock&gt;</code></h3>
+            <p data-i18n="sc.desktop.text">選單展開時是玻璃面板，反白會滑動跟隨。把指標移到 Dock 上，透鏡會放大下面的圖示。</p>
+          </div>
+          <a href="docs/#menubar"><span data-i18n="sc.docs">文件</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- notifications -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-notify stage--dark squircle" id="notify-stage" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/portrait-1200.jpg" srcset="/images/portrait-1200.jpg 1200w, /images/portrait.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="日落時分，身穿藍裙的女子站在海灘上" loading="lazy">
+          <lg-button class="notify-trigger squircle" id="notify-trigger"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="sc.notify.send">傳送通知</span></lg-button>
+          <lg-panel class="player squircle" radius="0">
+            <div class="player__row">
+              <img class="player__art squircle" src="/images/anime-1200.jpg" alt="" loading="lazy">
+              <div class="player__meta"><b>Blue Hour</b><span data-i18n="sc.notify.preview">播放器示範 · 無音訊</span></div>
+            </div>
+            <lg-slider value="38" label="播放進度" class="squircle"></lg-slider>
+            <div class="player__controls">
+              <button aria-label="上一首" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#skip-back"/></svg></button>
+              <button aria-label="播放" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#play"/></svg></button>
+              <button aria-label="下一首" class="squircle"><svg><use href="/assets/icons.svg?v=alpine-1#skip-forward"/></svg></button>
+            </div>
+          </lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.notify.title">Toast 與面板</span> <code class="inline">toast()</code></h3>
+            <p data-i18n="sc.notify.text">通知從上方滑入，停下時會輕輕回彈。面板則讓背景照片呈現霧面玻璃與折射效果。</p>
+          </div>
+          <a href="docs/#toast"><span data-i18n="sc.docs">文件</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- control centre -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-control stage--dark squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/anime-1200.jpg" srcset="/images/anime-1200.jpg 1200w, /images/anime.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="動畫村莊街道旁的櫻花樹" loading="lazy">
+          <lg-panel class="cc squircle" radius="0">
+            <div class="cc__title" data-i18n="sc.control.heading">控制中心</div>
+            <div class="cc__rows">
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#wifi"/></svg>Wi-Fi</lg-switch>
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bluetooth"/></svg>Bluetooth</lg-switch>
+              <lg-switch class="squircle"><svg aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#moon"/></svg><span data-i18n="demo.Focus">專注模式</span></lg-switch>
+            </div>
+            <div class="cc__label"><span data-i18n="sc.control.display">螢幕亮度</span><span data-brightness>70%</span></div>
+            <lg-slider value="70" label="顯示亮度" id="brightness" class="squircle"></lg-slider>
+            <lg-segmented label="外觀" value="auto" class="squircle">
+              <button value="light" data-i18n="sc.control.light" class="squircle">淺色</button>
+              <button value="dark" data-i18n="sc.control.dark" class="squircle">深色</button>
+              <button value="auto" data-i18n="sc.control.auto" class="squircle">自動</button>
+            </lg-segmented>
+          </lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.control.title">開關、滑桿、分段控制元件</span></h3>
+            <p data-i18n="sc.control.text">按住開關，白色滑鈕會變成透明玻璃，並隨著按壓稍微變形。</p>
+          </div>
+          <a href="docs/#switch"><span data-i18n="sc.docs">文件</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- game -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-game stage--dark squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="/images/game-1200.jpg" srcset="/images/game-1200.jpg 1200w, /images/game.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="藍光中的奇幻弓箭手" loading="lazy">
+          <lg-navbar aria-label="遊戲選單" class="squircle">
+            <button aria-current="page" class="squircle"><span data-i18n="demo.Play">對戰</span></button>
+            <button class="squircle"><span data-i18n="demo.Champions">英雄</span></button>
+            <button class="squircle"><span data-i18n="demo.Store">商店</span></button>
+            <button class="squircle"><span data-i18n="demo.Profile">個人</span></button>
+          </lg-navbar>
+          <div class="hud">
+            <lg-button tone="tinted" class="squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#play"/></svg><span data-i18n="demo.Findmatch">尋找對局</span></lg-button>
+            <lg-button class="squircle"><span data-i18n="demo.Loadout">裝備</span></lg-button>
+          </div>
+          <lg-panel class="hud__mode squircle" radius="0"><b data-i18n="demo.RankedSolo">單人排位</b><span>5 vs 5</span></lg-panel>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.game.title">導覽列和按鈕</span> <code class="inline">&lt;lg-navbar&gt;</code></h3>
+            <p data-i18n="sc.game.text">玻璃指示器滑向你指著的選項，速度越快拉得越長。按鈕按下時會被擠壓。</p>
+          </div>
+          <a href="docs/#navbar"><span data-i18n="sc.docs">文件</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- lens -->
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-lens squircle">
+          <lg-lens width="216" height="140" radius="70" x="26" y="70" refraction="34" chroma="0.1" specular="0.7">
+            <p class="lens-type" data-i18n="sc.lens.demo">讓文字也能折射<span>透鏡下的文字依然可以選取。</span></p>
+          </lg-lens>
+        </div>
+        <div class="showcase__caption">
+          <div>
+            <h3><span data-i18n="sc.lens.title">透鏡</span> <code class="inline">&lt;lg-lens&gt;</code></h3>
+            <p data-i18n="sc.lens.text">包住任意內容，透鏡會跟著指標走。透鏡以外都是原始 DOM，完全不受影響。</p>
+          </div>
+          <a href="docs/#lens"><span data-i18n="sc.docs">文件</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ playground -->
+  <section class="section container" id="playground" aria-labelledby="playground-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="pg.eyebrow">調整</span></span>
+      <h2 id="playground-title" data-i18n="pg.title">親手調整玻璃效果</h2>
+      <p class="section__lede" data-i18n="pg.lede">調整透鏡參數，複製 HTML 即可使用。也可以複製連結，分享目前效果。</p>
+    </header>
+    <div class="playground-card squircle">
+      <div class="playground__workbench">
+        <div class="stage playground__stage squircle">
+          <lg-lens id="pg-lens" width="240" height="160" radius="80">
+            <img src="/images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          </lg-lens>
+        </div>
+        <div class="playground__studio">
+          <div class="studio__header">
+            <span class="studio__title" data-i18n="pg.map">位移貼圖</span>
+            <span class="studio__badge" data-i18n="pg.channels">R、G 為位移 · B 為反光</span>
+            <div class="studio__actions">
+              <button class="code__copy squircle" id="pg-share" type="button" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#link"/></svg></button>
+              <button class="code__copy squircle" id="pg-reset" type="button" data-i18n="pg.reset">重設</button>
+            </div>
+          </div>
+          <input class="share-url squircle" readonly hidden aria-label="參數分享連結">
+          <canvas class="playground__map squircle" id="pg-map" aria-label="位移貼圖預覽"></canvas>
+          <div class="params" id="pg-params"></div>
+        </div>
+      </div>
+      <div class="playground-code" id="pg-code"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ how it works -->
+  <section class="section container" id="how" aria-labelledby="how-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><span data-i18n="how.eyebrow">原理</span></span>
+      <h2 id="how-title" data-i18n="how.title">透鏡如何產生折射</h2>
+      <p class="section__lede" data-i18n="how.lede">引擎用 SVG 位移貼圖改變透鏡內的畫面。玻璃覆蓋照片時，引擎會使用與原圖對齊的副本。</p>
+    </header>
+    <div class="bento-grid">
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f1.title">SVG 濾鏡</h3>
+          <p data-i18n="how.f1.text">透過 CSS 的 <code>filter</code> 套用 SVG <code>feDisplacementMap</code>，就能在不同瀏覽器中呈現折射。若背景是照片，濾鏡會套用在與原圖對齊的副本上。</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f2.title">每個形狀一張透鏡貼圖</h3>
+          <p data-i18n="how.f2.text">紅、綠通道記錄每個像素彎折多少，藍通道記錄邊緣反光。貼圖在執行時生成、帶快取，而且只算四分之一。</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f3.title">按引擎逐個調校</h3>
+          <p data-i18n="how.f3.text">WebKit 需要以元素的邊界框作為濾鏡的計算單位。元件庫也會針對三種引擎分別校正位移強度。</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f4.title">移動不重繪</h3>
+          <p data-i18n="how.f4.text">拖曳透鏡時只需移動濾鏡區域。變更形狀或光學參數時，才可能需要重新產生貼圖。</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#accessibility"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f5.title">保留原生操作方式</h3>
+          <p data-i18n="how.f5.text">開關與滑桿使用原生 input 元素，上方的玻璃僅作裝飾。元件支援鍵盤操作、焦點提示、螢幕閱讀器與減少動態效果設定。</p>
+        </div>
+      </div>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#package"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f6.title">零依賴</h3>
+          <p data-i18n="how.f6.text">一個 ES 模組，gzip 壓縮後約 16 KB。純 HTML、React、Vue、Svelte，只要能算繪 DOM 就能用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ support -->
+  <section class="section container" id="support" aria-labelledby="support-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg><span data-i18n="sup.eyebrow">瀏覽器支援</span></span>
+      <h2 id="support-title" data-i18n="sup.title">三個引擎逐一驗證過。</h2>
+      <p class="section__lede" data-i18n="sup.lede">在 Chrome 153、Safari 27、Firefox 156 裡分別算繪同一個頁面，按全解析度截圖逐一對比。</p>
+    </header>
+    <div class="matrix-card squircle">
+      <table class="matrix">
+        <thead>
+          <tr><th data-i18n="sup.engine">引擎 / 平台</th><th>Chrome · Edge (Blink)</th><th>Safari · iOS (WebKit)</th><th>Firefox (Gecko)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="sup.row1">控制元件、透鏡、照片上的玻璃</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">真實折射</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">真實折射</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">真實折射</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row2">浮在任意頁面內容上的玻璃</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">真實折射</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">磨砂模糊</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">磨砂模糊</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row3">其他 backdrop-filter: url() 的 demo</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">真實折射</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">無效果</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="/assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">無效果</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="matrix-note" data-i18n="sup.note">在容器上用 data-lg-backdrop 指定背景圖片，三個引擎都能呈現折射效果。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ get started -->
+  <section class="section container" id="start" aria-labelledby="start-title">
+    <header class="section__head">
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="start.eyebrow">開始使用</span></span>
+      <h2 id="start-title" data-i18n="start.title">一行 script 就夠了。</h2>
+      <p class="section__lede" data-i18n="start.lede">直接載入模組，就能像一般 HTML 標籤一樣使用元件，無須建置工具或框架。</p>
+    </header>
+    <div class="steps">
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">1</span>
+          <h3 data-i18n="start.s1.title">引入元件</h3>
+        </div>
+        <p data-i18n="start.s1.text">直接從 liquidglass.dev 引入，或者把 <code>components.min.js</code> 複製到專案裡。</p>
+        <script type="text/plain" data-code="html">
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">2</span>
+          <h3 data-i18n="start.s2.title">寫元素</h3>
+        </div>
+        <p data-i18n="start.s2.text">控制元件放在任何背景上都能用。把 <code>--lg-surface</code> 設成它身後的顏色即可。</p>
+        <script type="text/plain" data-code="html">
+<lg-switch checked>Wi-Fi</lg-switch>
+<lg-slider value="40" label="Volume"></lg-slider>
+<lg-segmented value="week">
+  <button value="day">Day</button>
+  <button value="week">Week</button>
+</lg-segmented>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">3</span>
+          <h3 data-i18n="start.s3.title">在照片上放玻璃</h3>
+        </div>
+        <p data-i18n="start.s3.text">把圖片標記為背景，裡面的玻璃在所有瀏覽器裡都會折射它。</p>
+        <script type="text/plain" data-code="html">
+<style>
+  .stage { position: relative; padding: 2rem; }
+  .stage > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+</style>
+<div class="stage" data-lg-backdrop="img">
+  <img src="photo.jpg" alt="">
+  <lg-navbar>
+    <a href="/" aria-current="page">Home</a>
+    <a href="/docs">Docs</a>
+  </lg-navbar>
+</div>
+        </script>
+      </div>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">4</span>
+          <h3 data-i18n="start.s4.title">彈一條 Toast</h3>
+        </div>
+        <p data-i18n="start.s4.text">Toast 是一個函式。傳入容器，就能讓它只出現在某個區域裡。</p>
+        <script type="text/plain" data-code="js">
+import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+
+toast('Saved to Photos', { icon: 'check' });
+        </script>
+      </div>
+      <div class="step step--wide squircle">
+        <div class="step__header">
+          <span class="step__num squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#terminal"/></svg></span>
+          <h3 data-i18n="start.s5.title">在用 AI 程式設計工具？</h3>
+        </div>
+        <p data-i18n="start.s5.text">給 Claude Code 或 Codex 裝上 liquid-glass-web 這個 skill。它會教 AI 這套技術、各引擎的修正，以及怎麼在三個瀏覽器裡驗證效果。</p>
+        <script type="text/plain" data-code="bash">
+# installs into ~/.claude/skills and/or ~/.codex/skills
+curl -fsSL https://liquidglass.dev/install-skill.sh | sh
+        </script>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shared footer -->
+<footer class="footer container">
+  <div class="footer__row">
+    <a class="brand" href="/zh-TW/"><img class="brand__mark" src="/assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="footer__links" aria-label="頁尾">
+      <a href="docs/" data-i18n="nav.docs">文件</a>
+      <a href="#playground" data-i18n="nav.playground">調整</a>
+      <a href="https://github.com/gentpan/liquidglass">GitHub</a>
+      <a href="/lib/components.js">components.js</a>
+      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <span class="footer__profiles">
+        <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
+        <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
+      </span>
+    </nav>
+  </div>
+  <p class="footer__note" data-i18n="footer.note">MIT 開源。算繪思路受 Aave Labs 的《Building Glass for the Web》啟發，程式碼為獨立實現。示範用桌布版權歸各自所有者。</p>
+</footer>
+<!-- /shared footer -->
+
+</body>
+</html>

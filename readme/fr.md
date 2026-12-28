@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · [简体中文](zh.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · **Français** · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
+[English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · **Français** · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
 Créez des menus, des interrupteurs et des lentilles avec 11 composants web sans dépendances. Réglez la réfraction dans Chrome, Safari ou Firefox et copiez le HTML.
 
-[Accueil](https://liquidglass.dev/fr/) · [Atelier](https://liquidglass.dev/fr/#playground) · [Docs](https://liquidglass.dev/fr/docs/) · [API principale](https://liquidglass.dev/fr/docs/#api)
+[Accueil](https://liquidglass.dev/fr-FR/) · [Atelier](https://liquidglass.dev/fr-FR/#playground) · [Docs](https://liquidglass.dev/fr-FR/docs/) · [API principale](https://liquidglass.dev/fr-FR/docs/#api)
 
-[![Une lentille en verre déforme le mot Glass et la crête d’une montagne enneigée.](../images/alpine-social.jpg)](https://liquidglass.dev/fr/)
+[![Une lentille en verre déforme le mot Glass et la crête d’une montagne enneigée.](../images/alpine-social.jpg)](https://liquidglass.dev/fr-FR/)
 
 ## Installation
 
@@ -34,16 +34,16 @@ Pour les boutons, panneaux, barres de navigation, menus, notifications et le Doc
 
 ## Composants
 
-- [`lg-switch`](https://liquidglass.dev/fr/docs/#switch) — Cet interrupteur utilise une case à cocher native. Tant que vous appuyez dessus, son bouton blanc se transforme en verre et réfracte la piste en dessous.
-- [`lg-slider`](https://liquidglass.dev/fr/docs/#slider) — Ce curseur utilise un champ de type range natif. Son bouton en verre déforme légèrement la partie remplie de la piste pour que la position reste lisible.
-- [`lg-segmented`](https://liquidglass.dev/fr/docs/#segmented) — Groupe de boutons radio. La lentille de sélection rebondit et s’étire avec la vitesse. Utilisez les flèches pour changer d’option.
-- [`lg-button`](https://liquidglass.dev/fr/docs/#button) — Ce bouton en verre en forme de capsule se comprime sous la pression. Avec `href`, il devient un lien.
-- [`lg-panel`](https://liquidglass.dev/fr/docs/#panel) — Carte en verre dépoli acceptant tout contenu. Appliquez `--lg-surface: transparent` aux contrôles internes.
-- [`lg-navbar`](https://liquidglass.dev/fr/docs/#navbar) — Liens ou boutons avec un indicateur qui suit le pointeur et revient sur l’élément actif (`aria-current="page"`).
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/fr/docs/#menubar) — Les menus s’ouvrent dans des panneaux en verre dépoli. La surbrillance glisse d’une option à l’autre. Utilisez les flèches, Entrée et Échap pour naviguer.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/fr/docs/#toast) — Les notifications glissent depuis le haut, s’étirent en rebondissant et disparaissent automatiquement par défaut. Grâce à `aria-live="polite"`, les lecteurs d’écran peuvent les annoncer sans interrompre la lecture en cours.
-- [`lg-dock`](https://liquidglass.dev/fr/docs/#dock) — Support en verre pour les icônes. La loupe suit le pointeur ou le focus clavier.
-- [`lg-lens`](https://liquidglass.dev/fr/docs/#lens) — Placez le contenu sur un fond opaque dans cet élément. La lentille suit le pointeur et réfracte le contenu qu’elle recouvre. En dehors de la lentille, le DOM reste intact. Vous pouvez sélectionner le texte et suivre les liens.
+- [`lg-switch`](https://liquidglass.dev/fr-FR/docs/#switch) — Cet interrupteur utilise une case à cocher native. Tant que vous appuyez dessus, son bouton blanc se transforme en verre et réfracte la piste en dessous.
+- [`lg-slider`](https://liquidglass.dev/fr-FR/docs/#slider) — Ce curseur utilise un champ de type range natif. Son bouton en verre déforme légèrement la partie remplie de la piste pour que la position reste lisible.
+- [`lg-segmented`](https://liquidglass.dev/fr-FR/docs/#segmented) — Groupe de boutons radio. La lentille de sélection rebondit et s’étire avec la vitesse. Utilisez les flèches pour changer d’option.
+- [`lg-button`](https://liquidglass.dev/fr-FR/docs/#button) — Ce bouton en verre en forme de capsule se comprime sous la pression. Avec `href`, il devient un lien.
+- [`lg-panel`](https://liquidglass.dev/fr-FR/docs/#panel) — Carte en verre dépoli acceptant tout contenu. Appliquez `--lg-surface: transparent` aux contrôles internes.
+- [`lg-navbar`](https://liquidglass.dev/fr-FR/docs/#navbar) — Liens ou boutons avec un indicateur qui suit le pointeur et revient sur l’élément actif (`aria-current="page"`).
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/fr-FR/docs/#menubar) — Les menus s’ouvrent dans des panneaux en verre dépoli. La surbrillance glisse d’une option à l’autre. Utilisez les flèches, Entrée et Échap pour naviguer.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/fr-FR/docs/#toast) — Les notifications glissent depuis le haut, s’étirent en rebondissant et disparaissent automatiquement par défaut. Grâce à `aria-live="polite"`, les lecteurs d’écran peuvent les annoncer sans interrompre la lecture en cours.
+- [`lg-dock`](https://liquidglass.dev/fr-FR/docs/#dock) — Support en verre pour les icônes. La loupe suit le pointeur ou le focus clavier.
+- [`lg-lens`](https://liquidglass.dev/fr-FR/docs/#lens) — Placez le contenu sur un fond opaque dans cet élément. La lentille suit le pointeur et réfracte le contenu qu’elle recouvre. En dehors de la lentille, le DOM reste intact. Vous pouvez sélectionner le texte et suivre les liens.
 
 ## API principale
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[Attributs optiques](https://liquidglass.dev/fr/docs/#optics) · [Thèmes](https://liquidglass.dev/fr/docs/#theming) · [WebGL](https://liquidglass.dev/fr/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[Attributs optiques](https://liquidglass.dev/fr-FR/docs/#optics) · [Thèmes](https://liquidglass.dev/fr-FR/docs/#theming) · [WebGL](https://liquidglass.dev/fr-FR/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## Navigateurs
 

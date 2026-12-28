@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-[English](../README.md) · **简体中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
+[English](../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
 用一行脚本为网页添加液态玻璃导航栏、开关和放大镜。11 个 Web 组件无需运行时依赖，支持在 Chrome、Safari 和 Firefox 中调节折射并复制 HTML。
 
-[首页](https://liquidglass.dev/zh/) · [调参](https://liquidglass.dev/zh/#playground) · [文档](https://liquidglass.dev/zh/docs/) · [核心 API](https://liquidglass.dev/zh/docs/#api)
+[首页](https://liquidglass.dev/zh-CN/) · [调参](https://liquidglass.dev/zh-CN/#playground) · [文档](https://liquidglass.dev/zh-CN/docs/) · [核心 API](https://liquidglass.dev/zh-CN/docs/#api)
 
-[![演示中的玻璃透镜让 Glass 字样和雪山轮廓发生折射。](../images/alpine-social.jpg)](https://liquidglass.dev/zh/)
+[![演示中的玻璃透镜让 Glass 字样和雪山轮廓发生折射。](../images/alpine-social.jpg)](https://liquidglass.dev/zh-CN/)
 
 ## 安装
 
@@ -34,16 +34,16 @@
 
 ## 组件
 
-- [`lg-switch`](https://liquidglass.dev/zh/docs/#switch) — 开关基于原生复选框实现。滑钮静止时为纯白色，按住开关时会变成透明玻璃，呈现下方轨道的折射效果。
-- [`lg-slider`](https://liquidglass.dev/zh/docs/#slider) — 滑块基于原生范围输入控件实现。玻璃滑钮只对轨道的填充部分产生轻微折射，方便判断当前值。
-- [`lg-segmented`](https://liquidglass.dev/zh/docs/#segmented) — 分段控件是一组单选按钮。标示选中项的玻璃透镜在选项间弹性滑动，移动越快，拉伸越明显。可用方向键切换选项。
-- [`lg-button`](https://liquidglass.dev/zh/docs/#button) — 胶囊形玻璃按钮，按下时会轻微变形。设置 `href` 后，组件会渲染为链接。
-- [`lg-panel`](https://liquidglass.dev/zh/docs/#panel) — 磨砂玻璃面板可容纳任意内容。建议为面板内的控件设置 `--lg-surface: transparent`。
-- [`lg-navbar`](https://liquidglass.dev/zh/docs/#navbar) — 导航栏由链接或按钮组成。玻璃指示器跟随指针移动，指针离开后回到当前项（`aria-current="page"`）。
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh/docs/#menubar) — 悬浮菜单栏中的菜单以磨砂玻璃面板展开，高亮效果随选中项滑动。可用方向键、回车键和 Esc 键操作菜单。
-- [`lg-toast` / `toast()`](https://liquidglass.dev/zh/docs/#toast) — 轻提示从顶部滑入，带有弹性拉伸效果，默认会自动消失。提示区域设置了 `aria-live="polite"`，屏幕阅读器会在当前内容朗读完后播报提示。
-- [`lg-dock`](https://liquidglass.dev/zh/docs/#dock) — Dock 是放置图标按钮的玻璃工具栏。放大镜随指针或键盘焦点在图标间移动。
-- [`lg-lens`](https://liquidglass.dev/zh/docs/#lens) — 用此元素包裹需要折射的内容，透镜会跟随指针移动。透镜外保留原始 DOM，文字仍可选中，链接仍可点击。请为内容设置不透明背景。
+- [`lg-switch`](https://liquidglass.dev/zh-CN/docs/#switch) — 开关基于原生复选框实现。滑钮静止时为纯白色，按住开关时会变成透明玻璃，呈现下方轨道的折射效果。
+- [`lg-slider`](https://liquidglass.dev/zh-CN/docs/#slider) — 滑块基于原生范围输入控件实现。玻璃滑钮只对轨道的填充部分产生轻微折射，方便判断当前值。
+- [`lg-segmented`](https://liquidglass.dev/zh-CN/docs/#segmented) — 分段控件是一组单选按钮。标示选中项的玻璃透镜在选项间弹性滑动，移动越快，拉伸越明显。可用方向键切换选项。
+- [`lg-button`](https://liquidglass.dev/zh-CN/docs/#button) — 胶囊形玻璃按钮，按下时会轻微变形。设置 `href` 后，组件会渲染为链接。
+- [`lg-panel`](https://liquidglass.dev/zh-CN/docs/#panel) — 磨砂玻璃面板可容纳任意内容。建议为面板内的控件设置 `--lg-surface: transparent`。
+- [`lg-navbar`](https://liquidglass.dev/zh-CN/docs/#navbar) — 导航栏由链接或按钮组成。玻璃指示器跟随指针移动，指针离开后回到当前项（`aria-current="page"`）。
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh-CN/docs/#menubar) — 悬浮菜单栏中的菜单以磨砂玻璃面板展开，高亮效果随选中项滑动。可用方向键、回车键和 Esc 键操作菜单。
+- [`lg-toast` / `toast()`](https://liquidglass.dev/zh-CN/docs/#toast) — 轻提示从顶部滑入，带有弹性拉伸效果，默认会自动消失。提示区域设置了 `aria-live="polite"`，屏幕阅读器会在当前内容朗读完后播报提示。
+- [`lg-dock`](https://liquidglass.dev/zh-CN/docs/#dock) — Dock 是放置图标按钮的玻璃工具栏。放大镜随指针或键盘焦点在图标间移动。
+- [`lg-lens`](https://liquidglass.dev/zh-CN/docs/#lens) — 用此元素包裹需要折射的内容，透镜会跟随指针移动。透镜外保留原始 DOM，文字仍可选中，链接仍可点击。请为内容设置不透明背景。
 
 ## 核心 API
 
@@ -58,7 +58,7 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[光学属性](https://liquidglass.dev/zh/docs/#optics) · [主题设置](https://liquidglass.dev/zh/docs/#theming) · [WebGL](https://liquidglass.dev/zh/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[光学属性](https://liquidglass.dev/zh-CN/docs/#optics) · [主题设置](https://liquidglass.dev/zh-CN/docs/#theming) · [WebGL](https://liquidglass.dev/zh-CN/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## 浏览器支持
 
