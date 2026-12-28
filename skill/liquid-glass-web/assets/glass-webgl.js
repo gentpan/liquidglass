@@ -130,12 +130,14 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
   }
 
   function lensTexture(lens) {
-    const key = ['width', 'height', 'radius', 'bezel', 'curvature', 'ior', 'invert', 'specular', 'specularWidth', 'lightAngle']
-      .map((k) => lens[k])
-      .join('|');
+    const width = lens.mapWidth > 0 ? lens.mapWidth : lens.width;
+    const height = lens.mapHeight > 0 ? lens.mapHeight : lens.height;
+    const radius = lens.mapRadius >= 0 ? lens.mapRadius : lens.radius;
+    const key = [width, height, radius, lens.bezel, lens.curvature, lens.ior, lens.invert,
+      lens.specular, lens.specularWidth, lens.lightAngle, lens.squircle].join('|');
     const scale = lens.mapScale > 0 ? lens.mapScale : ratio();
     if (lens.texture && lens.key === key && lens.scale === scale) return;
-    const { canvas: map } = renderLensMap(lens, scale);
+    const { canvas: map } = renderLensMap({ ...lens, width, height, radius }, scale);
     lens.texture ??= createTexture(gl);
     gl.bindTexture(gl.TEXTURE_2D, lens.texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
@@ -158,7 +160,7 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
       canvas.width = bw;
       canvas.height = bh;
     }
-    if (!updateSourceTexture()) return;
+    if (!bw || !bh || !updateSourceTexture()) return;
 
     gl.viewport(0, 0, bw, bh);
     gl.uniform2f(loc.uResolution, cssWidth, cssHeight);
@@ -191,11 +193,15 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
   return {
     /** Replace all lenses. Each lens takes the same options as createGlass (DEFAULTS). */
     setLenses(list) {
-      const next = list.map((input) => {
-        const prev = lenses.find((l) => l.input === input);
-        return { ...DEFAULTS, ...input, input, texture: prev?.texture, key: prev?.key, scale: prev?.scale };
+      // Each slot owns a texture. Two copies of the same options object
+      // must stay independent when updateLens() reshapes just one of them.
+      const next = list.map((input, index) => {
+        const prev = lenses[index];
+        return { ...DEFAULTS, ...input, texture: prev?.texture, key: prev?.key, scale: prev?.scale };
       });
-      for (const old of lenses) if (!list.includes(old.input) && old.texture) gl.deleteTexture(old.texture);
+      for (let i = next.length; i < lenses.length; i++) {
+        if (lenses[i].texture) gl.deleteTexture(lenses[i].texture);
+      }
       lenses = next;
     },
     /** Move or reshape one lens; the map is regenerated only when its shape or optics change. */
@@ -253,6 +259,7 @@ function link(gl, vs, fs) {
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
     gl.attachShader(program, shader);
+    gl.deleteShader(shader);
   }
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));

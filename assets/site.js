@@ -291,7 +291,16 @@ function trackSection() {
   // An explicit destination stays selected through scrolling and hover previews.
   // A visit without a section link follows the visible section instead.
   const pinned = headerNav ? anchors.findIndex(a => a.hash === location.hash) : -1;
-  const index = pinned >= 0 ? pinned : sections.findLastIndex(section => section.getBoundingClientRect().top <= 120);
+  // Chapters are in document order. Locate the last one above the header
+  // without measuring every chapter on every scroll event.
+  let low = 0;
+  let high = sections.length;
+  while (pinned < 0 && low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (sections[mid].getBoundingClientRect().top <= 120) low = mid + 1;
+    else high = mid;
+  }
+  const index = pinned >= 0 ? pinned : low - 1;
   if (headerNav) {
     const current = Math.max(0, index);
     if (anchors[current].getAttribute('aria-current') === 'location') return;

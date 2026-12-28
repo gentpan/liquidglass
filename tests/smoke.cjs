@@ -1016,6 +1016,139 @@ test('live lens, share links, reset and clipboard fallback', async ({ page, base
   assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('#pg-code code').textContent());
 });
 
+test('a shared lens fits a phone during a press and restores its requested size on rotation', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(base + '/?width=360&height=280#playground');
+  const lens = page.locator('#pg-lens');
+  await page.waitForFunction(() => document.querySelector('#pg-code code')?.textContent.includes('width="360"'));
+  const check = async () => {
+    const frame = await lens.boundingBox();
+    const glass = await lens.locator('.lg-lens-shadow').boundingBox();
+    assert.ok(glass.width > 0 && glass.height > 0);
+    assert.ok(glass.x >= frame.x - 1 && glass.x + glass.width <= frame.x + frame.width + 1);
+    assert.ok(glass.y >= frame.y - 1 && glass.y + glass.height <= frame.y + frame.height + 1);
+    return glass;
+  };
+  const initial = await check();
+  assert.ok(Math.abs(initial.width / initial.height - 360 / 280) < 0.01);
+  await lens.dispatchEvent('pointerdown', { pointerType: 'touch', clientX: 0, clientY: 0 });
+  await check();
+  await lens.dispatchEvent('pointercancel', { pointerType: 'touch' });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.waitForFunction(() => document.querySelector('#pg-lens').glass.params.width === 360);
+  assert.equal((await check()).height, 280);
+  assert.equal(await page.locator('#pg-width input').inputValue(), '360');
+  // The Playground changes from one column to two at 961px. The old thumb
+  // position must not contribute to the width of the new layout.
+  for (const width of [960, 961, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.waitForFunction(() => {
+      const slider = document.querySelector('#pg-width');
+      return slider.controlWidth === slider.control.clientWidth;
+    });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+});
+
+test('remounting pressed controls clears their touch state but preserves values', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  const state = await page.evaluate(() => {
+    const sw = document.querySelector('#sw');
+    const slider = document.querySelector('#sl');
+    const btn = document.createElement('lg-button');
+    btn.textContent = 'Press';
+    document.body.append(btn);
+    for (const control of [sw, slider, btn]) {
+      (control.input ?? control.button).dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch' }));
+      control.remove();
+      document.body.append(control);
+    }
+    return [sw.p, slider.p, btn.surface.delta.w, sw.checked, slider.value];
+  });
+  assert.deepEqual(state, [0, 0, 0, true, 40]);
+});
+
+test('Escape closes a menu from the trigger and navbar buttons respect explicit form actions', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const trigger = page.locator('#menu .lg-menu__trigger');
+  await trigger.click();
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  await trigger.press('Escape');
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+  const submitted = await page.evaluate(() => {
+    const form = document.createElement('form');
+    form.innerHTML = '<lg-navbar><button>Preview</button><button type="submit">Save</button></lg-navbar>';
+    document.body.append(form);
+    const actions = [];
+    form.onsubmit = event => {
+      event.preventDefault();
+      actions.push(event.submitter.textContent);
+    };
+    for (const button of form.querySelectorAll('button')) button.click();
+    return actions;
+  });
+  assert.deepEqual(submitted, ['Save']);
+});
+
+test('scroll skips distant glass and refreshes it when jumping to its section', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(() => {
+    const panel = document.createElement('lg-panel');
+    panel.style.cssText = 'margin-top:4000px;height:100px';
+    panel.textContent = 'Panel';
+    document.body.append(panel);
+  });
+  await page.waitForFunction(() => document.querySelector('lg-panel').surface.offscreen);
+  const count = await page.evaluate(async () => {
+    const panel = document.querySelector('lg-panel');
+    const { surface } = panel;
+    const measure = surface.measure.bind(surface);
+    window.reads = 0;
+    surface.measure = (...args) => { window.reads++; return measure(...args); };
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise(requestAnimationFrame);
+    return window.reads;
+  });
+  assert.equal(count, 0);
+  await page.locator('lg-panel').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => window.reads > 0 && !document.querySelector('lg-panel').surface.offscreen);
+});
+
+test('WebGL keeps repeated lens instances independent and reuses fixed-size maps', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const result = await page.evaluate(async () => {
+    const { createGlassRenderer } = await import('/lib/glass-webgl.js');
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'width:200px;height:100px';
+    document.body.append(canvas);
+    const renderer = createGlassRenderer(canvas, document.createElement('canvas'), { pixelRatio: 1 });
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    const upload = gl.texImage2D.bind(gl);
+    const textures = new Set();
+    const maps = [];
+    gl.texImage2D = (...args) => {
+      if (gl.getParameter(gl.ACTIVE_TEXTURE) === gl.TEXTURE1) {
+        textures.add(gl.getParameter(gl.TEXTURE_BINDING_2D));
+        maps.push(args.at(-1).width);
+      }
+      upload(...args);
+    };
+    const lens = { width: 80, height: 44, mapWidth: 72, mapHeight: 44, mapRadius: 20 };
+    renderer.setLenses([lens]);
+    renderer.render();
+    renderer.setLenses([lens, lens]);
+    renderer.render();
+    renderer.updateLens(1, { x: 96, width: 90 });
+    renderer.render();
+    renderer.destroy();
+    return [textures.size, maps, gl.getError()];
+  });
+  assert.deepEqual(result, [2, [72, 72], 0]);
+});
+
 test('glass surfaces measure a shared backdrop once per scroll frame', async ({ page, base }) => {
   await page.goto(base + '/__fixture.html');
   const reads = await page.evaluate(async () => {
