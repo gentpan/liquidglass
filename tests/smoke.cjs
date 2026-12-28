@@ -360,6 +360,50 @@ test('home, Playground, copied HTML and docs share the same backdrop', async ({ 
   await checkBackdrop('#lens lg-lens img');
 });
 
+test('Docs navbar fits long labels and tracks selection on narrow screens', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(base + '/fr/docs/#navbar');
+  await page.evaluate(() => document.fonts.ready);
+  const stage = page.locator('#navbar .demo');
+  const bar = stage.locator('lg-navbar');
+  await bar.locator(':scope > button').last().click();
+  for (const width of [320, 640, 375, 320]) {
+    await page.setViewportSize({ width, height: 640 });
+    const frame = await stage.boundingBox();
+    const bounds = await bar.boundingBox();
+    assert.ok(bounds.x >= frame.x + 8 && bounds.x + bounds.width <= frame.x + frame.width - 8);
+    assert.ok(Math.abs(bounds.x + bounds.width / 2 - frame.x - frame.width / 2) < 1);
+    await page.waitForFunction(() => {
+      const nav = document.querySelector('#navbar lg-navbar');
+      const selected = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+      const highlight = nav.querySelector('.lg-lens-shadow').getBoundingClientRect();
+      const copy = nav.querySelector('.lg-nav__copy > span:last-child').getBoundingClientRect();
+      return [highlight, copy].every(r => Math.abs(r.x - selected.x) < 1 && Math.abs(r.width - selected.width) < 1);
+    });
+  }
+});
+
+test('Docs menus switch on a single tap and stay inside the demo', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(base + '/fr/docs/#menubar');
+  const stage = page.locator('#menubar .demo');
+  await stage.scrollIntoViewIfNeeded();
+  const frame = await stage.boundingBox();
+  const triggers = stage.locator('.lg-menu__trigger');
+  for (const trigger of await triggers.all()) {
+    await trigger.dispatchEvent('pointerenter', { pointerType: 'touch' });
+    await trigger.dispatchEvent('click');
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+    const menu = await stage.locator('.lg-menu__panel:visible').boundingBox();
+    assert.ok(menu.x >= frame.x && menu.x + menu.width <= frame.x + frame.width);
+    assert.ok(menu.y >= frame.y && menu.y + menu.height <= frame.y + frame.height);
+  }
+  await triggers.first().hover();
+  assert.equal(await triggers.first().getAttribute('aria-expanded'), 'true');
+});
+
 test('Docs toast stays centred above the button without shifting the demo', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base + '/docs/#toast');

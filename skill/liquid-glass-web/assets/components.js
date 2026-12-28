@@ -1239,7 +1239,9 @@ class LgMenu extends LgElement {
         this.focusItem(0);
       }
     });
-    this.trigger.addEventListener('pointerenter', () => {
+    this.trigger.addEventListener('pointerenter', (e) => {
+      // A tap fires pointerenter before click. Let click toggle the menu just once.
+      if (e.pointerType === 'touch') return;
       if (openMenu && openMenu !== this && openMenu.parentElement === this.parentElement) this.show();
     });
     this.panel.addEventListener('keydown', (e) => {

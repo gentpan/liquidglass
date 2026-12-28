@@ -1175,6 +1175,13 @@ code.inline {
   :root { --gutter: var(--space-3); }
   .preferences .theme-toggle, .locale .locale__trigger, .profile-link, button.nav-toggle { width: 30px; }
   .locale__menu { left: -35px; }
+  /* Fit longer translations and keep the refracted labels aligned with their buttons. */
+  #navbar .demo__center { padding-inline: 0; }
+  #navbar :is(lg-navbar > button, .lg-nav__copy > span) {
+    min-width: 40px;
+    justify-content: center;
+    padding-inline: var(--space-1);
+  }
   .demo--menubar .menubar__brand { display: none; }
   .demo--menubar .lg-menu__trigger { padding-inline: 6px; }
   .scene-desktop .app-icon:nth-last-child(3) { display: none; }
