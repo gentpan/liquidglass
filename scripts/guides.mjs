@@ -1,4 +1,5 @@
 import { languages, route } from './languages.mjs';
+import { readme } from './readme.mjs';
 
 const elements = {
   switch: 'checkbox', slider: 'range', segmented: 'radios', button: 'press', panel: 'card',
@@ -7,12 +8,13 @@ const elements = {
 const site = 'https://liquidglass.dev';
 const entries = Object.entries(languages);
 const markdown = html => html.replaceAll(/<\/?code>/g, '`').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
-  .replaceAll('&amp;', '&').replaceAll(/<a href="([^"]+)">([^<]+)<\/a>/g, '[$2]($1)');
+  .replaceAll('&amp;', '&').replaceAll(/<a href="([^"]+)"(?: download)?>([^<]+)<\/a>/g, '[$2]($1)');
 const text = (strings, name) => markdown(strings['docs.' + name]);
 const link = (title, url) => `[${title}](${url})`;
 
-export function guide(code, messages, repo) {
+export function guide(code, messages) {
   const lang = languages[code];
+  const copy = readme[code];
   const home = site + route(code);
   const docs = site + route(code, true);
   const h = key => text(messages, key);
@@ -20,43 +22,67 @@ export function guide(code, messages, repo) {
     link(entry.name, id === 'en' ? '../README.md' : id + '.md')).join(' · ');
   const components = Object.entries(elements).map(([tag, key]) => {
     const element = {menubar: '`lg-menubar` + `lg-menu`', toast: '`lg-toast` / `toast()`'}[tag] ?? '`lg-' + tag + '`';
-    return '- ' + link(element, docs + '#' + tag) + ' — ' + h(key);
+    return '- ' + link(element, docs + '#' + tag) + ' — ' + (copy.components?.[tag] ?? h(key));
   });
   return [
-    '# Liquid Glass for the Web', picker, lang.intro,
-    [link(messages['nav.home'], home), link(messages['nav.playground'], home + '#playground'), link(h('docs'), docs), link(h('api'), docs + '#api')].join(' · '),
+    '# Liquid Glass for the Web', picker, copy.intro ?? lang.intro,
+    [link(messages['nav.home'], home), link(h('showcase'), home + '#components'), link(messages['nav.playground'], home + '#playground'),
+      link(h('docs'), docs), link(h('api'), docs + '#api'), link(h('skill'), '../skill/liquid-glass-web/SKILL.md')].join(' · '),
     `[![${lang.alt}](../images/alpine-social.jpg)](${home})`,
-    '## ' + h('install'), h('load'),
+    '## ' + h('install'), copy.try,
     `\`\`\`html
+<!doctype html>
+<html lang="${lang.tag}">
+<meta charset="utf-8">
+<title>Liquid Glass</title>
 <script type="module" src="${site}/lib/components.min.js"></script>
+
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="${messages.ui.labels.Volume}"></lg-slider>
+<lg-segmented value="week" label="${messages.ui.labels.Range}">
+  <button value="day">${messages['demo.Day']}</button>
+  <button value="week">${messages['demo.Week']}</button>
+</lg-segmented>
 \`\`\``,
-    '## ' + h('images'), h('source'),
+    link(messages['pg.title'], home + '#playground') + ' — ' + messages['pg.lede'],
+    '## ' + copy.files, h('load'), h('self'), copy.pin, h('types'),
+    '## ' + (copy.images ?? h('images')), h('source'), copy.photo,
     `\`\`\`html
-<div data-lg-backdrop="img" style="position:relative;padding:2rem">
-  <img src="photo.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<style>
+  .hero { position: relative; padding: 3rem; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
+<div class="hero" data-lg-backdrop="img">
+  <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">${messages['nav.home']}</a>
-    <a href="/docs/">${h('docs')}</a>
+    <a href="${home}" aria-current="page">${messages['nav.home']}</a>
+    <a href="${docs}">${h('docs')}</a>
   </lg-navbar>
 </div>
 \`\`\``,
+    `![${copy.menu}](../.github/menubar.jpg)`,
     '## ' + h('components'), components.join('\n'),
-    '## ' + h('api'), h('create'),
+    [link(h('optics'), docs + '#optics'), link(h('theme'), docs + '#theming'), link(h('a11y'), docs + '#a11y')].join(' · '),
+    '## ' + h('api'), markdown(messages['how.f1.text']), h('create'), copy.lens,
     `\`\`\`js
 import { createGlass } from '${site}/lib/liquid-glass.js'
 
-const target = document.querySelector('[data-lg-backdrop]')
-const lens = createGlass(target, { x: 24, y: 12, width: 120, height: 72, radius: 36 })
-lens.update({ x: 96 })
-target.addEventListener('dblclick', () => lens.destroy(), { once: true })
+const photo = document.querySelector('.hero > img')
+const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
+lens.update({ x: 120 })
+photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 \`\`\``,
-    [link(h('optics'), docs + '#optics'), link(h('theme'), docs + '#theming'), link('WebGL', docs + '#webgl'), link('TypeScript', repo + '/tree/main/lib')].join(' · '),
-    '## ' + h('support'), lang.support, h('limit'),
-    '## ' + h('skill'), h('agent'),
+    '## ' + link('WebGL', docs + '#webgl'), h('webgl'), copy.video,
+    '## ' + h('support'), h('engines'), h('arbitrary'), h('limit'),
+    '## ' + h('skill'), h('agent'), copy.install,
     '```sh\ncurl -fsSL https://liquidglass.dev/install-skill.sh | sh\n```',
-    '## ' + h('credits'), messages['footer.note'], '[MIT](../LICENSE) · [Lucide](https://lucide.dev) · [Aave Labs](https://aave.com/design/building-glass-for-the-web)',
+    copy.prompt,
+    '## ' + copy.dev,
+    '```sh\nnpm ci\nnpx playwright install chromium\nnpm run build\nnpm test\npython3 skill/liquid-glass-web/scripts/serve.py . 4180\n```',
+    link(lang.name, 'http://localhost:4180' + route(code)) + ' · ' + link(h('docs'), 'http://localhost:4180' + route(code, true)),
+    copy.build, copy.sync,
+    '## ' + h('credits'), h('license').replace('MIT', link('MIT', '../LICENSE')).replace('(https://lucide.dev)', '(https://lucide.dev) (ISC)'),
+    copy.rights,
   ].join('\n\n') + '\n';
 }
 

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](readme/zh.md) · [繁體中文](readme/zh-TW.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
 
-**Liquid Glass** is a dependency-free JavaScript library for building refractive interfaces with 11 Web Components. Drag a lens across text, press a switch, or open a menu over a photo. The glass bends the pixels underneath as it moves.
+**Liquid Glass** is a JavaScript library with 11 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
 
 [Live demos](https://liquidglass.dev/#components) · [Tune a lens](https://liquidglass.dev/#playground) · [Installation](https://liquidglass.dev/docs/#install) · [API reference](https://liquidglass.dev/docs/#api) · [Agent skill](skill/liquid-glass-web/SKILL.md)
 
@@ -10,17 +10,18 @@
 
 ## Try it in HTML
 
-Save this as an HTML file and open it in a browser. Press and hold the switch to see the glass thumb refract the track.
+Save this example as an HTML file and open it in a browser. Press and hold the switch. The white thumb expands into a glass lens that refracts the track beneath it.
 
 ```html
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
 <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
-<lg-segmented value="week">
+<lg-segmented value="week" label="Time range">
   <button value="day">Day</button>
   <button value="week">Week</button>
 </lg-segmented>
@@ -35,13 +36,15 @@ The [playground](https://liquidglass.dev/#playground) lets you compare refractio
 | Add all 11 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
 | Read or modify the source | Keep [`components.js`](lib/components.js) and [`liquid-glass.js`](lib/liquid-glass.js) together and import `components.js` |
 | Apply a lens to an existing DOM element | Import `createGlass` from [`liquid-glass.js`](lib/liquid-glass.js) |
-| Render glass on video or canvas | Use [`glass-webgl.js`](lib/glass-webgl.js) with the engine |
+| Render glass over video or canvas content | Import `createGlassRenderer` from [`glass-webgl.js`](lib/glass-webgl.js). Keep `liquid-glass.js` in the same directory. |
 
-Choose one component entry point per page. The hosted URLs follow the deployed build. To pin a production build, self-host the files from a specific commit. Each module ships with TypeScript declarations. In server-rendered apps, load the module on the client.
+Load just one component entry point per page. The hosted files change with each deployment. To pin a version, serve the files from a specific commit yourself. In server-rendered apps, load the components on the client.
+
+TypeScript declarations are available for the [components](lib/components.d.ts), [core API](lib/liquid-glass.d.ts) and [WebGL renderer](lib/glass-webgl.d.ts).
 
 ## Glass over a photo
 
-Set `data-lg-backdrop="img"` on the container so the navbar can sample an aligned copy of the image. Use an empty `data-lg-backdrop` attribute to sample the container’s CSS background.
+Add this example below the first one and replace `photo.jpg` with your image URL. With `data-lg-backdrop="img"`, the navigation bar refracts an aligned copy of the first matching image inside the container. Leave the attribute empty to use the container’s CSS background. To target an image for a single component, set its `backdrop` attribute to a CSS selector.
 
 ```html
 <style>
@@ -51,8 +54,8 @@ Set `data-lg-backdrop="img"` on the container so the navbar can sample an aligne
 <div class="hero" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
-    <a href="/" aria-current="page">Home</a>
-    <a href="/docs/">Docs</a>
+    <a href="https://liquidglass.dev/" aria-current="page">Home</a>
+    <a href="https://liquidglass.dev/docs/">Docs</a>
   </lg-navbar>
 </div>
 ```
@@ -72,26 +75,32 @@ See [optical parameters](https://liquidglass.dev/docs/#optics), [CSS theme varia
 
 ## How does refraction work?
 
-The engine computes a displacement map from the lens shape. An SVG `feDisplacementMap` filter moves pixels near the rim while keeping text outside the lens selectable. Moving a lens shifts the filter region. Changing its shape can require a new map.
+The engine computes a displacement map from the lens shape. The SVG `feDisplacementMap` filter shifts the element’s own pixels to simulate refraction. Moving the lens reuses the map. Changing its shape or the width of the rim highlight can require a new one.
+
+Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
 
-const card = document.querySelector('.hero')
-const lens = createGlass(card, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
+const photo = document.querySelector('.hero > img')
+const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
 lens.update({ x: 120 })
-card.addEventListener('dblclick', () => lens.destroy(), { once: true })
+photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-For the [WebGL renderer](https://liquidglass.dev/docs/#webgl), call `markSourceDirty()` after drawing to a cached canvas. Use `setSource(next)` to replace the source, `render()` to draw a frame, and `destroy()` to release resources.
+## WebGL
+
+Use the [WebGL renderer](https://liquidglass.dev/docs/#webgl) for video and canvas content. Match the output canvas’s aspect ratio to the source to avoid stretching.
+
+Use `renderer.start()` for continuous rendering or `renderer.render()` for a single frame. After redrawing the source canvas, call `renderer.markSourceDirty()` before the next frame. Use `renderer.setSource(next)` to replace the source and `renderer.destroy()` to release resources.
 
 ## Does it work in Safari and Firefox?
 
-Controls, lens content and marked image backgrounds support refraction in Chrome, Edge, Safari and Firefox. Glass over arbitrary DOM behind an element uses a separate Chromium path. Other engines fall back to frosted blur for that case. Mark the backdrop explicitly when you need refraction across browsers.
+Controls, lenses and glass over a specified image support refraction in Chrome, Edge, Safari and Firefox. Without a specified backdrop, the library uses `backdrop-filter` to refract page content in Chromium and applies a frosted blur in other engines. Keep filtered areas small to avoid visible tiles when WebKit reaches its filter input size limit.
 
 ## Codex and Claude Code
 
-The [liquid-glass-web skill](skill/liquid-glass-web/SKILL.md) includes component patterns, browser-specific rendering notes and screenshot scripts for Chromium, WebKit and Firefox. Review the [installer](install-skill.sh) or copy the skill directory into your agent’s skills folder.
+The [liquid-glass-web skill](skill/liquid-glass-web/SKILL.md) includes component examples, browser-specific rendering notes and macOS scripts for taking screenshots in Chrome, system WebKit and Firefox. Review the [installer](install-skill.sh) before running it, or copy the skill directory into your agent’s skills folder.
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh
@@ -109,7 +118,7 @@ npm test
 python3 skill/liquid-glass-web/scripts/serve.py . 4180
 ```
 
-English lives at `/` and `/docs/`. Open `/zh-CN/`, `/zh-TW/` or `/ja-JP/docs/` to test a translation. Edit the English HTML, shared templates in `scripts/partials/`, translations in `assets/locales/`, and search metadata in `scripts/languages.mjs`. Rebuild to generate the localized pages, README guides, sitemap and machine-readable guides. Run `npm run check:build` to catch stale output.
+Open [the local site](http://localhost:4180/) or try `/zh-CN/`, `/zh-TW/` or `/ja-JP/docs/`. Edit the English HTML, shared templates in `scripts/partials/`, translations in `assets/locales/` and search metadata in `scripts/languages.mjs`. Edit the English README directly. The translated guides in `readme/` are generated from `scripts/guides.mjs`, `scripts/readme.mjs` and the site translations. Run `npm run build` to regenerate the pages, guides and sitemap, then `npm run check:build` to check for stale output.
 
 After editing the library, run `scripts/sync-skill.sh` to update the skill’s copies. Run `npm run check:sync` and `npm run check:types` before submitting a change.
 

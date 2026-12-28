@@ -47,6 +47,47 @@ test('source and standalone bundle expose the same API outside a browser (SSR)',
   assert.deepEqual(bundle.DEFAULTS, source.DEFAULTS);
 });
 
+test('README links and runnable examples work in every language', async ({ page, base }) => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  for (const [code, lang] of Object.entries(languages)) {
+    const file = path.join(ROOT, code === 'en' ? 'README.md' : `readme/${code}.md`);
+    const guide = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(guide, /undefined|<a href="[^"]+" download>|<code>/, code);
+    for (const [, href] of guide.matchAll(/(?:\]\(|<a href=")([^)"]+)/g)) {
+      if (!href.startsWith('http')) {
+        assert.ok(fs.existsSync(path.resolve(path.dirname(file), href)), `${code}: ${href}`);
+        continue;
+      }
+      const { hostname, pathname, hash } = new URL(href);
+      if (!['liquidglass.dev', 'localhost'].includes(hostname)) continue;
+      assert.ok([route(code), route(code, true)].includes(pathname), `${code}: ${href}`);
+      if (hash) {
+        const html = fs.readFileSync(path.join(ROOT, pathname, 'index.html'), 'utf8');
+        assert.ok(html.includes(`id="${hash.slice(1)}"`), `${code}: ${href}`);
+      }
+    }
+
+    // Serve the examples together, substituting only the local module host and sample photo.
+    const [controls, photo, lens] = [...guide.matchAll(/```(?:html|js)\n([\s\S]*?)```/g)].map(m => m[1]);
+    const html = `${controls}\n${photo}\n<script type="module">${lens}</script>`
+      .replaceAll('https://liquidglass.dev/lib/', '/lib/').replace('photo.jpg', '/images/alpine-social.jpg');
+    const url = base + '/example-' + code;
+    await page.route(url, request => request.fulfill({ contentType: 'text/html', body: html }));
+    await page.goto(url);
+    assert.equal(await page.locator('html').getAttribute('lang'), lang.tag);
+    assert.equal(await page.getByRole('switch').isChecked(), true);
+    assert.equal(await page.getByRole('slider', { name: /.+/ }).inputValue(), '40');
+    assert.equal(await page.getByRole('radiogroup', { name: /.+/ }).count(), 1);
+    const image = page.locator('.hero > img');
+    await page.waitForFunction(() => document.querySelector('.hero > img').style.filter.includes('url('));
+    await image.dblclick({ position: { x: 10, y: 10 } });
+    assert.equal(await image.evaluate(node => node.style.filter), '', code);
+    assert.deepEqual(errors, [], code);
+  }
+});
+
 test('site and docs load without errors', async ({ page, base }) => {
   for (const url of ['/', '/docs/']) {
     const errors = [];

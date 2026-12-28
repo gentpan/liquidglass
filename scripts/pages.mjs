@@ -136,7 +136,7 @@ export async function buildPages(pkg, repo) {
       if (code !== 'en') html = translate(html, code, messages);
       await output(route(code, docs).slice(1) + 'index.html', html);
       if (docs) {
-        if (code !== 'en') await output('readme/' + code + '.md', guide(code, messages, repo));
+        if (code !== 'en') await output('readme/' + code + '.md', guide(code, messages));
         await output(route(code).slice(1) + 'llms.txt', discovery(code, messages, repo));
       }
       urls.push(`  <url><loc>${url(code, docs)}</loc></url>`);
