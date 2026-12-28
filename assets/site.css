@@ -994,7 +994,11 @@ code.inline {
 .demo--stack { flex-direction: column; align-items: stretch; }
 .demo--photo { min-height: 320px; padding: 0; overflow: hidden; background: var(--page); box-shadow: none; isolation: isolate; }
 .demo--photo > img.demo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.demo--photo > :not(img) { position: relative; }
+/* Position only the demo controls. Toast overlays must stay out of the flex layout. */
+.demo--photo > :is(.demo__center, .demo__bar) { position: relative; }
+#toast-demo .lg-toast-region { width: calc(100% - 2 * var(--space-4)); }
+#toast-demo lg-toast { max-width: 100%; padding-block: 6px; white-space: normal; }
+#toast-demo .lg-toast__icon { flex: none; }
 /* Keep the lens filled even when the demo's minimum height exceeds 16:9. */
 .demo--lens { width: 100%; aspect-ratio: 16 / 9; }
 .demo--lens > lg-lens { position: absolute; inset: 0; }

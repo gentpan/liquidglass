@@ -361,6 +361,32 @@ test('home, Playground, copied HTML and docs share the same backdrop', async ({ 
   await checkBackdrop('#lens lg-lens img');
 });
 
+test('Docs toast stays centred above the button without shifting the demo', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/docs/#toast');
+  const stage = page.locator('#toast-demo');
+  const trigger = stage.locator('#toast-demo-button');
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    await stage.scrollIntoViewIfNeeded();
+    const height = await stage.evaluate(el => el.clientHeight);
+    await trigger.click();
+    const toast = stage.locator('lg-toast').first();
+    await page.waitForFunction(() => document.querySelector('#toast-demo lg-toast')?.style.opacity === '1');
+    const frame = await stage.boundingBox();
+    const position = await toast.boundingBox();
+    const button = await trigger.boundingBox();
+    assert.equal(await stage.evaluate(el => el.clientHeight), height);
+    for (const box of [button, position]) {
+      assert.ok(Math.abs(box.x + box.width / 2 - frame.x - frame.width / 2) < 1);
+      assert.ok(box.width < frame.width);
+    }
+    assert.ok(position.y > frame.y && position.y + position.height < button.y);
+    await toast.click();
+    await toast.waitFor({ state: 'detached' });
+  }
+});
+
 test('home and docs share header, content and footer boundaries', async ({ page, base }) => {
   const home = new Map();
   for (const path of ['/', '/docs/']) {
