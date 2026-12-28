@@ -8,8 +8,8 @@
 
 ## 문서
 
-- [Liquid Glass | 웹 컴포넌트 11개와 실시간 굴절 데모](https://liquidglass.dev/ko-KR/)
-- [Liquid Glass 한국어 문서 | 웹 컴포넌트와 SVG 및 WebGL 렌더링](https://liquidglass.dev/ko-KR/docs/)
+- [Liquid Glass | 웹 컴포넌트 11개와 실시간 데모](https://liquidglass.dev/ko-KR/)
+- [Liquid Glass 한국어 문서 | 설치 방법과 JavaScript API](https://liquidglass.dev/ko-KR/docs/)
 - [렌즈 매개변수 조절](https://liquidglass.dev/ko-KR/#playground)
 - [설치](https://liquidglass.dev/ko-KR/docs/#install)
 - [이미지 및 CSS 배경 설정](https://liquidglass.dev/ko-KR/docs/#backdrops)

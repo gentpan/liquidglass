@@ -8,8 +8,8 @@
 
 ## 文档
 
-- [Liquid Glass 网页液态玻璃组件库｜11 个 Web 组件与在线调参](https://liquidglass.dev/zh-CN/)
-- [Liquid Glass 中文文档｜组件用法、SVG 折射与 WebGL 渲染](https://liquidglass.dev/zh-CN/docs/)
+- [Liquid Glass 液态玻璃组件库｜在线演示与调参](https://liquidglass.dev/zh-CN/)
+- [Liquid Glass 中文文档｜组件用法与 JavaScript API](https://liquidglass.dev/zh-CN/docs/)
 - [在线调整透镜参数](https://liquidglass.dev/zh-CN/#playground)
 - [安装](https://liquidglass.dev/zh-CN/docs/#install)
 - [图片背景与 CSS 背景](https://liquidglass.dev/zh-CN/docs/#backdrops)

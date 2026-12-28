@@ -8,8 +8,8 @@ Si no especificas un fondo, en Chromium los componentes de cristal como `lg-pane
 
 ## Documentación
 
-- [Liquid Glass | 11 componentes web y demo de refracción](https://liquidglass.dev/es-ES/)
-- [Documentación de Liquid Glass | Componentes, SVG y WebGL](https://liquidglass.dev/es-ES/docs/)
+- [Liquid Glass | 11 componentes web y demos interactivas](https://liquidglass.dev/es-ES/)
+- [Liquid Glass | Guía de instalación y API de JavaScript](https://liquidglass.dev/es-ES/docs/)
 - [Ajustes interactivos de la lente](https://liquidglass.dev/es-ES/#playground)
 - [Instalación](https://liquidglass.dev/es-ES/docs/#install)
 - [Imágenes de fondo y fondos CSS](https://liquidglass.dev/es-ES/docs/#backdrops)

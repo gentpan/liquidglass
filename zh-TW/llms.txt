@@ -8,8 +8,8 @@
 
 ## 文件
 
-- [Liquid Glass 網頁液態玻璃元件庫｜11 個 Web 元件與互動示範](https://liquidglass.dev/zh-TW/)
-- [Liquid Glass 繁體中文文件｜元件用法、SVG 折射與 WebGL 算繪](https://liquidglass.dev/zh-TW/docs/)
+- [Liquid Glass 液態玻璃元件庫｜互動示範與參數調整](https://liquidglass.dev/zh-TW/)
+- [Liquid Glass 繁體中文文件｜元件用法與 JavaScript API](https://liquidglass.dev/zh-TW/docs/)
 - [線上調整透鏡參數](https://liquidglass.dev/zh-TW/#playground)
 - [安裝](https://liquidglass.dev/zh-TW/docs/#install)
 - [圖片背景與 CSS 背景](https://liquidglass.dev/zh-TW/docs/#backdrops)

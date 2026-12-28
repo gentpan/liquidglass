@@ -8,8 +8,8 @@
 
 ## ドキュメント
 
-- [Liquid Glass｜11 個の Web コンポーネントとインタラクティブデモ](https://liquidglass.dev/ja-JP/)
-- [Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画](https://liquidglass.dev/ja-JP/docs/)
+- [Liquid Glass｜11 個の Web コンポーネントとデモ](https://liquidglass.dev/ja-JP/)
+- [Liquid Glass 日本語ドキュメント｜導入方法と JavaScript API](https://liquidglass.dev/ja-JP/docs/)
 - [レンズのパラメーターを調整](https://liquidglass.dev/ja-JP/#playground)
 - [インストール](https://liquidglass.dev/ja-JP/docs/#install)
 - [背景画像と CSS 背景の指定](https://liquidglass.dev/ja-JP/docs/#backdrops)

@@ -8,8 +8,8 @@ Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` 
 
 ## Documentazione
 
-- [Liquid Glass | 11 componenti web e demo di rifrazione](https://liquidglass.dev/it-IT/)
-- [Documentazione di Liquid Glass | Componenti, SVG e WebGL](https://liquidglass.dev/it-IT/docs/)
+- [Liquid Glass | 11 componenti web e demo interattive](https://liquidglass.dev/it-IT/)
+- [Liquid Glass | Guida all’installazione e API JavaScript](https://liquidglass.dev/it-IT/docs/)
 - [Regolazione interattiva della lente](https://liquidglass.dev/it-IT/#playground)
 - [Installazione](https://liquidglass.dev/it-IT/docs/#install)
 - [Immagini di sfondo e sfondi CSS](https://liquidglass.dev/it-IT/docs/#backdrops)

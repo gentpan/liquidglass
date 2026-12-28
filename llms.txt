@@ -8,8 +8,8 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 
 ## Documentation
 
-- [Liquid Glass for the Web | 11 Web Components & Live Playground](https://liquidglass.dev/)
-- [Liquid Glass Docs | Web Components, SVG & WebGL Rendering](https://liquidglass.dev/docs/)
+- [Liquid Glass | 11 Web Components & Live Demos](https://liquidglass.dev/)
+- [Liquid Glass Docs | Web Components & JavaScript API](https://liquidglass.dev/docs/)
 - [Interactive lens editor](https://liquidglass.dev/#playground)
 - [Installation](https://liquidglass.dev/docs/#install)
 - [Image and CSS backgrounds](https://liquidglass.dev/docs/#backdrops)

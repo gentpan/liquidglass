@@ -2,7 +2,7 @@
 
 [English](../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在 Chrome、Safari 或 Firefox 中实时调整折射效果，复制生成的 HTML 即可使用。
+用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在线调整折射、模糊和高光，实时预览效果，复制生成的 HTML 或分享设置链接。
 
 [首页](https://liquidglass.dev/zh-CN/) · [组件展示](https://liquidglass.dev/zh-CN/#components) · [调参](https://liquidglass.dev/zh-CN/#playground) · [文档](https://liquidglass.dev/zh-CN/docs/) · [核心 API](https://liquidglass.dev/zh-CN/docs/#api) · [AI 编程助手技能](../skill/liquid-glass-web/SKILL.md)
 

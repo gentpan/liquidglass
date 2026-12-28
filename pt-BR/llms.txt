@@ -8,8 +8,8 @@ No Chromium, quando nenhum fundo é especificado, os componentes de vidro como `
 
 ## Documentação
 
-- [Liquid Glass | 11 componentes web e demonstração de refração](https://liquidglass.dev/pt-BR/)
-- [Documentação do Liquid Glass | Componentes, SVG e WebGL](https://liquidglass.dev/pt-BR/docs/)
+- [Liquid Glass | 11 componentes web e demos interativas](https://liquidglass.dev/pt-BR/)
+- [Documentação do Liquid Glass | Instalação e API JavaScript](https://liquidglass.dev/pt-BR/docs/)
 - [Ajuste interativo da lente](https://liquidglass.dev/pt-BR/#playground)
 - [Instalação](https://liquidglass.dev/pt-BR/docs/#install)
 - [Imagens de fundo e fundos CSS](https://liquidglass.dev/pt-BR/docs/#backdrops)

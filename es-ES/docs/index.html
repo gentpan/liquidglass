@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentación de Liquid Glass | Componentes, SVG y WebGL</title>
-<meta name="description" content="Aprende a instalar Liquid Glass, definir el fondo y configurar los 11 elementos. Consulta los eventos, los tipos de TypeScript y los ejemplos de SVG y WebGL.">
-<meta name="keywords" content="Liquid Glass, Web Components, elementos personalizados, API de JavaScript, renderizado WebGL, TypeScript, compatibilidad">
+<title>Liquid Glass | Guía de instalación y API de JavaScript</title>
+<meta name="description" content="Aprende a usar Liquid Glass en HTML, React o Vue. Consulta los atributos y eventos de los 11 componentes web y descubre cuándo usar filtros SVG o WebGL.">
+<meta name="keywords" content="Liquid Glass, componentes web, elementos personalizados, API de JavaScript, tipos de TypeScript, filtros SVG, renderizado con WebGL, compatibilidad con navegadores">
 <link rel="canonical" href="https://liquidglass.dev/es-ES/docs/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/docs/">
 <link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/docs/">
@@ -31,18 +31,18 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Documentación de Liquid Glass | Componentes, SVG y WebGL">
-<meta property="og:description" content="Aprende a instalar Liquid Glass, definir el fondo y configurar los 11 elementos. Consulta los eventos, los tipos de TypeScript y los ejemplos de SVG y WebGL.">
+<meta property="og:title" content="Liquid Glass | Guía de instalación y API de JavaScript">
+<meta property="og:description" content="Aprende a usar Liquid Glass en HTML, React o Vue. Consulta los atributos y eventos de los 11 componentes web y descubre cuándo usar filtros SVG o WebGL.">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Una lente de cristal refracta la palabra Glass y la silueta de una montaña nevada.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Documentación de Liquid Glass | Componentes, SVG y WebGL">
-<meta name="twitter:description" content="Aprende a instalar Liquid Glass, definir el fondo y configurar los 11 elementos. Consulta los eventos, los tipos de TypeScript y los ejemplos de SVG y WebGL.">
+<meta name="twitter:title" content="Liquid Glass | Guía de instalación y API de JavaScript">
+<meta name="twitter:description" content="Aprende a usar Liquid Glass en HTML, React o Vue. Consulta los atributos y eventos de los 11 componentes web y descubre cuándo usar filtros SVG o WebGL.">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="Una lente de cristal refracta la palabra Glass y la silueta de una montaña nevada.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/es-ES/docs/#page","url":"https://liquidglass.dev/es-ES/docs/","name":"Documentación de Liquid Glass | Componentes, SVG y WebGL","headline":"Documentación de Liquid Glass | Componentes, SVG y WebGL","description":"Aprende a instalar Liquid Glass, definir el fondo y configurar los 11 elementos. Consulta los eventos, los tipos de TypeScript y los ejemplos de SVG y WebGL.","inLanguage":"es-ES","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, elementos personalizados, API de JavaScript, renderizado WebGL, TypeScript, compatibilidad","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/es-ES/","description":"Crea menús, interruptores y lentes de cristal con 11 componentes web sin dependencias. Ajusta la refracción en Chrome, Safari o Firefox y copia el código HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/es-ES/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/es-ES/docs/#page","url":"https://liquidglass.dev/es-ES/docs/","name":"Liquid Glass | Guía de instalación y API de JavaScript","headline":"Liquid Glass | Guía de instalación y API de JavaScript","description":"Aprende a usar Liquid Glass en HTML, React o Vue. Consulta los atributos y eventos de los 11 componentes web y descubre cuándo usar filtros SVG o WebGL.","inLanguage":"es-ES","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, componentes web, elementos personalizados, API de JavaScript, tipos de TypeScript, filtros SVG, renderizado con WebGL, compatibilidad con navegadores","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/es-ES/","description":"Crea menús, interruptores y lentes de cristal con 11 componentes web sin dependencias. Ajusta la refracción y el desenfoque en tiempo real y copia el HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/es-ES/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">

@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
 
-Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o código HTML.
+Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
 
 [Início](https://liquidglass.dev/pt-BR/) · [Exemplos](https://liquidglass.dev/pt-BR/#components) · [Laboratório](https://liquidglass.dev/pt-BR/#playground) · [Guia](https://liquidglass.dev/pt-BR/docs/) · [API principal](https://liquidglass.dev/pt-BR/docs/#api) · [Skill para IA](../skill/liquid-glass-web/SKILL.md)
 

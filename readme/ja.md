@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのメニューやスイッチ、レンズを作成できます。Chrome、Safari、Firefox で屈折効果を調整し、HTML をコピーできます。
+外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
 
 [ホーム](https://liquidglass.dev/ja-JP/) · [作例](https://liquidglass.dev/ja-JP/#components) · [実験室](https://liquidglass.dev/ja-JP/#playground) · [ドキュメント](https://liquidglass.dev/ja-JP/docs/) · [コア API](https://liquidglass.dev/ja-JP/docs/#api) · [AI エージェントのスキル](../skill/liquid-glass-web/SKILL.md)
 

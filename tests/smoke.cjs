@@ -909,6 +909,7 @@ test('each localized route has static content, self-canonical metadata and recip
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const origin = 'https://liquidglass.dev';
   const titles = new Set();
+  const descriptions = new Set();
   for (const docs of [false, true]) {
     for (const [code, lang] of Object.entries(languages)) {
       const pathname = route(code, docs);
@@ -922,12 +923,19 @@ test('each localized route has static content, self-canonical metadata and recip
       assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
       const info = await page.evaluate(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        const content = selector => doc.querySelector(selector).content;
+        const content = selector => {
+          const tags = doc.head.querySelectorAll('meta' + selector);
+          if (tags.length !== 1 || !tags[0].content.trim()) throw new Error(`Missing or duplicate metadata: ${selector}`);
+          return tags[0].content;
+        };
+        if (doc.head.querySelectorAll('title').length !== 1) throw new Error('Missing or duplicate title');
         return {
           images: [...doc.querySelectorAll('img[srcset]')].flatMap(image => image.srcset.split(',').map(source => source.trim().split(' ')[0])),
-          lang: doc.documentElement.lang, title: doc.title, description: content('[name=description]'),
+          lang: doc.documentElement.lang, title: doc.title, description: content('[name=description]'), keywords: content('[name=keywords]'),
           canonical: doc.querySelector('link[rel=canonical]').href, url: content('[property="og:url"]'),
-          twitter: content('[name="twitter:title"]'), og: content('[property="og:description"]'),
+          twitterTitle: content('[name="twitter:title"]'), twitterDescription: content('[name="twitter:description"]'),
+          ogTitle: content('[property="og:title"]'), ogDescription: content('[property="og:description"]'),
+          locale: content('[property="og:locale"]'),
           data: JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent),
           alternates: Object.fromEntries([...doc.querySelectorAll('link[hreflang]')].map(link => [link.hreflang, link.href])),
           intro: doc.querySelector('[data-i18n="docs.lead"], [data-i18n="hero.lede"]').innerHTML,
@@ -940,8 +948,19 @@ test('each localized route has static content, self-canonical metadata and recip
       assert.equal(info.lang, lang.tag);
       assert.equal(info.canonical, canonical);
       assert.equal(info.url, canonical);
-      assert.equal(info.twitter, info.title);
-      assert.equal(info.og, info.description);
+      assert.equal(info.title, docs ? lang.docs : lang.home, canonical);
+      assert.equal(info.description, docs ? lang.summary : lang.intro, canonical);
+      assert.equal(info.keywords, 'Liquid Glass, ' + (docs ? lang.docsKeywords : lang.homeKeywords), canonical);
+      const terms = info.keywords.split(',').map(term => term.trim().toLowerCase());
+      assert.ok(terms.every(Boolean) && new Set(terms).size === terms.length, canonical);
+      assert.equal(info.locale, lang.locale);
+      assert.equal(info.twitterTitle, info.title);
+      assert.equal(info.twitterDescription, info.description);
+      assert.equal(info.ogTitle, info.title);
+      assert.equal(info.ogDescription, info.description);
+      assert.equal(info.data.name, info.title);
+      assert.equal(info.data.headline, info.title);
+      assert.equal(info.data.keywords, info.keywords);
       assert.equal(info.data.inLanguage, lang.tag);
       assert.equal(info.data.url, canonical);
       assert.equal(info.data.description, info.description);
@@ -957,9 +976,12 @@ test('each localized route has static content, self-canonical metadata and recip
         }
       }
       titles.add(info.title);
+      descriptions.add(info.description);
     }
   }
-  assert.equal(titles.size, 20);
+  const pageCount = Object.keys(languages).length * 2;
+  assert.equal(titles.size, pageCount);
+  assert.equal(descriptions.size, pageCount);
 });
 
 test('all translations preserve links and API names on the home page and in the docs', async () => {

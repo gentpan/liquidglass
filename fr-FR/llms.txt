@@ -8,8 +8,8 @@ Dans Chromium, si aucun arrière-plan n’est défini, les composants en verre c
 
 ## Documentation
 
-- [Liquid Glass | 11 composants web et démo de réfraction](https://liquidglass.dev/fr-FR/)
-- [Documentation de Liquid Glass | Composants, SVG et WebGL](https://liquidglass.dev/fr-FR/docs/)
+- [Liquid Glass | 11 composants web et démos interactives](https://liquidglass.dev/fr-FR/)
+- [Liquid Glass | Guide d’installation et API JavaScript](https://liquidglass.dev/fr-FR/docs/)
 - [Réglage interactif de la lentille](https://liquidglass.dev/fr-FR/#playground)
 - [Installation](https://liquidglass.dev/fr-FR/docs/#install)
 - [Images et arrière-plans CSS](https://liquidglass.dev/fr-FR/docs/#backdrops)

@@ -13,7 +13,7 @@ function metadata(code, docs, pkg, repo) {
   const lang = languages[code];
   const title = docs ? lang.docs : lang.home;
   const description = docs ? lang.summary : lang.intro;
-  const keywords = docs ? 'Liquid Glass, Web Components, ' + lang.api : lang.keywords;
+  const keywords = 'Liquid Glass, ' + (docs ? lang.docsKeywords : lang.homeKeywords);
   const canonical = url(code, docs);
   const image = origin + '/images/alpine-social.jpg';
   const project = {

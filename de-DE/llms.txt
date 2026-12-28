@@ -8,8 +8,8 @@ Ohne festgelegten Hintergrund wenden Glaskomponenten wie `lg-panel` in Chromium 
 
 ## Dokumentation
 
-- [Liquid Glass | 11 Webkomponenten und interaktive Glasdemo](https://liquidglass.dev/de-DE/)
-- [Dokumentation zu Liquid Glass | Komponenten, SVG und WebGL](https://liquidglass.dev/de-DE/docs/)
+- [Liquid Glass | 11 Webkomponenten und interaktive Demos](https://liquidglass.dev/de-DE/)
+- [Liquid Glass | Installation und API-Dokumentation](https://liquidglass.dev/de-DE/docs/)
 - [Linsenparameter interaktiv anpassen](https://liquidglass.dev/de-DE/#playground)
 - [Installation](https://liquidglass.dev/de-DE/docs/#install)
 - [Hintergrundbilder und CSS-Hintergründe](https://liquidglass.dev/de-DE/docs/#backdrops)
