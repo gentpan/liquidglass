@@ -36,6 +36,8 @@ export interface CreateGlassOptions extends GlassOptions {
   fit?: boolean;
   /** Clip the target to the lens shape. */
   clip?: boolean;
+  /** Match the optical rim to a CSS frame with uniform pixel radii and round or squircle corners. */
+  cornerFrame?: HTMLElement;
   /** backdrop-filter used by mode 'backdrop' outside Chromium. */
   fallback?: string;
   /** Apply updates immediately instead of on the next animation frame. */
@@ -60,7 +62,7 @@ export interface Spring {
 }
 
 export interface LensMap {
-  canvas: HTMLCanvasElement;
+  canvas: HTMLCanvasElement | null;
   width: number;
   height: number;
   scale: number;

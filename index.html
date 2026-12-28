@@ -3,127 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass for the Web — real refraction in every browser</title>
-<meta name="description" content="Web components that bend light like Apple's Liquid Glass, rendered live in Chrome, Safari and Firefox. One script tag, zero dependencies.">
+<title>Liquid Glass for the Web — interactive demos and web components</title>
+<meta name="description" content="Try 11 liquid glass web components in Chrome, Safari and Firefox. Adjust a live lens, copy the HTML and add refraction to your site with one script.">
+<link rel="canonical" href="https://liquidglass.dev/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Liquid Glass for the Web">
-<meta property="og:description" content="Real refraction in Chrome, Safari and Firefox. Switches, sliders, navbars, menus, toasts and more.">
-<meta property="og:image" content="https://liquidglass.dev/images/beach-1200.jpg">
+<meta property="og:description" content="Try 11 zero-dependency web components with live refraction in Chrome, Safari and Firefox.">
 <meta property="og:url" content="https://liquidglass.dev/">
-<meta name="theme-color" content="#f8f9fa">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="modulepreload" href="lib/liquid-glass.js">
-<link rel="modulepreload" href="lib/components.js">
-<script type="module" src="assets/site.js"></script>
+<meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liquid Glass for the Web with a live lens refracting white lettering over snow-covered mountains">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<script src="assets/theme.js?v=alpine-1"></script>
+<link rel="icon" href="assets/favicon.svg?v=optic-2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/toast/original-toast.css">
+<link rel="stylesheet" href="assets/site.css?v=alpine-1">
+<link rel="stylesheet" href="assets/home.css?v=alpine-1">
+<link rel="modulepreload" href="lib/components.min.js">
+<script type="module" src="assets/site.js?v=alpine-1"></script>
+<script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
-<body>
+<body class="home">
 
-<div class="topbar" id="topbar">
-  <lg-navbar tone="light" aria-label="Site">
-    <a href="#top" data-i18n="nav.home">Home</a>
-    <a href="#components" data-i18n="nav.components">Components</a>
-    <a href="#playground" data-i18n="nav.playground">Playground</a>
-    <a href="#start" data-i18n="nav.start">Get started</a>
-    <a href="docs/" data-i18n="nav.docs">Docs</a>
-  </lg-navbar>
-</div>
+<!-- shared header -->
+<header class="topbar">
+  <div class="topbar__row container">
+    <a class="brand" href="#top" aria-label="Liquid Glass home"><img class="brand__mark" src="assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="topbar__links squircle" id="site-links" aria-label="Site">
+      <lg-navbar class="squircle" role="presentation" refraction="4" specular="0" blur="0">
+        <a class="squircle" href="#components"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="nav.components">Components</span></a>
+        <a class="squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="nav.playground">Playground</span></a>
+        <a class="squircle" href="#how"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="how.eyebrow">How it works</span></a>
+        <a class="squircle" href="#start"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="nav.start">Get started</span></a>
+        <a class="squircle" href="docs/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#book"/></svg><span data-i18n="nav.docs">Docs</span></a>
+      </lg-navbar>
+    </nav>
+    <div class="topbar__actions">
+      <div class="preferences">
+        <button class="theme-toggle squircle t-icon-swap" type="button" aria-label="Switch theme">
+          <svg class="icon-lg t-icon" data-icon="light" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#sun"/></svg>
+          <svg class="icon-lg t-icon" data-icon="dark" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#moon"/></svg>
+        </button>
+        <div class="locale" id="lang-switch">
+          <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
+            <img class="locale__flag squircle" src="assets/flags/us.svg" width="20" height="15" alt="">
+            <span>English</span>
+            <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Language" inert></div>
+        </div>
+      </div>
+      <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#x-social"/></svg>
+        <span class="profile-tip squircle">X · @gentpan</span>
+      </a>
+      <a class="profile-link squircle" href="https://xifeng.net/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#globe"/></svg>
+        <span class="profile-tip squircle"><span data-i18n="nav.blog">Blog</span> · xifeng.net</span>
+      </a>
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · 59 stars" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#github"/></svg>
+        <span class="github-label">GitHub</span>
+        <span class="star-count" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.24 6.58 7.26 1.06-5.25 5.12 1.24 7.22L12 18.16l-6.49 3.42 1.24-7.22L1.5 9.24l7.26-1.06Z"/></svg>
+          <span data-stars>59</span>
+        </span>
+      </a>
+      <button class="nav-toggle squircle" type="button" aria-controls="site-links" aria-expanded="false">
+        <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+        <span class="t-morph-menu" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /shared header -->
 
 <main id="top">
-  <!-- ============================================================ hero -->
   <section class="hero container" aria-labelledby="hero-title">
-    <div class="stage hero__stage" id="hero" data-lg-backdrop=".hero__img">
-      <lg-lens class="hero__lens" width="220" height="220" x="74" y="38" refraction="30" chroma="0.18" specular="0.6">
-        <img class="hero__img" src="images/beach-1200.jpg" srcset="images/beach-1200.jpg 1200w, images/beach.jpg 2400w" sizes="(max-width: 1248px) 100vw, 1200px" alt="Turquoise bay between white cliffs">
-      </lg-lens>
-
-      <div class="hero__bar">
-        <lg-panel class="brand-chip" tone="light" radius="22">
-          <a class="brand" href="./" aria-label="liquidglass home"><svg aria-hidden="true"><use href="assets/icons.svg#droplet"/></svg>liquidglass</a>
-        </lg-panel>
-        <lg-navbar tone="light" aria-label="Primary">
-          <a href="#components" data-i18n="nav.components">Components</a>
-          <a href="#playground" data-i18n="nav.playground">Playground</a>
-          <a href="docs/" data-i18n="nav.docs">Docs</a>
-          <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-        </lg-navbar>
-        <lg-segmented class="lang-switch" label="Language" id="lang-switch">
-          <button value="en">EN</button>
-          <button value="zh">中文</button>
-        </lg-segmented>
+    <div class="hero__copy">
+      <h1 id="hero-title" data-i18n="hero.title">Liquid Glass<br> for the Web</h1>
+      <p class="hero__lede" data-i18n="hero.lede">11 web components with real-time refraction in Chrome, Safari and Firefox. One script, zero dependencies.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary squircle" href="#start"><span data-i18n="hero.cta1">Get started</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
+        <a class="btn btn--secondary squircle" href="#playground"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="hero.cta2">Playground</span></a>
       </div>
-
-      <lg-panel class="hero__copy" tone="light" radius="24" refraction="28">
-        <span class="hero__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"/></svg><span data-i18n="hero.eyebrow">Web components · v1.0</span></span>
-        <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Real liquid glass.<br>In every browser.</h1>
-        <p class="hero__lede" data-i18n="hero.lede">Glass that actually bends light, like Apple’s Liquid Glass, rendered live in Chrome, Safari and Firefox. One script tag, zero dependencies.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#start"><span data-i18n="hero.cta1">Get started</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
-          <a class="btn btn--secondary" href="#components" data-i18n="hero.cta2">Explore components</a>
+    </div>
+    <div class="hero__stage squircle" id="hero">
+      <lg-lens class="hero__lens" width="238" height="238" x="66" y="51" refraction="38" chroma="0.18" specular="0.8">
+        <img class="hero__img" src="images/alpine.webp" width="1920" height="819" fetchpriority="high" alt="">
+        <span class="glass-sample" aria-hidden="true">Glass</span>
+      </lg-lens>
+      <div class="hero__control">
+        <div class="studio-title">
+          <code>&lt;lg-lens&gt;</code>
+          <button class="squircle" type="button" data-i18n="pg.reset">Reset</button>
         </div>
-      </lg-panel>
-
-      <lg-panel class="hero__hint" tone="light" radius="18">
-        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pointer"/></svg><span data-i18n="hero.hint">Move over the photo to steer the lens</span>
-      </lg-panel>
+        <div class="param" data-prop="refraction">
+          <label for="bend-input">Refraction</label><output for="bend-input">38</output>
+          <lg-slider class="squircle" id="bend" min="0" max="64" step="1" value="38"></lg-slider>
+        </div>
+        <div class="param" data-prop="chroma">
+          <label for="demo-chroma-input">Chroma</label><output for="demo-chroma-input">0.18</output>
+          <lg-slider class="squircle" id="demo-chroma" min="0" max="0.5" step="0.01" value="0.18"></lg-slider>
+        </div>
+        <div class="param" data-prop="blur">
+          <label for="demo-blur-input">Frost</label><output for="demo-blur-input">0</output>
+          <lg-slider class="squircle" id="demo-blur" min="0" max="8" step="0.5" value="0"></lg-slider>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ============================================================ showcase -->
   <section class="section container" id="components" aria-labelledby="components-title">
     <header class="section__head">
-      <span class="section__eyebrow" data-i18n="sc.eyebrow">Components</span>
-      <h2 id="components-title" data-i18n="sc.title">Everything here is live. Go ahead, touch it.</h2>
-      <p class="section__lede" data-i18n="sc.lede">Eleven custom elements built on one refraction engine. The real controls stay native underneath, so keyboards, screen readers and forms keep working.</p>
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="sc.eyebrow">Components</span></span>
+      <h2 id="components-title" data-i18n="sc.title">Try the components</h2>
+      <p class="section__lede" data-i18n="sc.lede">Open a menu, drag a slider or press and hold a switch to see the glass move.</p>
     </header>
 
     <div class="showcase">
       <!-- desktop -->
-      <article class="showcase__item showcase__item--wide">
-        <div class="stage showcase__stage scene-desktop" data-lg-backdrop=".stage__img">
-          <img class="stage__img" src="images/city-1200.jpg" srcset="images/city-1200.jpg 1200w, images/city.jpg 2400w" sizes="(max-width: 1248px) 100vw, 1200px" alt="Shanghai skyline at dusk" loading="lazy">
-          <lg-menubar>
-            <span class="menubar__brand"><svg aria-hidden="true"><use href="assets/icons.svg#droplet"/></svg>Glass</span>
-            <lg-menu label="File">
-              <button data-shortcut="⌘N">New Window</button>
-              <button data-shortcut="⌘O">Open…</button>
-              <button data-shortcut="⇧⌘S">Save As…</button>
+      <article class="showcase__item showcase__item--wide squircle">
+        <div class="stage showcase__stage scene-desktop squircle" data-lg-backdrop=".stage__img">
+          <img class="stage__img" src="images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          <lg-menubar class="squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <span class="menubar__brand"><img src="assets/favicon.svg?v=optic-2" width="22" height="22" alt="">Glass</span>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.File" label="File" class="squircle">
+              <button data-shortcut="⌘N" class="squircle"><span data-i18n="demo.NewWindow">New Window</span></button>
+              <button data-shortcut="⌘O" class="squircle"><span data-i18n="demo.Open">Open…</span></button>
+              <button data-shortcut="⇧⌘S" class="squircle"><span data-i18n="demo.SaveAs">Save As…</span></button>
               <hr>
-              <button data-shortcut="⌘W">Close Window</button>
+              <button data-shortcut="⌘W" class="squircle"><span data-i18n="demo.CloseWindow">Close Window</span></button>
             </lg-menu>
-            <lg-menu label="Edit">
-              <button data-shortcut="⌘Z">Undo</button>
-              <button data-shortcut="⇧⌘Z">Redo</button>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Edit" label="Edit" class="squircle">
+              <button data-shortcut="⌘Z" class="squircle"><span data-i18n="demo.Undo">Undo</span></button>
+              <button data-shortcut="⇧⌘Z" class="squircle"><span data-i18n="demo.Redo">Redo</span></button>
               <hr>
-              <button data-shortcut="⌘X">Cut</button>
-              <button data-shortcut="⌘C">Copy</button>
-              <button data-shortcut="⌘V">Paste</button>
+              <button data-shortcut="⌘X" class="squircle"><span data-i18n="demo.Cut">Cut</span></button>
+              <button data-shortcut="⌘C" class="squircle"><span data-i18n="demo.Copy">Copy</span></button>
+              <button data-shortcut="⌘V" class="squircle"><span data-i18n="demo.Paste">Paste</span></button>
             </lg-menu>
-            <lg-menu label="View">
-              <button data-shortcut="⌥⌘S">Show Sidebar</button>
-              <button data-shortcut="⌃⌘F">Enter Full Screen</button>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.View" label="View" class="squircle">
+              <button data-shortcut="⌥⌘S" class="squircle"><span data-i18n="demo.ShowSidebar">Show Sidebar</span></button>
+              <button data-shortcut="⌃⌘F" class="squircle"><span data-i18n="demo.EnterFullScreen">Enter Full Screen</span></button>
             </lg-menu>
-            <lg-menu label="Window">
-              <button data-shortcut="⌘M">Minimize</button>
-              <button>Zoom</button>
+            <lg-menu blur="1" refraction="20" chroma="0" data-trigger="demo.Window" label="Window" class="squircle">
+              <button data-shortcut="⌘M" class="squircle"><span data-i18n="demo.Minimize">Minimize</span></button>
+              <button class="squircle"><span data-i18n="demo.Zoom">Zoom</span></button>
               <hr>
-              <button>Bring All to Front</button>
+              <button class="squircle"><span data-i18n="demo.BringAlltoFront">Bring All to Front</span></button>
             </lg-menu>
-            <span class="menubar__spacer"></span>
-            <span class="menubar__status">
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wifi"/></svg>
-              <svg class="icon optional" aria-hidden="true"><use href="assets/icons.svg#battery"/></svg>
-              <span class="optional" data-clock>Fri 9:41</span>
-            </span>
           </lg-menubar>
-          <lg-dock aria-label="Dock">
-            <button class="app-icon app-icon--mail" aria-label="Mail"><svg><use href="assets/icons.svg#mail"/></svg></button>
-            <button class="app-icon app-icon--messages" aria-label="Messages"><svg><use href="assets/icons.svg#message"/></svg></button>
-            <button class="app-icon app-icon--music" aria-label="Music"><svg><use href="assets/icons.svg#music"/></svg></button>
-            <button class="app-icon app-icon--photos" aria-label="Photos"><svg><use href="assets/icons.svg#image"/></svg></button>
-            <button class="app-icon app-icon--maps" aria-label="Maps"><svg><use href="assets/icons.svg#map"/></svg></button>
-            <button class="app-icon app-icon--calendar" aria-label="Calendar"><svg><use href="assets/icons.svg#calendar"/></svg></button>
-            <button class="app-icon app-icon--notes" aria-label="Notes"><svg><use href="assets/icons.svg#note"/></svg></button>
-            <button class="app-icon app-icon--settings" aria-label="Settings"><svg><use href="assets/icons.svg#settings"/></svg></button>
+          <lg-panel class="menubar__status squircle" blur="0" chroma="0" refraction="29" bezel=".78" specular=".88">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#wifi"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#battery"/></svg>
+            <span data-clock>Fri 9:41</span>
+          </lg-panel>
+          <lg-dock aria-label="Dock" class="squircle" blur="0" chroma="0" refraction="26" bezel=".57" specular=".8">
+            <button class="app-icon app-icon--mail squircle" aria-label="Mail"><svg><use href="assets/icons.svg?v=alpine-1#mail"/></svg></button>
+            <button class="app-icon app-icon--messages squircle" aria-label="Messages"><svg><use href="assets/icons.svg?v=alpine-1#message"/></svg></button>
+            <button class="app-icon app-icon--music squircle" aria-label="Music"><svg><use href="assets/icons.svg?v=alpine-1#music"/></svg></button>
+            <button class="app-icon app-icon--photos squircle" aria-label="Photos"><svg><use href="assets/icons.svg?v=alpine-1#image"/></svg></button>
+            <button class="app-icon app-icon--maps squircle" aria-label="Maps"><svg><use href="assets/icons.svg?v=alpine-1#map"/></svg></button>
+            <button class="app-icon app-icon--calendar squircle" aria-label="Calendar"><svg><use href="assets/icons.svg?v=alpine-1#calendar"/></svg></button>
+            <button class="app-icon app-icon--notes squircle" aria-label="Notes"><svg><use href="assets/icons.svg?v=alpine-1#note"/></svg></button>
+            <button class="app-icon app-icon--settings squircle" aria-label="Settings"><svg><use href="assets/icons.svg?v=alpine-1#settings"/></svg></button>
           </lg-dock>
         </div>
         <div class="showcase__caption">
@@ -131,25 +178,25 @@
             <h3><span data-i18n="sc.desktop.title">Menu bar and Dock</span> <code class="inline">&lt;lg-menubar&gt;</code> <code class="inline">&lt;lg-dock&gt;</code></h3>
             <p data-i18n="sc.desktop.text">Menus drop open as glass panels with a sliding highlight. Hover the Dock: its lens magnifies whatever sits underneath.</p>
           </div>
-          <a href="docs/#menubar"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="docs/#menubar"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
         </div>
       </article>
 
       <!-- notifications -->
-      <article class="showcase__item">
-        <div class="stage showcase__stage scene-notify stage--dark" id="notify-stage" data-lg-backdrop=".stage__img">
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-notify stage--dark squircle" id="notify-stage" data-lg-backdrop=".stage__img">
           <img class="stage__img" src="images/portrait-1200.jpg" srcset="images/portrait-1200.jpg 1200w, images/portrait.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Woman in a blue dress on a beach at sunset" loading="lazy">
-          <lg-button class="notify-trigger" id="notify-trigger"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"/></svg>Send a notification</lg-button>
-          <lg-panel class="player" radius="24">
+          <lg-button class="notify-trigger squircle" id="notify-trigger"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="sc.notify.send">Send a notification</span></lg-button>
+          <lg-panel class="player squircle" radius="0">
             <div class="player__row">
-              <img class="player__art" src="images/anime-1200.jpg" alt="" loading="lazy">
-              <div class="player__meta"><b>Blue Hour</b><span>Liquid Sessions</span></div>
+              <img class="player__art squircle" src="images/anime-1200.jpg" alt="" loading="lazy">
+              <div class="player__meta"><b>Blue Hour</b><span data-i18n="sc.notify.preview">Player demo · No audio</span></div>
             </div>
-            <lg-slider value="38" label="Playback position"></lg-slider>
+            <lg-slider value="38" label="Playback position" class="squircle"></lg-slider>
             <div class="player__controls">
-              <button aria-label="Previous"><svg><use href="assets/icons.svg#skip-back"/></svg></button>
-              <button aria-label="Pause"><svg><use href="assets/icons.svg#pause"/></svg></button>
-              <button aria-label="Next"><svg><use href="assets/icons.svg#skip-forward"/></svg></button>
+              <button aria-label="Previous" class="squircle"><svg><use href="assets/icons.svg?v=alpine-1#skip-back"/></svg></button>
+              <button aria-label="Play" class="squircle"><svg><use href="assets/icons.svg?v=alpine-1#play"/></svg></button>
+              <button aria-label="Next" class="squircle"><svg><use href="assets/icons.svg?v=alpine-1#skip-forward"/></svg></button>
             </div>
           </lg-panel>
         </div>
@@ -158,27 +205,27 @@
             <h3><span data-i18n="sc.notify.title">Toasts and panels</span> <code class="inline">toast()</code></h3>
             <p data-i18n="sc.notify.text">Toasts drop in on a spring and stretch as they land. Panels frost and bend the photo behind them.</p>
           </div>
-          <a href="docs/#toast"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="docs/#toast"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
         </div>
       </article>
 
       <!-- control centre -->
-      <article class="showcase__item">
-        <div class="stage showcase__stage scene-control stage--dark" data-lg-backdrop=".stage__img">
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-control stage--dark squircle" data-lg-backdrop=".stage__img">
           <img class="stage__img" src="images/anime-1200.jpg" srcset="images/anime-1200.jpg 1200w, images/anime.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Anime village street with a cherry tree" loading="lazy">
-          <lg-panel class="cc" radius="24">
-            <div class="cc__title">Control Centre</div>
+          <lg-panel class="cc squircle" radius="0">
+            <div class="cc__title" data-i18n="sc.control.heading">Control Centre</div>
             <div class="cc__rows">
-              <lg-switch checked><svg aria-hidden="true"><use href="assets/icons.svg#wifi"/></svg>Wi-Fi</lg-switch>
-              <lg-switch checked><svg aria-hidden="true"><use href="assets/icons.svg#bluetooth"/></svg>Bluetooth</lg-switch>
-              <lg-switch><svg aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>Focus</lg-switch>
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#wifi"/></svg>Wi-Fi</lg-switch>
+              <lg-switch checked class="squircle"><svg aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#bluetooth"/></svg>Bluetooth</lg-switch>
+              <lg-switch class="squircle"><svg aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#moon"/></svg><span data-i18n="demo.Focus">Focus</span></lg-switch>
             </div>
-            <div class="cc__label"><span>Display</span><span data-brightness>70%</span></div>
-            <lg-slider value="70" label="Display brightness" id="brightness"></lg-slider>
-            <lg-segmented label="Appearance" value="auto">
-              <button value="light">Light</button>
-              <button value="dark">Dark</button>
-              <button value="auto">Auto</button>
+            <div class="cc__label"><span data-i18n="sc.control.display">Display</span><span data-brightness>70%</span></div>
+            <lg-slider value="70" label="Display brightness" id="brightness" class="squircle"></lg-slider>
+            <lg-segmented label="Appearance" value="auto" class="squircle">
+              <button value="light" data-i18n="sc.control.light" class="squircle">Light</button>
+              <button value="dark" data-i18n="sc.control.dark" class="squircle">Dark</button>
+              <button value="auto" data-i18n="sc.control.auto" class="squircle">Auto</button>
             </lg-segmented>
           </lg-panel>
         </div>
@@ -187,41 +234,40 @@
             <h3><span data-i18n="sc.control.title">Switch, slider, segmented</span></h3>
             <p data-i18n="sc.control.text">Press and hold: thumbs turn from solid white into glass and squish under your finger, like on iOS.</p>
           </div>
-          <a href="docs/#switch"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="docs/#switch"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
         </div>
       </article>
 
       <!-- game -->
-      <article class="showcase__item">
-        <div class="stage showcase__stage scene-game stage--dark" data-lg-backdrop=".stage__img">
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-game stage--dark squircle" data-lg-backdrop=".stage__img">
           <img class="stage__img" src="images/game-1200.jpg" srcset="images/game-1200.jpg 1200w, images/game.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Fantasy archer in blue light" loading="lazy">
-          <lg-navbar aria-label="Game menu">
-            <button aria-current="page">Play</button>
-            <button>Champions</button>
-            <button>Store</button>
-            <button>Profile</button>
+          <lg-navbar aria-label="Game menu" class="squircle">
+            <button aria-current="page" class="squircle"><span data-i18n="demo.Play">Play</span></button>
+            <button class="squircle"><span data-i18n="demo.Champions">Champions</span></button>
+            <button class="squircle"><span data-i18n="demo.Store">Store</span></button>
+            <button class="squircle"><span data-i18n="demo.Profile">Profile</span></button>
           </lg-navbar>
           <div class="hud">
-            <lg-button tone="tinted"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Find match</lg-button>
-            <lg-button>Loadout</lg-button>
+            <lg-button tone="tinted" class="squircle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#play"/></svg><span data-i18n="demo.Findmatch">Find match</span></lg-button>
+            <lg-button class="squircle"><span data-i18n="demo.Loadout">Loadout</span></lg-button>
           </div>
-          <lg-panel class="hud__mode" radius="16"><b>Ranked Solo</b><span>Queue 0:42</span></lg-panel>
+          <lg-panel class="hud__mode squircle" radius="0"><b data-i18n="demo.RankedSolo">Ranked Solo</b><span>5 vs 5</span></lg-panel>
         </div>
         <div class="showcase__caption">
           <div>
             <h3><span data-i18n="sc.game.title">Navbar and buttons</span> <code class="inline">&lt;lg-navbar&gt;</code></h3>
             <p data-i18n="sc.game.text">A glass indicator glides to whatever you point at, stretching with its speed. Buttons squish when pressed.</p>
           </div>
-          <a href="docs/#navbar"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="docs/#navbar"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
         </div>
       </article>
 
       <!-- lens -->
-      <article class="showcase__item">
-        <div class="stage showcase__stage scene-lens">
-          <lg-lens width="240" height="150" radius="75" x="20" y="78" refraction="34" chroma="0.22" specular="0.7">
-            <img src="images/wave-1200.jpg" srcset="images/wave-1200.jpg 1200w, images/wave.jpg 2400w" sizes="(max-width: 800px) 100vw, 600px" alt="Flowing rainbow lines on black" loading="lazy">
-            <p class="lens-type">Bend anything.<span>Text under the lens stays selectable.</span></p>
+      <article class="showcase__item squircle">
+        <div class="stage showcase__stage scene-lens squircle">
+          <lg-lens width="216" height="140" radius="70" x="26" y="70" refraction="34" chroma="0.1" specular="0.7">
+            <p class="lens-type" data-i18n="sc.lens.demo">Bend anything.<span>Text under the lens stays selectable.</span></p>
           </lg-lens>
         </div>
         <div class="showcase__caption">
@@ -229,7 +275,7 @@
             <h3><span data-i18n="sc.lens.title">Lens</span> <code class="inline">&lt;lg-lens&gt;</code></h3>
             <p data-i18n="sc.lens.text">Wrap any content and a lens follows the pointer. Everything outside it is the original DOM, untouched.</p>
           </div>
-          <a href="docs/#lens"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="docs/#lens"><span data-i18n="sc.docs">Docs</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#arrow-right"/></svg></a>
         </div>
       </article>
     </div>
@@ -238,62 +284,84 @@
   <!-- ============================================================ playground -->
   <section class="section container" id="playground" aria-labelledby="playground-title">
     <header class="section__head">
-      <span class="section__eyebrow" data-i18n="pg.eyebrow">Playground</span>
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="pg.eyebrow">Playground</span></span>
       <h2 id="playground-title" data-i18n="pg.title">Shape the glass.</h2>
-      <p class="section__lede" data-i18n="pg.lede">Every lens is drawn from a displacement map generated for its shape. Change the optics and watch the map redraw, then copy the markup.</p>
+      <p class="section__lede" data-i18n="pg.lede">Adjust the lens, then copy the HTML or share a link to your settings.</p>
     </header>
-    <div class="playground">
-      <div class="stage playground__stage">
-        <lg-lens id="pg-lens" width="240" height="160" radius="80" x="52" y="48">
-          <img src="images/anime-1200.jpg" srcset="images/anime-1200.jpg 1200w, images/anime.jpg 2400w" sizes="(max-width: 900px) 100vw, 820px" alt="Anime village street with a cherry tree" loading="lazy">
-        </lg-lens>
+    <div class="playground-card squircle">
+      <div class="playground__workbench">
+        <div class="stage playground__stage squircle">
+          <lg-lens id="pg-lens" width="240" height="160" radius="80">
+            <img src="images/alpine.webp" width="1920" height="819" alt="" loading="lazy">
+          </lg-lens>
+        </div>
+        <div class="playground__studio">
+          <div class="studio__header">
+            <span class="studio__title" data-i18n="pg.map">Displacement map</span>
+            <span class="studio__badge" data-i18n="pg.channels">R, G bend · B highlight</span>
+            <div class="studio__actions">
+              <button class="code__copy squircle" id="pg-share" type="button" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#link"/></svg></button>
+              <button class="code__copy squircle" id="pg-reset" type="button" data-i18n="pg.reset">Reset</button>
+            </div>
+          </div>
+          <input class="share-url squircle" readonly hidden aria-label="Playground URL">
+          <canvas class="playground__map squircle" id="pg-map" aria-label="Displacement map preview"></canvas>
+          <div class="params" id="pg-params"></div>
+        </div>
       </div>
-      <div class="playground__side">
-        <canvas class="playground__map" id="pg-map" role="img" aria-label="Displacement map preview"></canvas>
-        <div class="playground__maplabel"><span data-i18n="pg.map">Displacement map</span><span data-i18n="pg.channels">R, G bend · B highlight</span></div>
-        <div class="params" id="pg-params"></div>
-      </div>
+      <div class="playground-code" id="pg-code"></div>
     </div>
-    <div class="playground-code" id="pg-code"></div>
   </section>
 
   <!-- ============================================================ how it works -->
   <section class="section container" id="how" aria-labelledby="how-title">
     <header class="section__head">
-      <span class="section__eyebrow" data-i18n="how.eyebrow">How it works</span>
-      <h2 id="how-title" data-i18n="how.title">Why this works where other demos don’t.</h2>
-      <p class="section__lede" data-i18n="how.lede">Most web liquid-glass demos use backdrop-filter with an SVG filter, which only Chromium renders. This library bends the element’s own pixels instead.</p>
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#sparkles"/></svg><span data-i18n="how.eyebrow">How it works</span></span>
+      <h2 id="how-title" data-i18n="how.title">How the lens bends light</h2>
+      <p class="section__lede" data-i18n="how.lede">The engine applies an SVG displacement map to the content inside each lens. For glass over a photo, it uses a copy aligned with the original.</p>
     </header>
-    <div class="features">
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg></span>
-        <h3 data-i18n="how.f1.title">Refracts pixels, not the backdrop</h3>
-        <p data-i18n="how.f1.text">An SVG <code>feDisplacementMap</code> is applied with a plain CSS <code>filter</code>, the one form every engine renders. Glass over a photo bends an aligned copy of it.</p>
+    <div class="bento-grid">
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#layers"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f1.title">SVG filters</h3>
+          <p data-i18n="how.f1.text">An SVG <code>feDisplacementMap</code> is applied with a plain CSS <code>filter</code>, the one form every engine renders. Glass over a photo bends an aligned copy of it.</p>
+        </div>
       </div>
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg></span>
-        <h3 data-i18n="how.f2.title">A lens map for every shape</h3>
-        <p data-i18n="how.f2.text">Red and green store how far each pixel bends, blue stores the rim highlight. Maps are drawn at runtime, cached, and only a quarter is computed.</p>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#grid"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f2.title">A lens map for every shape</h3>
+          <p data-i18n="how.f2.text">Red and green store how far each pixel bends, blue stores the rim highlight. Maps are drawn at runtime, cached, and only a quarter is computed.</p>
+        </div>
       </div>
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#globe"/></svg></span>
-        <h3 data-i18n="how.f3.title">Tuned per engine</h3>
-        <p data-i18n="how.f3.text">WebKit only renders bounding-box filter units, and each engine scales displacement differently. The library measures that and compensates.</p>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#globe"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f3.title">Tuned per engine</h3>
+          <p data-i18n="how.f3.text">WebKit only renders bounding-box filter units, and each engine scales displacement differently. The library measures that and compensates.</p>
+        </div>
       </div>
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#zap"/></svg></span>
-        <h3 data-i18n="how.f4.title">Moves without redrawing</h3>
-        <p data-i18n="how.f4.text">Sliding a lens only shifts a filter region. The map is redrawn only when the glass changes shape, so drags hold their frame rate on phones.</p>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#zap"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f4.title">Moves without redrawing</h3>
+          <p data-i18n="how.f4.text">Sliding a lens only shifts a filter region. The map is redrawn only when the glass changes shape, so drags hold their frame rate on phones.</p>
+        </div>
       </div>
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#accessibility"/></svg></span>
-        <h3 data-i18n="how.f5.title">Real controls underneath</h3>
-        <p data-i18n="how.f5.text">Switches and sliders are native inputs with a decorative glass copy on top. Focus rings, keyboards, screen readers and reduced motion all work.</p>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#accessibility"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f5.title">Real controls underneath</h3>
+          <p data-i18n="how.f5.text">Switches and sliders are native inputs with a decorative glass copy on top. Focus rings, keyboards, screen readers and reduced motion all work.</p>
+        </div>
       </div>
-      <div class="feature">
-        <span class="feature__icon"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg#package"/></svg></span>
-        <h3 data-i18n="how.f6.title">Zero dependencies</h3>
-        <p data-i18n="how.f6.text">Two ES modules, about 22 KB gzipped together. Works in plain HTML, React, Vue, Svelte, or anything else that renders DOM.</p>
+      <div class="bento-cell squircle">
+        <span class="bento-icon squircle"><svg class="icon-lg" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#package"/></svg></span>
+        <div>
+          <h3 data-i18n="how.f6.title">Zero dependencies</h3>
+          <p data-i18n="how.f6.text">One ES module, about 16 KB gzipped. Works in plain HTML, React, Vue, Svelte, or anything else that renders DOM.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -301,57 +369,63 @@
   <!-- ============================================================ support -->
   <section class="section container" id="support" aria-labelledby="support-title">
     <header class="section__head">
-      <span class="section__eyebrow" data-i18n="sup.eyebrow">Browser support</span>
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#globe"/></svg><span data-i18n="sup.eyebrow">Browser support</span></span>
       <h2 id="support-title" data-i18n="sup.title">Checked in all three engines.</h2>
       <p class="section__lede" data-i18n="sup.lede">Verified with Chrome 153, Safari 27 and Firefox 156 by rendering the same page in each engine and comparing screenshots at full resolution.</p>
     </header>
-    <table class="matrix">
-      <thead>
-        <tr><th></th><th>Chrome · Edge</th><th>Safari · iOS</th><th>Firefox</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-i18n="sup.row1">Controls, lens, glass over images</td>
-          <td><span class="yes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
-          <td><span class="yes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
-          <td><span class="yes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
-        </tr>
-        <tr>
-          <td data-i18n="sup.row2">Glass over arbitrary page content</td>
-          <td><span class="yes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
-          <td><span class="partial"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg><span data-i18n="sup.blur">Frosted blur</span></span></td>
-          <td><span class="partial"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg><span data-i18n="sup.blur">Frosted blur</span></span></td>
-        </tr>
-        <tr>
-          <td data-i18n="sup.row3">backdrop-filter: url() demos</td>
-          <td><span class="yes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
-          <td><span class="no"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg><span data-i18n="sup.none">Nothing</span></span></td>
-          <td><span class="no"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg><span data-i18n="sup.none">Nothing</span></span></td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="matrix-note" data-i18n="sup.note">The sticky navbar on this page floats over arbitrary content, so outside Chromium it falls back to a frosted blur. Everything over a known image refracts everywhere.</p>
+    <div class="matrix-card squircle">
+      <table class="matrix">
+        <thead>
+          <tr><th data-i18n="sup.engine">Engine / Platform</th><th>Chrome · Edge (Blink)</th><th>Safari · iOS (WebKit)</th><th>Firefox (Gecko)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="sup.row1">Controls, lens, glass over images</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row2">Glass over arbitrary page content</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">Frosted blur</span></span></td>
+            <td><span class="status-pill status-pill--partial"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#minus"/></svg><span data-i18n="sup.blur">Frosted blur</span></span></td>
+          </tr>
+          <tr>
+            <td data-i18n="sup.row3">backdrop-filter: url() demos</td>
+            <td><span class="status-pill status-pill--yes"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#check"/></svg><span data-i18n="sup.refract">Refraction</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">Nothing</span></span></td>
+            <td><span class="status-pill status-pill--no"><svg class="icon"><use href="assets/icons.svg?v=alpine-1#x"/></svg><span data-i18n="sup.none">Nothing</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="matrix-note" data-i18n="sup.note">For consistent refraction across engines, mark the image with data-lg-backdrop on its container.</p>
+    </div>
   </section>
 
   <!-- ============================================================ get started -->
   <section class="section container" id="start" aria-labelledby="start-title">
     <header class="section__head">
-      <span class="section__eyebrow" data-i18n="start.eyebrow">Get started</span>
+      <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="start.eyebrow">Get started</span></span>
       <h2 id="start-title" data-i18n="start.title">One script tag.</h2>
       <p class="section__lede" data-i18n="start.lede">No build step and no framework. Load the module, then write the elements like any other HTML.</p>
     </header>
     <div class="steps">
-      <div class="step">
-        <span class="step__num">1</span>
-        <h3 data-i18n="start.s1.title">Load the components</h3>
-        <p data-i18n="start.s1.text">From liquidglass.dev, or copy the two files in <code>lib/</code> into your project.</p>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">1</span>
+          <h3 data-i18n="start.s1.title">Load the components</h3>
+        </div>
+        <p data-i18n="start.s1.text">Load it from liquidglass.dev or copy <code>components.min.js</code> into your project.</p>
         <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.js"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
         </script>
       </div>
-      <div class="step">
-        <span class="step__num">2</span>
-        <h3 data-i18n="start.s2.title">Write the elements</h3>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">2</span>
+          <h3 data-i18n="start.s2.title">Write the elements</h3>
+        </div>
         <p data-i18n="start.s2.text">Controls work on any surface. Set <code>--lg-surface</code> to the colour behind them.</p>
         <script type="text/plain" data-code="html">
 <lg-switch checked>Wi-Fi</lg-switch>
@@ -362,34 +436,46 @@
 </lg-segmented>
         </script>
       </div>
-      <div class="step">
-        <span class="step__num">3</span>
-        <h3 data-i18n="start.s3.title">Put glass on a photo</h3>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">3</span>
+          <h3 data-i18n="start.s3.title">Put glass on a photo</h3>
+        </div>
         <p data-i18n="start.s3.text">Mark the image as the backdrop. Glass inside refracts it in every browser.</p>
         <script type="text/plain" data-code="html">
+<style>
+  .stage { position: relative; padding: 2rem; }
+  .stage > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+</style>
 <div class="stage" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
     <a href="/" aria-current="page">Home</a>
     <a href="/docs">Docs</a>
   </lg-navbar>
-  <lg-button tone="tinted">Continue</lg-button>
 </div>
         </script>
       </div>
-      <div class="step">
-        <span class="step__num">4</span>
-        <h3 data-i18n="start.s4.title">Show a toast</h3>
+      <div class="step squircle">
+        <div class="step__header">
+          <span class="step__num squircle">4</span>
+          <h3 data-i18n="start.s4.title">Show a toast</h3>
+        </div>
         <p data-i18n="start.s4.text">Toasts are a function. Pass a container to keep them inside a stage.</p>
         <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.js';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
 toast('Saved to Photos', { icon: 'check' });
         </script>
       </div>
-      <div class="step step--wide">
-        <span class="step__num"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#terminal"/></svg></span>
-        <h3 data-i18n="start.s5.title">Building with an AI coding agent?</h3>
+      <div class="step step--wide squircle">
+        <div class="step__header">
+          <span class="step__num squircle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#terminal"/></svg></span>
+          <h3 data-i18n="start.s5.title">Building with an AI coding agent?</h3>
+        </div>
         <p data-i18n="start.s5.text">Install the liquid-glass-web skill for Claude Code or Codex. It teaches the agent the technique, the per-engine fixes, and how to verify glass in all three browsers.</p>
         <script type="text/plain" data-code="bash">
 # installs into ~/.claude/skills and/or ~/.codex/skills
@@ -400,18 +486,25 @@ curl -fsSL https://liquidglass.dev/install-skill.sh | sh
   </section>
 </main>
 
+<!-- shared footer -->
 <footer class="footer container">
   <div class="footer__row">
-    <a class="brand" href="./"><svg aria-hidden="true"><use href="assets/icons.svg#droplet"/></svg>liquidglass</a>
+    <a class="brand" href="#top"><img class="brand__mark" src="assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
     <nav class="footer__links" aria-label="Footer">
       <a href="docs/" data-i18n="nav.docs">Docs</a>
       <a href="#playground" data-i18n="nav.playground">Playground</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
       <a href="lib/components.js">components.js</a>
+      <a href="lib/liquid-glass.js">liquid-glass.js</a>
+      <span class="footer__profiles">
+        <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
+        <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
+      </span>
     </nav>
   </div>
   <p class="footer__note" data-i18n="footer.note">MIT licensed. The rendering technique was inspired by Aave Labs’ “Building Glass for the Web”; this implementation is independent. Demo wallpapers belong to their respective owners.</p>
 </footer>
+<!-- /shared footer -->
 
 </body>
 </html>

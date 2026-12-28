@@ -5,6 +5,10 @@ export interface GlassRenderer {
   setLenses(list: GlassOptions[]): void;
   /** Move or reshape one lens. */
   updateLens(index: number, next: GlassOptions): void;
+  /** Mark the source image or canvas as modified so the texture is re-uploaded. */
+  markSourceDirty(): void;
+  /** Swap the rendering source. */
+  setSource(newSource: TexImageSource): void;
   render(): void;
   start(): void;
   stop(): void;

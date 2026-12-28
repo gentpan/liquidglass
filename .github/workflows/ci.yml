@@ -20,6 +20,8 @@ jobs:
           sh -n install-skill.sh
           sh -n scripts/deploy.sh
           sh -n scripts/sync-skill.sh
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:build
+      - run: npm run check:types
       - run: npx playwright install --with-deps chromium
       - run: npm test
