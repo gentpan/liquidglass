@@ -1,68 +1,37 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
-import { toast, renderLensMap } from '../lib/components.js';
-import { zh, ui } from './i18n.js';
+import './header.js';
+import { toast, renderLensMap } from '../lib/components.min.js';
+import { notifyCopy } from './toast/notify.js';
+import { t, localLabel, langListeners } from './i18n.js?v=alpine-1';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-
-/* ---------------------------------------------------------------- language */
-
-const i18nNodes = $$('[data-i18n]');
-const english = new Map(i18nNodes.map((n) => [n, n.innerHTML]));
-let lang = 'en';
-try {
-  lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en');
-} catch {
-  lang = navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-}
-const t = () => ui[lang];
-const langListeners = [];
-
-function applyLang(next) {
-  lang = next === 'zh' ? 'zh' : 'en';
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  for (const n of i18nNodes) {
-    const key = n.dataset.i18n;
-    n.innerHTML = lang === 'zh' && zh[key] ? zh[key] : english.get(n);
-  }
-  try {
-    localStorage.setItem('lang', lang);
-  } catch {}
-  for (const el of $$('lg-navbar, lg-segmented')) el.refresh?.();
-  for (const fn of langListeners) fn();
-}
-
-const langSwitch = $('#lang-switch');
-if (langSwitch) {
-  langSwitch.value = lang;
-  langSwitch.addEventListener('change', (e) => applyLang(e.detail.value));
-}
-applyLang(lang);
 
 /* ---------------------------------------------------------------- code blocks */
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function spans(src, re, classify) {
+function spans(src, re, tokens) {
   let out = '';
   let last = 0;
   for (const m of src.matchAll(re)) {
     out += esc(src.slice(last, m.index));
-    const cls = classify(m);
-    out += cls ? `<span class="tok-${cls}">${esc(m[0])}</span>` : esc(m[0]);
+    const token = tokens[m.slice(1).findIndex(value => value !== undefined)];
+    out += typeof token === 'function' ? token(m[0]) : `<span class="tok-${token}">${esc(m[0])}</span>`;
     last = m.index + m[0].length;
   }
   return out + esc(src.slice(last));
 }
 
-const JS_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\b(import|from|export|default|const|let|var|function|return|new|if|else|await|async|for|of|class|extends|true|false|null|undefined)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()/g;
-const highlightJS = (src) => spans(src, JS_RE, (m) => (m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'key' : m[4] ? 'num' : 'fn'));
+// Each capture group corresponds to a token style or a nested language.
+const JS_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\b(import|from|export|default|const|let|var|function|return|new|if|else|await|async|for|of|class|extends)\b|\b(true|false|null|undefined|\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()|([A-Za-z_$][\w$]*)(?=\s*:)|(<\/?[A-Za-z][\w-]*(?:\s[^<>]*?)?\/?>)|(?<=>)([^<>{}\n]+)(?=<\/)|([A-Za-z_$][\w$]*)|([+*/%=!<>&|?-]+)/g;
+const highlightJS = (src) => spans(src, JS_RE, ['com', 'str', 'key', 'num', 'fn', 'attr', highlightTag, esc, 'var', 'op']);
 
-const CSS_RE = /(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|(--[\w-]+|[\w-]+)(?=\s*:)|(-?\d+(?:\.\d+)?(?:px|%|s|ms|deg)?)/g;
-const highlightCSS = (src) => spans(src, CSS_RE, (m) => (m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'attr' : 'num'));
+const CSS_RE = /(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|([\w-]+)(?=\s*:)|(-?\d+(?:\.\d+)?(?:px|%|s|ms|deg|rem|em)?)|(\.[\w-]+)/g;
+const highlightCSS = (src) => spans(src, CSS_RE, ['com', 'str', 'attr', 'num', 'key']);
 
-const SH_RE = /((?:^|(?<=\s))#[^\n]*)|("[^"]*"|'[^']*')|(^|(?<=\n))([\w.-]+)/g;
-const highlightSH = (src) => spans(src, SH_RE, (m) => (m[1] ? 'com' : m[2] ? 'str' : 'fn'));
+const SH_RE = /((?:^|(?<=\s))#[^\n]*)|("[^"]*"|'[^']*'|https?:\/\/\S+)|((?:^|(?<=\| ))[\w.-]+)|((?<=\s)--?[\w-]+)/gm;
+const highlightSH = (src) => spans(src, SH_RE, ['com', 'str', 'key', 'attr']);
 
 function highlightTag(tag) {
   if (tag.startsWith('<!--')) return `<span class="tok-com">${esc(tag)}</span>`;
@@ -71,7 +40,10 @@ function highlightTag(tag) {
   const attrs = m[3].replace(/([^\s=]+)(=)("[^"]*"|'[^']*'|[^\s"'>]+)?|([^\s=]+)|(\s+)/g, (all, name, eq, value, bare, ws) => {
     if (ws) return ws;
     if (bare) return `<span class="tok-attr">${esc(bare)}</span>`;
-    return `<span class="tok-attr">${esc(name)}</span>=${value ? `<span class="tok-str">${esc(value)}</span>` : ''}`;
+    const attr = `<span class="tok-attr">${esc(name)}</span><span class="tok-op">=</span>`;
+    if (!value) return attr;
+    if (value.startsWith('{') && value.endsWith('}')) return attr + highlightJS(value);
+    return attr + `<span class="tok-str">${esc(value)}</span>`;
   });
   return `&lt;${m[1]}<span class="tok-tag">${m[2]}</span>${attrs}${m[4]}&gt;`;
 }
@@ -82,8 +54,8 @@ function highlightHTML(src) {
   const re = /<!--[\s\S]*?-->|<\/?[\w-]+(?:\s[^<>]*?)?\/?>/g;
   for (const m of src.matchAll(re)) {
     const text = src.slice(last, m.index);
-    // Script bodies inside HTML samples read better as JavaScript.
-    out += /<script[^>]*>\s*$/.test(src.slice(0, m.index)) || /\bimport\b|=>/.test(text) ? highlightJS(text) : esc(text);
+    const render = m[0] === '</script>' ? highlightJS : m[0] === '</style>' ? highlightCSS : esc;
+    out += render(text);
     out += highlightTag(m[0]);
     last = m.index + m[0].length;
   }
@@ -92,6 +64,19 @@ function highlightHTML(src) {
 
 const HIGHLIGHT = { html: highlightHTML, js: highlightJS, css: highlightCSS, bash: highlightSH };
 const LABEL = { html: 'HTML', js: 'JavaScript', css: 'CSS', bash: 'Terminal' };
+const CODE_ICON = { html: 'code-html', js: 'code-js', css: 'code-js', bash: 'terminal' };
+
+function renderSource(element, source, kind) {
+  const highlighted = (HIGHLIGHT[kind] ?? esc)(source);
+  const numbered = source.includes('\n');
+  element.classList.toggle('numbered', numbered);
+  // Insert only empty markers. The source retains its own whitespace, even
+  // inside multiline tokens, and soft wraps never receive an extra number.
+  let line = 0;
+  element.innerHTML = numbered ? highlighted.replace(/^/gm, () =>
+    `<span class="code__line" aria-hidden="true" data-line="${++line}"></span>`
+  ) : highlighted;
+}
 
 function dedent(text) {
   const lines = text.replace(/<\\\//g, '</').replace(/^\s*\n/, '').replace(/\n\s*$/, '').split('\n');
@@ -99,121 +84,281 @@ function dedent(text) {
   return lines.map((l) => l.slice(indent)).join('\n');
 }
 
+function bindCopy(button, label, getText, fallback) {
+  const setLabel = () => {
+    button.title = label();
+    button.setAttribute('aria-label', button.title);
+  };
+  langListeners.push(setLabel);
+  setLabel();
+  const icon = button.querySelector('svg');
+  const check = icon.cloneNode(true);
+  check.querySelector('use').setAttribute('href', ICONS + '#check');
+  icon.classList.add('t-icon');
+  check.classList.add('t-icon');
+  const slot = document.createElement('span');
+  slot.className = 't-icon-swap';
+  icon.replaceWith(slot);
+  slot.append(icon, check);
+  button.classList.add('t-copy');
+  let timer;
+  button.addEventListener('click', async () => {
+    const text = getText();
+    clearTimeout(timer);
+    button.classList.remove('is-copied');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      fallback(text);
+      notifyCopy(t().manual, false);
+      return;
+    }
+    button.classList.add('is-copied');
+    timer = setTimeout(() => button.classList.remove('is-copied'), 1500);
+    notifyCopy(t().copied, true);
+  });
+}
+
 export function codeBlock(code, kind, title) {
   const figure = document.createElement('figure');
-  figure.className = 'code';
-  figure.innerHTML = `<div class="code__bar"><span></span><button type="button" class="code__copy"><svg class="icon" aria-hidden="true"><use href="${ICONS}#copy"/></svg><span></span></button></div><pre><code></code></pre>`;
-  const label = figure.querySelector('.code__bar > span');
+  figure.className = 'code squircle';
+  figure.innerHTML = `<figcaption class="code__bar">
+    <span class="code__title"><svg aria-hidden="true"><use href="${ICONS}#${CODE_ICON[kind] ?? 'code-html'}"/></svg><span></span></span>
+    <button type="button" class="code__copy squircle"><svg class="icon" aria-hidden="true"><use href="${ICONS}#copy"/></svg></button>
+  </figcaption><pre><code></code></pre>`;
+  const label = figure.querySelector('.code__title span');
   const button = figure.querySelector('.code__copy');
-  const buttonText = button.querySelector('span');
   const codeEl = figure.querySelector('code');
   const set = (src) => {
     figure.dataset.source = src;
-    codeEl.innerHTML = (HIGHLIGHT[kind] ?? esc)(src);
+    renderSource(codeEl, src, kind);
   };
   set(code);
   label.textContent = title || LABEL[kind] || '';
-  buttonText.textContent = t().copy;
-  langListeners.push(() => (buttonText.textContent = t().copy));
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(figure.dataset.source);
-      buttonText.textContent = t().copied;
-      setTimeout(() => (buttonText.textContent = t().copy), 1600);
-    } catch {}
+  bindCopy(button, () => t().copy, () => figure.dataset.source, () => {
+    // Keep the code selectable even when clipboard access is denied.
+    const range = document.createRange();
+    range.selectNodeContents(codeEl);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
   });
   figure.update = set;
   return figure;
 }
 
-const ICONS = new URL('icons.svg', import.meta.url).pathname;
+const ICONS = new URL('icons.svg?v=alpine-1', import.meta.url).href;
 for (const script of $$('script[type="text/plain"][data-code]')) {
   script.replaceWith(codeBlock(dedent(script.textContent), script.dataset.code, script.dataset.title));
 }
 
 /* ---------------------------------------------------------------- demos */
 
-function browserName() {
-  const ua = navigator.userAgent;
-  if (/Edg\//.test(ua)) return 'Edge';
-  if (/Firefox\/|FxiOS/.test(ua)) return 'Firefox';
-  if (/Chrome\/|CriOS/.test(ua)) return 'Chrome';
-  if (/Safari\//.test(ua)) return 'Safari';
-  return 'your browser';
+const lens = $('.hero__lens');
+if (lens) {
+  const controls = $('.hero__control');
+  const sliders = $$('lg-slider', controls);
+  const defaults = sliders.map(slider => slider.value);
+  for (const slider of sliders) {
+    const row = slider.parentElement;
+    const key = row.dataset.prop;
+    const output = $('output', row);
+    const input = $('input', slider);
+    input.id = slider.id + '-input';
+    input.removeAttribute('aria-label');
+    const label = () => { $('label', row).textContent = t().params[key]; };
+    label();
+    langListeners.push(label);
+    slider.addEventListener('input', () => {
+      output.value = slider.value;
+      lens.configure({ [key]: slider.value });
+    });
+  }
+  $('.studio-title button', controls).addEventListener('click', () => {
+    sliders.forEach((slider, index) => {
+      slider.value = defaults[index];
+      slider.dispatchEvent(new Event('input'));
+    });
+  });
+  new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    const size = Math.round(Math.min(300, width * .34, height * .62));
+    lens.configure({ width: size, height: size });
+  }).observe(lens);
 }
 
-const hero = $('#hero');
-if (hero) {
-  setTimeout(() => toast(t().refracting(browserName()), { container: hero, icon: 'check', tone: 'light', duration: 4200 }), 900);
+// On small line icons a full dome bends individual strokes. Keep the centre clear.
+for (const dock of $$('lg-dock')) {
+  dock.lens?.update({ bezel: .36, curvature: 3, refraction: 11, specular: .65 });
+}
+for (const menu of $$('lg-menubar lg-menu')) {
+  menu.lens?.update({ bezel: .2, refraction: 3, chroma: 0 });
 }
 
-let note = 0;
-$('#notify-trigger')?.addEventListener('click', () => {
-  const list = t().notifications;
-  toast(list[note++ % list.length], { container: $('#notify-stage'), icon: 'bell' });
-});
-
-$('#toast-demo-button')?.addEventListener('click', () => {
-  const list = t().notifications;
-  toast(list[note++ % list.length], { container: $('#toast-demo'), icon: 'bell' });
-});
-
-// docs: highlight the section in view
-const docLinks = $$('.docs__nav a[href^="#"]');
-if (docLinks.length) {
-  const targets = docLinks.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
-  const spy = () => {
-    let current = targets[0];
-    for (const s of targets) if (s.getBoundingClientRect().top < 140) current = s;
-    docLinks.forEach((a) => a.classList.toggle('is-active', a.hash === `#${current.id}`));
+// Keep repeated taps from stacking notifications over the controls.
+for (const stage of $$('.scene-desktop, .scene-game, .scene-notify, #toast-demo')) {
+  let current;
+  let note = 0;
+  const notify = (text, icon = 'check') => {
+    current?.close();
+    current = toast(text, { container: stage, icon });
   };
-  addEventListener('scroll', spy, { passive: true });
-  spy();
+  $('#notify-trigger, #toast-demo-button', stage)?.addEventListener('click', () => {
+    const list = t().notifications;
+    notify(list[note++ % list.length], 'bell');
+  });
+  for (const button of $$('lg-dock button, .hud lg-button', stage)) {
+    button.addEventListener('click', () => notify(button.getAttribute('aria-label') || button.textContent.trim()));
+  }
+  stage.addEventListener('select', (e) => {
+    if (e.target.matches('lg-menu')) notify(e.detail.item.firstChild.textContent);
+  });
 }
+
+const player = $('.player');
+if (player) {
+  const tracks = [['Blue Hour', 'anime'], ['City Lights', 'city'], ['Low Tide', 'beach']];
+  const [prev, play, next] = $$('.player__controls button', player);
+  const progress = $('lg-slider', player);
+  let track = 0;
+  let timer;
+  const skip = (direction) => {
+    track = (track + direction + tracks.length) % tracks.length;
+    const [title, art] = tracks[track];
+    $('.player__meta b', player).textContent = title;
+    $('.player__art', player).src = `images/${art}-1200.jpg`;
+    progress.value = 0;
+  };
+  prev.addEventListener('click', () => skip(-1));
+  next.addEventListener('click', () => skip(1));
+  const labelPlayback = () => play.setAttribute('aria-label', localLabel(timer ? 'Pause' : 'Play'));
+  langListeners.push(labelPlayback);
+  play.addEventListener('click', () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    } else {
+      timer = setInterval(() => {
+        if (progress.value >= 100) skip(1);
+        else progress.value += 1;
+      }, 1000);
+    }
+    labelPlayback();
+    $('use', play).setAttribute('href', ICONS + (timer ? '#pause' : '#play'));
+  });
+}
+
+/* A disclosure on narrow screens shares its links with desktop navigation. */
+const toggle = $('.nav-toggle');
+const chapters = $('#doc-links');
+if (toggle) {
+  const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+  const compact = matchMedia('(max-width: 960px)');
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const current = (chapters && $('a[aria-current]', chapters)) ?? $('a[aria-current]', menu);
+      (current ?? $('a', menu)).focus();
+    }
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  const dismiss = (e) => {
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  };
+  document.addEventListener('pointerdown', dismiss);
+  document.addEventListener('focusin', dismiss);
+  // A single mobile disclosure includes the site links and the existing chapter list.
+  function layoutMenu() {
+    setOpen(false);
+    if (!chapters) return;
+    if (compact.matches) menu.append(chapters);
+    else $('.docs').prepend(chapters);
+  }
+  compact.addEventListener('change', layoutMenu);
+  layoutMenu();
+}
+
+const anchors = $$('a[href^="#"]', chapters ?? $('#site-links'));
+const sections = anchors.map((a) => document.getElementById(a.hash.slice(1)));
+const headerNav = $('.home .topbar__links lg-navbar');
+let active;
+function trackSection() {
+  // An explicit destination stays selected through scrolling and hover previews.
+  // A visit without a section link follows the visible section instead.
+  const pinned = headerNav ? anchors.findIndex(a => a.hash === location.hash) : -1;
+  const index = pinned >= 0 ? pinned : sections.findLastIndex(section => section.getBoundingClientRect().top <= 120);
+  if (headerNav) {
+    const current = Math.max(0, index);
+    if (anchors[current].getAttribute('aria-current') === 'location') return;
+    if (!anchors[current].hasAttribute('aria-current')) headerNav.setCurrent(current);
+    anchors[current].setAttribute('aria-current', 'location');
+    return;
+  }
+  // The last sections can reach the bottom of the page before they reach the header.
+  let next = anchors[index];
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+    const target = anchors.findIndex(a => a.hash === location.hash);
+    next = target >= 0 && sections[target].getBoundingClientRect().top >= $('.topbar').offsetHeight
+      ? anchors[target] : anchors.at(-1);
+  }
+  if (active === next) return;
+  // Account for group headings and translated links that wrap onto two lines.
+  const from = active && next ? active.offsetTop - next.offsetTop : 0;
+  active?.removeAttribute('aria-current');
+  active = next;
+  if (!active) return;
+  active.style.setProperty('--slide-from', from + 'px');
+  active.setAttribute('aria-current', 'location');
+  const sidebar = active.parentElement;
+  if (!sidebar.clientHeight) return;
+  const top = active.offsetTop;
+  const bottom = top + active.offsetHeight;
+  if (top < sidebar.scrollTop) sidebar.scrollTop = top;
+  else if (bottom > sidebar.scrollTop + sidebar.clientHeight) sidebar.scrollTop = bottom - sidebar.clientHeight;
+}
+addEventListener('hashchange', trackSection);
+addEventListener('scroll', trackSection, { passive: true });
+addEventListener('resize', trackSection);
+langListeners.push(trackSection);
+trackSection();
 
 const brightness = $('#brightness');
 brightness?.addEventListener('input', () => {
   $('[data-brightness]').textContent = `${Math.round(brightness.value)}%`;
+  $('.scene-control').style.setProperty('--brightness', (30 + brightness.value) / 100);
+});
+$('.cc lg-segmented')?.addEventListener('change', (event) => {
+  $('.cc').dataset.appearance = event.detail.value;
 });
 
 const clock = $('[data-clock]');
 if (clock) {
-  const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-  const tick = () => (clock.textContent = fmt.format(new Date()).replace(',', ''));
+  const tick = () => {
+    const format = new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    clock.textContent = format.format(new Date()).replace(',', '');
+  };
+  langListeners.push(tick);
   tick();
   setInterval(tick, 30000);
-}
-
-/* sticky navbar: appears once the hero has scrolled away, tracks the section in view */
-const topbar = $('#topbar');
-if (topbar && hero) {
-  topbar.hidden = false;
-  new IntersectionObserver(([entry]) => topbar.classList.toggle('is-visible', !entry.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
-  const nav = $('lg-navbar', topbar);
-  const links = $$('a', nav);
-  const sections = links.map((a) => (a.hash ? document.getElementById(a.hash.slice(1)) : null));
-  const seen = new Map();
-  const sectionObserver = new IntersectionObserver((entries) => {
-    for (const e of entries) seen.set(e.target, e.intersectionRatio);
-    let best = -1;
-    let bestRatio = 0;
-    sections.forEach((s, i) => {
-      const r = s ? seen.get(s) ?? 0 : 0;
-      if (r > bestRatio) {
-        bestRatio = r;
-        best = i;
-      }
-    });
-    if (best >= 0 && best !== nav.current) nav.setCurrent?.(best);
-  }, { threshold: [0, 0.2, 0.5, 0.8] });
-  sections.filter(Boolean).forEach((s) => sectionObserver.observe(s));
 }
 
 /* ---------------------------------------------------------------- playground */
 
 const pgLens = $('#pg-lens');
 if (pgLens) {
-  const params = { width: 240, height: 160, radius: 80, refraction: 28, bezel: 0.6, curvature: 4, chroma: 0.15, blur: 0, specular: 0.5 };
+  const demoImage = new URL($('img', pgLens).getAttribute('src'), 'https://liquidglass.dev/').href;
+  const defaults = { width: 240, height: 160, radius: 80, refraction: 28, bezel: 0.6, curvature: 4, chroma: 0.15, blur: 0, specular: 0.5 };
+  const params = { ...defaults };
   const RANGES = {
     width: [120, 360, 2],
     height: [80, 280, 2],
@@ -225,6 +370,30 @@ if (pgLens) {
     blur: [0, 8, 0.5],
     specular: [0, 1, 0.05],
   };
+  // Encode only the known numeric controls. Avoid sharing unrelated tracking parameters.
+  const search = new URLSearchParams(location.search);
+  const share = $('#pg-share');
+  const shareField = $('.share-url');
+  function clearShare() {
+    shareField.hidden = true;
+    share.classList.remove('is-copied');
+  }
+  langListeners.push(clearShare);
+  bindCopy(share, () => t().share, () => {
+    clearShare();
+    const url = new URL(location.pathname, location.origin);
+    url.hash = 'playground';
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== defaults[key]) url.searchParams.set(key, value);
+    }
+    return url.href;
+  }, url => {
+    shareField.value = url;
+    shareField.hidden = false;
+    shareField.focus();
+    shareField.select();
+  });
+
   const box = $('#pg-params');
   const map = $('#pg-map');
   const code = codeBlock('', 'html', 'HTML');
@@ -235,13 +404,23 @@ if (pgLens) {
     const row = document.createElement('div');
     row.className = 'param';
     const id = `pg-${key}`;
-    row.innerHTML = `<label for="${id}"></label><output></output>`;
+    row.innerHTML = '<label></label><output></output>';
     const slider = document.createElement('lg-slider');
+    slider.className = 'squircle';
+    const raw = search.get(key);
+    const value = Number(raw);
+    if (raw?.trim() && Number.isFinite(value) && value >= min && value <= max) params[key] = value;
     Object.entries({ min, max, step, value: params[key], label: key, id }).forEach(([k, v]) => slider.setAttribute(k, v));
     row.append(slider);
     box.append(row);
+    params[key] = slider.value; // the native range snaps to its step
     const label = row.querySelector('label');
     const out = row.querySelector('output');
+    const input = slider.querySelector('input');
+    input.id = id + '-input';
+    input.removeAttribute('aria-label');
+    label.htmlFor = input.id;
+    out.htmlFor.add(input.id);
     labels.push(() => (label.textContent = t().params[key]));
     out.textContent = params[key];
     slider.addEventListener('input', () => {
@@ -253,14 +432,31 @@ if (pgLens) {
   labels.forEach((f) => f());
   langListeners.push(() => labels.forEach((f) => f()));
 
+  $('#pg-reset').addEventListener('click', () => {
+    Object.assign(params, defaults);
+    for (const [key, value] of Object.entries(defaults)) {
+      const slider = $('#pg-' + key);
+      slider.value = value;
+      $('output', slider.parentNode).value = value;
+    }
+    update();
+  });
+
+  // Refraction strength, blur and chroma change the filter, not the displacement texture.
+  let lastMap;
   function drawMap() {
     const dpr = window.devicePixelRatio || 1;
-    map.width = Math.round(map.clientWidth * dpr);
-    map.height = Math.round(map.clientHeight * dpr);
+    const width = Math.round(map.clientWidth * dpr);
+    const height = Math.round(map.clientHeight * dpr);
+    const key = [width, height, params.width, params.height, params.radius, params.bezel, params.curvature, params.specular].join('|');
+    if (key === lastMap) return;
+    lastMap = key;
+    map.width = width;
+    map.height = height;
     const ctx = map.getContext('2d');
     ctx.fillStyle = 'rgb(128,128,128)';
     ctx.fillRect(0, 0, map.width, map.height);
-    const { canvas } = renderLensMap({ ...params, radius: Math.min(params.radius, params.width / 2, params.height / 2) }, 1);
+    const { canvas } = renderLensMap(params, 1);
     const s = Math.min(map.width / canvas.width, map.height / canvas.height) * 0.86;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(canvas, (map.width - canvas.width * s) / 2, (map.height - canvas.height * s) / 2, canvas.width * s, canvas.height * s);
@@ -268,17 +464,27 @@ if (pgLens) {
 
   let frame = 0;
   function update() {
-    pgLens.configure?.({ ...params });
+    clearShare();
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
+      pgLens.configure(params);
       drawMap();
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
-        .join(' ');
-      code.update(`<lg-lens ${attrs}>\n  <img src="photo.jpg" alt="">\n</lg-lens>`);
+        .join('\n  ');
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+
+<lg-lens
+  ${attrs}>
+  <!-- Replace the demo image with your own. -->
+  <img src="${demoImage}"
+       style="display:block;width:100%" alt="">
+</lg-lens>`);
     });
   }
-  customElements.whenDefined('lg-lens').then(() => requestAnimationFrame(update));
-  new ResizeObserver(() => drawMap()).observe(map);
+  update();
+  new ResizeObserver(() => {
+    if (!frame) drawMap();
+  }).observe(map);
 }

@@ -1,0 +1,50 @@
+<header class="topbar">
+  <div class="topbar__row container">
+    <a class="brand" href="{{root}}#top" aria-label="Liquid Glass home"><img class="brand__mark" src="{{root}}assets/favicon.svg?v=optic-2" width="40" height="40" alt="">LiquidGlass</a>
+    <nav class="topbar__links squircle" id="site-links" aria-label="Site">
+      <lg-navbar class="squircle" role="presentation" refraction="4" specular="0" blur="0">
+        <a class="squircle" href="{{root}}#components"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="nav.components">Components</span></a>
+        <a class="squircle" href="{{root}}#playground"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#tune"/></svg><span data-i18n="nav.playground">Playground</span></a>
+        <a class="squircle" href="{{root}}#how"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="how.eyebrow">How it works</span></a>
+        <a class="squircle" href="{{root}}#start"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="nav.start">Get started</span></a>
+        <a class="squircle" href="{{docs}}"{{current}}><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#book"/></svg><span data-i18n="nav.docs">Docs</span></a>
+      </lg-navbar>
+    </nav>
+    <div class="topbar__actions">
+      <div class="preferences">
+        <button class="theme-toggle squircle t-icon-swap" type="button" aria-label="Switch theme">
+          <svg class="icon-lg t-icon" data-icon="light" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#sun"/></svg>
+          <svg class="icon-lg t-icon" data-icon="dark" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#moon"/></svg>
+        </button>
+        <div class="locale" id="lang-switch">
+          <button class="locale__trigger squircle" type="button" aria-expanded="false" aria-controls="languages" aria-haspopup="menu">
+            <img class="locale__flag squircle" src="{{root}}assets/flags/us.svg" width="20" height="15" alt="">
+            <span>English</span>
+            <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="locale__menu t-dropdown squircle" id="languages" role="menu" aria-label="Language" inert></div>
+        </div>
+      </div>
+      <a class="profile-link squircle" href="https://x.com/gentpan" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#x-social"/></svg>
+        <span class="profile-tip squircle">X · @gentpan</span>
+      </a>
+      <a class="profile-link squircle" href="https://xifeng.net/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#globe"/></svg>
+        <span class="profile-tip squircle"><span data-i18n="nav.blog">Blog</span> · xifeng.net</span>
+      </a>
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · 59 stars" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg?v=alpine-1#github"/></svg>
+        <span class="github-label">GitHub</span>
+        <span class="star-count" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.24 6.58 7.26 1.06-5.25 5.12 1.24 7.22L12 18.16l-6.49 3.42 1.24-7.22L1.5 9.24l7.26-1.06Z"/></svg>
+          <span data-stars>59</span>
+        </span>
+      </a>
+      <button class="nav-toggle squircle" type="button" aria-controls="site-links" aria-expanded="false">
+        <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+        <span class="t-morph-menu" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>

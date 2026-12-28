@@ -2,6 +2,7 @@
  * glass-webgl.js — the same lens, rendered in WebGL for surfaces an SVG filter cannot bend:
  * a live <video> in Safari (WebKit composites video on the GPU and never hands it to the filter
  * pipeline), or pixels that only exist in a <canvas>.
+ * https://github.com/gentpan/liquidglass | MIT
  *
  * It reuses renderLensMap() from liquid-glass.js, so a lens looks identical on both renderers.
  *
@@ -53,7 +54,9 @@ void main() {
 }`;
 
 export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
+  const gl =
+    canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true }) ||
+    canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
   if (!gl) throw new Error('WebGL is not available');
 
   const program = link(gl, VERT, FRAG);
@@ -76,6 +79,9 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
   gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 0, 0);
 
   const sourceTexture = createTexture(gl);
+  let currentSource = source;
+  let sourceDirty = true;
+  let lastVideoTime = -1;
   let lenses = [];
   let frame = 0;
   let cssWidth = 0;
@@ -85,16 +91,56 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
     return pixelRatio ?? Math.min(window.devicePixelRatio || 1, 2);
   }
 
+  // A pending image may span hundreds of render frames. Only subscribe once, and
+  // don't let a late load draw over a replacement or use a deleted GL texture.
+  let pendingImage = null;
+  function clearPendingImage() {
+    pendingImage?.removeEventListener('load', onImageLoad);
+    pendingImage = null;
+  }
+
+  function onImageLoad() {
+    clearPendingImage();
+    if (!frame) render();
+  }
+
+  function updateSourceTexture() {
+    if (typeof HTMLVideoElement !== 'undefined' && currentSource instanceof HTMLVideoElement) {
+      if (currentSource.readyState < 2) return false;
+      if (currentSource.currentTime !== lastVideoTime || !currentSource.paused) sourceDirty = true;
+      lastVideoTime = currentSource.currentTime;
+    }
+    if (!sourceDirty) return true;
+    if (typeof HTMLImageElement !== 'undefined' && currentSource instanceof HTMLImageElement) {
+      if (!currentSource.complete) {
+        if (!pendingImage) {
+          pendingImage = currentSource;
+          pendingImage.addEventListener('load', onImageLoad);
+        }
+        return false;
+      }
+      clearPendingImage();
+      if (!currentSource.naturalWidth) return false;
+    }
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, currentSource);
+    sourceDirty = false;
+    return true;
+  }
+
   function lensTexture(lens) {
     const key = ['width', 'height', 'radius', 'bezel', 'curvature', 'ior', 'invert', 'specular', 'specularWidth', 'lightAngle']
       .map((k) => lens[k])
       .join('|');
-    if (lens.texture && lens.key === key) return;
-    const { canvas: map } = renderLensMap(lens, ratio());
+    const scale = lens.mapScale > 0 ? lens.mapScale : ratio();
+    if (lens.texture && lens.key === key && lens.scale === scale) return;
+    const { canvas: map } = renderLensMap(lens, scale);
     lens.texture ??= createTexture(gl);
     gl.bindTexture(gl.TEXTURE_2D, lens.texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
     lens.key = key;
+    lens.scale = scale;
   }
 
   function rect(x, y, w, h) {
@@ -112,14 +158,13 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
       canvas.width = bw;
       canvas.height = bh;
     }
-    if (source instanceof HTMLVideoElement && source.readyState < 2) return;
+    if (!updateSourceTexture()) return;
 
     gl.viewport(0, 0, bw, bh);
     gl.uniform2f(loc.uResolution, cssWidth, cssHeight);
     gl.uniform2f(loc.uCanvas, cssWidth, cssHeight);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
 
     gl.disable(gl.BLEND);
     gl.uniform4f(loc.uLens, 0, 0, 0, 0);
@@ -148,7 +193,7 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
     setLenses(list) {
       const next = list.map((input) => {
         const prev = lenses.find((l) => l.input === input);
-        return { ...DEFAULTS, ...input, input, texture: prev?.texture, key: prev?.key };
+        return { ...DEFAULTS, ...input, input, texture: prev?.texture, key: prev?.key, scale: prev?.scale };
       });
       for (const old of lenses) if (!list.includes(old.input) && old.texture) gl.deleteTexture(old.texture);
       lenses = next;
@@ -156,6 +201,17 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
     /** Move or reshape one lens; the map is regenerated only when its shape or optics change. */
     updateLens(index, next) {
       Object.assign(lenses[index], next);
+    },
+    /** Mark the source image or canvas as modified so the texture is re-uploaded. */
+    markSourceDirty() {
+      sourceDirty = true;
+    },
+    /** Swap the rendering source (e.g. change video or image). */
+    setSource(newSource) {
+      clearPendingImage();
+      currentSource = newSource;
+      sourceDirty = true;
+      lastVideoTime = -1;
     },
     render,
     start() {
@@ -167,6 +223,7 @@ export function createGlassRenderer(canvas, source, { pixelRatio } = {}) {
     },
     destroy() {
       this.stop();
+      clearPendingImage();
       for (const lens of lenses) if (lens.texture) gl.deleteTexture(lens.texture);
       gl.deleteTexture(sourceTexture);
       gl.deleteBuffer(buffer);

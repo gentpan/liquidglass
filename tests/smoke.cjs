@@ -1,0 +1,785 @@
+// Smoke tests: the site and docs load without errors, the components behave, and the library
+// can be imported outside a browser. Run with `npm test` (needs Playwright's Chromium).
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const REPO_API = 'https://api.github.com/repos/gentpan/liquidglass';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+
+const FIXTURE = `<!doctype html><meta charset="utf-8"><body>
+<lg-switch id="sw" checked>Wi-Fi</lg-switch>
+<lg-slider id="sl" value="40" label="Volume"></lg-slider>
+<lg-segmented id="seg" value="week"><button value="day">Day</button><button value="week">Week</button></lg-segmented>
+<lg-menubar><lg-menu id="menu" label="Edit"><button data-shortcut="<img src=x onerror=window.pwned=1>">Copy</button></lg-menu></lg-menubar>
+<script type="module">
+  import * as lg from '/lib/components.js';
+  window.lg = lg;
+  window.ready = true;
+</script>`;
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://x');
+    if (url.pathname === '/__fixture.html') return res.end(FIXTURE);
+    let file = path.join(ROOT, decodeURIComponent(url.pathname));
+    if (!file.startsWith(ROOT + path.sep) && file !== ROOT) return res.writeHead(403).end();
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    fs.readFile(file, (err, body) => {
+      if (err) return res.writeHead(404).end();
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+test('source and standalone bundle expose the same API outside a browser (SSR)', async () => {
+  const source = await import('../lib/components.js');
+  const bundle = await import('../lib/components.min.js');
+  assert.deepEqual(Object.keys(bundle), Object.keys(source));
+  assert.deepEqual(bundle.DEFAULTS, source.DEFAULTS);
+});
+
+test('site and docs load without errors', async ({ page, base }) => {
+  for (const url of ['/', '/docs/']) {
+    const errors = [];
+    const modules = [];
+    const collect = req => {
+      if (req.url().startsWith(base + '/lib/')) modules.push(req.url().slice(base.length));
+    };
+    page.on('request', collect);
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(base + url, { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    page.off('request', collect);
+    page.removeAllListeners('pageerror');
+    assert.deepEqual(errors, [], `${url}: ${errors.join('; ')}`);
+    assert.deepEqual(modules, ['/lib/components.min.js']);
+  }
+});
+
+test('standalone filters coexist with the engine and immediate toast close cancels entry', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => document.querySelector('#sw').glass?.filterId);
+  await page.evaluate(async () => {
+    const bundle = await import('/lib/components.min.js');
+    const target = document.createElement('div');
+    target.style.height = '100px';
+    document.body.append(target);
+    window.glass = bundle.createGlass(target);
+  });
+  await page.waitForFunction(() => window.glass.filterId);
+  const result = await page.evaluate(async () => {
+    const bundle = await import('/lib/components.min.js');
+    const ids = [...document.querySelectorAll('filter[id]')].map(filter => filter.id);
+    window.glass.destroy();
+    const toast = bundle.toast('Test', { duration: 0 });
+    toast.close();
+    await new Promise(requestAnimationFrame);
+    return { ids, opacity: toast.element.style.opacity, styles: document.querySelectorAll('#liquid-glass-components').length };
+  });
+  assert.ok(result.ids.length > 1);
+  assert.equal(new Set(result.ids).size, result.ids.length);
+  assert.equal(result.opacity, '0');
+  assert.equal(result.styles, 1);
+});
+
+test('code blocks follow the theme and preserve source through numbering and wrapping', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ['/', '/docs/']) {
+    await page.goto(base + path);
+    await page.evaluate(() => document.fonts.ready);
+    const blocks = page.locator('figure.code');
+    const palette = async () => {
+      const expected = await page.locator('html').getAttribute('data-theme') === 'light'
+        ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)';
+      const colors = await page.locator('figure.code, .code__bar').evaluateAll(elements =>
+        elements.map(el => getComputedStyle(el).backgroundColor));
+      assert.deepEqual([...new Set(colors)], [expected]);
+      return blocks.first().locator('.tok-tag').first().evaluate(tag => getComputedStyle(tag).color);
+    };
+    const before = await palette();
+    await page.locator('.theme-toggle').click();
+    const after = await palette();
+    assert.notEqual(before, after);
+    const failures = await blocks.evaluateAll(figures => figures.filter(figure => {
+      const source = figure.dataset.source;
+      const code = figure.querySelector('code');
+      const lines = source.split('\n').length;
+      return code.textContent !== source || code.scrollWidth > code.clientWidth + 1 ||
+        code.querySelectorAll('.code__line').length !== (lines > 1 ? lines : 0);
+    }).map(figure => figure.dataset.source));
+    assert.deepEqual(failures, []);
+  }
+});
+
+test('glass corners match buttons, tabs and menu highlights with and without native support', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/');
+  const menu = page.locator('.scene-desktop lg-menu').first();
+  await menu.locator('.lg-menu__trigger').click();
+  await menu.locator('.lg-menu__items button').first().hover();
+  await menu.locator('.lg-menu__panel > .lg-corner').waitFor({ state: 'visible' });
+
+  const expected = {
+    '.btn': 22,
+    '.playground-card': 22,
+    '.cc lg-segmented': 19,
+    '.cc lg-segmented button': 15,
+    '.cc lg-segmented > .lg-corner': 15,
+    '.cc lg-segmented > .lg-lens-shadow': 15,
+    '.scene-desktop lg-menubar > .lg-surface > .lg-surface__shadow': 20,
+    '.scene-desktop .lg-menu__panel > .lg-corner': 14,
+    '.scene-desktop .lg-menu__panel > .lg-lens-shadow': 14,
+  };
+  const samples = await page.evaluate((selectors) => {
+    const measure = () => selectors.map((selector) => {
+      const style = getComputedStyle(document.querySelector(selector));
+      return { selector, radius: parseFloat(style.borderTopLeftRadius), shape: style.cornerTopLeftShape };
+    });
+    const native = CSS.supports('corner-shape', 'squircle') ? measure() : [];
+    // Disable only the enhancement in this isolated page to exercise the default rule.
+    const sheet = document.querySelector('link[href*="site.css"]').sheet;
+    const index = [...sheet.cssRules].findIndex(rule => rule instanceof CSSSupportsRule && rule.conditionText.includes('corner-shape'));
+    if (index >= 0) sheet.deleteRule(index);
+    return { native, fallback: measure() };
+  }, Object.keys(expected));
+  for (const { selector, radius, shape } of samples.native) {
+    assert.equal(radius, expected[selector], selector);
+    assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
+  }
+  for (const { selector, radius } of samples.fallback) {
+    assert.ok(Math.abs(radius - expected[selector] * .54) < .01, selector);
+  }
+});
+
+test('split desktop menu keeps clear glass and supports keyboard navigation', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 960, height: 800 });
+  await page.goto(base + '/');
+  const stage = page.locator('.scene-desktop');
+  const bar = await stage.locator('lg-menubar').boundingBox();
+  const status = await stage.locator('.menubar__status').boundingBox();
+  assert.ok(bar.x + bar.width < status.x);
+  assert.equal(bar.y, status.y);
+  for (const selector of ['lg-menubar', '.menubar__status', 'lg-dock']) {
+    const { blur, chroma, refraction } = await stage.locator(selector).evaluate(el => el.surface.glass.params);
+    assert.ok(blur === 0 && chroma === 0 && refraction > 0, selector);
+  }
+  const triggers = stage.locator('.lg-menu__trigger');
+  await triggers.first().press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await triggers.nth(1).getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  assert.equal(await triggers.nth(1).getAttribute('aria-expanded'), 'false');
+});
+
+test('pressed switch glass and shadow follow the thumb corners', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/');
+  const control = page.locator('.cc lg-switch').nth(1);
+  await control.locator('input').hover();
+  await page.mouse.down();
+  try {
+    await page.waitForFunction(() => document.querySelectorAll('.cc lg-switch')[1].p === 1);
+    const { outlines, expected } = await control.evaluate(async sw => {
+      const { renderLensMap } = await import('/lib/liquid-glass.js');
+      const outlines = [sw.thumb, sw.corner, sw.shadow].map(node => {
+        const css = getComputedStyle(node);
+        return { radius: parseFloat(css.borderTopLeftRadius), shape: css.cornerTopLeftShape };
+      });
+      // The filter itself can still draw a capsule even when the CSS frames agree.
+      const params = sw.glass.params;
+      const scale = params.mapScale || Math.min(devicePixelRatio, 2);
+      const map = renderLensMap({ ...params, radius: outlines[0].radius, squircle: CSS.supports('corner-shape', 'squircle') }, scale);
+      return { outlines, expected: map.canvas.toDataURL() };
+    });
+    assert.deepEqual(outlines[1], outlines[0]);
+    assert.deepEqual(outlines[2], outlines[0]);
+    await page.waitForFunction(expected => {
+      // The engine reissues the ID as each new map finishes decoding.
+      const { filterId } = document.querySelectorAll('.cc lg-switch')[1].glass;
+      return document.getElementById(filterId)?.querySelector('feImage')?.getAttribute('href') === expected;
+    }, expected);
+  } finally {
+    await page.mouse.up();
+  }
+});
+
+test('components render glass and keep state in sync', async ({ page, base }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+  await page.waitForFunction(() => document.querySelector('#sw .lg-refract')?.style.filter.startsWith('url('));
+
+  const r = await page.evaluate(() => {
+    const sw = document.getElementById('sw');
+    sw.querySelector('input').click(); // user turns it off
+    const afterClick = sw.checked;
+    sw.checked = true; // attribute is still present: must still apply
+    const afterSet = sw.checked;
+
+    const seg = document.createElement('lg-segmented');
+    seg.value = 'b'; // before it is built
+    seg.innerHTML = '<button value="a">A</button><button value="b">B</button>';
+    document.body.append(seg);
+
+    const sl = document.getElementById('sl');
+    sl.setAttribute('max', '200');
+
+    return {
+      afterClick,
+      afterSet,
+      segValue: seg.value,
+      segIndex: document.getElementById('seg').value,
+      sliderMax: sl.querySelector('input').max,
+      kbd: document.querySelector('#menu kbd')?.textContent,
+      pwned: !!window.pwned,
+    };
+  });
+  assert.equal(r.afterClick, false);
+  assert.equal(r.afterSet, true);
+  assert.equal(r.segValue, 'b');
+  assert.equal(r.segIndex, 'week');
+  assert.equal(r.sliderMax, '200');
+  assert.equal(r.kbd, '<img src=x onerror=window.pwned=1>');
+  assert.equal(r.pwned, false);
+  assert.deepEqual(errors, []);
+});
+
+test('desktop navigation stays centred and keeps its size across languages, widths and star counts', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/docs/']) {
+    await page.goto(base + path);
+    for (const lang of ['en', 'zh', 'pt']) {
+      await page.locator(`#languages button[value="${lang}"]`).evaluate(button => button.click());
+      await page.waitForSelector(`html[lang|="${lang}"]`);
+      assert.equal(await page.locator('header nav a > svg[aria-hidden="true"]:visible').count(), 5);
+      assert.equal(await page.locator('header .lg-nav__copy > span > svg').count(), 5);
+      let wide;
+      for (const width of [2056, 1280, 1024, 961]) {
+        await page.setViewportSize({ width, height: 900 });
+        const layout = await page.evaluate(() => {
+          const nav = document.querySelector('header nav');
+          const link = getComputedStyle(nav.querySelector('a'));
+          const count = document.querySelector('[data-stars]');
+          const original = count.textContent;
+          const aligned = ['0', '59', '999.9K'].every(value => {
+            count.textContent = value;
+            const { left, right } = nav.getBoundingClientRect();
+            return Math.abs((left + right - document.documentElement.clientWidth) / 2) < 0.5 &&
+              left > document.querySelector('header .brand').getBoundingClientRect().right &&
+              right < document.querySelector('.theme-toggle').getBoundingClientRect().left;
+          });
+          count.textContent = original;
+          const headings = [...document.querySelectorAll('main h1, main h2')];
+          return {
+            sizes: headings.map(el => getComputedStyle(el).fontSize),
+            aligned, navWidth: nav.offsetWidth, gap: getComputedStyle(nav).gap,
+            linkSize: link.fontSize, padding: link.paddingInline,
+          };
+        });
+        assert.ok(layout.aligned && layout.navWidth > 0);
+        wide ??= layout;
+        assert.deepEqual(layout, wide, `${path} ${lang} at ${width}px`);
+      }
+    }
+  }
+});
+
+test('full-width headers show profile names on hover and keyboard focus', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ['/', '/docs/']) {
+    await page.goto(base + path);
+    const bar = page.locator('body > header');
+    assert.equal((await bar.boundingBox()).width, 1440);
+    const x = bar.locator('a[href="https://x.com/gentpan"]');
+    const blog = bar.locator('a[href="https://xifeng.net/"]');
+    const opacity = link => link.locator('.profile-tip').evaluate(el => getComputedStyle(el).opacity);
+    assert.equal(await opacity(x), '0');
+    await x.hover();
+    assert.equal(await opacity(x), '1');
+    await bar.locator('.brand').hover();
+    await blog.focus();
+    assert.equal(await opacity(blog), '1');
+    assert.equal(await opacity(x), '0');
+    assert.equal(await blog.innerText(), 'Blog · xifeng.net');
+  }
+});
+
+test('the photo studio is ready by default and resets all lens controls', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/');
+  const photo = page.locator('.hero__lens img');
+  await photo.evaluate(image => image.decode());
+  assert.equal(await page.locator('.hero__control lg-slider').count(), 3);
+  const settings = () => page.locator('.hero__lens').evaluate(el => {
+    const { refraction, chroma, blur } = el.glass.params;
+    return [refraction, chroma, blur];
+  });
+  const initial = await settings();
+  for (const input of await page.locator('.hero__control input').all()) await input.press('ArrowRight');
+  assert.deepEqual(await settings(), [39, .19, .5]);
+  await page.locator('.studio-title button').click();
+  assert.deepEqual(await settings(), initial);
+});
+
+test('home, Playground, copied HTML and docs share the same backdrop', async ({ page, base }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '/');
+  const path = await page.locator('.hero__img').evaluate(img => new URL(img.src).pathname);
+  async function checkBackdrop(selector) {
+    const image = page.locator(selector);
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(sel => document.querySelector(sel).naturalWidth > 0, selector);
+    const backdrop = await image.evaluate(async img => {
+      await img.decode();
+      const frame = img.closest('lg-lens, .demo, .stage');
+      return [img.currentSrc, img.clientHeight === frame.clientHeight];
+    });
+    assert.deepEqual(backdrop, [base + path, true], selector);
+  }
+  await checkBackdrop('.scene-desktop > .stage__img');
+  await checkBackdrop('#pg-lens img');
+  assert.ok((await page.locator('#pg-code code').textContent()).includes('https://liquidglass.dev' + path));
+  await page.goto(base + '/docs/');
+  await checkBackdrop('#button .demo__img');
+  await checkBackdrop('#menubar .demo__img');
+  await checkBackdrop('#dock .demo__img');
+  await checkBackdrop('#lens lg-lens img');
+});
+
+test('home and docs share header, content and footer boundaries', async ({ page, base }) => {
+  const home = new Map();
+  for (const path of ['/', '/docs/']) {
+    await page.goto(base + path);
+    for (const width of [1440, 1280, 961, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const { edges, links } = await page.evaluate(() => ({
+        edges: [...document.querySelectorAll('.topbar__row, .hero__stage, main > .section, .docs, .footer__row')]
+          .map(el => [el.offsetLeft, el.offsetWidth]),
+        links: [...document.querySelectorAll('header lg-navbar > a, .footer a')].map(a => a.textContent.trim()),
+      }));
+      for (const edge of edges) assert.deepEqual(edge, edges[0], path + ' at ' + width);
+      if (path === '/') home.set(width, [edges[0], links]);
+      else assert.deepEqual([edges[0], links], home.get(width));
+    }
+  }
+});
+
+test('header glass previews a link and returns to the selected destination', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const nav = page.locator('header lg-navbar');
+  const links = nav.locator('a');
+  const aligned = index => page.waitForFunction(i => {
+    const bar = document.querySelector('header lg-navbar');
+    const lens = bar.querySelector(':scope > .lg-corner').getBoundingClientRect();
+    const item = bar.querySelectorAll('a')[i].getBoundingClientRect();
+    return lens.width > 0 && Math.abs(lens.left - item.left) < 1 && Math.abs(lens.width - item.width) < 1;
+  }, index);
+  await page.goto(base + '/');
+  await page.evaluate(() => document.fonts.ready);
+  await aligned(0);
+  await links.nth(2).hover();
+  await aligned(2);
+  await links.nth(2).click();
+  await page.waitForURL(base + '/#how');
+  await links.nth(1).hover();
+  await aligned(1);
+  await page.locator('header .brand').hover();
+  await aligned(2);
+  assert.equal(await nav.locator('a[aria-current]').getAttribute('href'), '#how');
+  await page.goto(base + '/docs/');
+  await links.first().focus();
+  await aligned(0);
+  await page.locator('.theme-toggle').focus();
+  await aligned(4);
+});
+
+test('docs separate adjacent highlights and align the content with the header', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto(base + '/docs/');
+  await page.locator('#doc-links a[href="#install"]').hover();
+  const layout = await page.evaluate(() => {
+    const rect = selector => document.querySelector(selector).getBoundingClientRect();
+    return {
+      gap: rect('#doc-links a:hover').top - rect('#doc-links a[aria-current]').bottom,
+      header: rect('.topbar__row').right,
+      main: rect('.docs__main').right,
+      code: rect('#install .code').right,
+    };
+  });
+  assert.ok(layout.gap >= 4);
+  assert.equal(layout.main, layout.header);
+  assert.equal(layout.code, layout.header);
+  const last = page.locator('#doc-links a').last();
+  await last.click();
+  await page.waitForSelector('#doc-links a[href="#skill"][aria-current]');
+  const marker = await last.evaluate(el => {
+    const css = getComputedStyle(el, '::after');
+    return [css.width, css.borderRadius, css.animationName];
+  });
+  assert.deepEqual(marker, ['2px', '0px', 'none']);
+});
+
+test('site and docs fit narrow screens and share language settings', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/docs/']) {
+    await page.goto(base + path);
+    if (path === '/docs/') assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    for (const width of [320, 390, 768, 961, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.equal(overflow, 0, `${path} at ${width}px`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.locale__trigger').click();
+    await page.locator('#lang-switch [value="zh"]').click();
+    await page.waitForSelector('html[lang="zh-CN"]');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    const toggle = page.locator('.nav-toggle');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    await toggle.click();
+    const hash = path === '/' ? '#components' : '#slider';
+    await page.locator(`nav a[href="${hash}"]`).first().click();
+    assert.equal(new URL(page.url()).hash, hash);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    if (path === '/') {
+      await page.locator('.scene-desktop .lg-menu__trigger').nth(1).click();
+      const bounds = await page.locator('.scene-desktop .lg-menu__panel:visible').boundingBox();
+      const stage = await page.locator('.scene-desktop').boundingBox();
+      assert.ok(bounds.x >= stage.x && bounds.x + bounds.width <= stage.x + stage.width);
+    }
+  }
+});
+
+test('GitHub stars refresh from the public repository and survive a failed refresh', async ({ page, base }) => {
+  let requests = 0;
+  await page.route(REPO_API, route => {
+    requests++;
+    return route.fulfill({
+      status: requests === 1 ? 200 : 403,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: requests === 1 ? { stargazers_count: 1234 } : {},
+    });
+  });
+  await page.goto(base + '/');
+  await page.waitForSelector('.btn-github[aria-label="GitHub · 1234 stars"]');
+  await page.goto(base + '/docs/');
+  const count = page.locator('[data-stars]');
+  assert.equal(await count.textContent(), '1.2K');
+  assert.equal(requests, 1);
+  await page.evaluate(() => {
+    const key = 'stars:/gentpan/liquidglass';
+    localStorage.setItem(key, JSON.stringify({ value: 1234, time: Date.now() - 16 * 60 * 1000 }));
+  });
+  await Promise.all([page.waitForResponse(REPO_API), page.reload()]);
+  assert.equal(requests, 2);
+  assert.equal(await count.textContent(), '1.2K');
+});
+
+test('themes, flags and keyboard language selection persist across pages', async ({ page, base }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto(base + '/');
+  const root = page.locator('html');
+  const trigger = page.locator('.locale__trigger');
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForSelector('html[data-theme="dark"]');
+  await page.locator('.theme-toggle').click();
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  await trigger.press('ArrowDown');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Escape');
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('html[lang="ja"]');
+  await page.goto(base + '/docs/');
+  await page.waitForSelector('html[lang="ja"]');
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  assert.equal(await page.locator('h1').textContent(), 'ドキュメント');
+  const options = page.locator('#languages [role="menuitemradio"]');
+  assert.equal(await options.count(), 9);
+  for (const option of await options.all()) {
+    await trigger.click();
+    const value = await option.getAttribute('value');
+    await option.click();
+    await page.waitForSelector(`html[lang="${value === 'zh' ? 'zh-CN' : value}"]`);
+    assert.equal(await option.getAttribute('aria-checked'), 'true');
+    assert.equal(await trigger.locator('img').getAttribute('src'), await option.locator('img').getAttribute('src'));
+    assert.ok(await trigger.locator('img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+    assert.equal(await page.locator('#install a[download]').count(), 3);
+  }
+});
+
+test('all translations cover the site and preserve documentation links and API names', async () => {
+  const files = ['index.html', 'docs/index.html'].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
+  const keys = files.flatMap(html => [...html.matchAll(/data-(?:i18n|trigger)="([^"]+)"/g)].map(match => match[1]));
+  const tokens = html => [...html.matchAll(/<code>(.*?)<\/code>|href="([^"]+)"/g)].map(m => m[1] || m[2]).sort();
+  const sources = [...files[1].matchAll(/<(\w+)[^>]*data-i18n="(docs\.[^"]+)">([\s\S]*?)<\/\1>/g)];
+  for (const lang of ['zh', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'it']) {
+    const site = (await import(`../assets/locales/${lang}.js`)).default;
+    const manual = (await import(`../assets/locales/${lang}.docs.js`)).default;
+    for (const key of keys) assert.ok(site[key] || manual[key], `${lang}: ${key}`);
+    for (const [, , key, source] of sources) {
+      assert.deepEqual(tokens(manual[key]), tokens(source), `${lang}: ${key}`);
+    }
+  }
+});
+
+test('live lens, share links, reset and clipboard fallback', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    // Keep tests independent of OS clipboard access and browser permissions.
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: { writeText: async (text) => { window.copied = text; } },
+    });
+  });
+  await page.goto(base + '/?utm_source=social&width=99999&blur=invalid');
+  await page.locator('#bend input').press('ArrowRight');
+  assert.equal(await page.locator('.hero__control [data-prop=refraction] output').textContent(), '39');
+  assert.equal(await page.locator('.hero__lens').evaluate((el) => el.glass.params.refraction), 39);
+
+  await page.locator('#pg-width input').press('ArrowRight');
+  await page.waitForFunction(() => document.querySelector('#pg-code code').textContent.includes('width="242"'));
+  await page.locator('#pg-share').click();
+  assert.equal(await page.locator('#pg-share').textContent(), '');
+  assert.equal(await page.locator('#pg-share').getAttribute('aria-label'), 'Copy link');
+  const notice = page.locator('#live-toasts .message').last();
+  assert.equal(await notice.locator('.content').textContent(), 'Copied');
+  await notice.waitFor({ state: 'visible' });
+  assert.deepEqual(await notice.evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.color, style.borderRadius, style.getPropertyValue('--background-color').trim()];
+  }), ['rgb(50, 151, 0)', '8px', '#32970040']);
+  const bounds = await notice.boundingBox();
+  assert.equal(bounds.x + bounds.width, page.viewportSize().width - 10);
+  assert.equal(bounds.y + bounds.height, page.viewportSize().height - 16);
+  await notice.click();
+  await notice.waitFor({ state: 'detached' });
+  const link = await page.evaluate(() => window.copied);
+  assert.equal(link, base + '/?width=242#playground');
+  await page.goto(link);
+  assert.equal(await page.locator('#pg-width input').inputValue(), '242');
+  await page.locator('#pg-code button').click();
+  assert.equal(await page.locator('#pg-code button').textContent(), '');
+  assert.equal(await page.locator('#pg-code button').getAttribute('aria-label'), 'Copy code');
+  const snippet = await page.evaluate(() => window.copied);
+  assert.match(snippet, /<script type="module".*<\/script>/);
+  assert.ok(snippet.includes('width="242"'));
+
+  await page.locator('#pg-reset').click();
+  await page.waitForFunction(() => document.querySelector('#pg-code code').textContent.includes('width="240"'));
+  assert.equal(await page.locator('#pg-width input').inputValue(), '240');
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.locator('#pg-share').click();
+  assert.equal(await page.locator('.share-url').inputValue(), base + '/#playground');
+  assert.equal(await notice.locator('.content').textContent(), 'Select and copy');
+  assert.equal(await notice.evaluate(el => getComputedStyle(el).color), 'rgb(101, 121, 143)');
+  await page.locator('#pg-code button').click();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('#pg-code code').textContent());
+});
+
+test('glass surfaces measure a shared backdrop once per scroll frame', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const reads = await page.evaluate(async () => {
+    const stage = document.createElement('div');
+    stage.dataset.lgBackdrop = '';
+    stage.innerHTML = '<lg-panel>A</lg-panel><lg-panel>B</lg-panel>';
+    document.body.append(stage);
+    const frame = () => new Promise(requestAnimationFrame);
+    await frame();
+    await frame();
+    let count = 0;
+    const measure = stage.getBoundingClientRect.bind(stage);
+    stage.getBoundingClientRect = () => { count++; return measure(); };
+    const counts = [];
+    for (let i = 0; i < 2; i++) {
+      window.dispatchEvent(new Event('scroll'));
+      window.dispatchEvent(new Event('scroll'));
+      await frame();
+      counts.push(count);
+    }
+    return counts;
+  });
+  assert.deepEqual(reads, [1, 2]);
+});
+
+test('glass copies follow responsive image changes', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(() => {
+    const stage = document.createElement('div');
+    stage.dataset.lgBackdrop = '.source';
+    stage.innerHTML = '<picture><source srcset="/images/city-1200.jpg"><img class="source" src="/images/game-1200.jpg"></picture><lg-panel>Panel</lg-panel>';
+    document.body.append(stage);
+  });
+  for (const file of ['city-1200.jpg', 'game-1200.jpg']) {
+    await page.waitForFunction((name) => {
+      const copy = document.querySelector('lg-panel .lg-surface__copy');
+      return copy.naturalWidth && copy.currentSrc.endsWith(name);
+    }, file);
+    if (file === 'city-1200.jpg') await page.locator('picture source').evaluate((source) => source.remove());
+  }
+});
+
+test('native form submission, empty values and reset', async ({ page, base }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base + '/__fixture.html');
+  await page.waitForFunction(() => window.ready);
+
+  const res = await page.evaluate(async () => {
+    const form = document.createElement('form');
+    form.innerHTML = `
+      <lg-switch id="f_sw" name="wifi" checked></lg-switch>
+      <lg-slider id="f_sl" name="brightness" value="80"></lg-slider>
+    `;
+    document.body.append(form);
+
+    const data1 = new FormData(form);
+    const wifi1 = data1.get('wifi');
+    const bright1 = data1.get('brightness');
+
+    const sw = document.getElementById('f_sw');
+    sw.checked = false;
+    const sl = document.getElementById('f_sl');
+    sl.value = 25;
+
+    const data2 = new FormData(form);
+    const wifi2 = data2.get('wifi');
+    const bright2 = data2.get('brightness');
+
+    form.reset();
+    const dataReset = new FormData(form);
+    const wifiReset = dataReset.get('wifi');
+
+    sw.setAttribute('value', '');
+    const empty = new FormData(form).get('wifi');
+    const range = document.createElement('lg-slider');
+    range.setAttribute('min', '0');
+    range.setAttribute('max', '10');
+    form.append(range);
+    const initial = range.value;
+    range.value = 9;
+    form.reset();
+    sl.setAttribute('disabled', '');
+    return {
+      initial,
+      empty,
+      reset: range.value,
+      disabled: new FormData(form).has('brightness'),
+      wifi1,
+      bright1,
+      wifi2,
+      bright2,
+      wifiReset,
+      brightReset: dataReset.get('brightness'),
+    };
+  });
+
+  assert.equal(res.wifi1, 'on');
+  assert.equal(res.bright1, '80');
+  assert.equal(res.wifi2, null);
+  assert.equal(res.bright2, '25');
+  assert.equal(res.wifiReset, 'on');
+  assert.equal(res.brightReset, '80');
+  assert.equal(res.initial, 5);
+  assert.equal(res.reset, 5);
+  assert.equal(res.empty, '');
+  assert.equal(res.disabled, false);
+  assert.deepEqual(errors, []);
+});
+
+test('WebGL reuses static textures and releases pending image handlers', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const result = await page.evaluate(async () => {
+    const { createGlassRenderer } = await import('/lib/glass-webgl.js');
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 100;
+    document.body.append(canvas);
+    const source = document.createElement('canvas');
+    const ctx = source.getContext('2d');
+    const renderer = createGlassRenderer(canvas, source, { pixelRatio: 1 });
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    const sample = () => {
+      renderer.render();
+      const pixel = new Uint8Array(4);
+      gl.readPixels(1, 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return pixel[2];
+    };
+    renderer.setLenses([{ x: 10, y: 10, width: 40, height: 40, radius: 20 }]);
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, source.width, source.height);
+    const first = sample();
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, source.width, source.height);
+    const cached = sample();
+    renderer.markSourceDirty();
+    const updated = sample();
+
+    const pending = new Image();
+    Object.defineProperty(pending, 'complete', { value: false });
+    let listeners = 0;
+    const add = pending.addEventListener.bind(pending);
+    const remove = pending.removeEventListener.bind(pending);
+    pending.addEventListener = (...args) => { listeners++; add(...args); };
+    pending.removeEventListener = (...args) => { listeners--; remove(...args); };
+    renderer.setSource(pending);
+    renderer.render();
+    renderer.render();
+    const loading = listeners;
+    renderer.setSource(source);
+    const replaced = listeners;
+    renderer.setSource(pending);
+    renderer.render();
+    renderer.destroy();
+    return { first, cached, updated, loading, replaced, listeners, error: gl.getError() };
+  });
+  assert.deepEqual(result, { first: 255, cached: 255, updated: 0, loading: 1, replaced: 0, listeners: 0, error: 0 });
+});
+
+(async () => {
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  let failed = 0;
+  for (const { name, fn } of tests) {
+    const page = await browser.newPage({ locale: 'en-US' });
+    // Keep the suite offline. The star-count test overrides this route.
+    await page.route(REPO_API, route => route.abort());
+    // Do not count automated visits in production analytics.
+    await page.route('https://tongji.giantaccel.com/**', route => route.abort());
+    page.setDefaultTimeout(8000);
+    try {
+      await fn({ page, base });
+      console.log(`ok   ${name}`);
+    } catch (e) {
+      failed++;
+      console.log(`FAIL ${name}\n     ${e.message}`);
+    }
+    await page.close();
+  }
+  await browser.close();
+  server.close();
+  process.exit(failed ? 1 : 0);
+})();

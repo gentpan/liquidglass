@@ -4,18 +4,20 @@ Glass that actually bends light — like Apple’s Liquid Glass — rendered liv
 
 **[liquidglass.dev](https://liquidglass.dev)** · [Docs](https://liquidglass.dev/docs/) · [Playground](https://liquidglass.dev/#playground) · [中文说明](#中文说明)
 
-![liquidglass.dev hero: a glass navbar, panel and lens over a photo of a bay](.github/hero.jpg)
+![Interactive refraction lens over snow-covered mountains](images/alpine-social.jpg)
 
 ## Why
 
 Most web liquid-glass demos put an SVG filter in `backdrop-filter: url()`. Only Chromium renders that; Safari and Firefox show nothing. This library bends the element’s **own** pixels with an SVG `feDisplacementMap` applied through a plain CSS `filter` — the one form every engine renders. Glass floating over a photo refracts an aligned copy of that photo, so it works everywhere. The displacement map is generated at runtime from each lens shape, and the engine compensates for the ways WebKit and Gecko differ from Blink (measured, not guessed).
 
-![Menu bar and Edit menu: a glass-rod bar bending the skyline, a frosted menu with a sliding glass highlight](.github/menubar.jpg)
+![Glass menu and Dock refracting the snowy mountain backdrop](.github/menubar.jpg)
 
 ## Quick start
 
+Try the [playground](https://liquidglass.dev/#playground) to adjust a lens. **Copy link** saves the settings in the URL. **Copy** below the preview gives you a standalone HTML example.
+
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.js"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -25,9 +27,27 @@ Most web liquid-glass demos put an SVG filter in `backdrop-filter: url()`. Only 
 </lg-segmented>
 ```
 
+The original unminified module is still available. To use it, replace the script above with this one. The browser loads the engine automatically.
+
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.js"></script>
+```
+
+**Pin a version in production.** `liquidglass.dev/lib/` always serves the latest release. To lock one, load it from jsDelivr by git tag:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/gentpan/liquidglass@v1.0.1/lib/components.js"></script>
+```
+
+TypeScript declarations ship next to each module (`lib/*.d.ts`).
+
 Glass over an image — mark the backdrop and everything inside refracts it in every browser:
 
 ```html
+<style>
+  .hero { position: relative; padding: 2rem; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
 <div class="hero" data-lg-backdrop="img">
   <img src="photo.jpg" alt="">
   <lg-navbar>
@@ -39,11 +59,11 @@ Glass over an image — mark the backdrop and everything inside refracts it in e
 ```
 
 ```js
-import { toast } from 'https://liquidglass.dev/lib/components.js';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 toast('Saved to Photos', { icon: 'check' });
 ```
 
-Self-hosting: copy `lib/liquid-glass.js` and `lib/components.js` side by side. The hosted files are served with CORS, so other sites can import them directly.
+To self-host, copy [`lib/components.min.js`](lib/components.min.js) alone. This minified ES module includes the engine. For readable source, keep `lib/liquid-glass.js` and `lib/components.js` side by side and import `components.js`. Use one entry point per page. The hosted files are served with CORS, so other sites can import them directly.
 
 ## Components
 
@@ -74,6 +94,8 @@ glass.destroy();
 ```
 
 `lib/glass-webgl.js` renders the same lenses in WebGL for surfaces SVG filters can’t reach — a playing `<video>` in Safari, or canvas content.
+
+The WebGL renderer reuses static textures. After drawing into a source canvas, call `renderer.markSourceDirty()` before the next frame. Use `renderer.setSource(next)` to replace the source and `renderer.render()` to draw once outside the animation loop.
 
 ## Browser support
 
@@ -107,8 +129,9 @@ Then ask for it in plain words — “add a liquid glass navbar over the hero im
 ## Repository layout
 
 ```
-index.html, docs/          the liquidglass.dev site (static, no build step)
-lib/                       liquid-glass.js (engine), components.js, glass-webgl.js
+index.html, docs/          the static site, ready to serve
+scripts/partials/          shared header and footer templates for both pages
+lib/                       liquid-glass.js (engine), components.js, components.min.js (bundle), glass-webgl.js
 assets/, images/           site styles, scripts, icons (Lucide), demo wallpapers
 skill/liquid-glass-web/    the agent skill (its assets/ mirror lib/ — run scripts/sync-skill.sh)
 deploy/, scripts/          Caddy site config, deploy and sync scripts
@@ -118,10 +141,13 @@ install-skill.sh           one-line skill installer served at liquidglass.dev
 ## Development
 
 ```bash
+npm ci && npx playwright install chromium                      # install test dependencies
 python3 skill/liquid-glass-web/scripts/serve.py . 4180         # serve locally (avoid blocked ports such as 4190)
 skill/liquid-glass-web/scripts/shoot.sh "http://localhost:4180/?hold=3000" out 1280 5200   # Chrome, WebKit, Firefox
-scripts/sync-skill.sh                                          # after changing lib/
-scripts/deploy.sh                                              # rsync to the server, reload Caddy if its config changed
+npm run build                                                  # rebuild the bundle and sync the shared page templates
+scripts/sync-skill.sh                                          # sync the unminified modules
+npm test                                                       # smoke tests in headless Chromium
+scripts/deploy.sh                                              # rsync to the server (SERVER/KEY from env or .deploy.env)
 ```
 
 ## Credits and license
@@ -135,7 +161,7 @@ MIT. The idea of refracting live DOM with a displacement map instead of `backdro
 **Liquid Glass for the Web**：让网页里的玻璃像 Apple Liquid Glass 一样真实地弯折光线，而且在 **Chrome、Safari、Firefox** 里效果一致。仓库里有三样东西：一组 Web Components、一个零依赖的折射引擎，以及一个教 AI 编程工具实现这种效果的 skill。
 
 - **为什么能跨浏览器**：网上的 demo 大多用 `backdrop-filter: url()`，只有 Chromium 会渲染。这里改为用普通 CSS `filter` 挂 SVG `feDisplacementMap`，弯折元素自己的像素；浮在照片上的玻璃，折射的是一份与照片对齐的副本。位移贴图按每个透镜的形状在运行时生成；WebKit、Gecko 与 Blink 的差异都经过实测并做了补偿。
-- **快速开始**：`<script type="module" src="https://liquidglass.dev/lib/components.js"></script>`，然后直接写 `<lg-switch>`、`<lg-slider>`、`<lg-navbar>` 等元素。在照片上用玻璃时，给容器加 `data-lg-backdrop="img"`。
+- **快速开始**：`<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>`。压缩版已包含折射引擎，自托管只需这一个文件。原来的未压缩地址 `https://liquidglass.dev/lib/components.js` 仍然可用，每页任选一个版本引入即可。引入后直接写 `<lg-switch>`、`<lg-slider>`、`<lg-navbar>` 等元素。在照片上用玻璃时，给容器加 `data-lg-backdrop="img"`。生产环境建议固定版本：`https://cdn.jsdelivr.net/gh/gentpan/liquidglass@v1.0.1/lib/components.js`。
 - **组件**：开关、滑块、分段控件、按钮、面板、导航栏、菜单栏与菜单、Toast、Dock、放大镜。完整属性和示例见[文档](https://liquidglass.dev/docs/)（右上角可切换中文）。
 - **AI skill 安装**（Claude Code / Codex）：
 
