@@ -614,9 +614,10 @@ body .app-icon:is(:hover, :focus-visible) { background: var(--action); color: wh
 .cc lg-segmented .lg-refract .lg-seg__option { color: var(--text-primary); }
 
 /* game scene */
+.scene-game { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-6) var(--space-6); }
 .scene-game lg-navbar { position: absolute; left: 50%; top: var(--space-4); transform: translateX(-50%); }
-.scene-game .hud { position: absolute; left: var(--space-6); bottom: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.scene-game .hud__mode { position: absolute; right: var(--space-6); bottom: var(--space-6); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+.scene-game .hud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.scene-game .hud__mode { flex: none; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
 .scene-game .hud__mode b { display: block; font-size: var(--text-base); font-weight: 600; }
 .scene-game .hud__mode span { opacity: 0.8; font-size: var(--text-xs); }
 
@@ -1156,7 +1157,8 @@ code.inline {
   .scene-desktop .app-icon:nth-last-child(-n+2) { display: none; }
   .stage lg-navbar > button, .stage .lg-nav__copy > span, .demo lg-navbar > :is(button, a), .demo .lg-nav__copy > span { padding-inline: var(--space-2); font-size: 13px; }
   .demo .lg-seg__option, .cc .lg-seg__option { min-width: 0; padding-inline: var(--space-2); }
-  .scene-game .hud { left: var(--space-3); gap: var(--space-2); }
+  .scene-game { padding-inline: var(--space-3); }
+  .scene-game .hud { gap: var(--space-2); }
   .scene-game .lg-button__el { padding-inline: var(--space-3); }
   .scene-notify .player { width: calc(100% - 24px); }
   .playground-card { padding: var(--space-3); }
@@ -1177,7 +1179,7 @@ code.inline {
   .locale__menu { left: -35px; }
   /* Fit longer translations and keep the refracted labels aligned with their buttons. */
   #navbar .demo__center { padding-inline: 0; }
-  #navbar :is(lg-navbar > button, .lg-nav__copy > span) {
+  :is(#navbar, .scene-game) :is(lg-navbar > button, .lg-nav__copy > span) {
     min-width: 40px;
     justify-content: center;
     padding-inline: var(--space-1);

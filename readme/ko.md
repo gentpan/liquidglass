@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-외부 라이브러리 없이 웹페이지에 리퀴드 글래스 메뉴, 스위치, 렌즈를 추가하세요. Chrome, Safari, Firefox에서 굴절을 조절하고 HTML을 복사할 수 있습니다.
+외부 라이브러리가 필요 없는 웹 컴포넌트 11개로 리퀴드 글래스 메뉴, 스위치, 렌즈를 만드세요. Chrome, Safari, Firefox에서 굴절 효과를 조절한 뒤 HTML을 복사할 수 있습니다.
 
 [홈](https://liquidglass.dev/ko-KR/) · [실험실](https://liquidglass.dev/ko-KR/#playground) · [문서](https://liquidglass.dev/ko-KR/docs/) · [핵심 API](https://liquidglass.dev/ko-KR/docs/#api)
 

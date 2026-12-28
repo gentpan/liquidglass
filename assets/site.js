@@ -2,7 +2,7 @@
 import './header.js?v=locales-2';
 import { toast, renderLensMap } from '../lib/components.min.js';
 import { notifyCopy } from './toast/notify.js';
-import { t, localLabel } from './i18n.js?v=regions-1';
+import { t, localLabel } from './i18n.js?v=regions-2';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -165,8 +165,6 @@ if (lens) {
     const input = $('input', slider);
     input.id = slider.id + '-input';
     input.removeAttribute('aria-label');
-    const label = () => { $('label', row).textContent = t().params[key]; };
-    label();
     slider.addEventListener('input', () => {
       output.value = slider.value;
       lens.configure({ [key]: slider.value });
@@ -468,7 +466,6 @@ if (pgLens) {
 
 <lg-lens
   ${attrs}>
-  <!-- Replace the demo image with your own. -->
   <img src="${demoImage}"
        style="display:block;width:100%" alt="">
 </lg-lens>`);

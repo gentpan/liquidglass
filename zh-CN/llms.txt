@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> 用一行脚本为网页添加液态玻璃导航栏、开关和放大镜。11 个 Web 组件无需运行时依赖，支持在 Chrome、Safari 和 Firefox 中调节折射并复制 HTML。
+> 用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在 Chrome、Safari 或 Firefox 中实时调整折射效果，复制生成的 HTML 即可使用。
 
 在 Chrome、Safari 和 Firefox 中，用 `data-lg-backdrop` 指定背景图片即可获得折射效果。对于组件背后的任意页面内容，只有 Chromium 支持折射，其他浏览器会显示磨砂模糊效果。
 

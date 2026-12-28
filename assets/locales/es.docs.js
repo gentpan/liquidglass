@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "Sombras del control y del cristal",
   "docs.fallback": "backdrop-filter sin refracción",
   "docs.distance": "Distancia del aviso al borde superior",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "Interruptor",
   "docs.checkbox": "El interruptor usa una casilla de verificación nativa. Mientras lo mantienes pulsado, el botón blanco se vuelve de cristal y refracta la pista que hay debajo.",

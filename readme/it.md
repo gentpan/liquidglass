@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · **Italiano**
 
-Crea menu, interruttori e lenti con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.
+Crea menu, interruttori e lenti in vetro con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.
 
 [Home](https://liquidglass.dev/it-IT/) · [Laboratorio](https://liquidglass.dev/it-IT/#playground) · [Guida](https://liquidglass.dev/it-IT/docs/) · [API principale](https://liquidglass.dev/it-IT/docs/#api)
 

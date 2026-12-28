@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "손잡이와 유리의 그림자",
   "docs.fallback": "굴절을 지원하지 않을 때의 backdrop-filter",
   "docs.distance": "상단에서 알림까지의 거리",
-  "demo.Bluetooth": "블루투스",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "스위치",
   "docs.checkbox": "기본 체크박스의 흰 손잡이를 길게 누르면 유리로 변해 아래 트랙을 굴절시킵니다.",

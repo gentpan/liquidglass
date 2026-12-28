@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML.
+> Create glass menus, switches and lenses with 11 dependency-free Web Components. Adjust the refraction in Chrome, Safari or Firefox and copy the HTML.
 
 Use `data-lg-backdrop` for image refraction in Chrome, Safari and Firefox. Arbitrary DOM behind a surface refracts only in Chromium. Other engines use frosted blur for that case.
 

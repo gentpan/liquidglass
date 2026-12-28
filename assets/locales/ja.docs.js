@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "つまみとガラスの影",
   "docs.fallback": "屈折できないときの backdrop-filter",
   "docs.distance": "上端からトーストまでの距離",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "スイッチ",
   "docs.checkbox": "標準のチェックボックスを使ったスイッチです。押している間は白いつまみがガラスに変わり、下のトラックが屈折して見えます。",

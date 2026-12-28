@@ -1,12 +1,12 @@
 # Liquid Glass for the Web
 
-> 外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。
+> 外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのメニューやスイッチ、レンズを作成できます。Chrome、Safari、Firefox で屈折効果を調整し、HTML をコピーできます。
 
 Chrome、Safari、Firefox で背景画像を屈折させるには、`data-lg-backdrop` で画像を指定します。背後の任意の DOM 要素を屈折させられるのは Chromium のみで、ほかのブラウザではすりガラス風のぼかしがかかります。
 
 ## ドキュメント
 
-- [Liquid Glass｜Web 向けの 11 のコンポーネントとデモ](https://liquidglass.dev/ja-JP/)
+- [Liquid Glass｜11 個の Web コンポーネントとインタラクティブデモ](https://liquidglass.dev/ja-JP/)
 - [Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画](https://liquidglass.dev/ja-JP/docs/)
 - [実験室](https://liquidglass.dev/ja-JP/#playground)
 - [インストール](https://liquidglass.dev/ja-JP/docs/#install)

@@ -2,11 +2,11 @@
 
 [English](../README.md) · [简体中文](zh.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-用一行程式碼就能在網頁中加入液態玻璃導覽列、開關與放大鏡。11 個 Web 元件無須額外套件，可在 Chrome、Safari 和 Firefox 即時調整折射效果並複製 HTML。
+使用 11 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。在 Chrome、Safari 或 Firefox 中即時調整折射效果，再複製產生的 HTML。
 
 [首頁](https://liquidglass.dev/zh-TW/) · [調整](https://liquidglass.dev/zh-TW/#playground) · [文件](https://liquidglass.dev/zh-TW/docs/) · [核心 API](https://liquidglass.dev/zh-TW/docs/#api)
 
-[![玻璃透鏡使 Glass 字樣與雪山稜線產生折射效果。](../images/alpine-social.jpg)](https://liquidglass.dev/zh-TW/)
+[![透過玻璃透鏡觀看時，Glass 字樣與雪山稜線看起來略微彎曲。](../images/alpine-social.jpg)](https://liquidglass.dev/zh-TW/)
 
 ## 安裝
 

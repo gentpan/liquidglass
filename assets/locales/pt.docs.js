@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "Sombras do botão e do vidro",
   "docs.fallback": "backdrop-filter sem refração",
   "docs.distance": "Distância do aviso até o topo",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "Interruptor",
   "docs.checkbox": "Caixa de seleção nativa. Ao manter o botão branco pressionado, ele vira vidro e refrata a trilha.",

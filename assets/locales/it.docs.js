@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "Ombre del cursore e del vetro",
   "docs.fallback": "backdrop-filter senza rifrazione",
   "docs.distance": "Distanza della notifica dal bordo superiore",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "Interruttore",
   "docs.checkbox": "L’interruttore usa una casella di controllo nativa. Quando lo tieni premuto, il pulsante bianco diventa di vetro e rifrange la traccia sottostante.",

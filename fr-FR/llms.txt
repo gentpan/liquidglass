@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Créez des menus, des interrupteurs et des lentilles avec 11 composants web sans dépendances. Réglez la réfraction dans Chrome, Safari ou Firefox et copiez le HTML.
+> Créez des menus, des interrupteurs et des lentilles en verre avec 11 composants web sans dépendances. Réglez la réfraction dans Chrome, Safari ou Firefox et copiez le code HTML.
 
 Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction dans Chrome, Safari et Firefox. Seul Chromium peut réfracter le contenu DOM quelconque situé derrière le composant. Les autres moteurs appliquent un flou.
 

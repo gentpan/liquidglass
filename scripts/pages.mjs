@@ -64,12 +64,22 @@ function translate(html, code, messages) {
       edits.push([startOffset, endOffset, `${name}="${escape(value)}"`]);
     }
     for (const name of ['aria-label', 'label', 'alt']) {
-      const label = name === 'label' && attrs['data-trigger']
-        ? messages[attrs['data-trigger']] : messages.ui.labels[attrs[name]];
+      let label = messages.ui.labels[attrs[name]];
+      if (name === 'label' && attrs['data-trigger']) label = messages[attrs['data-trigger']];
+      if (name === 'aria-label' && attrs.id === 'pg-share') label = messages.ui.share;
       if (label) attr(name, label);
     }
     if (attrs.srcset) attr('srcset', attrs.srcset.replaceAll(/(^|,\s*)(?:\.\.\/)?images\//g, '$1/images/'));
     if (attrs.class === 'brand') attr('href', route(code));
+    // The static lens controls share their labels with the live playground.
+    if (node.tagName === 'label') {
+      const param = node.parentNode.attrs.find(attr => attr.name === 'data-prop')?.value;
+      if (param) {
+        const text = messages.ui.params[param];
+        if (!text) throw new Error(`Missing parameter label: ${code}/${param}`);
+        edits.push([loc.startTag.endOffset, loc.endTag.startOffset, escape(text)]);
+      }
+    }
     const key = attrs['data-i18n'];
     if (key) {
       if (!messages[key] || !loc.endTag) throw new Error(`Invalid translation: ${code}/${key}`);

@@ -2,11 +2,11 @@
 
 [English](../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-用一行脚本为网页添加液态玻璃导航栏、开关和放大镜。11 个 Web 组件无需运行时依赖，支持在 Chrome、Safari 和 Firefox 中调节折射并复制 HTML。
+用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在 Chrome、Safari 或 Firefox 中实时调整折射效果，复制生成的 HTML 即可使用。
 
 [首页](https://liquidglass.dev/zh-CN/) · [调参](https://liquidglass.dev/zh-CN/#playground) · [文档](https://liquidglass.dev/zh-CN/docs/) · [核心 API](https://liquidglass.dev/zh-CN/docs/#api)
 
-[![演示中的玻璃透镜让 Glass 字样和雪山轮廓发生折射。](../images/alpine-social.jpg)](https://liquidglass.dev/zh-CN/)
+[![演示中的玻璃透镜让 Glass 字样和雪山轮廓看起来发生了弯曲。](../images/alpine-social.jpg)](https://liquidglass.dev/zh-CN/)
 
 ## 安装
 

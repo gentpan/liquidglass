@@ -2,7 +2,7 @@ const defaults = {
   language: 'Language', light: 'Switch to light mode', dark: 'Switch to dark mode',
   share: 'Copy link', copy: 'Copy code', copied: 'Copied', manual: 'Select and copy',
   notifications: ['New message from Mia', 'Photos: 24 new memories', 'Your match is ready', 'AirDrop: 3 photos from Leo'],
-  params: { width: 'Width', height: 'Height', radius: 'Corner radius', refraction: 'Refraction', bezel: 'Bezel', curvature: 'Curvature', chroma: 'Chroma', blur: 'Frost', specular: 'Highlight' },
+  params: { width: 'Width', height: 'Height', radius: 'Corner radius', refraction: 'Refraction', bezel: 'Rim width', curvature: 'Curvature', chroma: 'Colour fringing', blur: 'Blur', specular: 'Highlight' },
 };
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme-toggle');
@@ -12,7 +12,7 @@ const menu = picker.querySelector('[role="menu"]');
 const links = [...menu.querySelectorAll('a[hreflang]')];
 const active = menu.querySelector('[aria-checked="true"]');
 const code = active.dataset.locale;
-const ui = code === 'en' ? defaults : (await import(`./locales/${code}.js?v=locales-2`)).default.ui;
+const ui = code === 'en' ? defaults : (await import(`./locales/${code}.js?v=regions-2`)).default.ui;
 export const t = () => ui;
 export const localLabel = text => ui.labels?.[text] ?? text;
 

@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "Schatten von Griff und Glas",
   "docs.fallback": "backdrop-filter ohne Brechung",
   "docs.distance": "Abstand der Mitteilung vom oberen Rand",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "Schalter",
   "docs.checkbox": "Native Checkbox mit weißem Griff. Beim Gedrückthalten wird er zu Glas und verzerrt die Spur darunter.",

@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "滑钮和玻璃表面的阴影",
   "docs.fallback": "无法折射时使用的 backdrop-filter",
   "docs.distance": "轻提示与容器顶部的间距",
-  "demo.Bluetooth": "蓝牙",
   "demo.AirDrop": "隔空投送",
   "docs.switch": "开关",
   "docs.checkbox": "开关基于原生复选框实现。滑钮静止时为纯白色，按住开关时会变成透明玻璃，呈现下方轨道的折射效果。",

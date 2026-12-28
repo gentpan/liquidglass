@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Crie menus, interruptores e lentes com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o HTML.
+> Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração no Chrome, Safari ou Firefox e copie o código HTML.
 
 Use `data-lg-backdrop` para definir a imagem de fundo e obter refração no Chrome, Safari e Firefox. Apenas o Chromium aplica refração a conteúdo DOM arbitrário atrás do componente. Os demais mecanismos aplicam desfoque.
 

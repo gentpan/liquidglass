@@ -360,6 +360,29 @@ test('home, Playground, copied HTML and docs share the same backdrop', async ({ 
   await checkBackdrop('#lens lg-lens img');
 });
 
+test('translated game navigation and actions fit beside the rank panel', async ({ page, base }) => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const code of Object.keys(languages)) {
+    await page.goto(base + route(code));
+    await page.evaluate(() => document.fonts.ready);
+    const stage = page.locator('.scene-game');
+    for (const width of [320, 961, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      const frame = await stage.boundingBox();
+      const nav = await stage.locator('lg-navbar').boundingBox();
+      const actions = await stage.locator('.hud').boundingBox();
+      const rank = await stage.locator('.hud__mode').boundingBox();
+      const at = `${code} / ${width}px`;
+      assert.ok(nav.x >= frame.x && nav.x + nav.width <= frame.x + frame.width, at);
+      if (rank) {
+        assert.ok(actions.x + actions.width <= rank.x, at);
+        assert.ok(rank.x + rank.width <= frame.x + frame.width, at);
+      }
+    }
+  }
+});
+
 test('Docs navbar fits long labels and tracks selection on narrow screens', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 640 });
@@ -664,6 +687,9 @@ test('each localized route has static content, self-canonical metadata and recip
           data: JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent),
           alternates: Object.fromEntries([...doc.querySelectorAll('link[hreflang]')].map(link => [link.hreflang, link.href])),
           intro: doc.querySelector('[data-i18n="docs.lead"], [data-i18n="hero.lede"]').innerHTML,
+          controls: Object.fromEntries([...doc.querySelectorAll('.hero__control [data-prop]')]
+            .map(row => [row.dataset.prop, row.querySelector('label').textContent])),
+          share: doc.querySelector('#pg-share')?.getAttribute('aria-label'),
         };
       }, await response.text());
       for (const img of info.images) assert.equal(new URL(img, canonical).pathname.startsWith('/images/'), true, img);
@@ -680,6 +706,11 @@ test('each localized route has static content, self-canonical metadata and recip
       if (code !== 'en') {
         const dict = (await import(`../assets/locales/${code}${docs ? '.docs' : ''}.js`)).default;
         assert.equal(info.intro, dict[docs ? 'docs.lead' : 'hero.lede']);
+        if (!docs) {
+          const { refraction, chroma, blur } = dict.ui.params;
+          assert.deepEqual(info.controls, { refraction, chroma, blur }, code);
+          assert.equal(info.share, dict.ui.share, code);
+        }
       }
       titles.add(info.title);
     }
@@ -687,17 +718,21 @@ test('each localized route has static content, self-canonical metadata and recip
   assert.equal(titles.size, 20);
 });
 
-test('all translations cover the site and preserve documentation links and API names', async () => {
+test('all translations preserve links and API names on the home page and in the docs', async () => {
+  const { languages } = await import('../scripts/languages.mjs');
   const files = ['index.html', 'docs/index.html'].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
-  const keys = files.flatMap(html => [...html.matchAll(/data-(?:i18n|trigger)="([^"]+)"/g)].map(match => match[1]));
   const tokens = html => [...html.matchAll(/<code>(.*?)<\/code>|href="([^"]+)"/g)].map(m => m[1] || m[2]).sort();
-  const sources = [...files[1].matchAll(/<(\w+)[^>]*data-i18n="(docs\.[^"]+)">([\s\S]*?)<\/\1>/g)];
-  for (const lang of ['zh', 'zh-TW', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'it']) {
+  for (const lang of Object.keys(languages).filter(code => code !== 'en')) {
     const site = (await import(`../assets/locales/${lang}.js`)).default;
     const manual = (await import(`../assets/locales/${lang}.docs.js`)).default;
-    for (const key of keys) assert.ok(site[key] || manual[key], `${lang}: ${key}`);
-    for (const [, , key, source] of sources) {
-      assert.deepEqual(tokens(manual[key]), tokens(source), `${lang}: ${key}`);
+    for (const [index, html] of files.entries()) {
+      const messages = index ? { ...site, ...manual } : site;
+      for (const [, key] of html.matchAll(/data-(?:i18n|trigger)="([^"]+)"/g)) {
+        assert.ok(messages[key], `${lang}: ${key}`);
+      }
+      for (const [, , key, source] of html.matchAll(/<([\w-]+)[^>]*data-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)) {
+        assert.deepEqual(tokens(messages[key]), tokens(source), `${lang}: ${key}`);
+      }
     }
   }
 });

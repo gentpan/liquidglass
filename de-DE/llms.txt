@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Erstelle Menüs, Schalter und Linsen mit 11 Webkomponenten ohne externe Abhängigkeiten. Passe die Brechung in Chrome, Safari oder Firefox an und kopiere das HTML.
+> Erstelle Menüs, Schalter und Linsen mit Glaseffekt. 11 Webkomponenten ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
 
 Mit `data-lg-backdrop` legst du das Hintergrundbild für die Lichtbrechung in Chrome, Safari und Firefox fest. Nur Chromium kann beliebige DOM-Inhalte hinter der Komponente verzerren. Andere Browser zeigen sie weichgezeichnet an.
 

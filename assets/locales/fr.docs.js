@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "Ombres du curseur et du verre",
   "docs.fallback": "backdrop-filter sans réfraction",
   "docs.distance": "Distance entre la notification et le bord supérieur du conteneur",
-  "demo.Bluetooth": "Bluetooth",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "Interrupteur",
   "docs.checkbox": "Cet interrupteur utilise une case à cocher native. Tant que vous appuyez dessus, son bouton blanc se transforme en verre et réfracte la piste en dessous.",

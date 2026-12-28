@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Crea menu, interruttori e lenti con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.
+> Crea menu, interruttori e lenti in vetro con 11 componenti web senza dipendenze. Regola la rifrazione in Chrome, Safari o Firefox e copia il codice HTML.
 
 Specifica l’immagine di sfondo con `data-lg-backdrop` per ottenere la rifrazione in Chrome, Safari e Firefox. Solo Chromium applica la rifrazione ai contenuti DOM arbitrari dietro il componente. Gli altri motori li sfocano.
 

@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> 외부 라이브러리 없이 웹페이지에 리퀴드 글래스 메뉴, 스위치, 렌즈를 추가하세요. Chrome, Safari, Firefox에서 굴절을 조절하고 HTML을 복사할 수 있습니다.
+> 외부 라이브러리가 필요 없는 웹 컴포넌트 11개로 리퀴드 글래스 메뉴, 스위치, 렌즈를 만드세요. Chrome, Safari, Firefox에서 굴절 효과를 조절한 뒤 HTML을 복사할 수 있습니다.
 
 Chrome, Safari, Firefox에서 배경 이미지를 굴절시키려면 `data-lg-backdrop`으로 이미지를 지정하세요. 뒤에 있는 임의의 DOM 콘텐츠는 Chromium에서만 굴절되며 다른 브라우저에서는 흐리게 표시됩니다.
 

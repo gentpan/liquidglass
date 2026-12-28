@@ -49,7 +49,6 @@ export default {
   "docs.shadows": "滑鈕和玻璃表面的陰影",
   "docs.fallback": "無法折射時使用的 backdrop-filter",
   "docs.distance": "提示訊息與容器頂部的間距",
-  "demo.Bluetooth": "藍牙",
   "demo.AirDrop": "AirDrop",
   "docs.switch": "開關",
   "docs.checkbox": "開關基於原生核取方塊實現。滑鈕靜止時為純白色，按住開關時會變成透明玻璃，呈現下方軌道的折射效果。",
