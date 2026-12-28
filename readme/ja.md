@@ -20,7 +20,7 @@
 
 ## 画像上のガラス
 
-ボタンやパネル、ナビ、メニュー、通知、Dock の背景はコンテナの `data-lg-backdrop` で指定します。空なら CSS 背景、セレクターなら内部の画像です。
+ボタン、パネル、ナビゲーションバー、メニュー、トースト、Dock の背景は、親コンテナの `data-lg-backdrop` で指定します。空にするとコンテナの CSS 背景が使われます。セレクターを指定すると、コンテナ内の画像が使われます。個別の要素には `backdrop` で画像のセレクターを指定できます。
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -34,20 +34,20 @@
 
 ## コンポーネント
 
-- [`lg-switch`](https://liquidglass.dev/ja/docs/#switch) — 標準チェックボックスです。白いつまみを長押しするとガラスに変わり、下のトラックを屈折させます。
-- [`lg-slider`](https://liquidglass.dev/ja/docs/#slider) — 標準の範囲入力です。値が読めるよう、ガラスのつまみが塗りをわずかに曲げます。
+- [`lg-switch`](https://liquidglass.dev/ja/docs/#switch) — 標準のチェックボックスを使ったスイッチです。押している間は白いつまみがガラスに変わり、下のトラックが屈折して見えます。
+- [`lg-slider`](https://liquidglass.dev/ja/docs/#slider) — 標準の範囲入力を使ったスライダーです。現在の値がわかるように、ガラスのつまみによるトラックの塗りつぶし部分の屈折を抑えています。
 - [`lg-segmented`](https://liquidglass.dev/ja/docs/#segmented) — ラジオグループです。矢印キーで選択すると、ガラスのレンズが速度に応じて伸びながら移動します。
 - [`lg-button`](https://liquidglass.dev/ja/docs/#button) — 押すと縮むガラスのボタンです。`href` を指定するとリンクになります。
 - [`lg-panel`](https://liquidglass.dev/ja/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
 - [`lg-navbar`](https://liquidglass.dev/ja/docs/#navbar) — リンクやボタンの上でガラスの表示がポインターを追い、現在の項目（`aria-current="page"`）に戻ります。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja/docs/#menubar) — すりガラスのパネルで強調表示が滑らかに移動します。矢印、Enter、Escape で操作できます。
-- [`lg-toast` / `toast()`](https://liquidglass.dev/ja/docs/#toast) — 通知は上から弾んで着地し、自動で消えます。読み上げには polite ライブ領域を使います。
-- [`lg-dock`](https://liquidglass.dev/ja/docs/#dock) — アイコンボタンのガラス製の棚です。拡大レンズがポインターやキーボードのフォーカスを追います。
+- [`lg-toast` / `toast()`](https://liquidglass.dev/ja/docs/#toast) — トーストは上から滑り込み、弾むように伸び縮みします。既定では自動的に消えます。通知領域に `aria-live="polite"` を指定しているため、スクリーンリーダーは読み上げを中断せずに通知できます。
+- [`lg-dock`](https://liquidglass.dev/ja/docs/#dock) — アイコンボタンを並べるガラスのバーです。拡大レンズがポインターやキーボードフォーカスに合わせて移動します。
 - [`lg-lens`](https://liquidglass.dev/ja/docs/#lens) — 不透明な背景のコンテンツを囲みます。レンズはポインターを追い、外側の DOM では文字の選択やリンクの操作ができます。
 
 ## コア API
 
-`createGlass(element, options)` は要素自身の画素を曲げます。レンズの移動は軽く、形や光学設定が変わったときだけマップを再生成します。
+`createGlass(element, options)` は要素自体のピクセルをずらすレンズを追加します。レンズの移動時には変位マップを再利用します。形状や光学設定を変更すると、新しいマップが必要になる場合があります。
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -64,11 +64,11 @@ target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 Chrome、Safari、Firefox で背景画像を屈折させるには、`data-lg-backdrop` で画像を指定します。背後の任意の DOM 要素を屈折させられるのは Chromium のみで、ほかのブラウザではすりガラス風のぼかしがかかります。
 
-WebKit の入力サイズ制限で分割されないよう領域を小さく保ちます。
+WebKit ではフィルターの入力サイズに上限があります。大きな領域はタイル状に分割されることがあるため、処理範囲を小さくしてください。
 
 ## AI エージェントのスキル
 
-リポジトリには Claude Code と Codex 用の `liquid-glass-web` が含まれます。実装方法、エンジン別の補正、部品の使い方と 3 ブラウザーの撮影スクリプトを提供します。
+Claude Code と Codex 向けの `liquid-glass-web` スキルでは、屈折の仕組み、ブラウザーごとの調整、コンポーネントの使い方を解説しています。Chrome、WebKit、Firefox の描画結果を比較できる macOS 用のスクリーンショット撮影スクリプトも付属します。インストーラーは各エージェントのディレクトリを検出します。
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh

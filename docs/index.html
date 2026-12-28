@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass Docs | Web Components, SVG &amp; WebGL API</title>
+<title>Liquid Glass Docs | Web Components, SVG &amp; WebGL Rendering</title>
 <meta name="description" content="Install Liquid Glass, mark an image backdrop, and configure the 11 custom elements. Find JavaScript examples, TypeScript types and browser fallbacks.">
 <meta name="keywords" content="Liquid Glass, Web Components, custom elements, JavaScript API, WebGL renderer, TypeScript, browser support">
 <link rel="canonical" href="https://liquidglass.dev/docs/">
@@ -29,25 +29,25 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Liquid Glass Docs | Web Components, SVG &amp; WebGL API">
+<meta property="og:title" content="Liquid Glass Docs | Web Components, SVG &amp; WebGL Rendering">
 <meta property="og:description" content="Install Liquid Glass, mark an image backdrop, and configure the 11 custom elements. Find JavaScript examples, TypeScript types and browser fallbacks.">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A glass lens bends the word Glass and a snowy ridgeline in the live demo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Liquid Glass Docs | Web Components, SVG &amp; WebGL API">
+<meta name="twitter:title" content="Liquid Glass Docs | Web Components, SVG &amp; WebGL Rendering">
 <meta name="twitter:description" content="Install Liquid Glass, mark an image backdrop, and configure the 11 custom elements. Find JavaScript examples, TypeScript types and browser fallbacks.">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="A glass lens bends the word Glass and a snowy ridgeline in the live demo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/docs/#page","url":"https://liquidglass.dev/docs/","name":"Liquid Glass Docs | Web Components, SVG & WebGL API","headline":"Liquid Glass Docs | Web Components, SVG & WebGL API","description":"Install Liquid Glass, mark an image backdrop, and configure the 11 custom elements. Find JavaScript examples, TypeScript types and browser fallbacks.","inLanguage":"en","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, custom elements, JavaScript API, WebGL renderer, TypeScript, browser support","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/","description":"Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"isBasedOn":"https://liquidglass.dev/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/docs/#page","url":"https://liquidglass.dev/docs/","name":"Liquid Glass Docs | Web Components, SVG & WebGL Rendering","headline":"Liquid Glass Docs | Web Components, SVG & WebGL Rendering","description":"Install Liquid Glass, mark an image backdrop, and configure the 11 custom elements. Find JavaScript examples, TypeScript types and browser fallbacks.","inLanguage":"en","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, custom elements, JavaScript API, WebGL renderer, TypeScript, browser support","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/","description":"Build refractive menus, switches and lenses with 11 dependency-free Web Components. Tune the glass in Chrome, Safari or Firefox and copy the HTML."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"isBasedOn":"https://liquidglass.dev/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="../assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="../assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/toast/original-toast.css">
 <link rel="stylesheet" href="../assets/site.css?v=locales-1">
 <link rel="modulepreload" href="../lib/components.min.js">
-<script type="module" src="../assets/site.js?v=locales-1"></script>
+<script type="module" src="../assets/site.js?v=locales-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -147,8 +147,8 @@
     <!-- ======================================================== intro -->
     <section id="introduction">
       <h1><span data-i18n="docs.title">Documentation</span></h1>
-      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web is a set of custom elements that bend light the way Apple’s Liquid Glass does, rendered live in Chrome, Safari and Firefox. It is two dependency-free ES modules: <code>liquid-glass.js</code>, the refraction engine, and <code>components.js</code>, the elements built on it.</p>
-      <p data-i18n="docs.technique">Unlike demos built on <code>backdrop-filter: url()</code>, which only Chromium renders, the glass here bends the element’s own pixels with an SVG displacement map applied through a plain CSS <code>filter</code>. Glass that floats over a photo refracts an aligned copy of that photo, so it works in every engine.</p>
+      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web provides 11 custom elements inspired by Apple’s Liquid Glass. They simulate refraction in real time in Chrome, Safari and Firefox. The two core ES modules have no external dependencies. <code>liquid-glass.js</code> handles refraction and <code>components.js</code> defines the elements.</p>
+      <p data-i18n="docs.technique">The CSS <code>filter</code> property applies an SVG displacement map to the element’s own pixels. For a marked image, the library filters a copy aligned with the original. This works in all three engines without relying on <code>backdrop-filter: url()</code>.</p>
     </section>
 
     <!-- ======================================================== install -->
@@ -160,12 +160,14 @@
       </script>
       <p data-i18n="docs.self">For self-hosting, download <a href="../lib/components.min.js" download>components.min.js</a>. It includes the engine. If you prefer the unminified source, keep <a href="../lib/liquid-glass.js" download>liquid-glass.js</a> and <a href="../lib/components.js" download>components.js</a> together and import <code>components.js</code>. The hosted files support cross-origin imports.</p>
       <p data-i18n="docs.engine">Only need the engine? Import <code>createGlass</code> from <code>liquid-glass.js</code> and see the <a href="#api">Core API</a>.</p>
+      <p data-i18n="docs.types">The TypeScript declarations cover the <a href="../lib/components.d.ts">components</a>, the <a href="../lib/liquid-glass.d.ts">core API</a> and the <a href="../lib/glass-webgl.d.ts">WebGL renderer</a>.</p>
     </section>
 
     <section id="frameworks">
       <h2><span data-i18n="docs.framework">Using a framework</span></h2>
-      <p data-i18n="docs.client">The elements are plain custom elements, so they work in any framework that renders DOM. Import the module once on the client; nothing runs on the server.</p>
+      <p data-i18n="docs.client">In a framework that renders to the DOM, import the module once on the client to register the custom elements. Server-side rendering alone does not activate them.</p>
       <h3>React / Next.js</h3>
+      <p data-i18n="docs.react">With webpack, <code>webpackIgnore</code> lets the browser load the module directly. The example listens for <code>change</code> on the switch itself, which also works with React 18.</p>
       <script type="text/plain" data-code="js" data-title="Glass.jsx">
 'use client';
 import { useEffect, useRef } from 'react';
@@ -173,9 +175,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    // webpackIgnore: let the browser load the URL instead of the bundler
     import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
-    // React 18 does not wire onChange on custom elements; listen directly
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -185,13 +185,13 @@ export default function Settings() {
 }
       </script>
       <h3>Vue (Vite)</h3>
+      <p data-i18n="docs.vue">Configure Vue’s template compiler to treat <code>lg-*</code> tags as custom elements, then import the module in <code>main.js</code>.</p>
       <script type="text/plain" data-code="js" data-title="vite.config.js">
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [
-    // Tell Vue's template compiler that lg-* tags are custom elements
     vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('lg-') } } }),
   ],
 });
@@ -208,15 +208,14 @@ createApp(App).mount('#app');
     <!-- ======================================================== backdrops -->
     <section id="backdrops">
       <h2><span data-i18n="docs.images">Glass over images</span></h2>
-      <p data-i18n="docs.source">Buttons, panels, navbars, menus, toasts and the dock refract what is behind them. Tell them what that is with <code>data-lg-backdrop</code> on a container: an empty value means the container’s own CSS background, a selector points at an image inside it.</p>
+      <p data-i18n="docs.source">For buttons, panels, navigation bars, menus, toasts and the Dock, set <code>data-lg-backdrop</code> on a common ancestor. Leave it empty to use the container’s CSS background or supply a selector for an image inside it. To target an image directly, set <code>backdrop</code> on the component.</p>
       <script type="text/plain" data-code="html">
-<div class="hero" data-lg-backdrop="img">
-  <img src="photo.jpg" alt="">
-  <lg-panel radius="24">Refracts photo.jpg in every browser</lg-panel>
+<div data-lg-backdrop="img" style="position:relative; padding:2rem">
+  <img id="wallpaper" src="photo.jpg" alt=""
+       style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+  <lg-panel radius="24">Liquid Glass</lg-panel>
+  <lg-button backdrop="#wallpaper">Continue</lg-button>
 </div>
-
-<!-- or point one element at any image -->
-<lg-button backdrop="#wallpaper">Continue</lg-button>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">Backdrop</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
@@ -231,19 +230,19 @@ createApp(App).mount('#app');
     <!-- ======================================================== theming -->
     <section id="theming">
       <h2><span data-i18n="docs.theme">Theming</span></h2>
-      <p data-i18n="docs.vars">Every element reads these custom properties. Set them on <code>:root</code> or on any container.</p>
+      <p data-i18n="docs.vars">Set these CSS custom properties on <code>:root</code> or a container to style the components inside it.</p>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">Property</span></th><th><span data-i18n="docs.default">Default</span></th><th><span data-i18n="docs.usage">Used for</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Slider fill, selected labels, menu highlight</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">Slider fill, selected segment label and menu highlight</span></td></tr>
           <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">Switch track when on</span></td></tr>
           <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">Colour behind a control; set <code>transparent</code> on glass or photos</span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">Slider and segmented track, switch off state</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Colour laid over glass (dark tints keep white text legible)</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">The first colour sets the slider track and segmented control background. The second sets the switch track when off.</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">Colour overlay on the glass. A darker tint makes white text easier to read</span></td></tr>
           <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light">Tint for <code>tone="light"</code></span></td></tr>
           <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">Navbar selection pill</span></td></tr>
           <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">Text on light and on dark glass</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>—</td><td><span data-i18n="docs.shadows">Thumb and glass shadows</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">Thumb and glass shadows</span></td></tr>
           <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">backdrop-filter where refraction is impossible</span></td></tr>
           <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">Distance of toasts from the top</span></td></tr>
         </tbody>
@@ -257,8 +256,8 @@ createApp(App).mount('#app');
       <div class="demo squircle">
         <div class="setting-list">
           <lg-switch checked class="squircle">Wi-Fi</lg-switch>
-          <lg-switch class="squircle">Bluetooth</lg-switch>
-          <lg-switch checked disabled class="squircle">AirDrop</lg-switch>
+          <lg-switch class="squircle"><span data-i18n="demo.Bluetooth">Bluetooth</span></lg-switch>
+          <lg-switch checked disabled class="squircle"><span data-i18n="demo.AirDrop">AirDrop</span></lg-switch>
         </div>
       </div>
       <script type="text/plain" data-code="html">
@@ -268,7 +267,7 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
-          <tr><td><code>checked</code></td><td><span data-i18n="docs.checked">Attribute and property. On or off.</span></td></tr>
+          <tr><td><code>checked</code></td><td><span data-i18n="docs.checked">Boolean HTML attribute and JavaScript property indicating whether the switch is on.</span></td></tr>
           <tr><td><code>disabled</code></td><td><span data-i18n="docs.disabled">Attribute. Disables the input.</span></td></tr>
           <tr><td><code>name</code>, <code>value</code></td><td><span data-i18n="docs.value">Only checked switches submit. The default value is <code>on</code>.</span></td></tr>
           <tr><td><code>aria-label</code></td><td><span data-i18n="docs.label">Label when the element has no text content.</span></td></tr>
@@ -280,7 +279,7 @@ createApp(App).mount('#app');
     <!-- ======================================================== slider -->
     <section id="slider">
       <h2><span data-i18n="docs.slider">Slider</span> <code>&lt;lg-slider&gt;</code></h2>
-      <p data-i18n="docs.range">A native range input. The glass thumb bends the fill only gently, so the value under it stays readable.</p>
+      <p data-i18n="docs.range">A native range input with a glass thumb. The thumb slightly refracts the filled part of the track so you can still see the current position.</p>
       <div class="demo squircle">
         <lg-slider value="40" label="Volume" class="squircle"></lg-slider>
       </div>
@@ -291,7 +290,7 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
           <tr><td><code>min</code>, <code>max</code>, <code>step</code>, <code>name</code></td><td><span data-i18n="docs.limits">Set the range, step size and form field name.</span></td></tr>
-          <tr><td><code>value</code></td><td><span data-i18n="docs.number">Attribute and property (number).</span></td></tr>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.number">The HTML attribute sets the value. The JavaScript property reads and writes a number.</span></td></tr>
           <tr><td><code>label</code></td><td><span data-i18n="docs.name">Accessible name.</span></td></tr>
           <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">Events from the native input; bubble.</span></td></tr>
         </tbody>
@@ -301,7 +300,7 @@ createApp(App).mount('#app');
     <!-- ======================================================== segmented -->
     <section id="segmented">
       <h2><span data-i18n="docs.segmented">Segmented control</span> <code>&lt;lg-segmented&gt;</code></h2>
-      <p data-i18n="docs.radios">A radio group whose selection indicator is a glass lens. It springs between options and stretches with its speed. Arrow keys move the selection.</p>
+      <p data-i18n="docs.radios">A group of radio buttons with a glass lens that marks the selection. The lens springs between options and stretches as it speeds up. Use the arrow keys to change the selection.</p>
       <div class="demo squircle">
         <lg-segmented value="week" label="Range" class="squircle">
           <button value="day" class="squircle"><span data-i18n="demo.Day">Day</span></button>
@@ -325,7 +324,7 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
-          <tr><td><code>value</code></td><td><span data-i18n="docs.selection">Attribute (initial) and property: the selected button’s <code>value</code>, or its text.</span></td></tr>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.selection">The HTML attribute sets the initial selection. The JavaScript property reads or sets the selected button’s <code>value</code>, falling back to its text if the value is empty.</span></td></tr>
           <tr><td><code>label</code></td><td><span data-i18n="docs.group">Accessible name of the group.</span></td></tr>
           <tr><td><code>change</code></td><td><span data-i18n="docs.detail">Event with <code>detail.value</code> and <code>detail.index</code>.</span></td></tr>
           <tr><td><code>refresh()</code></td><td><span data-i18n="docs.refresh">Call after changing option labels.</span></td></tr>
@@ -346,8 +345,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<div data-lg-backdrop="img">
-  <img src="photo.jpg" alt="">
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
   <lg-button tone="tinted">Continue</lg-button>
   <lg-button>Not now</lg-button>
   <lg-button tone="light" href="/details">Details</lg-button>
@@ -418,11 +416,11 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> for white glass with dark text.</span></td></tr>
-          <tr><td><code>setCurrent(i)</code></td><td><span data-i18n="docs.select">Mark item <code>i</code> as current and move the indicator.</span></td></tr>
+          <tr><td><code>setCurrent(i)</code></td><td><span data-i18n="docs.select">Mark the item at zero-based index <code>i</code> as current and move the indicator.</span></td></tr>
           <tr><td><code>refresh()</code></td><td><span data-i18n="docs.update">Call after changing item text.</span></td></tr>
         </tbody>
       </table></div>
-      <div class="callout squircle"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=alpine-1#sparkles"/></svg><p data-i18n="docs.fixed">A navbar fixed over scrolling page content has no known backdrop. It refracts in Chromium and falls back to <code>--lg-fallback</code> in Safari and Firefox, like the sticky bar on the home page.</p></div>
+      <div class="callout squircle"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=alpine-1#sparkles"/></svg><p data-i18n="docs.fixed">A fixed navigation bar over scrolling content may have no marked backdrop. In that case Chromium refracts the page underneath, while Safari and Firefox use <code>--lg-fallback</code>.</p></div>
     </section>
 
     <!-- ======================================================== menubar -->
@@ -461,7 +459,7 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
           <tr><td><code>label</code></td><td><span data-i18n="docs.trigger">On <code>lg-menu</code>: the trigger text.</span></td></tr>
-          <tr><td><code>data-shortcut</code></td><td><span data-i18n="docs.shortcut">On a menu item: shortcut hint shown on the right.</span></td></tr>
+          <tr><td><code>data-shortcut</code></td><td><span data-i18n="docs.shortcut">Displays a shortcut hint to the right of a menu item. It does not register a keyboard shortcut.</span></td></tr>
           <tr><td><code>select</code></td><td><span data-i18n="docs.item">Event on <code>lg-menu</code> (bubbles) with <code>detail.item</code> and <code>detail.value</code>.</span></td></tr>
           <tr><td><code>show()</code>, <code>close()</code></td><td><span data-i18n="docs.open">Open or close a menu from script.</span></td></tr>
         </tbody>
@@ -471,7 +469,7 @@ createApp(App).mount('#app');
     <!-- ======================================================== toast -->
     <section id="toast">
       <h2><span data-i18n="docs.toast">Toast</span> <code>toast()</code></h2>
-      <p data-i18n="docs.notify">Toasts drop in from the top on a spring, stretch as they land and leave on their own. They are announced to screen readers through a polite live region.</p>
+      <p data-i18n="docs.notify">Toasts slide down from the top, stretch as they settle and disappear automatically by default. The <code>aria-live="polite"</code> region lets screen readers announce them without interrupting the current reading.</p>
       <div class="demo demo--photo stage--dark squircle" id="toast-demo" data-lg-backdrop=".demo__img">
         <img class="demo__img" src="../images/portrait-1200.jpg" alt="" loading="lazy">
         <div class="demo__center demo__center--bottom">
@@ -483,17 +481,17 @@ import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
 toast('Saved to Photos', { icon: 'check' });
 
-// inside a stage whose image is the backdrop
-toast('New message', { icon: 'bell', container: document.querySelector('.stage') });
+const stage = document.querySelector('.stage');
+if (stage) toast('New message', { icon: 'bell', container: stage });
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.option">Option</span></th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
-          <tr><td><code>icon</code></td><td><span data-i18n="docs.icon"><code>check</code>, <code>info</code>, <code>alert</code>, <code>bell</code>, your own SVG markup, or <code>null</code>.</span></td></tr>
+          <tr><td><code>icon</code></td><td><span data-i18n="docs.icon">Use <code>check</code> (default), <code>info</code>, <code>alert</code>, <code>bell</code> or trusted SVG markup. Set <code>null</code> to omit the icon.</span></td></tr>
           <tr><td><code>duration</code></td><td><span data-i18n="docs.duration">Milliseconds before it leaves (default 2600, 0 keeps it). Clicking dismisses.</span></td></tr>
-          <tr><td><code>container</code></td><td><span data-i18n="docs.container">Element to show it in (default <code>document.body</code>, fixed to the viewport).</span></td></tr>
-          <tr><td><code>tone</code></td><td><span data-i18n="docs.tone">Omit for white text on dark glass; <code>light</code> for dark text on pale glass.</span></td></tr>
-          <tr><td><code>backdrop</code></td><td><span data-i18n="docs.like">As on buttons.</span></td></tr>
+          <tr><td><code>container</code></td><td><span data-i18n="docs.container">The toast appears inside this element. With the default <code>document.body</code>, it stays fixed in the viewport.</span></td></tr>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.tone">White text by default. Use <code>light</code> for dark text on lighter glass.</span></td></tr>
+          <tr><td><code>backdrop</code></td><td><span data-i18n="docs.like">CSS selector for the backdrop image, as on <code>lg-button</code>.</span></td></tr>
           <tr><td><span data-i18n="docs.returns">returns</span></td><td><code>{ close(), element }</code></td></tr>
         </tbody>
       </table></div>
@@ -540,11 +538,11 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Description</span></th></tr></thead>
         <tbody>
-          <tr><td><code>width</code>, <code>height</code>, <code>size</code></td><td><span data-i18n="docs.size">Lens size in px (default 160).</span></td></tr>
+          <tr><td><code>width</code>, <code>height</code>, <code>size</code></td><td><span data-i18n="docs.size">Width and height in pixels. Each defaults to <code>size</code> (160 px).</span></td></tr>
           <tr><td><code>radius</code></td><td><span data-i18n="docs.corner">Corner radius (default: half the shorter side).</span></td></tr>
-          <tr><td><code>x</code>, <code>y</code></td><td><span data-i18n="docs.position">Resting position in % of the element (default 50).</span></td></tr>
+          <tr><td><code>x</code>, <code>y</code></td><td><span data-i18n="docs.position">Resting centre as percentages of the element’s width and height (both default to 50%).</span></td></tr>
           <tr><td><code>configure(options)</code></td><td><span data-i18n="docs.configure">Change size and optics at runtime.</span></td></tr>
-          <tr><td><code>moveTo(x, y)</code></td><td><span data-i18n="docs.move">Move the lens from script (px).</span></td></tr>
+          <tr><td><code>moveTo(x, y)</code></td><td><span data-i18n="docs.move">Move the lens centre to the given coordinates in pixels within the element.</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -552,17 +550,17 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
     <!-- ======================================================== optics -->
     <section id="optics">
       <h2><span data-i18n="docs.optics">Optics attributes</span></h2>
-      <p data-i18n="docs.try">Every glass element accepts these attributes to override its defaults. Try them live in the <a href="../#playground">playground</a>.</p>
+      <p data-i18n="docs.try">Set these attributes to override a glass element’s optical defaults. Preview the most common settings in the <a href="../#playground">playground</a>.</p>
       <div class="props-wrap"><table class="props">
-        <thead><tr><th><span data-i18n="docs.attribute">Attribute</span></th><th><span data-i18n="docs.rangeHead">Range</span></th><th><span data-i18n="docs.effect">Effect</span></th></tr></thead>
+        <thead><tr><th><span data-i18n="docs.attribute">Attribute</span></th><th><span data-i18n="docs.rangeHead">Suggested range</span></th><th><span data-i18n="docs.effect">Effect</span></th></tr></thead>
         <tbody>
-          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">How far the rim bends content, in px.</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Width of the curved rim as a share of the half size; 1 is a full dome.</span></td></tr>
+          <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">Maximum displacement of the content at the rim, in px.</span></td></tr>
+          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">Width of the curved rim as a fraction of half the shorter side. At 1 the curve extends to the centre.</span></td></tr>
           <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">Rim profile: 2 is round, higher is a flatter top with a sharper edge.</span></td></tr>
           <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">Index of refraction; shapes how fast the bend fades inward.</span></td></tr>
           <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">Colour fringe at the rim.</span></td></tr>
           <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">Frost, in px.</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Rim highlight strength and width.</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">Intensity and width (px) of the rim highlight.</span></td></tr>
           <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">Light direction in degrees; -90 is from the top.</span></td></tr>
         </tbody>
       </table></div>
@@ -571,18 +569,15 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
     <!-- ======================================================== api -->
     <section id="api">
       <h2><span data-i18n="docs.api">Core API</span></h2>
-      <p data-i18n="docs.create"><code>createGlass(element, options)</code> puts a lens on any element and bends that element’s own pixels. Moving the lens is cheap; the displacement map is regenerated only when its shape or optics change.</p>
+      <p data-i18n="docs.create"><code>createGlass(element, options)</code> adds a lens that displaces the element’s own pixels. Moving the lens reuses the displacement map. Changes to the lens shape or optical settings may require a new map.</p>
+      <p data-i18n="docs.spring">This example animates the width of a lens on <code>.card</code>. Call <code>press.stop()</code> and then <code>glass.destroy()</code> when you remove the card.</p>
       <script type="text/plain" data-code="js">
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
+const card = document.querySelector('.card');
 const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
-glass.update({ x: 120 });           // move (cheap)
-glass.update({ width: 200 });       // reshape (new map, cached)
-glass.update({ hidden: true });     // remove the lens without destroying it
-glass.destroy();
-
-// springs for press and drag animations; honours prefers-reduced-motion
-const press = createSpring(0, (value, velocity) => glass.update({ width: 180 + 20 * value }));
+glass.update({ x: 120 });
+const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
       </script>
       <div class="props-wrap"><table class="props">
@@ -591,21 +586,23 @@ press.set(1);
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">Lens rectangle in CSS px, relative to the element’s border box.</span></td></tr>
           <tr><td><span data-i18n="docs.opticsLabel">optics</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">The lens follows the element’s own size.</span></td></tr>
-          <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">Clip the element to the lens shape (for decorative copies on top of real controls).</span></td></tr>
+          <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">Clip the target element to the lens shape. Useful for a decorative copy over a control.</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Bend what is behind the element; Chromium only, others get <code>fallback</code>.</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">No lens; toggle with <code>update({ hidden })</code>.</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> returns the displacement map as a canvas, the same one both renderers use. <code>engine</code> reports <code>blink</code>, <code>webkit</code> or <code>gecko</code>.</p>
+      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> returns <code>{ canvas, width, height, scale }</code>. Both renderers use the displacement map in <code>canvas</code>, which is <code>null</code> if <code>document</code> is unavailable. <code>engine</code> identifies the browser engine as <code>blink</code>, <code>webkit</code>, <code>gecko</code> or <code>unknown</code>.</p>
     </section>
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Safari never hands a playing <code>&lt;video&gt;</code> to SVG filters, and canvas content has no DOM to filter. For those, <a href="../lib/glass-webgl.js">glass-webgl.js</a> draws the same lenses in WebGL from the same maps.</p>
+      <p data-i18n="docs.webgl">To refract frames from a playing <code>&lt;video&gt;</code> or pixels from a canvas, use <a href="../lib/glass-webgl.js">glass-webgl.js</a>. It draws the lens in WebGL using the same displacement maps as the SVG renderer. Match the output canvas’s aspect ratio to the source to avoid stretching.</p>
       <script type="text/plain" data-code="js">
 import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
 
-const renderer = createGlassRenderer(canvasOverVideo, video);
+const video = document.querySelector('video');
+const output = document.querySelector('canvas');
+const renderer = createGlassRenderer(output, video);
 renderer.setLenses([{ x: 24, y: 200, width: 56, height: 56, radius: 28, refraction: 14 }]);
 renderer.start();
       </script>
@@ -616,8 +613,8 @@ renderer.start();
     <section id="support">
       <h2><span data-i18n="docs.support">Browser support</span></h2>
       <ul>
-        <li data-i18n="docs.engines">Chrome, Edge and other Chromium browsers, Safari on macOS and iOS (every iOS browser is WebKit), and Firefox: controls, lenses and glass over a marked backdrop refract identically.</li>
-        <li data-i18n="docs.arbitrary">Glass over arbitrary DOM refracts in Chromium only and falls back to a frosted blur elsewhere.</li>
+        <li data-i18n="docs.engines">Controls, lenses and glass over a marked backdrop support refraction in Chromium browsers such as Chrome and Edge, Safari on macOS and iOS, and Firefox.</li>
+        <li data-i18n="docs.arbitrary">Without a marked backdrop, the library uses <code>backdrop-filter</code> to refract the underlying page in Chromium and applies a frosted blur in other browsers.</li>
         <li data-i18n="docs.limit">Keep filtered areas reasonably small. WebKit caps the size of a filter’s input, and very large glass can break into tiles.</li>
       </ul>
     </section>
@@ -625,9 +622,9 @@ renderer.start();
     <section id="a11y">
       <h2><span data-i18n="docs.a11y">Accessibility</span></h2>
       <ul>
-        <li data-i18n="docs.native">Switches, sliders and segmented controls are native inputs and radios; the glass on top is an <code>aria-hidden</code> copy with <code>pointer-events: none</code>.</li>
+        <li data-i18n="docs.native">Switches and sliders use native inputs. Segmented controls use buttons with <code>role="radio"</code>. The decorative copies have <code>aria-hidden="true"</code> and <code>pointer-events: none</code>.</li>
         <li data-i18n="docs.focus">Focus rings are drawn on the visible thumb; menus and segmented controls follow the expected keyboard patterns.</li>
-        <li data-i18n="docs.reduced"><code>prefers-reduced-motion</code> turns springs into instant changes, and <code>prefers-reduced-transparency</code> switches glass to an opaque tint.</li>
+        <li data-i18n="docs.reduced"><code>prefers-reduced-motion</code> makes spring animations jump to their final state. <code>prefers-reduced-transparency</code> increases the opacity of the default glass tint to 85%.</li>
         <li data-i18n="docs.contrast">Check text contrast on your own images; use a darker <code>--lg-tint</code> behind white text on bright photos.</li>
       </ul>
     </section>
@@ -635,22 +632,25 @@ renderer.start();
     <!-- ======================================================== skill -->
     <section id="skill">
       <h2><span data-i18n="docs.skill">AI agent skill</span></h2>
-      <p data-i18n="docs.agent">The repository ships <code>liquid-glass-web</code>, a skill for Claude Code and Codex. It teaches the agent this technique, the per-engine fixes that make it work in Safari and Firefox, the component patterns, and a script that screenshots a page in Chrome, WebKit and Firefox so the agent can check its own work.</p>
+      <p data-i18n="docs.agent">The <code>liquid-glass-web</code> skill for Claude Code and Codex explains the refraction technique, browser-specific adjustments and component usage. It includes a macOS script for comparing screenshots in Chrome, WebKit and Firefox. The installer detects the agent directories on your machine.</p>
       <script type="text/plain" data-code="bash">
-# one line: installs into ~/.claude/skills and/or ~/.codex/skills
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh
-
-# or by hand
-git clone https://github.com/gentpan/liquidglass.git
-cp -r liquidglass/skill/liquid-glass-web ~/.claude/skills/   # Claude Code
-cp -r liquidglass/skill/liquid-glass-web ~/.codex/skills/    # Codex
       </script>
-      <p data-i18n="docs.example">Then just ask for it, for example: “add a liquid glass navbar over the hero image”. The agent loads the skill when a request calls for web glass or refraction.</p>
+      <p data-i18n="docs.manual">For manual installation, clone the repository and copy the skill to the directory for your agent.</p>
+      <script type="text/plain" data-code="bash">
+git clone https://github.com/gentpan/liquidglass.git
+for agent in ~/.claude ~/.codex; do
+  [ -d "$agent" ] || continue
+  mkdir -p "$agent/skills"
+  cp -R liquidglass/skill/liquid-glass-web "$agent/skills/"
+done
+      </script>
+      <p data-i18n="docs.example">Try asking your agent to “use liquid-glass-web to add a glass navigation bar over the hero image”.</p>
     </section>
 
     <section id="credits">
       <h2><span data-i18n="docs.credits">Credits &amp; license</span></h2>
-      <p data-i18n="docs.license">MIT licensed. The approach of refracting live DOM with a displacement map, rather than using backdrop-filter, was described by Aave Labs in <a href="https://aave.com/design/building-glass-for-the-web">Building Glass for the Web</a>; this library is an independent implementation. Icons are from <a href="https://lucide.dev">Lucide</a>.</p>
+      <p data-i18n="docs.license">This library is licensed under the MIT License. Aave Labs described how to refract live DOM content with a displacement map in <a href="https://aave.com/design/building-glass-for-the-web">Building Glass for the Web</a>. This library implements the technique independently. Icons are from <a href="https://lucide.dev">Lucide</a>.</p>
     </section>
   </main>
 </div>

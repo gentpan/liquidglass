@@ -98,6 +98,7 @@ export default {
       "blur": "磨砂",
       "specular": "高光"
     },
+    "stars": "星标数 {{stars}}",
     "language": "语言",
     "light": "切换至浅色模式",
     "dark": "切换至深色模式",
@@ -175,7 +176,7 @@ export default {
   "demo.Specs": "规格",
   "demo.Compare": "比较",
   "demo.Buy": "购买",
-  "demo.Showatoast": "显示通知",
+  "demo.Showatoast": "显示轻提示",
   "demo.Shanghai": "上海",
   "demo.Cloudy24": "多云 · 24°"
 };

@@ -10,7 +10,7 @@ Crea menu, interruttori e lenti con 11 componenti web senza dipendenze. Regola l
 
 ## Installazione
 
-Carica una sola versione per pagina, quella minificata `components.min.js` o quella originale `components.js`. Entrambe attivano automaticamente tutti gli elementi `lg-*`.
+Carica una sola volta per pagina il file minimizzato `components.min.js` oppure il sorgente `components.js`. Entrambi attivano automaticamente tutti gli elementi `lg-*`.
 
 ```html
 <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
@@ -20,7 +20,7 @@ Carica una sola versione per pagina, quella minificata `components.min.js` o que
 
 ## Vetro sulle immagini
 
-Pulsanti, pannelli, barre, menu, notifiche e Dock usano `data-lg-backdrop` sul contenitore. Un valore vuoto indica lo sfondo CSS, un selettore indica un’immagine interna.
+Per pulsanti, pannelli, barre di navigazione, menu, notifiche e Dock, imposta `data-lg-backdrop` sul contenitore. Lascia il valore vuoto per usare lo sfondo CSS del contenitore oppure indica un selettore per un’immagine al suo interno. Puoi anche specificare il selettore direttamente sul componente con `backdrop`.
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -34,20 +34,20 @@ Pulsanti, pannelli, barre, menu, notifiche e Dock usano `data-lg-backdrop` sul c
 
 ## Componenti
 
-- [`lg-switch`](https://liquidglass.dev/it/docs/#switch) — Casella nativa con pulsante bianco. Tenendolo premuto diventa di vetro e rifrange la traccia.
-- [`lg-slider`](https://liquidglass.dev/it/docs/#slider) — Campo di intervallo nativo. Il vetro rifrange leggermente il riempimento per mantenere leggibile il valore.
+- [`lg-switch`](https://liquidglass.dev/it/docs/#switch) — L’interruttore usa una casella di controllo nativa. Quando lo tieni premuto, il pulsante bianco diventa di vetro e rifrange la traccia sottostante.
+- [`lg-slider`](https://liquidglass.dev/it/docs/#slider) — Il cursore usa un campo nativo di tipo range. Il pulsante di vetro deforma leggermente la parte riempita della traccia per mantenere visibile la posizione.
 - [`lg-segmented`](https://liquidglass.dev/it/docs/#segmented) — Gruppo di pulsanti di opzione con lente elastica che si allunga in base alla velocità. Usa le frecce per selezionare.
 - [`lg-button`](https://liquidglass.dev/it/docs/#button) — Il vetro si comprime alla pressione. Con `href` diventa un link.
 - [`lg-panel`](https://liquidglass.dev/it/docs/#panel) — Scheda di vetro satinato per qualsiasi contenuto. Usa `--lg-surface: transparent` nei controlli interni.
 - [`lg-navbar`](https://liquidglass.dev/it/docs/#navbar) — Link o pulsanti con un indicatore che segue il puntatore e torna alla voce corrente (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/it/docs/#menubar) — I menu si aprono in pannelli satinati con evidenziazione scorrevole. Usa le frecce, Invio ed Esc.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/it/docs/#toast) — Scende dall’alto, si allunga all’arrivo e scompare da sola. Una regione live polite la annuncia ai lettori di schermo.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/it/docs/#toast) — Le notifiche scendono dall’alto, si allungano con un effetto elastico e per impostazione predefinita scompaiono da sole. Grazie a `aria-live="polite"`, i lettori di schermo possono annunciarle senza interrompere la lettura in corso.
 - [`lg-dock`](https://liquidglass.dev/it/docs/#dock) — Barra di vetro per pulsanti con icone. La lente di ingrandimento segue il puntatore o il focus della tastiera.
 - [`lg-lens`](https://liquidglass.dev/it/docs/#lens) — Racchiudi contenuti con sfondo opaco. La lente segue il puntatore. All’esterno il DOM conserva testo selezionabile e link attivi.
 
 ## API principale
 
-`createGlass(element, options)` rifrange i pixel dell’elemento. Spostare la lente costa poco. La mappa viene rigenerata solo se cambiano forma o ottica.
+`createGlass(element, options)` aggiunge una lente che sposta i pixel dell’elemento. Quando la lente si muove, la mappa di spostamento viene riutilizzata. Le modifiche alla forma o alle impostazioni ottiche possono richiedere una nuova mappa.
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -68,7 +68,7 @@ Limita l’area del filtro per evitare suddivisioni in riquadri oltre il limite 
 
 ## Skill per agenti IA
 
-Il repository include `liquid-glass-web` per Claude Code e Codex con tecnica, adattamenti per motore, schemi dei componenti e uno script di cattura per Chrome, WebKit e Firefox.
+La skill `liquid-glass-web` per Claude Code e Codex spiega la rifrazione, gli adattamenti per ciascun browser e l’uso dei componenti. Include uno script per macOS per confrontare le schermate di Chrome, WebKit e Firefox. Il programma di installazione rileva le directory degli agenti sul computer.
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh

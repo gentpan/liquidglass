@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "Démarrer",
   "sup.engine": "Moteur / Plateforme",
   "ui": {
+    "stars": "Étoiles : {{stars}}",
     "language": "Langue",
     "light": "Passer en mode clair",
     "dark": "Passer en mode sombre",
@@ -172,9 +173,9 @@ export default {
   "demo.Notnow": "Plus tard",
   "demo.Details": "Détails",
   "demo.Overview": "Aperçu",
-  "demo.Specs": "Fiche",
+  "demo.Specs": "Fiche tech.",
   "demo.Compare": "Comparer",
-  "demo.Buy": "Achat",
+  "demo.Buy": "Acheter",
   "demo.Showatoast": "Afficher une notification",
   "demo.Shanghai": "Shanghai",
   "demo.Cloudy24": "Nuageux · 24°"

@@ -1,8 +1,8 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
-import './header.js';
+import './header.js?v=locales-2';
 import { toast, renderLensMap } from '../lib/components.min.js';
 import { notifyCopy } from './toast/notify.js';
-import { t, localLabel } from './i18n.js?v=locales-1';
+import { t, localLabel } from './i18n.js?v=locales-2';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];

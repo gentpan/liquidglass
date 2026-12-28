@@ -7,7 +7,7 @@ Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction d
 ## Docs
 
 - [Liquid Glass | 11 composants web et démo de réfraction](https://liquidglass.dev/fr/)
-- [Documentation de Liquid Glass | Composants et API WebGL](https://liquidglass.dev/fr/docs/)
+- [Documentation de Liquid Glass | Composants, SVG et WebGL](https://liquidglass.dev/fr/docs/)
 - [Atelier](https://liquidglass.dev/fr/#playground)
 - [Installation](https://liquidglass.dev/fr/docs/#install)
 - [Verre sur une image](https://liquidglass.dev/fr/docs/#backdrops)
@@ -15,7 +15,7 @@ Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction d
 - [API principale](https://liquidglass.dev/fr/docs/#api)
 - [WebGL](https://liquidglass.dev/fr/docs/#webgl)
 - [Navigateurs](https://liquidglass.dev/fr/docs/#support)
-- [Compétence pour IA](https://liquidglass.dev/fr/docs/#skill)
+- [Compétence pour agent IA](https://liquidglass.dev/fr/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

@@ -7,7 +7,7 @@ Chrome、Safari、Firefox で背景画像を屈折させるには、`data-lg-bac
 ## ドキュメント
 
 - [Liquid Glass｜Web 向けの 11 のコンポーネントとデモ](https://liquidglass.dev/ja/)
-- [Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API](https://liquidglass.dev/ja/docs/)
+- [Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画](https://liquidglass.dev/ja/docs/)
 - [実験室](https://liquidglass.dev/ja/#playground)
 - [インストール](https://liquidglass.dev/ja/docs/#install)
 - [画像上のガラス](https://liquidglass.dev/ja/docs/#backdrops)

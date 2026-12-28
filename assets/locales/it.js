@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "Inizia",
   "sup.engine": "Motore / Piattaforma",
   "ui": {
+    "stars": "Stelle: {{stars}}",
     "language": "Lingua",
     "light": "Passa alla modalità chiara",
     "dark": "Passa alla modalità scura",
@@ -173,7 +174,7 @@ export default {
   "demo.Details": "Dettagli",
   "demo.Overview": "Sintesi",
   "demo.Specs": "Dati",
-  "demo.Compare": "Confronto",
+  "demo.Compare": "Confronta",
   "demo.Buy": "Acquista",
   "demo.Showatoast": "Mostra notifica",
   "demo.Shanghai": "Shanghai",

@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "はじめる",
   "sup.engine": "エンジン / 環境",
   "ui": {
+    "stars": "スター数 {{stars}}",
     "language": "言語",
     "light": "ライトモードに切り替え",
     "dark": "ダークモードに切り替え",
@@ -175,7 +176,7 @@ export default {
   "demo.Specs": "仕様",
   "demo.Compare": "比較",
   "demo.Buy": "購入",
-  "demo.Showatoast": "通知を表示",
+  "demo.Showatoast": "トーストを表示",
   "demo.Shanghai": "上海",
   "demo.Cloudy24": "曇り · 24°"
 };

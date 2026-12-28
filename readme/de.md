@@ -20,7 +20,7 @@ Lade pro Seite einmal entweder die minimierte Datei `components.min.js` oder den
 
 ## Glas über Bildern
 
-Buttons, Panels, Leisten, Menüs, Mitteilungen und Dock beziehen den Hintergrund über `data-lg-backdrop` am Container. Ein leerer Wert nutzt den CSS-Hintergrund, ein Selektor ein enthaltenes Bild.
+Lege den Hintergrund für Schaltflächen, Panels, Navigationsleisten, Menüs, Mitteilungen und das Dock mit `data-lg-backdrop` am Container fest. Ein leerer Wert verwendet dessen CSS-Hintergrund. Ein Selektor verweist auf ein Bild im Container. Mit `backdrop` kannst du den Bildselektor direkt an einer Komponente angeben.
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -37,17 +37,17 @@ Buttons, Panels, Leisten, Menüs, Mitteilungen und Dock beziehen den Hintergrund
 - [`lg-switch`](https://liquidglass.dev/de/docs/#switch) — Native Checkbox mit weißem Griff. Beim Gedrückthalten wird er zu Glas und verzerrt die Spur darunter.
 - [`lg-slider`](https://liquidglass.dev/de/docs/#slider) — Nativer Regler. Der Glasgriff verzerrt die Füllung nur leicht, damit der Wert ablesbar bleibt.
 - [`lg-segmented`](https://liquidglass.dev/de/docs/#segmented) — Gruppe von Optionsfeldern mit einer federnden Linse, die sich bei schnellen Bewegungen stärker dehnt. Auswahl per Pfeiltaste.
-- [`lg-button`](https://liquidglass.dev/de/docs/#button) — Glas, das beim Drücken nachgibt. Mit `href` entsteht ein Link.
+- [`lg-button`](https://liquidglass.dev/de/docs/#button) — Eine kapselförmige Schaltfläche aus Glas, die beim Drücken nachgibt. Mit `href` wird sie zum Link.
 - [`lg-panel`](https://liquidglass.dev/de/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
-- [`lg-navbar`](https://liquidglass.dev/de/docs/#navbar) — Links oder Tasten mit einer Markierung, die dem Zeiger folgt und zum aktuellen Eintrag (`aria-current="page"`) zurückkehrt.
+- [`lg-navbar`](https://liquidglass.dev/de/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de/docs/#menubar) — Menüs öffnen sich als Milchglaspanel mit gleitender Auswahl. Pfeiltasten, Eingabe und Escape werden unterstützt.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/de/docs/#toast) — Sie federt von oben herein, dehnt sich beim Landen aus und verschwindet automatisch. Eine höfliche Live-Region informiert Screenreader.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/de/docs/#toast) — Mitteilungen gleiten von oben ins Bild, dehnen sich beim Einfedern und verschwinden standardmäßig von selbst. Dank `aria-live="polite"` können Screenreader sie vorlesen, ohne die laufende Ausgabe zu unterbrechen.
 - [`lg-dock`](https://liquidglass.dev/de/docs/#dock) — Glasleiste für Symboltasten. Eine Lupe folgt dem Zeiger oder dem Tastaturfokus.
-- [`lg-lens`](https://liquidglass.dev/de/docs/#lens) — Umschließt Inhalte auf deckendem Hintergrund und folgt dem Zeiger. Außerhalb bleibt das DOM mit auswählbarem Text und anklickbaren Links erhalten.
+- [`lg-lens`](https://liquidglass.dev/de/docs/#lens) — Umschließe Inhalte mit undurchsichtigem Hintergrund. Die Linse folgt dem Zeiger und verzerrt den Inhalt unter ihr. Außerhalb der Linse bleibt das DOM erhalten. Du kannst Text auswählen und Links anklicken.
 
 ## Kern-API
 
-`createGlass(element, options)` verzerrt die Pixel des Elements. Verschieben kostet wenig. Die Karte wird nur bei geänderter Form oder Optik neu berechnet.
+`createGlass(element, options)` legt eine Linse über das Element und verschiebt dessen Pixel. Beim Verschieben der Linse wird die vorhandene Verschiebungskarte wiederverwendet. Änderungen an der Form oder Optik können eine neue Karte erfordern.
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -68,7 +68,7 @@ Halte Filterflächen klein. WebKit begrenzt die Eingabegröße und kann große F
 
 ## Skill für KI-Agenten
 
-Das Repository enthält `liquid-glass-web` für Claude Code und Codex mit Technik, Anpassungen pro Engine, Komponentenmustern und einem Screenshot-Skript für Chrome, WebKit und Firefox.
+Der Skill `liquid-glass-web` für Claude Code und Codex erklärt die Lichtbrechung, browserspezifische Anpassungen und den Einsatz der Komponenten. Ein macOS-Skript erstellt Screenshots zum Vergleich in Chrome, WebKit und Firefox. Das Installationsskript erkennt die Verzeichnisse der Agenten auf deinem Rechner.
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh

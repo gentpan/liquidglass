@@ -7,7 +7,7 @@ Specifica l’immagine di sfondo con `data-lg-backdrop` per ottenere la rifrazio
 ## Guida
 
 - [Liquid Glass | 11 componenti web e demo di rifrazione](https://liquidglass.dev/it/)
-- [Documentazione di Liquid Glass | Componenti e API WebGL](https://liquidglass.dev/it/docs/)
+- [Documentazione di Liquid Glass | Componenti, SVG e WebGL](https://liquidglass.dev/it/docs/)
 - [Laboratorio](https://liquidglass.dev/it/#playground)
 - [Installazione](https://liquidglass.dev/it/docs/#install)
 - [Vetro sulle immagini](https://liquidglass.dev/it/docs/#backdrops)

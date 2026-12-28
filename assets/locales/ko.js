@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "시작하기",
   "sup.engine": "엔진 / 플랫폼",
   "ui": {
+    "stars": "스타 수 {{stars}}",
     "language": "언어",
     "light": "라이트 모드로 전환",
     "dark": "다크 모드로 전환",
@@ -175,7 +176,7 @@ export default {
   "demo.Specs": "사양",
   "demo.Compare": "비교",
   "demo.Buy": "구매",
-  "demo.Showatoast": "알림 표시",
+  "demo.Showatoast": "토스트 표시",
   "demo.Shanghai": "상하이",
   "demo.Cloudy24": "흐림 · 24°"
 };

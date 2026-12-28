@@ -1,11 +1,12 @@
 // Keep the last good count if the public API is unavailable or rate limited.
 const link = document.querySelector('.btn-github');
 const count = link.querySelector('[data-stars]');
+const starLabel = link.getAttribute('aria-label');
 const repo = new URL(link.href).pathname;
 const cacheKey = 'stars:' + repo;
 function showStars(value) {
   count.textContent = value.toLocaleString('en-US', { notation: value >= 1000 ? 'compact' : 'standard', maximumFractionDigits: 1 });
-  link.setAttribute('aria-label', `GitHub · ${value} stars`);
+  link.setAttribute('aria-label', starLabel.replace(/\d+/, String(value)));
 }
 async function updateStars() {
   try {

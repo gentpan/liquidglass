@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "Empezar",
   "sup.engine": "Motor / Plataforma",
   "ui": {
+    "stars": "Estrellas: {{stars}}",
     "language": "Idioma",
     "light": "Cambiar al modo claro",
     "dark": "Cambiar al modo oscuro",
@@ -174,7 +175,7 @@ export default {
   "demo.Overview": "Resumen",
   "demo.Specs": "Ficha",
   "demo.Compare": "Comparar",
-  "demo.Buy": "Compra",
+  "demo.Buy": "Comprar",
   "demo.Showatoast": "Mostrar aviso",
   "demo.Shanghai": "Shanghái",
   "demo.Cloudy24": "Nublado · 24°"

@@ -20,7 +20,7 @@ Chargez une seule version par page, le fichier minifié `components.min.js` ou l
 
 ## Verre sur une image
 
-Boutons, panneaux, barres, menus, notifications et Dock utilisent `data-lg-backdrop` sur le conteneur. Une valeur vide désigne le fond CSS, un sélecteur désigne une image interne.
+Pour les boutons, panneaux, barres de navigation, menus, notifications et le Dock, définissez `data-lg-backdrop` sur le conteneur. Laissez la valeur vide pour utiliser son fond CSS ou indiquez un sélecteur ciblant une image du conteneur. Vous pouvez aussi préciser le sélecteur directement sur un composant avec `backdrop`.
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -34,20 +34,20 @@ Boutons, panneaux, barres, menus, notifications et Dock utilisent `data-lg-backd
 
 ## Composants
 
-- [`lg-switch`](https://liquidglass.dev/fr/docs/#switch) — Une case native dont le bouton blanc se transforme en verre et réfracte la piste lors d’un appui prolongé.
-- [`lg-slider`](https://liquidglass.dev/fr/docs/#slider) — Un champ de plage natif dont le bouton réfracte légèrement le remplissage pour garder la valeur lisible.
+- [`lg-switch`](https://liquidglass.dev/fr/docs/#switch) — Cet interrupteur utilise une case à cocher native. Tant que vous appuyez dessus, son bouton blanc se transforme en verre et réfracte la piste en dessous.
+- [`lg-slider`](https://liquidglass.dev/fr/docs/#slider) — Ce curseur utilise un champ de type range natif. Son bouton en verre déforme légèrement la partie remplie de la piste pour que la position reste lisible.
 - [`lg-segmented`](https://liquidglass.dev/fr/docs/#segmented) — Groupe de boutons radio. La lentille de sélection rebondit et s’étire avec la vitesse. Utilisez les flèches pour changer d’option.
-- [`lg-button`](https://liquidglass.dev/fr/docs/#button) — Le verre se comprime sous la pression. Avec `href`, le bouton devient un lien.
+- [`lg-button`](https://liquidglass.dev/fr/docs/#button) — Ce bouton en verre en forme de capsule se comprime sous la pression. Avec `href`, il devient un lien.
 - [`lg-panel`](https://liquidglass.dev/fr/docs/#panel) — Carte en verre dépoli acceptant tout contenu. Appliquez `--lg-surface: transparent` aux contrôles internes.
 - [`lg-navbar`](https://liquidglass.dev/fr/docs/#navbar) — Liens ou boutons avec un indicateur qui suit le pointeur et revient sur l’élément actif (`aria-current="page"`).
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/fr/docs/#menubar) — Les menus s’ouvrent en panneaux dépolis avec une sélection coulissante. Utilisez les flèches, Entrée et Échap.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/fr/docs/#toast) — Elle descend avec un rebond, s’étire à l’arrivée et disparaît seule. Une région dynamique polite l’annonce au lecteur d’écran.
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/fr/docs/#menubar) — Les menus s’ouvrent dans des panneaux en verre dépoli. La surbrillance glisse d’une option à l’autre. Utilisez les flèches, Entrée et Échap pour naviguer.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/fr/docs/#toast) — Les notifications glissent depuis le haut, s’étirent en rebondissant et disparaissent automatiquement par défaut. Grâce à `aria-live="polite"`, les lecteurs d’écran peuvent les annoncer sans interrompre la lecture en cours.
 - [`lg-dock`](https://liquidglass.dev/fr/docs/#dock) — Support en verre pour les icônes. La loupe suit le pointeur ou le focus clavier.
-- [`lg-lens`](https://liquidglass.dev/fr/docs/#lens) — Entourez tout contenu sur fond opaque. La lentille suit le pointeur. À l’extérieur, le DOM reste intact, le texte sélectionnable et les liens actifs.
+- [`lg-lens`](https://liquidglass.dev/fr/docs/#lens) — Placez le contenu sur un fond opaque dans cet élément. La lentille suit le pointeur et réfracte le contenu qu’elle recouvre. En dehors de la lentille, le DOM reste intact. Vous pouvez sélectionner le texte et suivre les liens.
 
 ## API principale
 
-`createGlass(element, options)` réfracte les pixels de l’élément. Déplacer la lentille est peu coûteux. Seul un changement de forme ou d’optique régénère la carte.
+`createGlass(element, options)` ajoute une lentille qui déplace les pixels de l’élément. La lentille réutilise la carte de déplacement lorsqu’elle se déplace. Modifier sa forme ou ses réglages optiques peut nécessiter une nouvelle carte.
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -66,9 +66,9 @@ Indiquez l’image de fond avec `data-lg-backdrop` pour obtenir la réfraction d
 
 Limitez la surface filtrée pour éviter le découpage en tuiles au-delà des limites de WebKit.
 
-## Compétence pour IA
+## Compétence pour agent IA
 
-Le dépôt inclut `liquid-glass-web` pour Claude Code et Codex avec la technique, les ajustements par moteur, les composants et un script de capture dans Chrome, WebKit et Firefox.
+La compétence `liquid-glass-web` pour Claude Code et Codex explique la réfraction, les ajustements propres à chaque navigateur et l’utilisation des composants. Elle inclut un script pour macOS qui permet de comparer des captures d’écran de Chrome, WebKit et Firefox. Le programme d’installation détecte les répertoires des agents sur votre ordinateur.
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh

@@ -12,7 +12,7 @@ const menu = picker.querySelector('[role="menu"]');
 const links = [...menu.querySelectorAll('a[hreflang]')];
 const active = menu.querySelector('[aria-checked="true"]');
 const code = root.lang.split('-')[0];
-const ui = code === 'en' ? defaults : (await import(`./locales/${code}.js`)).default.ui;
+const ui = code === 'en' ? defaults : (await import(`./locales/${code}.js?v=locales-2`)).default.ui;
 export const t = () => ui;
 export const localLabel = text => ui.labels?.[text] ?? text;
 

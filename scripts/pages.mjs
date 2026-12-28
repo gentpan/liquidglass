@@ -63,12 +63,12 @@ function translate(html, code, messages) {
       const {startOffset, endOffset} = loc.attrs[name];
       edits.push([startOffset, endOffset, `${name}="${escape(value)}"`]);
     }
-    for (const name of ['aria-label', 'alt']) {
-      const label = messages.ui.labels[attrs[name]];
+    for (const name of ['aria-label', 'label', 'alt']) {
+      const label = name === 'label' && attrs['data-trigger']
+        ? messages[attrs['data-trigger']] : messages.ui.labels[attrs[name]];
       if (label) attr(name, label);
     }
     if (attrs.srcset) attr('srcset', attrs.srcset.replaceAll(/(^|,\s*)(?:\.\.\/)?images\//g, '$1/images/'));
-    if (attrs['data-trigger']) attr('label', messages[attrs['data-trigger']]);
     if (attrs.class === 'brand') attr('href', route(code));
     const key = attrs['data-i18n'];
     if (key) {
@@ -118,6 +118,8 @@ export async function buildPages(pkg, repo) {
           .replaceAll('{{current}}', docs ? ' aria-current="page"' : '')
           .replace('{{language}}', lang.name).replace('{{flag}}', lang.flag)
           .replaceAll('{{languageLabel}}', messages.ui?.language ?? 'Language')
+          .replace('{{starsLabel}}', messages.ui?.stars ?? '{{stars}} stars')
+          .replaceAll('{{stars}}', '59')
           .replace('{{languages}}', languageMenu(code, docs));
         html = html.slice(0, from + marker.length) + '\n' + content + html.slice(to);
       }

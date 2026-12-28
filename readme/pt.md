@@ -20,7 +20,7 @@ Carregue apenas uma versão por página, a minificada `components.min.js` ou a o
 
 ## Vidro sobre imagens
 
-Botões, painéis, barras, menus, avisos e Dock usam `data-lg-backdrop` no contêiner. Um valor vazio indica o fundo CSS. Um seletor aponta para uma imagem interna.
+Para botões, painéis, barras de navegação, menus, avisos e o Dock, defina `data-lg-backdrop` no contêiner. Deixe o valor vazio para usar o fundo CSS do contêiner ou informe um seletor de imagem dentro dele. Você também pode definir o seletor diretamente no componente com `backdrop`.
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -35,19 +35,19 @@ Botões, painéis, barras, menus, avisos e Dock usam `data-lg-backdrop` no cont�
 ## Componentes
 
 - [`lg-switch`](https://liquidglass.dev/pt/docs/#switch) — Caixa de seleção nativa. Ao manter o botão branco pressionado, ele vira vidro e refrata a trilha.
-- [`lg-slider`](https://liquidglass.dev/pt/docs/#slider) — Campo de intervalo nativo. O botão refrata levemente o preenchimento para manter o valor legível.
+- [`lg-slider`](https://liquidglass.dev/pt/docs/#slider) — O controle usa um campo nativo do tipo range. O botão de vidro distorce levemente a parte preenchida da trilha para manter a posição visível.
 - [`lg-segmented`](https://liquidglass.dev/pt/docs/#segmented) — Grupo de opções com uma lente elástica que se estica conforme a velocidade. Use as setas para selecionar.
 - [`lg-button`](https://liquidglass.dev/pt/docs/#button) — O vidro se comprime ao toque. Com `href` vira um link.
 - [`lg-panel`](https://liquidglass.dev/pt/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
 - [`lg-navbar`](https://liquidglass.dev/pt/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt/docs/#menubar) — Os menus abrem painéis foscos com destaque deslizante. Use as setas, Enter e Escape.
-- [`lg-toast` / `toast()`](https://liquidglass.dev/pt/docs/#toast) — Desce com efeito de mola, se estica ao pousar e desaparece sozinho. Uma região dinâmica polite o anuncia aos leitores de tela.
+- [`lg-toast` / `toast()`](https://liquidglass.dev/pt/docs/#toast) — Os avisos deslizam de cima para baixo, se esticam com um efeito de mola e, por padrão, desaparecem sozinhos. Com `aria-live="polite"`, os leitores de tela podem anunciá-los sem interromper a leitura em andamento.
 - [`lg-dock`](https://liquidglass.dev/pt/docs/#dock) — Barra de vidro para botões com ícones. A lupa acompanha o ponteiro ou o foco do teclado.
 - [`lg-lens`](https://liquidglass.dev/pt/docs/#lens) — Envolva conteúdo com fundo opaco. A lente acompanha o ponteiro e preserva o DOM externo com texto selecionável e links ativos.
 
 ## API principal
 
-`createGlass(element, options)` refrata os pixels do elemento. Mover a lente custa pouco. O mapa só é regenerado quando a forma ou a óptica muda.
+`createGlass(element, options)` adiciona uma lente que desloca os pixels do próprio elemento. O mapa de deslocamento é reutilizado quando a lente se move. Alterações no formato ou nas configurações ópticas podem exigir um novo mapa.
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -68,7 +68,7 @@ Limite a área do filtro para evitar divisões em blocos ao ultrapassar o limite
 
 ## Skill para IA
 
-O repositório inclui `liquid-glass-web` para Claude Code e Codex com a técnica, ajustes por motor, padrões de componentes e um script de captura para Chrome, WebKit e Firefox.
+A skill `liquid-glass-web` para Claude Code e Codex explica a refração, os ajustes por navegador e o uso dos componentes. Inclui um script para macOS que permite comparar capturas de tela do Chrome, do WebKit e do Firefox. O instalador detecta os diretórios dos agentes no computador.
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh

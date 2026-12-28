@@ -7,7 +7,7 @@ Mit `data-lg-backdrop` legst du das Hintergrundbild für die Lichtbrechung in Ch
 ## Doku
 
 - [Liquid Glass | 11 Webkomponenten und interaktive Glasdemo](https://liquidglass.dev/de/)
-- [Liquid Glass Dokumentation | Komponenten und WebGL-API](https://liquidglass.dev/de/docs/)
+- [Dokumentation zu Liquid Glass | Komponenten, SVG und WebGL](https://liquidglass.dev/de/docs/)
 - [Labor](https://liquidglass.dev/de/#playground)
 - [Installation](https://liquidglass.dev/de/docs/#install)
 - [Glas über Bildern](https://liquidglass.dev/de/docs/#backdrops)

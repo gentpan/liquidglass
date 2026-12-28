@@ -559,6 +559,14 @@ test('themes, flags and keyboard language selection persist across pages', async
     assert.equal(await trigger.locator('img').evaluate(el => el.src), await option.locator('img').evaluate(el => el.src));
     assert.ok(await trigger.locator('img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
     assert.equal(await page.locator('#install a[download]').count(), 3);
+    const code = value.split('-')[0];
+    const labels = code === 'en' ? { Volume: 'Volume', Range: 'Range' }
+      : (await import(`../assets/locales/${code}.js`)).default.ui.labels;
+    assert.equal(await page.locator('#slider input').getAttribute('aria-label'), labels.Volume);
+    assert.equal(await page.locator('#segmented [role="radiogroup"]').getAttribute('aria-label'), labels.Range);
+    const starLabel = await page.locator('.btn-github').getAttribute('aria-label');
+    assert.equal(starLabel.endsWith(' stars'), code === 'en');
+    assert.ok(!starLabel.includes('{{'));
   }
 });
 

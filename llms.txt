@@ -7,7 +7,7 @@ Use `data-lg-backdrop` for image refraction in Chrome, Safari and Firefox. Arbit
 ## Documentation
 
 - [Liquid Glass for the Web | 11 Web Components & Live Playground](https://liquidglass.dev/)
-- [Liquid Glass Docs | Web Components, SVG & WebGL API](https://liquidglass.dev/docs/)
+- [Liquid Glass Docs | Web Components, SVG & WebGL Rendering](https://liquidglass.dev/docs/)
 - [Playground](https://liquidglass.dev/#playground)
 - [Installation](https://liquidglass.dev/docs/#install)
 - [Image backdrops](https://liquidglass.dev/docs/#backdrops)

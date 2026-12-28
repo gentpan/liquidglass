@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API</title>
+<title>Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画</title>
 <meta name="description" content="導入手順、背景画像の指定方法、11 のカスタム要素の属性とイベントを解説。JavaScript の例、TypeScript の型定義、SVG と WebGL の使い分けを確認できます。">
 <meta name="keywords" content="Liquid Glass, Web Components, カスタム要素, JavaScript API, WebGL 描画, TypeScript 型定義, ブラウザー対応">
 <link rel="canonical" href="https://liquidglass.dev/ja/docs/">
@@ -29,25 +29,25 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API">
+<meta property="og:title" content="Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画">
 <meta property="og:description" content="導入手順、背景画像の指定方法、11 のカスタム要素の属性とイベントを解説。JavaScript の例、TypeScript の型定義、SVG と WebGL の使い分けを確認できます。">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API">
+<meta name="twitter:title" content="Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画">
 <meta name="twitter:description" content="導入手順、背景画像の指定方法、11 のカスタム要素の属性とイベントを解説。JavaScript の例、TypeScript の型定義、SVG と WebGL の使い分けを確認できます。">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/ja/docs/#page","url":"https://liquidglass.dev/ja/docs/","name":"Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API","headline":"Liquid Glass 日本語ドキュメント｜コンポーネントと描画 API","description":"導入手順、背景画像の指定方法、11 のカスタム要素の属性とイベントを解説。JavaScript の例、TypeScript の型定義、SVG と WebGL の使い分けを確認できます。","inLanguage":"ja","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, カスタム要素, JavaScript API, WebGL 描画, TypeScript 型定義, ブラウザー対応","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja/","description":"外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。"},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"isBasedOn":"https://liquidglass.dev/ja/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/ja/docs/#page","url":"https://liquidglass.dev/ja/docs/","name":"Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画","headline":"Liquid Glass 日本語ドキュメント｜コンポーネントと SVG・WebGL 描画","description":"導入手順、背景画像の指定方法、11 のカスタム要素の属性とイベントを解説。JavaScript の例、TypeScript の型定義、SVG と WebGL の使い分けを確認できます。","inLanguage":"ja","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web Components, カスタム要素, JavaScript API, WebGL 描画, TypeScript 型定義, ブラウザー対応","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja/","description":"外部ライブラリなしで、光を屈折させるメニューやスイッチ、レンズを Web ページに追加できます。Chrome、Safari、Firefox で見え方を調整し、HTML をコピーできます。"},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","ja","ko","es","fr","de","pt-BR","it"]},"isBasedOn":"https://liquidglass.dev/ja/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=locales-1">
 <link rel="modulepreload" href="/lib/components.min.js">
-<script type="module" src="/assets/site.js?v=locales-1"></script>
+<script type="module" src="/assets/site.js?v=locales-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -98,7 +98,7 @@
         <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>
         <span class="profile-tip squircle"><span data-i18n="nav.blog">ブログ</span> · xifeng.net</span>
       </a>
-      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · 59 stars" target="_blank" rel="noopener">
+      <a class="btn-github squircle" href="https://github.com/gentpan/liquidglass" aria-label="GitHub · スター数 59" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#github"/></svg>
         <span class="github-label">GitHub</span>
         <span class="star-count" aria-hidden="true">
@@ -126,10 +126,10 @@
     <h4><span data-i18n="docs.components">コンポーネント</span></h4>
     <a href="#switch" class="squircle" data-i18n="docs.switch">スイッチ</a>
     <a href="#slider" class="squircle" data-i18n="docs.slider">スライダー</a>
-    <a href="#segmented" class="squircle" data-i18n="docs.segmented">セグメント</a>
+    <a href="#segmented" class="squircle" data-i18n="docs.segmented">セグメントコントロール</a>
     <a href="#button" class="squircle" data-i18n="docs.button">ボタン</a>
     <a href="#panel" class="squircle" data-i18n="docs.panel">パネル</a>
-    <a href="#navbar" class="squircle" data-i18n="docs.navbar">ナビゲーション</a>
+    <a href="#navbar" class="squircle" data-i18n="docs.navbar">ナビゲーションバー</a>
     <a href="#menubar" class="squircle" data-i18n="docs.menu">メニューバーとメニュー</a>
     <a href="#toast" class="squircle" data-i18n="docs.toast">トースト</a>
     <a href="#dock" class="squircle">Dock</a>
@@ -147,8 +147,8 @@
     <!-- ======================================================== intro -->
     <section id="introduction">
       <h1><span data-i18n="docs.title">ドキュメント</span></h1>
-      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web は Apple のような光の屈折を Chrome、Safari、Firefox でリアルタイムに再現するカスタム要素集です。依存関係のない ES モジュールは屈折エンジン <code>liquid-glass.js</code> とコンポーネント <code>components.js</code> の 2 つです。</p>
-      <p data-i18n="docs.technique">Chromium 限定の <code>backdrop-filter: url()</code> に頼らず、CSS の <code>filter</code> で SVG 変位マップを適用し、要素自身の画素を曲げます。写真には位置を合わせた複製を使います。</p>
+      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web は、Apple の Liquid Glass の屈折効果を Chrome、Safari、Firefox でリアルタイムに再現する 11 個のカスタム要素を提供します。外部ライブラリは不要です。中核となる ES モジュールのうち、<code>liquid-glass.js</code> は屈折処理を担い、<code>components.js</code> は各要素を定義します。</p>
+      <p data-i18n="docs.technique">CSS の <code>filter</code> プロパティで SVG 変位マップを適用し、要素自体のピクセルを移動させます。背景画像を指定すると、元の画像に位置を合わせたコピーにフィルターがかかります。<code>backdrop-filter: url()</code> に依存しないため、3 つのブラウザーエンジンで動作します。</p>
     </section>
 
     <!-- ======================================================== install -->
@@ -160,12 +160,14 @@
       </script>
       <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js" download>liquid-glass.js</a> と <a href="/lib/components.js" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
       <p data-i18n="docs.engine">エンジンだけ使う場合は <code>liquid-glass.js</code> から <code>createGlass</code> を読み込み、<a href="#api">コア API</a> を参照してください。</p>
+      <p data-i18n="docs.types"><a href="/lib/components.d.ts">コンポーネント</a>、<a href="/lib/liquid-glass.d.ts">コア API</a>、<a href="/lib/glass-webgl.d.ts">WebGL レンダラー</a>の TypeScript 型定義を参照できます。</p>
     </section>
 
     <section id="frameworks">
       <h2><span data-i18n="docs.framework">フレームワークでの使用</span></h2>
-      <p data-i18n="docs.client">DOM を描画するフレームワークで使えます。クライアントで一度読み込めばよく、サーバーでは実行されません。</p>
+      <p data-i18n="docs.client">DOM を描画するフレームワークでは、クライアント側でモジュールを一度読み込んでカスタム要素を登録します。サーバー側の描画だけでは有効になりません。</p>
       <h3>React / Next.js</h3>
+      <p data-i18n="docs.react">webpack を使う場合、<code>webpackIgnore</code> を指定するとブラウザーがモジュールを直接読み込みます。この例ではスイッチの <code>change</code> イベントを直接監視するため、React 18 でも動作します。</p>
       <script type="text/plain" data-code="js" data-title="Glass.jsx">
 'use client';
 import { useEffect, useRef } from 'react';
@@ -173,9 +175,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    // webpackIgnore: let the browser load the URL instead of the bundler
     import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
-    // React 18 does not wire onChange on custom elements; listen directly
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -185,13 +185,13 @@ export default function Settings() {
 }
       </script>
       <h3>Vue (Vite)</h3>
+      <p data-i18n="docs.vue">Vue のテンプレートコンパイラーが <code>lg-*</code> タグをカスタム要素として扱うように設定し、<code>main.js</code> でモジュールを読み込みます。</p>
       <script type="text/plain" data-code="js" data-title="vite.config.js">
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [
-    // Tell Vue's template compiler that lg-* tags are custom elements
     vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('lg-') } } }),
   ],
 });
@@ -208,15 +208,14 @@ createApp(App).mount('#app');
     <!-- ======================================================== backdrops -->
     <section id="backdrops">
       <h2><span data-i18n="docs.images">画像上のガラス</span></h2>
-      <p data-i18n="docs.source">ボタンやパネル、ナビ、メニュー、通知、Dock の背景はコンテナの <code>data-lg-backdrop</code> で指定します。空なら CSS 背景、セレクターなら内部の画像です。</p>
+      <p data-i18n="docs.source">ボタン、パネル、ナビゲーションバー、メニュー、トースト、Dock の背景は、親コンテナの <code>data-lg-backdrop</code> で指定します。空にするとコンテナの CSS 背景が使われます。セレクターを指定すると、コンテナ内の画像が使われます。個別の要素には <code>backdrop</code> で画像のセレクターを指定できます。</p>
       <script type="text/plain" data-code="html">
-<div class="hero" data-lg-backdrop="img">
-  <img src="photo.jpg" alt="">
-  <lg-panel radius="24">Refracts photo.jpg in every browser</lg-panel>
+<div data-lg-backdrop="img" style="position:relative; padding:2rem">
+  <img id="wallpaper" src="photo.jpg" alt=""
+       style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+  <lg-panel radius="24">Liquid Glass</lg-panel>
+  <lg-button backdrop="#wallpaper">Continue</lg-button>
 </div>
-
-<!-- or point one element at any image -->
-<lg-button backdrop="#wallpaper">Continue</lg-button>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.backdrop">背景</span></th><th>Chrome · Edge</th><th>Safari · Firefox</th></tr></thead>
@@ -235,17 +234,17 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">プロパティ</span></th><th><span data-i18n="docs.default">初期値</span></th><th><span data-i18n="docs.usage">用途</span></th></tr></thead>
         <tbody>
-          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">スライダーの塗り、選択ラベル、メニューの強調</span></td></tr>
-          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">オンのトラック</span></td></tr>
+          <tr><td><code>--lg-accent</code></td><td>#0a84ff</td><td><span data-i18n="docs.accent">スライダーの塗りつぶし、選択中のセグメントの文字、メニューのハイライト</span></td></tr>
+          <tr><td><code>--lg-on</code></td><td>#34c759</td><td><span data-i18n="docs.on">スイッチがオンのときのトラック色</span></td></tr>
           <tr><td><code>--lg-surface</code></td><td>#ffffff</td><td><span data-i18n="docs.surface">背景色。ガラスや写真では <code>transparent</code></span></td></tr>
-          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">スライダー、セグメント、オフのトラック</span></td></tr>
-          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">ガラスの色。暗いと白文字が見やすくなります</span></td></tr>
+          <tr><td><code>--lg-track</code>, <code>--lg-track-off</code></td><td>#e5e7eb, #d1d5db</td><td><span data-i18n="docs.track">前者はスライダーのトラックとセグメントコントロールの背景、後者はオフのスイッチのトラック</span></td></tr>
+          <tr><td><code>--lg-tint</code></td><td>rgb(255 255 255 / .14)</td><td><span data-i18n="docs.tint">ガラスに重ねる色。暗くすると白い文字が読みやすくなります</span></td></tr>
           <tr><td><code>--lg-tint-strong</code></td><td>rgb(255 255 255 / .5)</td><td><span data-i18n="docs.light"><code>tone="light"</code> の色</span></td></tr>
-          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">ナビの選択表示</span></td></tr>
+          <tr><td><code>--lg-indicator</code></td><td>rgb(255 255 255 / .6)</td><td><span data-i18n="docs.indicator">ナビゲーションバーの選択インジケーター</span></td></tr>
           <tr><td><code>--lg-text</code>, <code>--lg-on-glass</code></td><td>#111827, #ffffff</td><td><span data-i18n="docs.text">明暗のガラス上の文字色</span></td></tr>
-          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>—</td><td><span data-i18n="docs.shadows">つまみとガラスの影</span></td></tr>
+          <tr><td><code>--lg-shadow-1</code>, <code>--lg-shadow-2</code></td><td>0 1px 3px rgba(0, 0, 0, 0.08)<br>0 4px 12px rgba(0, 0, 0, 0.1)</td><td><span data-i18n="docs.shadows">つまみとガラスの影</span></td></tr>
           <tr><td><code>--lg-fallback</code></td><td>blur(16px) saturate(1.6)</td><td><span data-i18n="docs.fallback">屈折できないときの backdrop-filter</span></td></tr>
-          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">通知の上端からの距離</span></td></tr>
+          <tr><td><code>--lg-toast-top</code></td><td>16px</td><td><span data-i18n="docs.distance">上端からトーストまでの距離</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -253,12 +252,12 @@ createApp(App).mount('#app');
     <!-- ======================================================== switch -->
     <section id="switch">
       <h2><span data-i18n="docs.switch">スイッチ</span> <code>&lt;lg-switch&gt;</code></h2>
-      <p data-i18n="docs.checkbox">標準チェックボックスです。白いつまみを長押しするとガラスに変わり、下のトラックを屈折させます。</p>
+      <p data-i18n="docs.checkbox">標準のチェックボックスを使ったスイッチです。押している間は白いつまみがガラスに変わり、下のトラックが屈折して見えます。</p>
       <div class="demo squircle">
         <div class="setting-list">
           <lg-switch checked class="squircle">Wi-Fi</lg-switch>
-          <lg-switch class="squircle">Bluetooth</lg-switch>
-          <lg-switch checked disabled class="squircle">AirDrop</lg-switch>
+          <lg-switch class="squircle"><span data-i18n="demo.Bluetooth">Bluetooth</span></lg-switch>
+          <lg-switch checked disabled class="squircle"><span data-i18n="demo.AirDrop">AirDrop</span></lg-switch>
         </div>
       </div>
       <script type="text/plain" data-code="html">
@@ -268,7 +267,7 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
-          <tr><td><code>checked</code></td><td><span data-i18n="docs.checked">オンとオフの属性とプロパティ。</span></td></tr>
+          <tr><td><code>checked</code></td><td><span data-i18n="docs.checked">オンかどうかを示す HTML の論理属性と JavaScript の真偽値プロパティです。</span></td></tr>
           <tr><td><code>disabled</code></td><td><span data-i18n="docs.disabled">入力を無効にする属性。</span></td></tr>
           <tr><td><code>name</code>, <code>value</code></td><td><span data-i18n="docs.value">オンのときだけ送信。初期値は <code>on</code>。</span></td></tr>
           <tr><td><code>aria-label</code></td><td><span data-i18n="docs.label">テキストがない場合のラベル。</span></td></tr>
@@ -280,9 +279,9 @@ createApp(App).mount('#app');
     <!-- ======================================================== slider -->
     <section id="slider">
       <h2><span data-i18n="docs.slider">スライダー</span> <code>&lt;lg-slider&gt;</code></h2>
-      <p data-i18n="docs.range">標準の範囲入力です。値が読めるよう、ガラスのつまみが塗りをわずかに曲げます。</p>
+      <p data-i18n="docs.range">標準の範囲入力を使ったスライダーです。現在の値がわかるように、ガラスのつまみによるトラックの塗りつぶし部分の屈折を抑えています。</p>
       <div class="demo squircle">
-        <lg-slider value="40" label="Volume" class="squircle"></lg-slider>
+        <lg-slider value="40" label="音量" class="squircle"></lg-slider>
       </div>
       <script type="text/plain" data-code="html">
 <lg-slider min="0" max="100" step="1" value="40" label="Volume"></lg-slider>
@@ -291,19 +290,19 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
           <tr><td><code>min</code>, <code>max</code>, <code>step</code>, <code>name</code></td><td><span data-i18n="docs.limits">範囲、刻み、フォームのフィールド名。</span></td></tr>
-          <tr><td><code>value</code></td><td><span data-i18n="docs.number">数値の属性とプロパティ。</span></td></tr>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.number">HTML 属性で値を指定します。JavaScript プロパティでは数値として読み書きします。</span></td></tr>
           <tr><td><code>label</code></td><td><span data-i18n="docs.name">アクセシブルな名前。</span></td></tr>
-          <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">標準入力のイベント。バブリングします。</span></td></tr>
+          <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">入力要素が発火するイベントで、バブリングします。</span></td></tr>
         </tbody>
       </table></div>
     </section>
 
     <!-- ======================================================== segmented -->
     <section id="segmented">
-      <h2><span data-i18n="docs.segmented">セグメント</span> <code>&lt;lg-segmented&gt;</code></h2>
+      <h2><span data-i18n="docs.segmented">セグメントコントロール</span> <code>&lt;lg-segmented&gt;</code></h2>
       <p data-i18n="docs.radios">ラジオグループです。矢印キーで選択すると、ガラスのレンズが速度に応じて伸びながら移動します。</p>
       <div class="demo squircle">
-        <lg-segmented value="week" label="Range" class="squircle">
+        <lg-segmented value="week" label="期間" class="squircle">
           <button value="day" class="squircle"><span data-i18n="demo.Day">日</span></button>
           <button value="week" class="squircle"><span data-i18n="demo.Week">週</span></button>
           <button value="month" class="squircle"><span data-i18n="demo.Month">月</span></button>
@@ -325,7 +324,7 @@ createApp(App).mount('#app');
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
-          <tr><td><code>value</code></td><td><span data-i18n="docs.selection">初期属性とプロパティ。選択ボタンの <code>value</code> またはテキスト。</span></td></tr>
+          <tr><td><code>value</code></td><td><span data-i18n="docs.selection">HTML 属性で初期選択を指定します。JavaScript プロパティで選択中のボタンの <code>value</code> を取得・設定できます。値が空の場合はボタンのテキストを使います。</span></td></tr>
           <tr><td><code>label</code></td><td><span data-i18n="docs.group">グループのアクセシブルな名前。</span></td></tr>
           <tr><td><code>change</code></td><td><span data-i18n="docs.detail"><code>detail.value</code> と <code>detail.index</code> を含むイベント。</span></td></tr>
           <tr><td><code>refresh()</code></td><td><span data-i18n="docs.refresh">ラベルの変更後に呼び出します。</span></td></tr>
@@ -346,8 +345,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="html">
-<div data-lg-backdrop="img">
-  <img src="photo.jpg" alt="">
+<div data-lg-backdrop style="background:url(photo.jpg) center / cover; padding:2rem">
   <lg-button tone="tinted">Continue</lg-button>
   <lg-button>Not now</lg-button>
   <lg-button tone="light" href="/details">Details</lg-button>
@@ -387,14 +385,14 @@ createApp(App).mount('#app');
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> で白いガラスに暗い文字。</span></td></tr>
           <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">角の半径（初期値 24）と背景セレクター。</span></td></tr>
-          <tr><td><a href="#optics"><span data-i18n="docs.optical">光学設定</span></a></td><td><span data-i18n="docs.blur">読みやすさのためぼかしは既定で 2。透明にするには <code>blur="0"</code>。</span></td></tr>
+          <tr><td><a href="#optics"><span data-i18n="docs.optical">光学設定</span></a></td><td><span data-i18n="docs.blur">読みやすさを保つため、ぼかしの既定値は 2 px です。<code>blur="0"</code> でぼかしを無効にできます。</span></td></tr>
         </tbody>
       </table></div>
     </section>
 
     <!-- ======================================================== navbar -->
     <section id="navbar">
-      <h2><span data-i18n="docs.navbar">ナビゲーション</span> <code>&lt;lg-navbar&gt;</code></h2>
+      <h2><span data-i18n="docs.navbar">ナビゲーションバー</span> <code>&lt;lg-navbar&gt;</code></h2>
       <p data-i18n="docs.current">リンクやボタンの上でガラスの表示がポインターを追い、現在の項目（<code>aria-current="page"</code>）に戻ります。</p>
       <div class="demo demo--photo stage--dark squircle" data-lg-backdrop=".demo__img">
         <img class="demo__img" src="/images/game-1200.jpg" alt="" loading="lazy">
@@ -418,11 +416,11 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> で白いガラスに暗い文字。</span></td></tr>
-          <tr><td><code>setCurrent(i)</code></td><td><span data-i18n="docs.select"><code>i</code> を現在の項目にして表示を移動。</span></td></tr>
+          <tr><td><code>setCurrent(i)</code></td><td><span data-i18n="docs.select">インデックス <code>i</code> の項目を現在の項目に設定し、インジケーターを移動します。インデックスは 0 から始まります。</span></td></tr>
           <tr><td><code>refresh()</code></td><td><span data-i18n="docs.update">項目の文字を変えた後に呼び出します。</span></td></tr>
         </tbody>
       </table></div>
-      <div class="callout squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><p data-i18n="docs.fixed">スクロール上に固定したナビでは背景が不定です。Chromium では屈折し、Safari と Firefox では <code>--lg-fallback</code> を使います。</p></div>
+      <div class="callout squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><p data-i18n="docs.fixed">スクロールするページに固定したナビゲーションバーで背景を指定しない場合、Chromium では背後のページに屈折効果がかかります。Safari と Firefox では <code>--lg-fallback</code> が使われます。</p></div>
     </section>
 
     <!-- ======================================================== menubar -->
@@ -461,7 +459,7 @@ createApp(App).mount('#app');
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
           <tr><td><code>label</code></td><td><span data-i18n="docs.trigger"><code>lg-menu</code> のボタンの文字。</span></td></tr>
-          <tr><td><code>data-shortcut</code></td><td><span data-i18n="docs.shortcut">項目の右側に表示するショートカット。</span></td></tr>
+          <tr><td><code>data-shortcut</code></td><td><span data-i18n="docs.shortcut">メニュー項目の右側にショートカットを表示します。キー操作の登録は行いません。</span></td></tr>
           <tr><td><code>select</code></td><td><span data-i18n="docs.item"><code>lg-menu</code> からバブリングするイベント。<code>detail.item</code> と <code>detail.value</code> を含みます。</span></td></tr>
           <tr><td><code>show()</code>, <code>close()</code></td><td><span data-i18n="docs.open">スクリプトからメニューを開閉します。</span></td></tr>
         </tbody>
@@ -471,11 +469,11 @@ createApp(App).mount('#app');
     <!-- ======================================================== toast -->
     <section id="toast">
       <h2><span data-i18n="docs.toast">トースト</span> <code>toast()</code></h2>
-      <p data-i18n="docs.notify">通知は上から弾んで着地し、自動で消えます。読み上げには polite ライブ領域を使います。</p>
+      <p data-i18n="docs.notify">トーストは上から滑り込み、弾むように伸び縮みします。既定では自動的に消えます。通知領域に <code>aria-live="polite"</code> を指定しているため、スクリーンリーダーは読み上げを中断せずに通知できます。</p>
       <div class="demo demo--photo stage--dark squircle" id="toast-demo" data-lg-backdrop=".demo__img">
         <img class="demo__img" src="/images/portrait-1200.jpg" alt="" loading="lazy">
         <div class="demo__center demo__center--bottom">
-          <lg-button id="toast-demo-button" class="squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="demo.Showatoast">通知を表示</span></lg-button>
+          <lg-button id="toast-demo-button" class="squircle"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#bell"/></svg><span data-i18n="demo.Showatoast">トーストを表示</span></lg-button>
         </div>
       </div>
       <script type="text/plain" data-code="js">
@@ -483,17 +481,17 @@ import { toast } from 'https://liquidglass.dev/lib/components.min.js';
 
 toast('Saved to Photos', { icon: 'check' });
 
-// inside a stage whose image is the backdrop
-toast('New message', { icon: 'bell', container: document.querySelector('.stage') });
+const stage = document.querySelector('.stage');
+if (stage) toast('New message', { icon: 'bell', container: stage });
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.option">オプション</span></th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
-          <tr><td><code>icon</code></td><td><span data-i18n="docs.icon"><code>check</code>、<code>info</code>、<code>alert</code>、<code>bell</code>、独自 SVG または <code>null</code>。</span></td></tr>
+          <tr><td><code>icon</code></td><td><span data-i18n="docs.icon"><code>check</code>（既定）、<code>info</code>、<code>alert</code>、<code>bell</code>、または信頼できる SVG マークアップを指定します。<code>null</code> でアイコンを非表示にできます。</span></td></tr>
           <tr><td><code>duration</code></td><td><span data-i18n="docs.duration">表示時間（ミリ秒、既定 2600、0 で常時表示）。クリックで閉じます。</span></td></tr>
-          <tr><td><code>container</code></td><td><span data-i18n="docs.container">表示先。既定は <code>document.body</code> で画面に固定。</span></td></tr>
-          <tr><td><code>tone</code></td><td><span data-i18n="docs.tone">既定は暗いガラスに白文字。<code>light</code> で反転。</span></td></tr>
-          <tr><td><code>backdrop</code></td><td><span data-i18n="docs.like">ボタンと同じ。</span></td></tr>
+          <tr><td><code>container</code></td><td><span data-i18n="docs.container">トーストを表示する要素です。既定の <code>document.body</code> では、トーストはビューポートに固定されます。</span></td></tr>
+          <tr><td><code>tone</code></td><td><span data-i18n="docs.tone">既定は白い文字です。<code>light</code> を指定すると、明るいガラスに濃い色の文字を表示します。</span></td></tr>
+          <tr><td><code>backdrop</code></td><td><span data-i18n="docs.like">背景画像を指定する CSS セレクターです。使い方は <code>lg-button</code> と同じです。</span></td></tr>
           <tr><td><span data-i18n="docs.returns">戻り値</span></td><td><code>{ close(), element }</code></td></tr>
         </tbody>
       </table></div>
@@ -502,7 +500,7 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
     <!-- ======================================================== dock -->
     <section id="dock">
       <h2>Dock <code>&lt;lg-dock&gt;</code></h2>
-      <p data-i18n="docs.dock">アイコンボタンのガラス製の棚です。拡大レンズがポインターやキーボードのフォーカスを追います。</p>
+      <p data-i18n="docs.dock">アイコンボタンを並べるガラスのバーです。拡大レンズがポインターやキーボードフォーカスに合わせて移動します。</p>
       <div class="demo demo--photo squircle" data-lg-backdrop=".demo__img">
         <img class="demo__img" src="/images/alpine.webp" alt="" loading="lazy">
         <div class="demo__center demo__center--bottom">
@@ -540,11 +538,11 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
         <tbody>
-          <tr><td><code>width</code>, <code>height</code>, <code>size</code></td><td><span data-i18n="docs.size">大きさ（px、初期値 160）。</span></td></tr>
+          <tr><td><code>width</code>, <code>height</code>, <code>size</code></td><td><span data-i18n="docs.size">幅と高さを px で指定します。省略した寸法には <code>size</code> の値（既定は 160 px）を使います。</span></td></tr>
           <tr><td><code>radius</code></td><td><span data-i18n="docs.corner">角の半径（既定は短辺の半分）。</span></td></tr>
-          <tr><td><code>x</code>, <code>y</code></td><td><span data-i18n="docs.position">初期位置（%、既定 50）。</span></td></tr>
+          <tr><td><code>x</code>, <code>y</code></td><td><span data-i18n="docs.position">静止時のレンズの中心座標。要素の幅と高さに対する割合で指定します（既定はどちらも 50%）。</span></td></tr>
           <tr><td><code>configure(options)</code></td><td><span data-i18n="docs.configure">実行時に大きさと光学設定を変更。</span></td></tr>
-          <tr><td><code>moveTo(x, y)</code></td><td><span data-i18n="docs.move">スクリプトから移動（px）。</span></td></tr>
+          <tr><td><code>moveTo(x, y)</code></td><td><span data-i18n="docs.move">要素の左上を基準に、レンズの中心を指定座標（px）に移動します。</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -552,17 +550,17 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
     <!-- ======================================================== optics -->
     <section id="optics">
       <h2><span data-i18n="docs.optics">光学属性</span></h2>
-      <p data-i18n="docs.try">すべてのガラス要素で初期値を変更できます。<a href="../#playground">実験室</a>で試せます。</p>
+      <p data-i18n="docs.try">以下の属性でガラス要素の光学設定を変更できます。主な設定は<a href="../#playground">実験室</a>で試せます。</p>
       <div class="props-wrap"><table class="props">
-        <thead><tr><th><span data-i18n="docs.attribute">属性</span></th><th><span data-i18n="docs.rangeHead">範囲</span></th><th><span data-i18n="docs.effect">効果</span></th></tr></thead>
+        <thead><tr><th><span data-i18n="docs.attribute">属性</span></th><th><span data-i18n="docs.rangeHead">推奨範囲</span></th><th><span data-i18n="docs.effect">効果</span></th></tr></thead>
         <tbody>
           <tr><td><code>refraction</code></td><td>0–60</td><td><span data-i18n="docs.bend">縁の変位量（px）。</span></td></tr>
-          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">半分のサイズに対する縁幅。1 でドーム形。</span></td></tr>
+          <tr><td><code>bezel</code></td><td>0.1–1</td><td><span data-i18n="docs.bezel">短辺の半分に対する曲面部分の幅の比率です。1 では曲面が中心まで広がります。</span></td></tr>
           <tr><td><code>curvature</code></td><td>2–6</td><td><span data-i18n="docs.profile">2 は丸く、値を上げると中央が平らで縁が鋭くなります。</span></td></tr>
-          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">屈折率。中心に向かう減衰を決めます。</span></td></tr>
+          <tr><td><code>ior</code></td><td>1.3–2</td><td><span data-i18n="docs.ior">屈折率。中心に向かって屈折が弱まる度合いを調整します。</span></td></tr>
           <tr><td><code>chroma</code></td><td>0–0.3</td><td><span data-i18n="docs.chroma">縁の色ずれ。</span></td></tr>
           <tr><td><code>blur</code></td><td>0–8</td><td><span data-i18n="docs.blurPx">ぼかし（px）。</span></td></tr>
-          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">縁の光沢の強さと幅。</span></td></tr>
+          <tr><td><code>specular</code>, <code>specular-width</code></td><td>0–1, 1–4</td><td><span data-i18n="docs.specular">縁のハイライトの強さと幅（px）。</span></td></tr>
           <tr><td><code>light-angle</code></td><td>-180–180</td><td><span data-i18n="docs.angle">光の角度（度）。-90 は上から。</span></td></tr>
         </tbody>
       </table></div>
@@ -571,18 +569,15 @@ toast('New message', { icon: 'bell', container: document.querySelector('.stage')
     <!-- ======================================================== api -->
     <section id="api">
       <h2><span data-i18n="docs.api">コア API</span></h2>
-      <p data-i18n="docs.create"><code>createGlass(element, options)</code> は要素自身の画素を曲げます。レンズの移動は軽く、形や光学設定が変わったときだけマップを再生成します。</p>
+      <p data-i18n="docs.create"><code>createGlass(element, options)</code> は要素自体のピクセルをずらすレンズを追加します。レンズの移動時には変位マップを再利用します。形状や光学設定を変更すると、新しいマップが必要になる場合があります。</p>
+      <p data-i18n="docs.spring">この例では <code>.card</code> 上のレンズの幅をアニメーションで変えます。カードを削除するときは、<code>press.stop()</code>、<code>glass.destroy()</code> の順に呼び出してください。</p>
       <script type="text/plain" data-code="js">
 import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
 
+const card = document.querySelector('.card');
 const glass = createGlass(card, { x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28 });
-glass.update({ x: 120 });           // move (cheap)
-glass.update({ width: 200 });       // reshape (new map, cached)
-glass.update({ hidden: true });     // remove the lens without destroying it
-glass.destroy();
-
-// springs for press and drag animations; honours prefers-reduced-motion
-const press = createSpring(0, (value, velocity) => glass.update({ width: 180 + 20 * value }));
+glass.update({ x: 120 });
+const press = createSpring(0, value => glass.update({ width: 180 + 20 * value }));
 press.set(1);
       </script>
       <div class="props-wrap"><table class="props">
@@ -591,21 +586,23 @@ press.set(1);
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">境界ボックスを基準にした矩形（CSS px）。</span></td></tr>
           <tr><td><span data-i18n="docs.opticsLabel">光学設定</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code>, <code>mapScale</code></td></tr>
           <tr><td><code>fit</code></td><td><span data-i18n="docs.fit">要素の大きさに追従。</span></td></tr>
-          <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">装飾用の複製をレンズ形状に切り抜く。</span></td></tr>
+          <tr><td><code>clip</code></td><td><span data-i18n="docs.clip">対象の要素をレンズの形に切り抜きます。コントロールに重ねる装飾用のコピーに適しています。</span></td></tr>
           <tr><td><code>mode: 'backdrop'</code></td><td><span data-i18n="docs.behind">Chromium で背後を屈折。他は <code>fallback</code>。</span></td></tr>
           <tr><td><code>hidden</code></td><td><span data-i18n="docs.hidden">レンズを非表示。<code>update({ hidden })</code> で切り替え。</span></td></tr>
         </tbody>
       </table></div>
-      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> は両レンダラー共通の変位マップを canvas で返します。<code>engine</code> は <code>blink</code>、<code>webkit</code>、<code>gecko</code> のいずれかです。</p>
+      <p data-i18n="docs.map"><code>renderLensMap(options, scale)</code> は <code>{ canvas, width, height, scale }</code> を返します。両レンダラーは <code>canvas</code> の変位マップを使います。<code>document</code> がない環境では、キャンバスは <code>null</code> です。<code>engine</code> の値は <code>blink</code>、<code>webkit</code>、<code>gecko</code>、<code>unknown</code> のいずれかです。</p>
     </section>
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Safari で再生中の <code>&lt;video&gt;</code> や DOM を持たない canvas には、同じマップを使う WebGL 版 <a href="/lib/glass-webgl.js">glass-webgl.js</a> を利用できます。</p>
+      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
       <script type="text/plain" data-code="js">
 import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
 
-const renderer = createGlassRenderer(canvasOverVideo, video);
+const video = document.querySelector('video');
+const output = document.querySelector('canvas');
+const renderer = createGlassRenderer(output, video);
 renderer.setLenses([{ x: 24, y: 200, width: 56, height: 56, radius: 28, refraction: 14 }]);
 renderer.start();
       </script>
@@ -616,18 +613,18 @@ renderer.start();
     <section id="support">
       <h2><span data-i18n="docs.support">ブラウザー対応</span></h2>
       <ul>
-        <li data-i18n="docs.engines">Chrome、Edge などの Chromium、macOS と iOS の Safari、Firefox で、コントロール、レンズ、指定した背景が同じように屈折します。</li>
-        <li data-i18n="docs.arbitrary">任意の DOM は Chromium で屈折し、他ではぼかしになります。</li>
-        <li data-i18n="docs.limit">WebKit の入力サイズ制限で分割されないよう領域を小さく保ちます。</li>
+        <li data-i18n="docs.engines">Chrome や Edge などの Chromium 系ブラウザー、macOS と iOS の Safari、Firefox では、コントロール、レンズ、背景を指定したガラス要素で屈折効果を利用できます。</li>
+        <li data-i18n="docs.arbitrary">背景を指定しない場合、Chromium では <code>backdrop-filter</code> で背後のページに屈折効果を加えます。他のブラウザーではすりガラスのようにぼかします。</li>
+        <li data-i18n="docs.limit">WebKit ではフィルターの入力サイズに上限があります。大きな領域はタイル状に分割されることがあるため、処理範囲を小さくしてください。</li>
       </ul>
     </section>
 
     <section id="a11y">
       <h2><span data-i18n="docs.a11y">アクセシビリティ</span></h2>
       <ul>
-        <li data-i18n="docs.native">標準入力とラジオを使い、装飾用の複製に <code>aria-hidden</code> と <code>pointer-events: none</code> を設定します。</li>
-        <li data-i18n="docs.focus">つまみにフォーカスを表示し、メニューとセグメントは標準のキー操作に対応します。</li>
-        <li data-i18n="docs.reduced"><code>prefers-reduced-motion</code> で即時切り替え、<code>prefers-reduced-transparency</code> で不透明になります。</li>
+        <li data-i18n="docs.native">スイッチとスライダーには標準の入力要素を、セグメントコントロールには <code>role="radio"</code> を指定したボタンを使います。装飾用のコピーには <code>aria-hidden="true"</code> と <code>pointer-events: none</code> を設定しています。</li>
+        <li data-i18n="docs.focus">キーボードのフォーカスはつまみの枠で示します。メニューとセグメントコントロールは標準的なキー操作に対応しています。</li>
+        <li data-i18n="docs.reduced"><code>prefers-reduced-motion</code> を有効にすると、ばねのアニメーションは即座に最終状態に切り替わります。<code>prefers-reduced-transparency</code> を有効にすると、ガラスに重ねる既定色の不透明度が 85% に上がります。</li>
         <li data-i18n="docs.contrast">明るい写真に白文字を使う場合は <code>--lg-tint</code> を暗くしてコントラストを確認してください。</li>
       </ul>
     </section>
@@ -635,17 +632,20 @@ renderer.start();
     <!-- ======================================================== skill -->
     <section id="skill">
       <h2><span data-i18n="docs.skill">AI エージェントのスキル</span></h2>
-      <p data-i18n="docs.agent">リポジトリには Claude Code と Codex 用の <code>liquid-glass-web</code> が含まれます。実装方法、エンジン別の補正、部品の使い方と 3 ブラウザーの撮影スクリプトを提供します。</p>
+      <p data-i18n="docs.agent">Claude Code と Codex 向けの <code>liquid-glass-web</code> スキルでは、屈折の仕組み、ブラウザーごとの調整、コンポーネントの使い方を解説しています。Chrome、WebKit、Firefox の描画結果を比較できる macOS 用のスクリーンショット撮影スクリプトも付属します。インストーラーは各エージェントのディレクトリを検出します。</p>
       <script type="text/plain" data-code="bash">
-# one line: installs into ~/.claude/skills and/or ~/.codex/skills
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh
-
-# or by hand
-git clone https://github.com/gentpan/liquidglass.git
-cp -r liquidglass/skill/liquid-glass-web ~/.claude/skills/   # Claude Code
-cp -r liquidglass/skill/liquid-glass-web ~/.codex/skills/    # Codex
       </script>
-      <p data-i18n="docs.example">「メイン画像にガラスのナビを重ねて」などと頼むと自動で読み込まれます。</p>
+      <p data-i18n="docs.manual">手動でインストールする場合は、リポジトリをクローンし、使用するエージェントのディレクトリにスキルをコピーしてください。</p>
+      <script type="text/plain" data-code="bash">
+git clone https://github.com/gentpan/liquidglass.git
+for agent in ~/.claude ~/.codex; do
+  [ -d "$agent" ] || continue
+  mkdir -p "$agent/skills"
+  cp -R liquidglass/skill/liquid-glass-web "$agent/skills/"
+done
+      </script>
+      <p data-i18n="docs.example">インストール後は「liquid-glass-web を使って、メイン画像にガラスのナビゲーションバーを重ねて」と依頼してみてください。</p>
     </section>
 
     <section id="credits">

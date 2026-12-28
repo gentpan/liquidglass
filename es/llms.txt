@@ -7,7 +7,7 @@ Indica la imagen de fondo con `data-lg-backdrop` para refractarla en Chrome, Saf
 ## Guía
 
 - [Liquid Glass | 11 componentes web y demo de refracción](https://liquidglass.dev/es/)
-- [Documentación de Liquid Glass | Componentes y API de WebGL](https://liquidglass.dev/es/docs/)
+- [Documentación de Liquid Glass | Componentes, SVG y WebGL](https://liquidglass.dev/es/docs/)
 - [Laboratorio](https://liquidglass.dev/es/#playground)
 - [Instalación](https://liquidglass.dev/es/docs/#install)
 - [Cristal sobre imágenes](https://liquidglass.dev/es/docs/#backdrops)

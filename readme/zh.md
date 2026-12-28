@@ -18,9 +18,9 @@
 <lg-slider value="40" label="音量"></lg-slider>
 ```
 
-## 照片上的玻璃
+## 在图片上叠加玻璃效果
 
-按钮、面板、导航栏、菜单、Toast 和 Dock 会折射它们身后的内容。用容器上的 `data-lg-backdrop` 告诉它们身后是什么：值为空表示容器自己的 CSS 背景，值为选择器则指向容器里的一张图片。
+按钮、面板、导航栏、菜单、轻提示和 Dock 都可以折射背景。请在外层容器上设置 `data-lg-backdrop`。留空时使用容器的 CSS 背景，填入选择器时使用容器内匹配的图片。也可以在单个组件上用 `backdrop` 直接指定图片选择器。
 
 ```html
 <div data-lg-backdrop="img" style="position:relative;padding:2rem">
@@ -34,20 +34,20 @@
 
 ## 组件
 
-- [`lg-switch`](https://liquidglass.dev/zh/docs/#switch) — 一个原生复选框加上玻璃拇指。静止时拇指是实心白色，按住后会变成玻璃，弯折下面的轨道。
-- [`lg-slider`](https://liquidglass.dev/zh/docs/#slider) — 一个原生 range 输入。玻璃拇指只轻微弯折填充条，下面的数值始终读得清。
-- [`lg-segmented`](https://liquidglass.dev/zh/docs/#segmented) — 一个单选组，选中指示器是一块玻璃透镜，在选项之间弹簧移动，速度越快拉得越长。方向键可以切换选项。
-- [`lg-button`](https://liquidglass.dev/zh/docs/#button) — 浮在背景上的玻璃胶囊，按下时会被挤压。设置 `href` 时渲染成链接。
-- [`lg-panel`](https://liquidglass.dev/zh/docs/#panel) — 磨砂玻璃卡片，里面可以放任何内容；放在面板里的控件要设 `--lg-surface: transparent`。
-- [`lg-navbar`](https://liquidglass.dev/zh/docs/#navbar) — 由链接或按钮组成的玻璃胶囊，玻璃指示器跟随指针，并停在当前项（`aria-current="page"`）上。
-- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh/docs/#menubar) — 悬浮的玻璃菜单栏，菜单展开为磨砂玻璃面板，高亮本身是一块在菜单项之间滑动的玻璃。方向键、回车、Esc 的行为和桌面菜单栏一致。
-- [`lg-toast` / `toast()`](https://liquidglass.dev/zh/docs/#toast) — Toast 带着弹簧从顶部落下，落地时被拉伸，到时间自动离开；会通过礼貌型的 live region 播报给读屏软件。
-- [`lg-dock`](https://liquidglass.dev/zh/docs/#dock) — 放图标按钮的玻璃托盘，一块放大透镜跟随指针（或键盘焦点）在图标上移动。
-- [`lg-lens`](https://liquidglass.dev/zh/docs/#lens) — 包住任意内容，用跟随指针的透镜去折射它。透镜以外是原始 DOM：文字可选中、链接可点击。内容要有不透明的背景。
+- [`lg-switch`](https://liquidglass.dev/zh/docs/#switch) — 开关基于原生复选框实现。滑钮静止时为纯白色，按住开关时会变成透明玻璃，呈现下方轨道的折射效果。
+- [`lg-slider`](https://liquidglass.dev/zh/docs/#slider) — 滑块基于原生范围输入控件实现。玻璃滑钮只对轨道的填充部分产生轻微折射，方便判断当前值。
+- [`lg-segmented`](https://liquidglass.dev/zh/docs/#segmented) — 分段控件是一组单选按钮。标示选中项的玻璃透镜在选项间弹性滑动，移动越快，拉伸越明显。可用方向键切换选项。
+- [`lg-button`](https://liquidglass.dev/zh/docs/#button) — 胶囊形玻璃按钮，按下时会轻微变形。设置 `href` 后，组件会渲染为链接。
+- [`lg-panel`](https://liquidglass.dev/zh/docs/#panel) — 磨砂玻璃面板可容纳任意内容。建议为面板内的控件设置 `--lg-surface: transparent`。
+- [`lg-navbar`](https://liquidglass.dev/zh/docs/#navbar) — 导航栏由链接或按钮组成。玻璃指示器跟随指针移动，指针离开后回到当前项（`aria-current="page"`）。
+- [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh/docs/#menubar) — 悬浮菜单栏中的菜单以磨砂玻璃面板展开，高亮效果随选中项滑动。可用方向键、回车键和 Esc 键操作菜单。
+- [`lg-toast` / `toast()`](https://liquidglass.dev/zh/docs/#toast) — 轻提示从顶部滑入，带有弹性拉伸效果，默认会自动消失。提示区域设置了 `aria-live="polite"`，屏幕阅读器会在当前内容朗读完后播报提示。
+- [`lg-dock`](https://liquidglass.dev/zh/docs/#dock) — Dock 是放置图标按钮的玻璃工具栏。放大镜随指针或键盘焦点在图标间移动。
+- [`lg-lens`](https://liquidglass.dev/zh/docs/#lens) — 用此元素包裹需要折射的内容，透镜会跟随指针移动。透镜外保留原始 DOM，文字仍可选中，链接仍可点击。请为内容设置不透明背景。
 
 ## 核心 API
 
-`createGlass(element, options)` 可以给任意元素加一块透镜，弯折这个元素自己的像素。移动透镜开销很小，只有形状或光学参数变化时才重新生成位移贴图。
+`createGlass(element, options)` 为指定元素添加透镜，通过移动元素自身的像素模拟折射。移动透镜时会复用位移贴图。更改透镜形状或光学参数时可能需要生成新贴图。
 
 ```js
 import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
@@ -58,23 +58,23 @@ lens.update({ x: 96 })
 target.addEventListener('dblclick', () => lens.destroy(), { once: true })
 ```
 
-[光学属性](https://liquidglass.dev/zh/docs/#optics) · [主题](https://liquidglass.dev/zh/docs/#theming) · [WebGL](https://liquidglass.dev/zh/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
+[光学属性](https://liquidglass.dev/zh/docs/#optics) · [主题设置](https://liquidglass.dev/zh/docs/#theming) · [WebGL](https://liquidglass.dev/zh/docs/#webgl) · [TypeScript](https://github.com/gentpan/liquidglass/tree/main/lib)
 
 ## 浏览器支持
 
 在 Chrome、Safari 和 Firefox 中，用 `data-lg-backdrop` 指定背景图片即可获得折射效果。对于组件背后的任意页面内容，只有 Chromium 支持折射，其他浏览器会显示磨砂模糊效果。
 
-被滤镜处理的区域不要太大：WebKit 对滤镜输入尺寸有上限，特别大的玻璃可能碎成块。
+请控制滤镜的作用范围。WebKit 对滤镜的输入尺寸有限制，区域过大时可能出现分块现象。
 
-## AI 编程 skill
+## AI 编程助手技能
 
-仓库里附带 `liquid-glass-web` 这个 skill，可用于 Claude Code 和 Codex。它会教 AI：这套技术、让效果在 Safari 和 Firefox 里也成立的各引擎修正、各种组件写法，以及一个在 Chrome、WebKit、Firefox 里分别截图的脚本，让 AI 能自己检查做出来的效果。
+仓库提供适用于 Claude Code 和 Codex 的 `liquid-glass-web` 技能，介绍折射原理、浏览器适配方法和组件用法。附带的 macOS 脚本可在 Chrome、WebKit 和 Firefox 中截图，便于对比渲染效果。安装脚本会检测本机的工具目录。
 
 ```sh
 curl -fsSL https://liquidglass.dev/install-skill.sh | sh
 ```
 
-## 致谢与许可
+## 致谢与许可证
 
 MIT 开源。渲染思路受 Aave Labs 的《Building Glass for the Web》启发，代码为独立实现。演示用壁纸版权归各自所有者。
 

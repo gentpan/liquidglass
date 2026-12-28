@@ -7,7 +7,7 @@ Use `data-lg-backdrop` para definir a imagem de fundo e obter refração no Chro
 ## Guia
 
 - [Liquid Glass | 11 componentes web e demonstração de refração](https://liquidglass.dev/pt/)
-- [Documentação do Liquid Glass | Componentes e API WebGL](https://liquidglass.dev/pt/docs/)
+- [Documentação do Liquid Glass | Componentes, SVG e WebGL](https://liquidglass.dev/pt/docs/)
 - [Laboratório](https://liquidglass.dev/pt/#playground)
 - [Instalação](https://liquidglass.dev/pt/docs/#install)
 - [Vidro sobre imagens](https://liquidglass.dev/pt/docs/#backdrops)

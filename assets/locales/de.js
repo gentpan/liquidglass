@@ -79,6 +79,7 @@ export default {
   "start.eyebrow": "Einstieg",
   "sup.engine": "Engine / Plattform",
   "ui": {
+    "stars": "Sterne: {{stars}}",
     "language": "Sprache",
     "light": "Zum hellen Modus wechseln",
     "dark": "Zum dunklen Modus wechseln",
@@ -174,7 +175,7 @@ export default {
   "demo.Overview": "Überblick",
   "demo.Specs": "Daten",
   "demo.Compare": "Vergleich",
-  "demo.Buy": "Kauf",
+  "demo.Buy": "Kaufen",
   "demo.Showatoast": "Mitteilung zeigen",
   "demo.Shanghai": "Shanghai",
   "demo.Cloudy24": "Bewölkt · 24°"
