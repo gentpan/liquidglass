@@ -1,29 +1,31 @@
 # Liquid Glass for the Web
 
-> 用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在 Chrome、Safari 或 Firefox 中实时调整折射效果，复制生成的 HTML 即可使用。
+> Liquid Glass 是一个 JavaScript 组件库，提供 11 个零依赖的 Web 组件。它通过 SVG 位移贴图模拟折射，也提供可选的 WebGL 渲染器，用于处理视频和画布内容。
 
-在 Chrome、Safari 和 Firefox 中，用 `data-lg-backdrop` 指定背景图片即可获得折射效果。对于组件背后的任意页面内容，只有 Chromium 支持折射，其他浏览器会显示磨砂模糊效果。
+每页只需用 `type="module"` 引入一次 `components.min.js`。在图片和玻璃组件的共同容器上设置 `data-lg-backdrop="img"`，即可在 Chrome、Edge、Safari 和 Firefox 中看到图片的折射效果。将 `data-lg-backdrop` 的值留空时，组件会使用容器的 CSS 背景。
+
+未指定背景时，`lg-panel` 等玻璃组件在 Chromium 中会折射下方的页面内容。Safari 和 Firefox 则使用 `--lg-fallback`，默认显示磨砂玻璃效果。
 
 ## 文档
 
 - [Liquid Glass 网页液态玻璃组件库｜11 个 Web 组件与在线调参](https://liquidglass.dev/zh-CN/)
 - [Liquid Glass 中文文档｜组件用法、SVG 折射与 WebGL 渲染](https://liquidglass.dev/zh-CN/docs/)
-- [调参](https://liquidglass.dev/zh-CN/#playground)
+- [在线调整透镜参数](https://liquidglass.dev/zh-CN/#playground)
 - [安装](https://liquidglass.dev/zh-CN/docs/#install)
-- [在图片上叠加玻璃效果](https://liquidglass.dev/zh-CN/docs/#backdrops)
-- [面板](https://liquidglass.dev/zh-CN/docs/#panel)
+- [图片背景与 CSS 背景](https://liquidglass.dev/zh-CN/docs/#backdrops)
+- [面板 · lg-panel](https://liquidglass.dev/zh-CN/docs/#panel)
 - [光学属性](https://liquidglass.dev/zh-CN/docs/#optics)
-- [核心 API](https://liquidglass.dev/zh-CN/docs/#api)
-- [WebGL](https://liquidglass.dev/zh-CN/docs/#webgl)
-- [浏览器支持](https://liquidglass.dev/zh-CN/docs/#support)
-- [AI 编程助手技能](https://liquidglass.dev/zh-CN/docs/#skill)
+- [核心 API · createGlass](https://liquidglass.dev/zh-CN/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/zh-CN/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/zh-CN/docs/#render-lens-map)
+- [WebGL · createGlassRenderer](https://liquidglass.dev/zh-CN/docs/#webgl)
+- [浏览器支持](https://liquidglass.dev/zh-CN/docs/#support)
+- [AI 编程助手技能 · liquid-glass-web](https://liquidglass.dev/zh-CN/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 
-## 语言
+## 语言版本
 
 - [English](https://liquidglass.dev/llms.txt)
 - [简体中文](https://liquidglass.dev/zh-CN/llms.txt)

@@ -95,25 +95,31 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 export function discovery(code, messages, repo) {
   const lang = languages[code];
+  const copy = lang.llms;
   const home = site + route(code);
   const docs = site + route(code, true);
-  const english = code === 'en';
-  const resources = [['install', 'Installation'], ['backdrops', 'Image backdrops'], ['panel', 'Glass panels'], ['optics', 'Lens parameters'],
-    ['api', 'JavaScript API'], ['webgl', 'WebGL'], ['support', 'Browser support'], ['skill', 'Agent skill']];
-  const sections = resources.map(([id, title]) => {
-    const key = {backdrops: 'images', webgl: null}[id];
-    return '- ' + link(english || key === null ? title : text(messages, key || id), docs + '#' + id);
-  });
+  const label = (key, english) => code === 'en' ? english : text(messages, key);
+  const sections = [
+    ['install', label('install', 'Installation')],
+    ['backdrops', copy.backdrops],
+    ['panel', label('panel', 'Glass panel') + ' · lg-panel'],
+    ['optics', label('optics', 'Optical attributes')],
+    ['api', label('api', 'Core API') + ' · createGlass'],
+    ['map-options', 'createGlass · mapWidth, mapHeight, mapRadius, mapScale'],
+    ['render-lens-map', 'renderLensMap(options, scale, encoding)'],
+    ['webgl', 'WebGL · createGlassRenderer'],
+    ['support', label('support', 'Browser support')],
+    ['skill', label('skill', 'AI coding assistant skill') + ' · liquid-glass-web'],
+  ];
   return [
-    '# Liquid Glass for the Web', '', '> ' + lang.intro, '',
-    lang.support,
-    '', '## ' + (english ? 'Documentation' : text(messages, 'docs')), '',
-    '- ' + link(lang.home, home), '- ' + link(lang.docs, docs), '- ' + link(english ? 'Playground' : messages['nav.playground'], home + '#playground'),
-    ...sections, '- ' + link('createGlass · mapWidth, mapHeight, mapRadius, mapScale', docs + '#map-options'),
-    '- ' + link('renderLensMap(options, scale, encoding)', docs + '#render-lens-map'),
+    '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
+    copy.usage, '', copy.fallback,
+    '', '## ' + copy.docs, '',
+    '- ' + link(lang.home, home), '- ' + link(lang.docs, docs), '- ' + link(copy.playground, home + '#playground'),
+    ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
     '- ' + link('components.min.js', site + '/lib/components.min.js'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
-    '', '## ' + (english ? 'Languages' : messages.ui.language), '',
+    '', '## ' + copy.languages, '',
     ...entries.map(([id, entry]) => '- ' + link(entry.name, site + route(id) + 'llms.txt')), '',
   ].join('\n');
 }

@@ -1,29 +1,31 @@
 # Liquid Glass for the Web
 
-> Crea menús, interruptores y lentes de cristal con 11 componentes web sin dependencias. Ajusta la refracción en Chrome, Safari o Firefox y copia el código HTML.
+> Liquid Glass es una biblioteca de JavaScript con 11 componentes web sin dependencias externas. Simula la refracción mediante mapas de desplazamiento SVG y ofrece un renderizador WebGL opcional para vídeos y contenido de elementos `canvas`.
 
-Indica la imagen de fondo con `data-lg-backdrop` para refractarla en Chrome, Safari y Firefox. Solo Chromium refracta el contenido DOM arbitrario que hay detrás del componente. Los demás motores aplican un desenfoque.
+Carga `components.min.js` una sola vez por página con `type="module"`. Para aplicar la refracción a una imagen en Chrome, Edge, Safari y Firefox, añade `data-lg-backdrop="img"` al contenedor que engloba la imagen y el componente de cristal. Si dejas vacío el valor de `data-lg-backdrop`, se usa el fondo CSS del contenedor.
 
-## Guía
+Si no especificas un fondo, en Chromium los componentes de cristal como `lg-panel` refractan el contenido de la página que tienen detrás. Safari y Firefox usan `--lg-fallback`, que por defecto aplica un efecto de cristal esmerilado.
+
+## Documentación
 
 - [Liquid Glass | 11 componentes web y demo de refracción](https://liquidglass.dev/es-ES/)
 - [Documentación de Liquid Glass | Componentes, SVG y WebGL](https://liquidglass.dev/es-ES/docs/)
-- [Laboratorio](https://liquidglass.dev/es-ES/#playground)
+- [Ajustes interactivos de la lente](https://liquidglass.dev/es-ES/#playground)
 - [Instalación](https://liquidglass.dev/es-ES/docs/#install)
-- [Cristal sobre imágenes](https://liquidglass.dev/es-ES/docs/#backdrops)
-- [Panel](https://liquidglass.dev/es-ES/docs/#panel)
+- [Imágenes de fondo y fondos CSS](https://liquidglass.dev/es-ES/docs/#backdrops)
+- [Panel · lg-panel](https://liquidglass.dev/es-ES/docs/#panel)
 - [Atributos ópticos](https://liquidglass.dev/es-ES/docs/#optics)
-- [API principal](https://liquidglass.dev/es-ES/docs/#api)
-- [WebGL](https://liquidglass.dev/es-ES/docs/#webgl)
-- [Compatibilidad](https://liquidglass.dev/es-ES/docs/#support)
-- [Habilidad para IA](https://liquidglass.dev/es-ES/docs/#skill)
+- [API principal · createGlass](https://liquidglass.dev/es-ES/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/es-ES/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/es-ES/docs/#render-lens-map)
+- [WebGL · createGlassRenderer](https://liquidglass.dev/es-ES/docs/#webgl)
+- [Compatibilidad](https://liquidglass.dev/es-ES/docs/#support)
+- [Habilidad para IA · liquid-glass-web](https://liquidglass.dev/es-ES/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 
-## Idioma
+## Idiomas
 
 - [English](https://liquidglass.dev/llms.txt)
 - [简体中文](https://liquidglass.dev/zh-CN/llms.txt)

@@ -822,6 +822,40 @@ test('English is the default and locale links preserve a shared lens URL', async
   await page.waitForURL(base + '/fr-FR/');
 });
 
+test('llms.txt preserves API names, localized anchors and links to every language', async () => {
+  const { languages, route } = await import('../scripts/languages.mjs');
+  const origin = 'https://liquidglass.dev';
+  const editions = Object.entries(languages);
+  const alternates = editions.map(([code, lang]) => [lang.name, origin + route(code) + 'llms.txt']);
+  const summaries = new Set();
+  for (const [code] of editions) {
+    const home = route(code);
+    const docs = route(code, true);
+    const guide = fs.readFileSync(path.join(ROOT, home, 'llms.txt'), 'utf8');
+    assert.doesNotMatch(guide, /undefined|<code>|&lt;/, code);
+    const [intro, links, translations] = guide.trim().split(/^## .+\n/gm);
+    summaries.add(intro.match(/^> (.+)$/m)?.[1]);
+    for (const term of ['11', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
+      '`data-lg-backdrop`', 'lg-panel', 'Chromium', 'Safari', 'Firefox', '--lg-fallback']) {
+      assert.ok(intro.includes(term), `${code}: ${term}`);
+    }
+    const list = section => [...section.matchAll(/^- \[([^\]]+)\]\((https:\/\/[^)]+)\)$/gm)].map(m => m.slice(1));
+    assert.deepEqual(list(translations), alternates, code);
+    const targets = new Map(list(links).map(([name, url]) => [url, name]));
+    for (const [root, ids] of [[home, ['', 'playground']], [docs, ['', 'install', 'backdrops', 'panel', 'optics',
+      'api', 'map-options', 'render-lens-map', 'webgl', 'support', 'skill']]]) {
+      const html = fs.readFileSync(path.join(ROOT, root, 'index.html'), 'utf8');
+      for (const id of ids) {
+        const url = origin + root + (id ? '#' + id : '');
+        assert.ok(targets.has(url) && (!id || html.includes(`id="${id}"`)), url);
+      }
+    }
+    assert.match(targets.get(origin + docs + '#webgl'), /createGlassRenderer/);
+    assert.match(targets.get(origin + docs + '#render-lens-map'), /renderLensMap\(options, scale, encoding\)/);
+  }
+  assert.ok(!summaries.has(undefined) && summaries.size === editions.length);
+});
+
 test('each localized route has static content, self-canonical metadata and reciprocal alternates', async ({ page, base }) => {
   const { languages, route } = await import('../scripts/languages.mjs');
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
