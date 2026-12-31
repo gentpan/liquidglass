@@ -906,7 +906,7 @@ test('llms.txt preserves API names, localized anchors and links to every languag
     assert.doesNotMatch(guide, /undefined|<code>|&lt;/, code);
     const [intro, links, translations] = guide.trim().split(/^## .+\n/gm);
     summaries.add(intro.match(/^> (.+)$/m)?.[1]);
-    for (const term of ['59', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
+    for (const term of ['65', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
       '`data-lg-backdrop`', 'lg-panel', 'Chromium', 'Safari', 'Firefox', '--lg-fallback']) {
       assert.ok(intro.includes(term), `${code}: ${term}`);
     }
@@ -929,7 +929,8 @@ test('llms.txt preserves API names, localized anchors and links to every languag
       'counter', 'badge', 'toolbar', 'sidebar', 'speed-dial', 'glass-group',
       'swipe-actions', 'chip', 'textarea', 'picker',
       'page-control', 'edit-menu', 'reorder-list', 'command-palette', 'pull-refresh',
-      'text-magnifier', 'morph', 'spotlight', 'large-title', 'token-input', 'calendar', 'submenu', 'selection-list', 'split-view', 'palette', 'nav-stack', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
+      'text-magnifier', 'morph', 'spotlight', 'large-title', 'token-input', 'calendar', 'submenu', 'selection-list', 'split-view', 'palette', 'nav-stack',
+      'image-viewer', 'control-center', 'transform-box', 'pin-input', 'split-button', 'tabs', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
       const id = element === 'menu' ? 'menubar' : element;
       assert.ok(targets.get(origin + docs + '#' + id).includes('`lg-' + element + '`'), code + ': ' + element);
     }
@@ -2739,13 +2740,23 @@ test('automatic quality restores full resolution after sustained slow updates', 
     const initial = target.style.maskImage;
     const full = await readWidth();
     let now = 1000;
+    const encode = HTMLCanvasElement.prototype.toDataURL;
     try {
       performance.now = () => now;
-      for (let i=0;i<7;i++) {
-        now += 35;
-        lens.update({refraction:i+2});
+      // A slow input cadence alone does not require lower resolution.
+      // Simulate actual map generation costing 12 ms per 35 ms frame.
+      HTMLCanvasElement.prototype.toDataURL = function(...args) {
+        now += 12;
+        return encode.apply(this,args);
+      };
+      for (let i=0;i<8;i++) {
+        now += 23;
+        lens.update({curvature:i===7 ? 4 : 4.01+i*.05});
       }
-    } finally { delete performance.now; }
+    } finally {
+      HTMLCanvasElement.prototype.toDataURL = encode;
+      delete performance.now;
+    }
     await wait(()=>target.style.maskImage!==initial);
     const low = await readWidth();
     await wait(()=>target.style.maskImage===initial);

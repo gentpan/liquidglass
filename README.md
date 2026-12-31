@@ -2,7 +2,7 @@
 
 **English** · [简体中文](readme/zh.md) · [繁體中文](readme/zh-TW.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
 
-**Liquid Glass** is a JavaScript library with 59 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
+**Liquid Glass** is a JavaScript library with 65 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
 
 [Live demos](https://liquidglass.dev/#components) · [Tune a lens](https://liquidglass.dev/#playground) · [Installation](https://liquidglass.dev/docs/#install) · [API reference](https://liquidglass.dev/docs/#api) · [Agent skill](skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-14"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -33,7 +33,7 @@ The [playground](https://liquidglass.dev/#playground) lets you compare refractio
 
 | Goal | Entry point |
 | --- | --- |
-| Add all 59 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
+| Add all 65 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
 | Read or modify the source | Keep [`components.js`](lib/components.js) and [`liquid-glass.js`](lib/liquid-glass.js) together and import `components.js` |
 | Apply a lens to an existing DOM element | Import `createGlass` from [`liquid-glass.js`](lib/liquid-glass.js) |
 | Render glass over video or canvas content | Import `createGlassRenderer` from [`glass-webgl.js`](lib/glass-webgl.js). Keep `liquid-glass.js` in the same directory. |
@@ -73,6 +73,8 @@ Add this example below the first one and replace `photo.jpg` with your image URL
 | Numbers, navigation and grouping | [`lg-counter`](https://liquidglass.dev/docs/#counter), [`lg-badge`](https://liquidglass.dev/docs/#badge), [`lg-toolbar`](https://liquidglass.dev/docs/#toolbar), [`lg-sidebar`](https://liquidglass.dev/docs/#sidebar), [`lg-speed-dial`](https://liquidglass.dev/docs/#speed-dial), [`lg-glass-group`](https://liquidglass.dev/docs/#glass-group) |
 | List actions and input | [`lg-swipe-actions`](https://liquidglass.dev/docs/#swipe-actions), [`lg-chip`](https://liquidglass.dev/docs/#chip), [`lg-textarea`](https://liquidglass.dev/docs/#textarea), [`lg-picker`](https://liquidglass.dev/docs/#picker) |
 | Lists, navigation and editing | [`lg-reorder-list`](https://liquidglass.dev/docs/#reorder-list), [`lg-page-control`](https://liquidglass.dev/docs/#page-control), [`lg-command-palette`](https://liquidglass.dev/docs/#command-palette), [`lg-pull-refresh`](https://liquidglass.dev/docs/#pull-refresh), [`lg-edit-menu`](https://liquidglass.dev/docs/#edit-menu) |
+| Verification, actions and content tabs | [`lg-pin-input`](https://liquidglass.dev/docs/#pin-input), [`lg-split-button`](https://liquidglass.dev/docs/#split-button), [`lg-tabs`](https://liquidglass.dev/docs/#tabs) |
+| Image and control interactions | [`lg-image-viewer`](https://liquidglass.dev/docs/#image-viewer), [`lg-control-center`](https://liquidglass.dev/docs/#control-center), [`lg-transform-box`](https://liquidglass.dev/docs/#transform-box) |
 | Layout, colours and local navigation | [`lg-split-view`](https://liquidglass.dev/docs/#split-view), [`lg-palette`](https://liquidglass.dev/docs/#palette), [`lg-nav-stack`](https://liquidglass.dev/docs/#nav-stack) |
 | Input, dates and collections | [`lg-token-input`](https://liquidglass.dev/docs/#token-input), [`lg-calendar`](https://liquidglass.dev/docs/#calendar), [`lg-submenu`](https://liquidglass.dev/docs/#submenu), [`lg-selection-list`](https://liquidglass.dev/docs/#selection-list) |
 | Transitions and guidance | [`lg-morph`](https://liquidglass.dev/docs/#morph), [`lg-spotlight`](https://liquidglass.dev/docs/#spotlight), [`lg-large-title`](https://liquidglass.dev/docs/#large-title), [`lg-text-magnifier`](https://liquidglass.dev/docs/#text-magnifier) |
@@ -92,7 +94,7 @@ The engine computes a displacement map from the lens shape. The SVG `feDisplacem
 Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-14'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -193,6 +195,53 @@ The optional third argument accepts two flags, both `false` by default. `opaque`
 - A centered `lg-dialog` uses a modal native dialog. Listen for `close` and read `returnValue` to identify the submit button of a `method="dialog"` form. Escape and outside clicks dismiss it without submitting.
 - Overlays accept a native button with `slot="trigger"` or a selector in `trigger`. Call `show(anchor?)`, `close()` or set `open`. A popover needs an anchor. Use `data-lg-close` on a dismissal control. Sheets use a modal dialog. Their sorted `snap-points` are fractions of the viewport height, defaulting to 0.45 and 0.85. Drag the handle, use the arrow keys or call `snapTo(index)`. The `snapchange` event reports `detail.index`. Use `handle-label` to localize the handle.
 - Drag across a segmented control or navbar to preview, then release to commit. For buttons, panels and navbars over an explicit, readable image, `tone="auto"` samples local brightness to adjust text and tint. Unreadable images keep the normal theme.
+
+## Verification codes, split buttons and content tabs
+
+```html
+<lg-pin-input label="Verification code" name="code" length="6" required></lg-pin-input>
+
+<lg-split-button label="Save" menu-label="More save options" value="save">
+  <button value="copy">Save a copy</button>
+  <button value="export">Export</button>
+</lg-split-button>
+
+<lg-tabs label="Document" value="overview" activation="manual">
+  <button value="overview">Overview</button>
+  <button value="notes">Notes</button>
+  <div data-panel="overview">Document details</div>
+  <div data-panel="notes"><textarea aria-label="Notes"></textarea></div>
+</lg-tabs>
+```
+
+- `lg-pin-input` uses one native text input for all digits. It preserves leading zeros, accepts pasted codes and defaults to `autocomplete="one-time-code"`. Set `length` from 1 to 12 (default 6). Use `name`, `form`, `value`, `required`, `readonly` and `disabled` as on a native field. Listen for `input` or `change`, or read `event.detail.value` on `complete` when the user fills the code. Access the input via `.control`, call `.focus()` or `.clear()`, and verify submitted codes on the server.
+- `lg-split-button` has two focusable buttons, `.primary` and `.trigger`. Only the primary button submits a form when you set `type="submit"`. It accepts `name`, `value` and `form`. Cancel the `primary` event to prevent submission. Menu choices emit `select`. Both events expose `detail.item` and `detail.value`. Use Alt+Down to open the menu, arrows to move and Escape to return. The host supports `disabled`, `open`, `.show()` and `.close()`.
+- Pair each direct button in `lg-tabs` with a direct `data-panel` child using the same unique value. Inactive panels stay mounted, preserving edits and scroll positions. Left and Right follow the writing direction. Home and End move to the first and last available tabs. Activation follows focus by default. With `activation="manual"`, use Enter or Space to select. Set `.value` in code and listen for user changes on `change` (`detail.value`). When panels contain form controls, check `event.target === tabs` to distinguish tab selection from a child field change.
+
+## Viewing photos, editing objects and linking controls
+
+```html
+<lg-image-viewer label="Image viewer" full-src="original.jpg" max-zoom="5">
+  <img src="preview.jpg" alt="Mountain">
+</lg-image-viewer>
+
+<lg-transform-box label="Move" scale-label="Scale" rotate-label="Rotate" rotation="-8">
+  <img src="city.jpg" alt="City">
+</lg-transform-box>
+
+<lg-control-center label="Audio" on-label="On" off-label="Off">
+  <div data-unit="sound" data-title="Sounds">
+    <lg-switch checked>Sounds</lg-switch>
+  </div>
+  <div data-unit="volume" data-title="Volume" data-suffix="%" data-requires="sound">
+    <lg-slider label="Volume" value="45"></lg-slider>
+  </div>
+</lg-control-center>
+```
+
+- Give `lg-image-viewer` an `img` or `picture` child. The thumbnail opens a full-viewport dialog. The optional `full-src` loads when opened. Pinch, double-tap or use + and − to zoom. Pan by dragging or pressing arrow keys. Press 0 to fit, Escape to close, or swipe down at fit size. Use `show()`, `close()`, `zoomTo(factor)` and `reset()`. Listen for `zoom` to read `detail.zoom`, `detail.x` and `detail.y`.
+- Set the height of `lg-transform-box` in CSS. Move the content with a drag, scale it with a corner, or rotate it with the top handle. Two fingers combine all three gestures. The arrow keys move the frame, + and − change scale, and [ and ] rotate it. Escape cancels a drag. Home and `reset()` restore the attribute values. Read `value` or pass a partial object to `setTransform({x, y, scale, rotation})`. Offsets use CSS pixels from the centre, rotation uses degrees. The box keeps the handles reachable. Listen for `input` to preview and `change` to save a gesture.
+- Each direct child of `lg-control-center` needs a unique `data-unit`. Use `data-title` for its label, `data-suffix` for units and `data-primary` to choose the control whose value appears on a tile. An optional `svg` with `slot="icon"` replaces the default icon. Set `data-requires` to the key of a switch tile to gate expansion while preserving the linked value. The example only controls the local panel. Use `expand(key)`, `collapse()`, `toggle(key)` or `refresh()`. Cancel `beforetoggle` to prevent a user or method request. Read `detail.previous` and `detail.expanded` on `toggle`.
 
 ## Split layouts, colour choices and local navigation
 
@@ -390,6 +439,27 @@ menu.addEventListener('select', ({ detail: { value, range } }) => {
 - Chips use native checkboxes. Read or write `selected`, listen for `change` and cancel `remove` with `event.preventDefault()` to keep a removable chip. Delete and Backspace also request removal. Use `remove-label` to translate the verb.
 - Text areas use a native textarea and grow from `rows` to `max-rows` (defaults 3 and 8). `show-count` follows the native maxlength unit. Use `required`, `readonly`, `maxlength` and `form` as usual.
 - The single-column picker uses a native select and the same seven recycled rows as the date and time wheels. Give each option a unique value. Disabled and hidden options are skipped. Use arrow keys, Home/End, drag, click or wheel. Use `value` for programmatic changes and `change` for commits.
+
+## Glass cutouts and popup motion
+
+Use `cutout="x y width height radius"` on `lg-panel` or `lg-glass-group`. Coordinates are local CSS pixels with the origin at the top left. The optional radius controls the inner superellipse. Both the glass and pointer hit area have an opening, so a button behind it stays clickable. Keep interactive descendants outside the opening.
+
+```html
+<lg-panel class="squircle" cutout="12 12 56 56 22" materialize>
+  <div style="padding: 28px 20px 28px 84px">Playback</div>
+</lg-panel>
+<lg-popover liquid-bridge materialize>
+  <button slot="trigger" type="button">Options</button>
+  <lg-switch checked>Repeat</lg-switch>
+  <button type="button" data-lg-close>Done</button>
+</lg-popover>
+```
+
+- Add `liquid-bridge` to `lg-popover`, `lg-menu`, `lg-select` or `lg-split-button` for a temporary glass connection across a short vertical gap. The decoration ignores pointer input and disappears when the page scrolls. Browsers without the Popover API skip the connector.
+- Add `materialize` to a panel, popover, sheet or dialog for a reversible glass and content transition. Call `panel.reveal(false)` and `panel.reveal()` to hide and restore an existing panel. Reduced motion skips the transition.
+- With `lg-sheet`, `fade-from="1"` starts dimming as the sheet moves from its first stop to its second. Stops are zero-indexed. `scroll-lock` sets the delay in milliseconds after touch scrolling (default 100). With `dismissible="false"`, provide a visible `data-lg-close` button. Escape, backdrop clicks and pulling down will leave the sheet open.
+- Long-press the Back button in `lg-nav-stack` or use Alt+ArrowDown to select an ancestor. Call `popTo(key)` to return to it directly. On `lg-transform-box`, enable `snap-edges="6"` for a six-pixel threshold or `snap-angle="15"` for fifteen-degree steps. Shift bypasses snapping while dragging.
+- Set `lighting`, `refraction`, `blur` or `quality` directly on a mounted glass surface to update it. Automatic ink accounts for visibility and the brightness, contrast and grayscale filters on selected layers. Offscreen surfaces defer map encoding until they approach the viewport.
 
 ## Backgrounds, motion and rendering cost
 

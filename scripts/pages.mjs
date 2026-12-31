@@ -74,6 +74,12 @@ function languageMenu(code, docs) {
 // Only translate visible text, accessible names and the two toast messages.
 // Keep identifiers, CSS, form values, shortcuts and JS event names intact.
 const sampleKeys = {
+  'Verification code':'fx.pin-inputTitle', 'More save options':'fx.saveOptions',
+  'Save a copy':'fx.saveCopy', 'Export':'fx.exportFile',
+  'Image viewer': 'fx.image-viewerTitle', 'Control centre': 'fx.control-centerTitle', 'Transform box': 'fx.transform-boxTitle',
+  'Zoom in': 'fx.zoomIn', 'Zoom out': 'fx.zoomOut', 'Scale': 'fx.scale',
+  'Rotate': 'fx.rotate', 'On': 'fx.on', 'Off': 'fx.off',
+  Brightness: 'sc.control.display',
   'Split view': 'fx.split-viewTitle', 'Colour palette': 'fx.paletteTitle', 'Navigation stack': 'fx.nav-stackTitle',
   'Albums': 'fx.albums', 'Preview': 'fx.preview', 'Accent colour': 'fx.accentColour',
   'Black': 'fx.black', 'Graphite': 'fx.graphite', 'Silver': 'fx.silver',
@@ -118,6 +124,14 @@ const sampleKeys = {
   'Saved to Photos': 'example.saved', 'New message': 'example.message',
 };
 
+const exampleLabels = [
+  'placeholder', 'data-title', 'back-label', 'data-scope', 'scope-label', 'empty-label',
+  'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label',
+  'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label',
+  'zoom-in-label', 'zoom-out-label', 'reset-label', 'scale-label', 'rotate-label', 'on-label',
+  'off-label', 'menu-label',
+];
+
 function translateSample(source, kind, messages) {
   const lookup = value => {
     const key = sampleKeys[value];
@@ -136,8 +150,8 @@ function translateSample(source, kind, messages) {
     if (node.tagName === 'script' || node.tagName === 'style') return;
     const loc = node.sourceCodeLocation;
     for (const { name, value } of node.attrs ?? []) {
-      if (name === 'alt' && !sampleKeys[value]) continue;
-      if (!['alt', 'label', 'aria-label', 'placeholder', 'data-title', 'back-label', 'data-scope', 'scope-label', 'empty-label', 'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label', 'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label', 'handle-label', 'pending-label', 'error-label'].includes(name)) continue;
+      if ((name === 'alt' && !sampleKeys[value]) || value === 'Wi-Fi') continue;
+      if (!['alt', 'label', 'aria-label', ...exampleLabels, 'handle-label', 'pending-label', 'error-label'].includes(name)) continue;
       const attr = loc.attrs[name];
       edits.push([attr.startOffset, attr.endOffset, `${name}="${escape(lookup(value))}"`]);
     }
@@ -193,8 +207,8 @@ function translate(html, code, messages) {
     for (const [name, key] of Object.entries({ 'pending-label': 'pending', 'success-label': 'done', 'error-label': 'retry', 'handle-label': 'resize' })) {
       if (attrs[name]) attr(name, messages[sampleKeys[attrs[name]]] ?? messages['fx.' + key]);
     }
-    for (const name of ['placeholder', 'data-title', 'back-label', 'data-scope', 'scope-label', 'empty-label', 'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label', 'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label']) {
-      const translated = messages[sampleKeys[attrs[name]]];
+    for (const name of exampleLabels) {
+      const translated = messages[sampleKeys[attrs[name]]] ?? (name === 'data-title' && labels[attrs[name]]);
       if (translated) attr(name, translated);
     }
     if (attrs.srcset) attr('srcset', attrs.srcset.replaceAll(/(^|,\s*)(?:\.\.\/)?images\//g, '$1/images/'));

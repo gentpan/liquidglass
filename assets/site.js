@@ -1,6 +1,6 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
 import './header.js?v=locales-2';
-import { toast, renderLensMap } from '../lib/components.min.js?v=controls-13';
+import { toast, renderLensMap } from '../lib/components.min.js?v=controls-15';
 import { notifyCopy } from './toast/notify.js';
 import { t, localLabel } from './i18n.js?v=regions-2';
 
@@ -332,6 +332,22 @@ for (const stage of $$('.scene-desktop, .scene-game, .scene-notify, #toast-demo'
   });
 }
 
+for (const demo of $$('.fx-transform')) {
+  const box = $('lg-transform-box', demo);
+  const readout = $('output', demo);
+  const update = () => {
+    const { scale, rotation } = box.value;
+    readout.value = `${Math.round(scale * 100)}% · ${Math.round(rotation)}°`;
+  };
+  box.addEventListener('input', update);
+  $('.fx-transform__tools button', demo).addEventListener('click', () => {
+    box.reset();
+    update();
+  });
+  new ResizeObserver(update).observe(box);
+  update();
+}
+
 for (const albums of $$('.fx-albums')) {
   const split = albums.closest('lg-split-view');
   const print = $('.fx-print', split);
@@ -611,7 +627,7 @@ if (pgLens) {
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
         .join('\n  ');
-      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 
 <lg-lens
   ${attrs}>
@@ -648,7 +664,7 @@ $('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
   const input = $('input', stage);
   start.disabled = true;
   try {
-    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=controls-13');
+    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=controls-15');
     const source = document.createElement('canvas');
     source.width = 1440;
     source.height = 576;
@@ -715,4 +731,14 @@ for (const dialog of $$('lg-dialog[data-rename]')) {
   dialog.addEventListener('close', () => {
     if (dialog.returnValue === 'save') output.textContent = input.value;
   });
+}
+
+for (const example of $$('.fx-action-pair')) {
+  const button = $('lg-split-button',example);
+  const feedback = $('output',example);
+  const confirm = e => {
+    feedback.textContent = '✓ ' + e.detail.item.textContent.trim();
+  };
+  button.addEventListener('primary', confirm);
+  button.addEventListener('select', confirm);
 }

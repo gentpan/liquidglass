@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass 是一个 JavaScript 组件库，提供 59 个零依赖的 Web 组件。它通过 SVG 位移贴图模拟折射，也提供可选的 WebGL 渲染器，用于处理视频和画布内容。
+> Liquid Glass 是一个 JavaScript 组件库，提供 65 个零依赖的 Web 组件。它通过 SVG 位移贴图模拟折射，也提供可选的 WebGL 渲染器，用于处理视频和画布内容。
 
 每页只需用 `type="module"` 引入一次 `components.min.js`。在图片和玻璃组件的共同容器上设置 `data-lg-backdrop="img"`，即可在 Chrome、Edge、Safari 和 Firefox 中看到图片的折射效果。将 `data-lg-backdrop` 的值留空时，组件会使用容器的 CSS 背景。
 
 未指定背景时，`lg-panel` 等玻璃组件在 Chromium 中会折射下方的页面内容。Safari 和 Firefox 则使用 `--lg-fallback`，默认显示磨砂玻璃效果。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -75,6 +75,12 @@
 - [可调分栏 `lg-split-view`](https://liquidglass.dev/zh-CN/docs/#split-view)
 - [色板选择器 `lg-palette`](https://liquidglass.dev/zh-CN/docs/#palette)
 - [局部导航栈 `lg-nav-stack`](https://liquidglass.dev/zh-CN/docs/#nav-stack)
+- [图片查看器 `lg-image-viewer`](https://liquidglass.dev/zh-CN/docs/#image-viewer)
+- [控制中心 `lg-control-center`](https://liquidglass.dev/zh-CN/docs/#control-center)
+- [变换框 `lg-transform-box`](https://liquidglass.dev/zh-CN/docs/#transform-box)
+- [验证码输入 `lg-pin-input`](https://liquidglass.dev/zh-CN/docs/#pin-input)
+- [分裂按钮 `lg-split-button`](https://liquidglass.dev/zh-CN/docs/#split-button)
+- [内容标签页 `lg-tabs`](https://liquidglass.dev/zh-CN/docs/#tabs)
 - [面板 `lg-panel`](https://liquidglass.dev/zh-CN/docs/#panel)
 - [导航栏 `lg-navbar`](https://liquidglass.dev/zh-CN/docs/#navbar)
 - [菜单栏与菜单 `lg-menubar` `lg-menu`](https://liquidglass.dev/zh-CN/docs/#menubar)
@@ -89,7 +95,7 @@
 - [浏览器支持](https://liquidglass.dev/zh-CN/docs/#support)
 - [无障碍](https://liquidglass.dev/zh-CN/docs/#a11y)
 - [AI 编程助手技能 · liquid-glass-web](https://liquidglass.dev/zh-CN/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-13)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

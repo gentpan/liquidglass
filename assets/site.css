@@ -1515,7 +1515,7 @@ lg-sheet:not(:defined), lg-popover:not(:defined) { visibility: hidden; }
 .fx-zoom lg-text-magnifier > p { cursor: text; }
 
 /* Collection demos share a local backdrop with the glass they display. */
-:is(lg-token-input,lg-calendar,lg-selection-list,lg-submenu,lg-split-view,lg-nav-stack,lg-palette):not(:defined) { visibility: hidden; }
+:is(lg-token-input,lg-calendar,lg-selection-list,lg-submenu,lg-split-view,lg-nav-stack,lg-palette,lg-image-viewer,lg-transform-box,lg-control-center):not(:defined) { visibility: hidden; }
 .fx-collection:is(.stage,.demo) {
   isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); place-items: center;
   padding: var(--space-6) var(--space-4); min-height: 288px; aspect-ratio: auto; overflow: hidden;
@@ -1588,3 +1588,80 @@ lg-sheet:not(:defined), lg-popover:not(:defined) { visibility: hidden; }
 .fx-collection lg-nav-stack { height: 248px; }
 .fx-collection lg-nav-stack :is(lg-switch,lg-slider) { width: 100%; margin: 8px 0; }
 :is(.scene-nav-stack,.demo-nav-stack) lg-palette { margin: auto; }
+
+/* Photo and control centre examples share the same measured glass backdrop. */
+.fx-collection:is(.scene-image-viewer,.scene-control-center,.demo-control-center,.demo-image-viewer) { min-height: 390px; }
+:is(.scene-image-viewer,.demo-image-viewer) .fx-pattern {
+  background: repeating-linear-gradient(115deg,#080808 0%,#222 16%,#050505 24%,var(--action) 30%,#090909 38%,#222 46%);
+}
+.fx-collection lg-image-viewer { width: min(100%,510px); }
+.fx-collection .lg-view__trigger > img { aspect-ratio: 16 / 9; object-fit: cover; }
+.fx-collection lg-image-viewer img, .fx-transform img { filter: grayscale(1); }
+:is(.scene-control-center,.demo-control-center) .fx-pattern {
+  background: repeating-radial-gradient(ellipse 120% 150% at 0 5%,#040404 0%,#262626 16%,#101010 21%,var(--action) 29%,#070707 35%,#101010 44%);
+}
+:is(.scene-transform-box,.demo-transform-box) .fx-pattern {
+  background: linear-gradient(125deg, #070707, #1e1e1e 23%, #050505 38%, var(--action) 66%, #111 86%);
+}
+.fx-transform {
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-3);
+  width: min(100%,780px);
+}
+.fx-transform .lg-tx__stage {
+  background-image: radial-gradient(circle,rgb(128 128 128 / 53%) 1px, transparent 1.5px);
+  background-size: var(--space-5) var(--space-5); background-position: center;
+}
+.fx-transform__tools {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.fx-transform__tools output {
+  color: #fff; background: #111; font-variant-numeric: tabular-nums;
+  padding: var(--space-2) var(--space-3);
+}
+.fx-transform__tools button {
+  --sq-r: var(--radius); border: 1px solid rgb(255 255 255 / 32%); padding: var(--space-2) var(--space-5);
+  font: inherit; min-height: 44px; color: #111; background: #fff;
+}
+.fx-transform__tools button:hover { color: #fff; background: var(--action); }
+@media (max-width: 520px) {
+  .fx-collection:is(.scene-image-viewer,.demo-image-viewer) { min-height: 272px; }
+  .fx-collection .lg-view__trigger > img { aspect-ratio: 3 / 2; }
+}
+
+/* Interactive verification, split actions and in-place settings. */
+:is(lg-pin-input,lg-split-button,lg-tabs):not(:defined) { visibility: hidden; }
+:is(.scene-pin-input,.demo-pin-input) .fx-pattern {
+  background: repeating-linear-gradient(118deg,#111 0 9%,#222 13%,#000 21%,var(--action) 29%,#060606 40%);
+}
+:is(.scene-split-button,.demo-split-button) .fx-pattern {
+  background: repeating-radial-gradient(ellipse 94% 115% at 85% 140%,#080808 0 18%,#393939 25%,#111 34%,#050505 43%);
+}
+:is(.scene-tabs,.demo-tabs,.demo-cutout) .fx-pattern {
+  background: linear-gradient(120deg,#111 28%,#202020 28% 42%,var(--action) 42% 54%,#222 54% 69%,#090909 69%);
+}
+.fx-action-pair { position: relative; max-width: 100%; text-align: center; }
+.fx-action-pair output {
+  position: absolute; top: calc(100% + var(--space-4)); inset-inline: 0;
+  color: #fff; font-size: var(--text-sm); font-weight: 600;
+}
+.fx-settings-tabs {
+  position: relative; box-sizing: border-box; padding: var(--space-3);
+  width: min(100%,440px); min-width: 0; background: #f5f5f5;
+  color: #111; text-align: start; --lg-text: #111; --lg-track: #bbb;
+}
+.fx-settings-tabs [data-panel]:not([hidden]) {
+  display: grid; min-height: 100px; align-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4); font-size: var(--text-sm);
+}
+.fx-settings-tabs lg-slider { width: 100%; }
+.fx-cutout { position: relative; width: min(100%, 276px); }
+.fx-cutout lg-panel { height: 84px; --lg-tint: rgb(0 0 0 / 54%); color: white; }
+.fx-cutout .lg-panel__body { height: 100%; display: grid; place-items: center; padding: 0 var(--space-4) 0 var(--space-20); }
+.fx-cutout lg-popover > [slot=trigger] {
+  position: absolute; top: 18px; left: 18px; display: grid; place-items: center;
+  width: 48px; height: 48px; color: white; background: var(--action); border: 0;
+  font: inherit; font-size: var(--text-xl); cursor: pointer;
+}
+.fx-cutout lg-popover > [slot=trigger]:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.fx-cutout .lg-overlay__body { display: grid; gap: var(--space-5); }

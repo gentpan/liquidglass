@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-外部ライブラリ不要の 59 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
+外部ライブラリ不要の 65 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
 
 [ホーム](https://liquidglass.dev/ja-JP/) · [作例](https://liquidglass.dev/ja-JP/#components) · [実験室](https://liquidglass.dev/ja-JP/#playground) · [ドキュメント](https://liquidglass.dev/ja-JP/docs/) · [コア API](https://liquidglass.dev/ja-JP/docs/#api) · [AI エージェントのスキル](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -115,6 +115,12 @@
 - [`lg-split-view`](https://liquidglass.dev/ja-JP/docs/#split-view) — 仕切りをドラッグするか矢印キーで幅を変更します。画面が狭いときはアルバムとプレビューを切り替えられます。
 - [`lg-palette`](https://liquidglass.dev/ja-JP/docs/#palette) — 色をクリックするか矢印キーで選びます。チェックマークと色名で選択した色がわかります。
 - [`lg-nav-stack`](https://liquidglass.dev/ja-JP/docs/#nav-stack) — 設定を開き、左端からスワイプするか Esc を押して戻ります。ページごとにスクロール位置を記憶します。
+- [`lg-image-viewer`](https://liquidglass.dev/ja-JP/docs/#image-viewer) — 写真を全画面で開きます。ピンチまたはダブルクリックで拡大・縮小し、拡大後はドラッグで移動できます。元のサイズで下にスワイプすると閉じます。
+- [`lg-control-center`](https://liquidglass.dev/ja-JP/docs/#control-center) — タイルを開いて設定を変更します。サウンドをオフにすると音量調整が無効になり、オンに戻すと前の音量が復元されます。
+- [`lg-transform-box`](https://liquidglass.dev/ja-JP/docs/#transform-box) — 写真をドラッグして移動し、四隅でサイズを変更し、上のハンドルで回転します。リセットすると位置、倍率、角度が元に戻ります。
+- [`lg-pin-input`](https://liquidglass.dev/ja-JP/docs/#pin-input) — 6 桁の数字を入力するか貼り付けます。ガラスがカーソルに追従し、先頭のゼロもそのまま残ります。
+- [`lg-split-button`](https://liquidglass.dev/ja-JP/docs/#split-button) — メインボタンで保存します。矢印を押すか、Alt と下矢印キーで他の操作を表示します。
+- [`lg-tabs`](https://liquidglass.dev/ja-JP/docs/#tabs) — 矢印キーでパネルを切り替えます。別のパネルに移動しても設定は保持されます。
 - [`lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
 - [`lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar) — リンクやボタンが並ぶナビゲーションバーです。ガラスのインジケーターはポインターを追い、バーから離れると現在の項目（`aria-current="page"`）に戻ります。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar) — メニューバーの各メニューがすりガラスのパネルとして開き、項目の間をハイライトが滑らかに移動します。矢印キー、Enter キー、Esc キーで操作できます。
@@ -133,7 +139,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

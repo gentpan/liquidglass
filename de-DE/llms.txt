@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass ist eine JavaScript-Bibliothek mit 59 Webkomponenten ohne externe Abhängigkeiten. Sie simuliert Lichtbrechung mit SVG-Verschiebungskarten. Für Videos und Canvas-Inhalte steht ein optionaler WebGL-Renderer bereit.
+> Liquid Glass ist eine JavaScript-Bibliothek mit 65 Webkomponenten ohne externe Abhängigkeiten. Sie simuliert Lichtbrechung mit SVG-Verschiebungskarten. Für Videos und Canvas-Inhalte steht ein optionaler WebGL-Renderer bereit.
 
 Lade `components.min.js` einmal pro Seite mit `type="module"`. Setze `data-lg-backdrop="img"` auf dem gemeinsamen Container von Bild und Glaskomponente, um den Brechungseffekt in Chrome, Edge, Safari und Firefox zu nutzen. Lässt du den Wert von `data-lg-backdrop` leer, verwendet die Komponente den CSS-Hintergrund des Containers.
 
 Ohne festgelegten Hintergrund wenden Glaskomponenten wie `lg-panel` in Chromium den Brechungseffekt auf den dahinterliegenden Seiteninhalt an. Safari und Firefox verwenden `--lg-fallback`, das standardmäßig für einen Milchglaseffekt sorgt.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -75,6 +75,12 @@ Ohne festgelegten Hintergrund wenden Glaskomponenten wie `lg-panel` in Chromium 
 - [Geteilte Ansicht `lg-split-view`](https://liquidglass.dev/de-DE/docs/#split-view)
 - [Farbpalette `lg-palette`](https://liquidglass.dev/de-DE/docs/#palette)
 - [Navigationsstapel `lg-nav-stack`](https://liquidglass.dev/de-DE/docs/#nav-stack)
+- [Bildbetrachter `lg-image-viewer`](https://liquidglass.dev/de-DE/docs/#image-viewer)
+- [Kontrollzentrum `lg-control-center`](https://liquidglass.dev/de-DE/docs/#control-center)
+- [Transformationsrahmen `lg-transform-box`](https://liquidglass.dev/de-DE/docs/#transform-box)
+- [Bestätigungscode `lg-pin-input`](https://liquidglass.dev/de-DE/docs/#pin-input)
+- [Geteilte Schaltfläche `lg-split-button`](https://liquidglass.dev/de-DE/docs/#split-button)
+- [Inhaltsreiter `lg-tabs`](https://liquidglass.dev/de-DE/docs/#tabs)
 - [Panel `lg-panel`](https://liquidglass.dev/de-DE/docs/#panel)
 - [Navigationsleiste `lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar)
 - [Menüleiste und Menü `lg-menubar` `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar)
@@ -89,7 +95,7 @@ Ohne festgelegten Hintergrund wenden Glaskomponenten wie `lg-panel` in Chromium 
 - [Browserunterstützung](https://liquidglass.dev/de-DE/docs/#support)
 - [Barrierefreiheit](https://liquidglass.dev/de-DE/docs/#a11y)
 - [Skill für KI-Agenten · liquid-glass-web](https://liquidglass.dev/de-DE/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-13)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

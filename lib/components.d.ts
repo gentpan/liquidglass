@@ -123,7 +123,9 @@ export class LgProgress extends HTMLElement {
 }
 export class LgSheet extends Overlay {
   readonly snapIndex: number;
-  snapTo(index: number): void;
+  dismissible: boolean;
+  fadeFrom: number;
+  snapTo(index: number, immediate?: boolean): void;
 }
 export class LgSwitch extends HTMLElement {
   checked: boolean;
@@ -293,8 +295,34 @@ export class LgSegmented extends HTMLElement {
   /** Re-sync the glass copy after changing option labels. */
   refresh(): void;
 }
-export class LgButton extends HTMLElement {}
-export class LgPanel extends HTMLElement {}
+export class LgPinInput extends Field<HTMLInputElement> {
+  /** Number of digits, 1–12. Defaults to six. */
+  length: number;
+  readOnly: boolean;
+  required: boolean;
+  clear(): void;
+  addEventListener: ComponentListener<this, {complete: {value: string}}>;
+}
+export class LgSplitButton extends Overlay {
+  disabled: boolean;
+  readonly primary: HTMLButtonElement;
+  readonly trigger: HTMLButtonElement;
+  refresh(): void;
+  show(): void;
+  close(restore?: boolean): void;
+  addEventListener: ComponentListener<this, {primary: {item: HTMLButtonElement; value: string}}>;
+}
+export class LgTabs extends HTMLElement {
+  value: string | null;
+  activation: 'auto' | 'manual';
+  refresh(): void;
+  addEventListener: ComponentListener<this, {change: {value: string}}>;
+}
+export class LgButton extends HTMLElement { disabled: boolean; }
+export class LgPanel extends HTMLElement {
+  /** Reveal or hide content in place. Add materialize for a reversible transition. */
+  reveal(visible?: boolean): void;
+}
 export class LgNavbar extends HTMLElement {
   setCurrent(index: number): void;
   /** Re-sync the glass copy after changing link text. */
@@ -338,9 +366,61 @@ export class LgNavStack extends HTMLElement {
   disabled: boolean;
   push(key: string): boolean;
   pop(): boolean;
+  /** Return to an ancestor in the current path in one transition. */
+  popTo(key: string): boolean;
   popToRoot(): boolean;
   refresh(): void;
   addEventListener: ComponentListener<this, {beforechange: NavStackDetail; change: NavStackDetail}>;
+}
+
+export interface ImageViewDetail {
+  zoom: number;
+  x: number;
+  y: number;
+}
+export class LgImageViewer extends Overlay {
+  /** A zoom of 1 fits the whole image in the viewport. */
+  readonly zoom: number;
+  readonly maxZoom: number;
+  readonly x: number;
+  readonly y: number;
+  zoomTo(scale: number, center?: {x: number; y: number}): void;
+  reset(): void;
+  addEventListener: ComponentListener<this, {zoom: ImageViewDetail}>;
+}
+
+export interface ControlCenterDetail {
+  previous: string | null;
+  expanded: string | null;
+}
+export class LgControlCenter extends HTMLElement {
+  expanded: string | null;
+  disabled: boolean;
+  expand(key: string): boolean;
+  collapse(): boolean;
+  toggle(key: string): boolean;
+  refresh(): void;
+  addEventListener: ComponentListener<this, {beforetoggle: ControlCenterDetail; toggle: ControlCenterDetail}>;
+}
+
+export interface TransformDetail {
+  /** Offset from the centre of the box in CSS pixels. */
+  x: number;
+  y: number;
+  scale: number;
+  /** Clockwise rotation in degrees. */
+  rotation: number;
+}
+export class LgTransformBox extends HTMLElement {
+  x: number;
+  y: number;
+  scale: number;
+  rotation: number;
+  readonly value: TransformDetail;
+  disabled: boolean;
+  setTransform(values: Partial<TransformDetail>): void;
+  reset(): void;
+  addEventListener: ComponentListener<this, {input: TransformDetail; change: TransformDetail}>;
 }
 
 export class LgTokenInput extends HTMLElement {
@@ -397,6 +477,9 @@ export class Surface {
 
 declare global {
   interface HTMLElementTagNameMap {
+    'lg-pin-input': LgPinInput;
+    'lg-split-button': LgSplitButton;
+    'lg-tabs': LgTabs;
     'lg-counter': LgCounter;
     'lg-badge': LgBadge;
     'lg-toolbar': LgToolbar;
@@ -452,6 +535,9 @@ declare global {
     'lg-split-view': LgSplitView;
     'lg-palette': LgPalette;
     'lg-nav-stack': LgNavStack;
+    'lg-image-viewer': LgImageViewer;
+    'lg-control-center': LgControlCenter;
+    'lg-transform-box': LgTransformBox;
     'lg-token-input': LgTokenInput;
     'lg-calendar': LgCalendar;
     'lg-submenu': LgSubmenu;

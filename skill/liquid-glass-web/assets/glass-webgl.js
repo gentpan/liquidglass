@@ -14,7 +14,7 @@
  * ratio. A cross-origin <video>/<img> needs crossorigin="anonymous" and CORS headers, or WebGL
  * refuses to read it.
  */
-import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=controls-13';
+import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=controls-15';
 
 const VERT = `
 attribute vec2 aPos;
@@ -41,9 +41,9 @@ uniform vec3 uScale;
 uniform vec4 uOther;
 uniform vec4 uShape; // radii, blend distance, bezel width
 uniform vec4 uLight; // direction, strength, rim width
-uniform vec4 uProfile; // curvature, ior, sign, weight of separate gradients
+uniform vec4 uProfile; // curvature, ior, sign, gradient atlas present
 uniform vec4 uSurface; // depth, dispersion, opposing light, reflection
-uniform vec4 uZone; // unpadded gradient top/height, map step, second bezel width
+uniform vec2 uZone; // map step, second bezel width
 uniform vec2 uBlur; // top and bottom blur
 uniform bool uOpaque;
 uniform vec2 uStep;
@@ -79,18 +79,18 @@ float field(vec2 p) {
 vec4 joined(vec2 p, out vec2 normal, inout float gradient) {
   float d = field(p);
   if (d > 0.5) discard;
-  vec2 dx = vec2(uZone.z,0.0);
+  vec2 dx = vec2(uZone.x,0.0);
   vec2 n = vec2(field(p+dx)-field(p-dx),field(p+dx.yx)-field(p-dx.yx));
   // At the saddle, opposing normals cancel. Normalizing that near-zero
   // gradient would flip the full bend across a single pixel.
-  n /= max(length(n),1.5*uZone.z);
+  n /= max(length(n),1.5*uZone.x);
   normal = n;
   float delta = shape(p,uLens,uShape.x)-shape(p,uOther,uShape.y);
-  float bezel = mix(uShape.w,uZone.w,clamp(.5+.5*delta/uShape.z,0.0,1.0));
-  if (uProfile.w > 0.0) {
-    vec4 local = delta < 0.0 ? uLens : uOther;
-    gradient = mix(gradient,(p.y-local.y)/local.w,uProfile.w);
-  }
+  // Match paintContours' local-height weights on both sides of a
+  // pair <-> group transition. A distant new member must not shift frost.
+  float weight = clamp(.5+.5*delta/uShape.z,0.0,1.0);
+  float bezel = mix(uShape.w,uZone.y,weight);
+  gradient = mix(gradient,(p.y-uOther.y)/uOther.w,weight);
   float t = clamp(1.0+d/max(.5,bezel),0.0,1.0);
   t = floor(t*512.0+.5)/512.0;
   float curve = uProfile.x;
@@ -101,7 +101,7 @@ vec4 joined(vec2 p, out vec2 normal, inout float gradient) {
   bend += uSurface.x * bend * (1.0-bend);
   float shine = max(0.0,1.0+min(d,0.0)/uLight.w);
   float glow = max(0.0,1.0+min(d,0.0)/(5.0*uLight.w));
-  return vec4(-.4980392*n*bend*uProfile.z,shine*shine+.3*glow*glow,clamp(.5-d/uZone.z,0.0,1.0));
+  return vec4(-.4980392*n*bend*uProfile.z,shine*shine+.3*glow*glow,clamp(.5-d/uZone.x,0.0,1.0));
 }
 void main() {
   if (uStep.x > 0.0) {
@@ -115,10 +115,17 @@ void main() {
   vec2 uv = (vPos - uLens.xy) / uLens.zw;
   vec4 map;
   vec2 normal;
-  float gradient = (vPos.y-uZone.x)/uZone.y;
+  float gradient = uv.y;
   if (uShape.z > 0.0) {
     map = joined(vPos,normal,gradient);
   } else {
+    vec2 stepUV=vec2(uZone.x)/uLens.zw;
+    if (uProfile.w > 0.0) {
+      uv.y = .5*clamp(uv.y,.5*stepUV.y,1.0-.5*stepUV.y);
+      stepUV.y *= .5;
+      vec2 g = texture2D(uMap,uv+vec2(0.0,.5)).rg;
+      gradient = (g.r*256.0 + g.g)/257.0;
+    }
     map = texture2D(uMap, uv);
     map.rg -= vec2(0.5019608);
     map.b = max(0.0,map.b-.5019608)*2.610236;
@@ -126,7 +133,6 @@ void main() {
     // A nearly flat bezel can have a visible halo beyond its bend.
     normal = -map.rg*uProfile.z;
     if (map.b>0.0 && dot(normal,normal)<.000001) {
-      vec2 stepUV=vec2(uZone.z)/uLens.zw;
       vec2 x=vec2(stepUV.x,0.0), y=vec2(0.0,stepUV.y);
       normal=vec2(texture2D(uMap,uv+x).b-texture2D(uMap,uv-x).b,
                   texture2D(uMap,uv+y).b-texture2D(uMap,uv-y).b);
@@ -191,26 +197,32 @@ function fusedDraws(list, distance) {
   });
   return Array.from(groups.values(),group => {
     const [a,b]=group;
-    const lens={...material,x:a.x,y:a.y,width:a.width,height:a.height,radius:a.radius,squircle:true};
+    const lens={...material,x:a.x,y:a.y,width:a.width,height:a.height,radius:a.radius,squircle:true,
+      cutouts:a.cutouts,cutoutSmooth:a.cutoutSmooth};
     if (!b) return lens;
     const top = Math.min(...group.map(l => l.y));
     const right = Math.max(...group.map(l => l.x+l.width));
     const bottom = Math.max(...group.map(l => l.y+l.height));
-    const pair = group.length === 2;
+    const cut = group.some(l=>l.cutouts?.length);
+    const pair = group.length === 2 && !cut;
     const pad = Math.ceil((pair ? .5 : 2)*distance) + 2;
     const x = a.x-pad, y = top-pad, width = right+pad-x, height = bottom+pad-y;
-    lens.gradientTop = top;
-    lens.gradientHeight = bottom-top;
     if (pair) {
       // Fade the bridge as one shape is swallowed, just like paintContours.
-      // Between bridge breakup and spatial separation interpolate to the
-      // original gradients so splitting the draw does not pop the blur.
       const dx = Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x);
       const dy = Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y);
       const buried = unit(Math.min(dx/Math.min(a.width,b.width),dy/Math.min(a.height,b.height)));
       const blend = Math.max(.0001,support*(1-smooth(buried)));
-      const separate = smooth(unit(-Math.min(dx,dy)/distance-1));
-      return { ...lens, other:b, bounds:[x,y,width,height], blend, separate };
+      return { ...lens, other:b, bounds:[x,y,width,height], blend };
+    }
+    if (cut) {
+      lens.cutouts = group.flatMap(l=>(l.cutouts || []).map(hole=>{
+        const dx = l.x-x, dy = l.y-y;
+        if (!hole.transform) return { ...hole,x:dx+hole.x,y:dy+hole.y };
+        const [a,b,c,d,e,f] = hole.transform;
+        return { ...hole,transform:[a,b,c,d,e+dx,f+dy] };
+      }));
+      lens.cutoutSmooth = material.cutoutSmooth;
     }
     const contours = group.map(l => ({ x:l.x-x, y:l.y-y, width:l.width, height:l.height, radius:l.radius }));
     return { ...lens, x, y, width, height, mapWidth:width, mapHeight:height, contours, mergeDistance:distance };
@@ -387,21 +399,22 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
     return true;
   }
 
-  function lensTexture(lens) {
+  function lensTexture(lens,gradient) {
     const width = lens.mapWidth > 0 ? lens.mapWidth : lens.width;
     const height = lens.mapHeight > 0 ? lens.mapHeight : lens.height;
     const radius = lens.mapRadius >= 0 ? lens.mapRadius : lens.radius;
     const scale = lens.mapScale > 0 ? lens.mapScale :
-      Math.min(ratio(), 2048 / Math.max(width,height), Math.sqrt(524288 / (width*height)));
+      Math.min(ratio(), 2048 / Math.max(width,gradient ? height*2 : height), Math.sqrt(524288 / (width*height)));
     const key = [width, height, radius, scale, lens.bezel, lens.curvature, lens.ior,
-      lens.invert, lens.specularWidth, lens.depth, lens.squircle, lens.mergeDistance, JSON.stringify(lens.contours)].join('|');
+      lens.invert, lens.specularWidth, lens.depth, lens.squircle, lens.mergeDistance, JSON.stringify(lens.contours),
+      gradient, lens.cutoutSmooth, JSON.stringify(lens.cutouts)].join('|');
     let entry = maps.get(key);
     if (entry) {
       maps.delete(key);
       gl.bindTexture(gl.TEXTURE_2D, entry.texture);
     } else {
       const { canvas: map } = renderLensMap({ ...lens, width, height, radius }, scale,
-        { normalizedSpecular: true, lighting:'omni' });
+        { normalizedSpecular: true, lighting:'omni', gradient });
       const texture = createTexture(gl);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
       entry = { texture, bytes: map.width * map.height * 4 };
@@ -507,8 +520,9 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
       gl.uniform4f(loc.uLens, lens.x, lens.y, lens.width, lens.height);
       const angle = lens.lightAngle * Math.PI / 180;
       gl.uniform4f(loc.uLight, Math.cos(angle), Math.sin(angle), lens.specular, Math.max(.5,lens.specularWidth));
+      const gradient = !!(lens.contours && lens.blurGradient && blur > 0);
       gl.uniform4f(loc.uProfile, Math.max(1, lens.curvature), Math.max(1.0001, lens.ior),
-        lens.invert ? -1 : 1, lens.separate || 0);
+        lens.invert ? -1 : 1, gradient ? 1 : 0);
       gl.uniform4f(loc.uSurface, unit(lens.depth), unit(lens.dispersion), unit(lens.specularSecondary),
         cheap ? 0 : unit(lens.reflection));
       const other = lens.other;
@@ -521,10 +535,9 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
         step = 1/(lens.mapScale > 0 ? lens.mapScale : r);
       } else {
         gl.uniform4f(loc.uShape, 0, 0, 0, 0);
-        step = lensTexture(lens);
+        step = lensTexture(lens,gradient);
       }
-      gl.uniform4f(loc.uZone, lens.gradientTop ?? lens.y, lens.gradientHeight ?? lens.height,
-        step, other ? half(other)*lens.bezel : 0);
+      gl.uniform2f(loc.uZone, step, other ? half(other)*lens.bezel : 0);
       if (other) rect(...lens.bounds);
       else rect(lens.x, lens.y, lens.width, lens.height);
     }
@@ -668,6 +681,9 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
     start() {
       if (dead || running) return;
       visible = running = true;
+      // The source can change while media listeners are detached. Refresh
+      // once on resume, then keep reusing this upload for lens-only frames.
+      sourceDirty = dirty = true;
       watch ??= new ResizeObserver(resize);
       watch.observe(canvas);
       if (typeof IntersectionObserver !== 'undefined') {

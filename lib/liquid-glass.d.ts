@@ -40,17 +40,25 @@ export interface GlassOptions {
   mapScale?: number;
 }
 
+export interface LensContour {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  radius?: number;
+  /** CSS 2D matrix from the contour's local border box to lens coordinates, replacing x/y. */
+  transform?: readonly [number, number, number, number, number, number];
+}
+
 export interface LensContours {
+  /** Use a fourth-power superellipse for a single lens. */
+  squircle?: boolean;
   /** Superellipse bounds in lens-local CSS pixels. Supply a new array when layout changes. */
-  contours?: ReadonlyArray<{
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    radius?: number;
-    /** CSS 2D matrix from the contour's local border box to lens coordinates, replacing x/y. */
-    transform?: readonly [number, number, number, number, number, number];
-  }>;
+  contours?: ReadonlyArray<LensContour>;
+  /** Superellipses subtracted from the finished lens, in lens-local CSS pixels. */
+  cutouts?: ReadonlyArray<LensContour>;
+  /** Smooth width at a cutout's junction with an edge, in CSS pixels. Default 0. */
+  cutoutSmooth?: number;
   /** Gap at which adjacent contours start to join, in CSS pixels. */
   mergeDistance?: number;
 }
@@ -77,7 +85,7 @@ export interface CreateGlassOptions extends GlassOptions, LensContours {
 }
 
 export interface Glass {
-  update(next?: GlassOptions & LensContours & { hidden?: boolean }): void;
+  update(next?: GlassOptions & LensContours & Pick<CreateGlassOptions,'quality' | 'hidden'>): void;
   /** Re-read the box and CSS contour and apply pending changes immediately. */
   flush(): void;
   readonly params: Required<GlassOptions> & LensContours;
@@ -104,7 +112,7 @@ export const engine: 'blink' | 'webkit' | 'gecko' | 'unknown';
 export const reducedMotion: MediaQueryList | { matches: boolean };
 export function createGlass(target: HTMLElement, options?: CreateGlassOptions): Glass;
 export function renderLensMap(
-  options?: GlassOptions & LensContours & { squircle?: boolean },
+  options?: GlassOptions & LensContours,
   scale?: number,
   encoding?: { opaque?: boolean; normalizedSpecular?: boolean },
 ): LensMap;

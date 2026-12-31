@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass es una biblioteca de JavaScript con 59 componentes web sin dependencias externas. Simula la refracción mediante mapas de desplazamiento SVG y ofrece un renderizador WebGL opcional para vídeos y contenido de elementos `canvas`.
+> Liquid Glass es una biblioteca de JavaScript con 65 componentes web sin dependencias externas. Simula la refracción mediante mapas de desplazamiento SVG y ofrece un renderizador WebGL opcional para vídeos y contenido de elementos `canvas`.
 
 Carga `components.min.js` una sola vez por página con `type="module"`. Para aplicar la refracción a una imagen en Chrome, Edge, Safari y Firefox, añade `data-lg-backdrop="img"` al contenedor que engloba la imagen y el componente de cristal. Si dejas vacío el valor de `data-lg-backdrop`, se usa el fondo CSS del contenedor.
 
 Si no especificas un fondo, en Chromium los componentes de cristal como `lg-panel` refractan el contenido de la página que tienen detrás. Safari y Firefox usan `--lg-fallback`, que por defecto aplica un efecto de cristal esmerilado.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -75,6 +75,12 @@ Si no especificas un fondo, en Chromium los componentes de cristal como `lg-pane
 - [Vista dividida `lg-split-view`](https://liquidglass.dev/es-ES/docs/#split-view)
 - [Paleta de colores `lg-palette`](https://liquidglass.dev/es-ES/docs/#palette)
 - [Pila de navegación `lg-nav-stack`](https://liquidglass.dev/es-ES/docs/#nav-stack)
+- [Visor de imágenes `lg-image-viewer`](https://liquidglass.dev/es-ES/docs/#image-viewer)
+- [Centro de control `lg-control-center`](https://liquidglass.dev/es-ES/docs/#control-center)
+- [Marco de transformación `lg-transform-box`](https://liquidglass.dev/es-ES/docs/#transform-box)
+- [Código de verificación `lg-pin-input`](https://liquidglass.dev/es-ES/docs/#pin-input)
+- [Botón dividido `lg-split-button`](https://liquidglass.dev/es-ES/docs/#split-button)
+- [Pestañas de contenido `lg-tabs`](https://liquidglass.dev/es-ES/docs/#tabs)
 - [Panel `lg-panel`](https://liquidglass.dev/es-ES/docs/#panel)
 - [Barra de navegación `lg-navbar`](https://liquidglass.dev/es-ES/docs/#navbar)
 - [Barra de menús y menú `lg-menubar` `lg-menu`](https://liquidglass.dev/es-ES/docs/#menubar)
@@ -89,7 +95,7 @@ Si no especificas un fondo, en Chromium los componentes de cristal como `lg-pane
 - [Compatibilidad](https://liquidglass.dev/es-ES/docs/#support)
 - [Accesibilidad](https://liquidglass.dev/es-ES/docs/#a11y)
 - [Habilidad para IA · liquid-glass-web](https://liquidglass.dev/es-ES/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-13)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Português](pt.md) · [Italiano](it.md)
 
-Mit den 59 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
+Mit den 65 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
 
 [Startseite](https://liquidglass.dev/de-DE/) · [Beispiele](https://liquidglass.dev/de-DE/#components) · [Labor](https://liquidglass.dev/de-DE/#playground) · [Doku](https://liquidglass.dev/de-DE/docs/) · [Kern-API](https://liquidglass.dev/de-DE/docs/#api) · [Skill für KI-Agenten](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Speichere das Beispiel als HTML-Datei und öffne sie im Browser. Halte den Schal
 <html lang="de-DE">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Lautstärke"></lg-slider>
@@ -115,6 +115,12 @@ Füge diesen Code unter dem ersten Beispiel ein und ersetze `photo.jpg` durch di
 - [`lg-split-view`](https://liquidglass.dev/de-DE/docs/#split-view) — Ziehe die Trennlinie oder ändere die Breite mit den Pfeiltasten. Auf schmalen Bildschirmen kannst du zwischen Alben und Vorschau wechseln.
 - [`lg-palette`](https://liquidglass.dev/de-DE/docs/#palette) — Klicke auf eine Farbe oder nutze die Pfeiltasten. Häkchen und Farbname zeigen deine Auswahl.
 - [`lg-nav-stack`](https://liquidglass.dev/de-DE/docs/#nav-stack) — Öffne die Einstellungen. Ein Wisch vom linken Rand oder Esc führt zurück. Jede Seite merkt sich ihre Scrollposition.
+- [`lg-image-viewer`](https://liquidglass.dev/de-DE/docs/#image-viewer) — Öffne das Foto im Vollbild. Zoome mit zwei Fingern oder per Doppelklick und ziehe das vergrößerte Bild zum Verschieben. Wische bei Originalgröße nach unten, um es zu schließen.
+- [`lg-control-center`](https://liquidglass.dev/de-DE/docs/#control-center) — Öffne eine Kachel, um ihre Einstellungen zu ändern. Schalte den Ton aus, um den Lautstärkeregler zu sperren. Beim Einschalten bleibt die bisherige Lautstärke erhalten.
+- [`lg-transform-box`](https://liquidglass.dev/de-DE/docs/#transform-box) — Ziehe das Foto zum Verschieben, eine Ecke zum Skalieren oder den oberen Griff zum Drehen. Beim Zurücksetzen werden Position, Größe und Winkel wiederhergestellt.
+- [`lg-pin-input`](https://liquidglass.dev/de-DE/docs/#pin-input) — Sechs Ziffern eingeben oder einfügen. Das Glas folgt dem Cursor. Führende Nullen bleiben erhalten.
+- [`lg-split-button`](https://liquidglass.dev/de-DE/docs/#split-button) — Die Haupttaste speichert. Der Pfeil oder Alt und die Pfeiltaste nach unten öffnen weitere Aktionen.
+- [`lg-tabs`](https://liquidglass.dev/de-DE/docs/#tabs) — Mit den Pfeiltasten zwischen Bereichen wechseln. Die Einstellungen bleiben in jedem Bereich erhalten.
 - [`lg-panel`](https://liquidglass.dev/de-DE/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
 - [`lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar) — Die Menüs der Leiste öffnen sich als Milchglasflächen. Die Markierung gleitet von Eintrag zu Eintrag. Zur Bedienung kannst du die Pfeiltasten, die Eingabetaste und Esc verwenden.
@@ -133,7 +139,7 @@ Die CSS-Eigenschaft `filter` wendet einen SVG-Filter auf das Element an. Darin v
 Füge den Code nach dem Fotobeispiel in einen `<script type="module">`-Block ein. Die Linse bewegt sich zu `x = 120`. Mit einem Doppelklick auf das Foto entfernst du sie.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

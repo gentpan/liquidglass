@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass は、外部ライブラリに依存しない 59 個の Web コンポーネントを提供する JavaScript ライブラリです。SVG の変位マップで光の屈折を再現します。動画やキャンバスの描画内容には、オプションの WebGL レンダラーも利用できます。
+> Liquid Glass は、外部ライブラリに依存しない 65 個の Web コンポーネントを提供する JavaScript ライブラリです。SVG の変位マップで光の屈折を再現します。動画やキャンバスの描画内容には、オプションの WebGL レンダラーも利用できます。
 
 `components.min.js` は `type="module"` を指定してページごとに一度だけ読み込みます。画像とガラスコンポーネントを囲む共通のコンテナーに `data-lg-backdrop="img"` を指定すると、Chrome、Edge、Safari、Firefox で画像が屈折して見えます。`data-lg-backdrop` の値を空にすると、コンテナーの CSS 背景が使われます。
 
 背景を指定しない場合、Chromium では `lg-panel` などの背後にあるページの内容が屈折して見えます。Safari と Firefox では `--lg-fallback` が使われ、既定ではすりガラスのようなぼかしがかかります。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -75,6 +75,12 @@
 - [分割ビュー `lg-split-view`](https://liquidglass.dev/ja-JP/docs/#split-view)
 - [カラーパレット `lg-palette`](https://liquidglass.dev/ja-JP/docs/#palette)
 - [ナビゲーションスタック `lg-nav-stack`](https://liquidglass.dev/ja-JP/docs/#nav-stack)
+- [画像ビューア `lg-image-viewer`](https://liquidglass.dev/ja-JP/docs/#image-viewer)
+- [コントロールセンター `lg-control-center`](https://liquidglass.dev/ja-JP/docs/#control-center)
+- [変形ツール `lg-transform-box`](https://liquidglass.dev/ja-JP/docs/#transform-box)
+- [認証コード `lg-pin-input`](https://liquidglass.dev/ja-JP/docs/#pin-input)
+- [分割ボタン `lg-split-button`](https://liquidglass.dev/ja-JP/docs/#split-button)
+- [コンテンツタブ `lg-tabs`](https://liquidglass.dev/ja-JP/docs/#tabs)
 - [パネル `lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel)
 - [ナビゲーションバー `lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar)
 - [メニューバーとメニュー `lg-menubar` `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar)
@@ -89,7 +95,7 @@
 - [ブラウザー対応](https://liquidglass.dev/ja-JP/docs/#support)
 - [アクセシビリティ](https://liquidglass.dev/ja-JP/docs/#a11y)
 - [AI エージェントのスキル · liquid-glass-web](https://liquidglass.dev/ja-JP/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-13)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

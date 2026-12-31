@@ -1,7 +1,6 @@
-import type { GlassOptions } from './liquid-glass.js';
+import type { GlassOptions, LensContours } from './liquid-glass.js';
 
-export interface WebGLLens extends GlassOptions {
-  squircle?: boolean;
+export interface WebGLLens extends GlassOptions, Pick<LensContours,'squircle' | 'cutouts' | 'cutoutSmooth'> {
   /** Force opaque lens interiors. By default the source alpha is preserved. */
   opaque?: boolean;
   /** Edge with maximum blur. Omit for uniform blur. */

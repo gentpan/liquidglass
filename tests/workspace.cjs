@@ -3,7 +3,9 @@ const {chromium,webkit,firefox} = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-async function check(page, exercise) {
+async function check(browser, exercise) {
+  const page=await browser.newPage({viewport:{width:960,height:800},reducedMotion:'reduce'});
+  page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', route => {
@@ -17,6 +19,7 @@ async function check(page, exercise) {
   await page.evaluate(async min => import(min ? '/components.min.js' : '/components.js').then(()=>{}),!!process.env.LG_MIN);
   await exercise(page,assert);
   assert.deepEqual(errors,[]);
+  await page.close();
 }
 
 const testSplit = async function checkSplit(page,assert) {
@@ -242,19 +245,251 @@ const testNav = async function(page,assert) {
   assert.deepEqual(await page.evaluate(()=>[location.href,history.length]),before);
 };
 
+const testViewer = async (page,assert)=>{
+  await page.evaluate(()=>{
+    const src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="800"><path fill="#005ce5" d="M0 0H960V800H0z"/></svg>');
+    document.body.innerHTML='<form><lg-image-viewer label="Open image" max-zoom="3"><img alt="Photo" src="'+src+'"></lg-image-viewer></form>';
+    document.forms[0].onsubmit = e=>{ e.preventDefault(); window.submitted=true; };
+    window.viewer = document.querySelector('lg-image-viewer');
+    viewer.addEventListener('zoom',e=>{ viewer.lastZoom=e.detail; });
+  });
+  const viewer=page.locator('lg-image-viewer');
+  const trigger=viewer.locator('.lg-view__trigger');
+  const stage=viewer.locator('.lg-overlay__body');
+  const read=()=>viewer.evaluate(v=>[v.open,v.zoom,Math.round(v.x)||0,Math.round(v.y)||0]);
+  await trigger.click();
+  await page.waitForFunction(()=>viewer.image.naturalWidth>0 && viewer.fitWidth>0);
+  assert.deepEqual(await viewer.evaluate(v=>[v.panel.matches(':modal'),getComputedStyle(document.documentElement).overflow,
+    v.trigger.getAttribute('aria-expanded'),v.surface.source===v.image]),[true,'hidden','true',true]);
+  await stage.dblclick({position:{x:360,y:320}});
+  assert.deepEqual(await read(),[true,2,120,80]);
+  await page.mouse.move(440,400);
+  await page.mouse.down();
+  await page.mouse.move(480,450,{steps:4});
+  await page.mouse.up();
+  assert.deepEqual(await read(),[true,2,160,130]);
+  await page.keyboard.press('ArrowRight');
+  assert.deepEqual(await read(),[true,2,120,130]);
+  await viewer.evaluate(v=>v.zoomTo(20));
+  assert.equal(await viewer.evaluate(v=>v.lastZoom.zoom),3);
+  await viewer.locator('[aria-label="Reset"]').click();
+  assert.deepEqual(await read(),[true,1,0,0]);
+  const touch = (...events)=>stage.evaluate((node,list)=>{
+    for (const [type,pointerId,clientX,clientY] of list) node.dispatchEvent(new PointerEvent('pointer'+type,
+      {bubbles:true,pointerType:'touch',pointerId,clientX,clientY}));
+  },events);
+  await touch(['down',10,380,400],['down',11,580,400],['move',10,280,400],['move',11,680,400]);
+  assert.deepEqual(await read(),[true,2,0,0]);
+  await touch(['up',10,280,400],['move',11,730,440],['up',11,730,440]);
+  assert.deepEqual(await read(),[true,2,50,40]);
+  await touch(['down',9,380,400],['move',9,10,100],['cancel',9,10,100]);
+  assert.deepEqual(await read(),[true,2,50,40]);
+  await page.keyboard.press('0');
+  await touch(['down',12,320,200],['move',12,320,440],['cancel',12,320,440]);
+  assert.deepEqual(await read(),[true,1,0,0]);
+  await touch(['down',14,320,200],['move',14,320,410],['up',14,320,410]);
+  assert.deepEqual(await read(),[false,1,0,0]);
+  assert.ok(await trigger.evaluate(n=>document.activeElement===n));
+  await trigger.press('Enter');
+  await page.keyboard.press('Escape');
+  assert.equal(await viewer.evaluate(v=>v.open),false);
+  await viewer.evaluate(v=>{ v.show(); const p=v.parentElement; v.remove(); p.append(v); });
+  await trigger.click();
+  await viewer.locator('[aria-label="Close"]').click();
+  assert.deepEqual(await viewer.evaluate(v=>[v.open,v.querySelectorAll('.lg-view__bar').length,!!window.submitted]),[false,1,false]);
+  await viewer.evaluate(v=>{
+    const dialog=document.createElement('lg-dialog');
+    dialog.append(v);
+    document.body.append(dialog);
+    dialog.show();
+    v.show();
+  });
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await viewer.evaluate(v=>[v.open,v.closest('lg-dialog').open,document.activeElement===v.trigger]),[false,true,true]);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('lg-dialog').evaluate(n=>n.open),false);
+};
+
+const testCenter = async (page,assert) => {
+  await page.evaluate(()=>{
+    document.body.innerHTML='<form><lg-control-center label="Quick settings" on-label="Yes" off-label="No">'+
+      '<div data-unit="wifi" data-title="Wi-Fi"><svg slot="icon" viewBox="0 0 10 10"><path d="M0 5H10"/></svg><lg-switch name="wifi">Wi-Fi</lg-switch></div>'+
+      '<div data-unit="brightness" data-title="Brightness" data-suffix="%"><lg-slider value="25" label="Brightness"></lg-slider></div>'+
+      '<div data-unit="sound" data-title="Sound"><lg-switch checked name="sound">Sound</lg-switch></div>'+
+      '<div data-unit="volume" data-title="Volume" data-suffix="%" data-requires="sound"><lg-slider name="volume" value="60" label="Volume" show-value></lg-slider></div>'+
+      '</lg-control-center></form>';
+    const center=document.querySelector('lg-control-center');
+    center.toggles=[];
+    center.addEventListener('toggle',e=>center.toggles.push(e.detail));
+  });
+  const center=page.locator('lg-control-center');
+  const tile=key=>center.locator('[data-for='+key+']');
+  const summary=key=>tile(key).locator('.lg-center__value').textContent();
+  const expanded=()=>center.evaluate(n=>n.expanded);
+  const focused=()=>page.evaluate(()=>document.activeElement.dataset.for);
+  assert.equal(await center.locator('[data-unit]:visible').count(),0);
+  assert.equal(await tile('wifi').locator('[slot=icon]').count(),1);
+  assert.equal(await summary('sound'),'Yes');
+  assert.equal(await summary('volume'),'60%');
+  await tile('wifi').press('ArrowDown');
+  assert.equal(await focused(),'sound');
+  await page.keyboard.press('Enter');
+  assert.equal(await expanded(),'sound');
+  assert.equal(await center.locator('button[tabindex="0"]').getAttribute('data-for'),'sound');
+  await center.locator('[data-unit=sound] input').click();
+  assert.equal(await summary('sound'),'No');
+  assert.equal(await tile('volume').isDisabled(),true);
+  assert.equal(await center.evaluate(n=>n.expand('volume')),false);
+  await center.evaluate(n=>n.querySelector('[data-unit=sound] lg-switch').checked=true);
+  assert.equal(await summary('sound'),'Yes');
+  await tile('volume').click();
+  const volume=center.locator('[data-unit=volume] input');
+  await volume.press('ArrowRight');
+  assert.equal(await summary('volume'),'61%');
+  await volume.press('Escape');
+  assert.equal(await expanded(),null);
+  assert.equal(await focused(),'volume');
+  assert.deepEqual(await center.evaluate(n=>n.toggles),[
+    {previous:null,expanded:'sound'},{previous:'sound',expanded:'volume'},{previous:'volume',expanded:null},
+  ]);
+  await center.evaluate(n=>n.addEventListener('beforetoggle',e=>e.preventDefault(),{once:true}));
+  await tile('volume').click();
+  assert.equal(await expanded(),null);
+  await tile('volume').click();
+  await volume.focus();
+  await center.evaluate(n=>n.querySelector('[data-unit=sound] lg-switch').checked=false);
+  assert.equal(await expanded(),null);
+  assert.equal(await focused(),'sound');
+  assert.equal(await center.evaluate(n=>new FormData(n.closest('form')).get('volume')),'61');
+  await center.evaluate(n=>n.closest('form').reset());
+  assert.equal(await summary('sound'),'Yes');
+  assert.equal(await summary('volume'),'60%');
+  await center.evaluate(n=>{
+    n.querySelector('[data-unit=brightness] lg-slider').value=0;
+    n.insertAdjacentHTML('beforeend','<div data-unit="custom" data-title="More"><lg-switch>First</lg-switch><lg-switch data-primary checked>Second</lg-switch></div>');
+  });
+  assert.equal(await summary('brightness'),'0%');
+  assert.equal(await summary('custom'),'Yes');
+  await center.evaluate(n=>{n.disabled=true;});
+  assert.equal(await center.locator('button:enabled').count(),0);
+  await center.evaluate(n=>{n.disabled=false;n.dir='rtl';});
+  await tile('wifi').press('ArrowLeft');
+  assert.equal(await focused(),'brightness');
+  await tile('custom').click();
+  await center.evaluate(n=>{const form=n.parentNode;n.remove();form.append(n)});
+  assert.equal(await expanded(),'custom');
+  assert.equal(await center.locator('.lg-center__tiles').count(),1);
+  await center.evaluate(n=>n.querySelector('[data-unit=custom]').remove());
+  assert.equal(await expanded(),null);
+  assert.equal(await center.locator('[data-for]').count(),4);
+};
+
+const testTransform = async (page,assert) => {
+  await page.evaluate(()=>{
+    document.body.innerHTML = '<div style="width:480px;transform:scale(.75);transform-origin:0 0">' +
+      '<lg-transform-box label="Move" scale-label="Zoom" rotate-label="Turn">' +
+      '<div style="width:160px;height:100px;background:#000"></div></lg-transform-box></div>';
+    const box = document.querySelector('lg-transform-box');
+    box.commits = [];
+    box.addEventListener('change',e=>box.commits.push(e.detail));
+  });
+  const box = page.locator('lg-transform-box');
+  const art = box.locator('.lg-tx__frame');
+  const corner = box.getByRole('slider',{name:'Zoom'});
+  const turn = box.getByRole('slider',{name:'Turn'});
+  const value = ()=>box.evaluate(b=>b.value);
+  const count = ()=>box.evaluate(b=>b.commits.length);
+  const center = async node=>{
+    const b = await node.boundingBox();
+    return {x:b.x+b.width/2,y:b.y+b.height/2};
+  };
+  const drag = async (node,dx,dy)=>{
+    const {x,y} = await center(node);
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+dx,y+dy,{steps:6});
+  };
+  const initial = {x:0,y:0,rotation:0,scale:1};
+  assert.deepEqual(await value(),initial);
+  await drag(art,30,15);
+  await page.mouse.up();
+  const dragged = await value();
+  assert.ok(Math.abs(dragged.x-40)<.01 && Math.abs(dragged.y-20)<.01);
+  await drag(art,30,0);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await value(),dragged);
+  assert.equal(await count(),1);
+  await box.evaluate(b=>b.reset());
+  await drag(corner,24,15);
+  await page.mouse.up();
+  const scaled = await value();
+  assert.ok(Math.abs(scaled.scale-1.2)<.02 && Math.abs(scaled.x-16)<1);
+  await box.evaluate(b=>b.reset());
+  const a = await center(art), t = await center(turn);
+  await drag(turn,a.y-t.y,a.y-t.y);
+  await page.mouse.up();
+  assert.ok(Math.abs((await value()).rotation-90)<2);
+  await turn.press('Home');
+  await turn.press('ArrowRight');
+  await corner.press('ArrowUp');
+  await art.press('Shift+ArrowLeft');
+  assert.deepEqual(await value(),{x:-1,y:0,rotation:5,scale:1.1});
+  await box.evaluate(b=>b.reset());
+  const pinch = (end)=>art.evaluate((frame,end)=>{
+    const {left,top,width,height} = frame.getBoundingClientRect();
+    const touch = (id,dx,dy,type)=>frame.dispatchEvent(new PointerEvent('pointer'+type,{
+      pointerType:'touch',pointerId:id,isPrimary:id===1,bubbles:true,cancelable:true,
+      clientX:left+width/2+dx,clientY:top+height/2+dy,
+    }));
+    touch(1,-20,0,'down');
+    touch(2,20,0,'down');
+    touch(1,0,-24,'move');
+    touch(2,0,24,'move');
+    touch(2,0,24,end);
+    touch(1,0,-24,'up');
+  },end);
+  const previous = await count();
+  await pinch('cancel');
+  assert.deepEqual(await value(),initial);
+  assert.equal(await count(),previous);
+  await pinch('up');
+  const after = await value();
+  assert.ok(Math.abs(after.scale-1.2)<.01 && Math.abs(after.rotation-90)<.01);
+  assert.equal(await count(),previous+1);
+  await box.evaluate(b=>b.setTransform({scale:50,x:300,y:-100,rotation:31}));
+  const wide = await value();
+  await box.evaluate(b=>b.parentElement.style.width='240px');
+  await page.waitForFunction(scale=>document.querySelector('lg-transform-box').scale<scale,wide.scale);
+  const outer = await box.boundingBox();
+  for (const grip of await box.locator('.lg-tx__grip').all()) {
+    const {x,y} = await center(grip);
+    assert.ok(x>=outer.x+12 && x<=outer.x+outer.width-12 && y>=outer.y+12 && y<=outer.y+outer.height-12);
+  }
+  await box.evaluate(b=>b.reset());
+  await drag(art,20,10);
+  await box.evaluate(b=>{b.disabled=true;});
+  await page.mouse.up();
+  assert.deepEqual(await value(),initial);
+  await drag(art,20,10);
+  await page.mouse.up();
+  assert.deepEqual(await value(),initial);
+  await box.evaluate(b=>{b.disabled=false;const p=b.parentNode;b.remove();p.append(b);});
+  await art.press('ArrowRight');
+  assert.equal((await value()).x,8);
+  assert.equal(await box.locator(':scope > .lg-surface').count(),1);
+};
+
 (async()=>{
   const engines = process.argv.includes('--all') ?
     [['Chrome',chromium,{channel:'chrome'}],['WebKit',webkit,{}],['Firefox',firefox,{}]] : [['Chromium',chromium,{}]];
   for(const [name,type,options] of engines){
     const browser=await type.launch(options);
     try {
-      for (const exercise of [testSplit, testPalette, testNav]) {
-        const page=await browser.newPage({viewport:{width:960,height:800},reducedMotion:'reduce'});
-        page.setDefaultTimeout(5000);
-        await check(page,exercise);
-        await page.close();
-      }
+      for (const exercise of [testSplit, testPalette, testNav]) await check(browser,exercise);
       console.log('ok   '+name+' split view, colour palette and navigation stack');
+      for (const exercise of [testViewer, testCenter, testTransform]) await check(browser,exercise);
+      console.log('ok   '+name+' image viewer, control centre and transform box');
     } finally {await browser.close()}
   }
 })().catch(e=>{console.error(e);process.exitCode=1});

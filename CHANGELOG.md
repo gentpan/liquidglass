@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Added a resizable split view, a form-ready colour palette and a navigation stack with interactive swipe-back. The library now provides 59 custom elements.
+- Added verification code entry, split buttons and accessible content tabs. The library now registers 65 components with zero runtime dependencies.
+- Fixed scroll cancellation and RTL range input, disabled link activation, wheel events escaping the image viewer and clicks after transform gestures.
+- Added refractive cutouts, temporary glass connections and reversible material transitions. Improved sheet dismissal, tab and segment resistance, navigation history, control summaries, viewer updates and transform snapping.
+- Corrected SVG edge coverage and style cleanup. Kept glass aligned through layer changes and transforms, delayed offscreen map generation, and stabilized WebGL blur groups, texture restarts and spring scheduling.
+
+- Added a full-screen image viewer with pinch zoom, a transform box with drag, resize and rotation handles, and a control centre with linked tiles. The library now provides 62 custom elements.
+- Added a resizable split view, a form-ready colour palette and a navigation stack with interactive swipe-back.
 - Added token input, a month grid with range selection, cascading menus and a bulk selection list.
 - Fixed nested swipes, mismatched full-swipe targets, disabled actions, stacked dismissal, and overlap between text tools. Added optional strict slide confirmation and a success sweep.
 - Aligned transformed surfaces and contours, preserved layer opacity, supported live backdrop changes, and deduplicated identical ink samples. Improved cropping and contrast decisions.

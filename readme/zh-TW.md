@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-使用 59 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
+使用 65 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
 
 [首頁](https://liquidglass.dev/zh-TW/) · [元件展示](https://liquidglass.dev/zh-TW/#components) · [調整](https://liquidglass.dev/zh-TW/#playground) · [文件](https://liquidglass.dev/zh-TW/docs/) · [核心 API](https://liquidglass.dev/zh-TW/docs/#api) · [AI 程式設計助手技能](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -115,6 +115,12 @@
 - [`lg-split-view`](https://liquidglass.dev/zh-TW/docs/#split-view) — 拖曳分隔線或按方向鍵調整欄寬。窄螢幕可在相簿與預覽之間切換。
 - [`lg-palette`](https://liquidglass.dev/zh-TW/docs/#palette) — 點選色塊或用方向鍵選色。勾選標記與顏色名稱會隨選取更新。
 - [`lg-nav-stack`](https://liquidglass.dev/zh-TW/docs/#nav-stack) — 開啟設定子頁，從左側邊緣向內滑動或按 Esc 返回。每一頁都會保留捲動位置。
+- [`lg-image-viewer`](https://liquidglass.dev/zh-TW/docs/#image-viewer) — 點選圖片以全螢幕檢視。雙指開合或點兩下可縮放，放大後拖曳可平移。恢復原始大小後，往下滑即可關閉。
+- [`lg-control-center`](https://liquidglass.dev/zh-TW/docs/#control-center) — 點選控制項展開設定。關閉聲音後，音量調整會停用。重新開啟聲音時，音量會保留先前的設定。
+- [`lg-transform-box`](https://liquidglass.dev/zh-TW/docs/#transform-box) — 拖曳圖片可移動位置，拖曳四角可縮放，拖曳頂部控制點可旋轉。重設即可還原初始位置、比例和角度。
+- [`lg-pin-input`](https://liquidglass.dev/zh-TW/docs/#pin-input) — 輸入或貼上六位數字。玻璃焦點會跟著游標移動，單一輸入框會保留開頭的零。
+- [`lg-split-button`](https://liquidglass.dev/zh-TW/docs/#split-button) — 按主按鈕儲存。按箭頭或按 Alt 和向下鍵查看更多操作。
+- [`lg-tabs`](https://liquidglass.dev/zh-TW/docs/#tabs) — 按方向鍵切換面板。切換後再回來，每個面板都會保留原本的設定。
 - [`lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel) — 磨砂玻璃面板可容納任意內容。建議為面板內的控制元件設定 `--lg-surface: transparent`。
 - [`lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar) — 導覽列由連結或按鈕組成。玻璃指示器會跟著指標移動，指標離開後就會回到目前的項目（`aria-current="page"`）。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar) — 選單列中的選單會以霧面玻璃面板展開，反白區域會在選項間滑動。可用方向鍵、Enter 和 Esc 操作。
@@ -133,7 +139,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

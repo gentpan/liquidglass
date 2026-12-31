@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
 
-Crie menus, interruptores e lentes de vidro com 59 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
+Crie menus, interruptores e lentes de vidro com 65 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
 
 [Início](https://liquidglass.dev/pt-BR/) · [Exemplos](https://liquidglass.dev/pt-BR/#components) · [Laboratório](https://liquidglass.dev/pt-BR/#playground) · [Guia](https://liquidglass.dev/pt-BR/docs/) · [API principal](https://liquidglass.dev/pt-BR/docs/#api) · [Skill para IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Salve o exemplo em um arquivo HTML e abra-o no navegador. Mantenha o interruptor
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -115,6 +115,12 @@ Adicione este código abaixo do primeiro exemplo e substitua `photo.jpg` pelo en
 - [`lg-split-view`](https://liquidglass.dev/pt-BR/docs/#split-view) — Arraste a divisória ou use as setas para ajustar a largura. Em telas estreitas, alterne entre os álbuns e a prévia.
 - [`lg-palette`](https://liquidglass.dev/pt-BR/docs/#palette) — Clique em uma amostra ou use as setas. A marca de seleção e o nome indicam a cor escolhida.
 - [`lg-nav-stack`](https://liquidglass.dev/pt-BR/docs/#nav-stack) — Abra uma página de ajustes e deslize a partir da borda esquerda ou pressione Esc para voltar. Cada página mantém sua posição de rolagem.
+- [`lg-image-viewer`](https://liquidglass.dev/pt-BR/docs/#image-viewer) — Abra a foto em tela cheia. Use dois dedos ou clique duas vezes para ajustar o zoom e arraste para mover a foto ampliada. No tamanho original, deslize para baixo para fechar.
+- [`lg-control-center`](https://liquidglass.dev/pt-BR/docs/#control-center) — Abra um bloco para alterar os ajustes. Desative os sons para bloquear o controle de volume. Ao ativá-los novamente, o volume volta ao nível anterior.
+- [`lg-transform-box`](https://liquidglass.dev/pt-BR/docs/#transform-box) — Arraste a foto para movê-la, um canto para redimensioná-la ou a alça superior para girá-la. Redefina para restaurar a posição, a escala e o ângulo originais.
+- [`lg-pin-input`](https://liquidglass.dev/pt-BR/docs/#pin-input) — Digite ou cole seis dígitos. O vidro acompanha o cursor e o campo mantém os zeros à esquerda.
+- [`lg-split-button`](https://liquidglass.dev/pt-BR/docs/#split-button) — Use o botão principal para salvar. Clique na seta ou pressione Alt e a seta para baixo para ver outras ações.
+- [`lg-tabs`](https://liquidglass.dev/pt-BR/docs/#tabs) — Alterne os painéis com as setas do teclado. Cada painel mantém os ajustes ao sair.
 - [`lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
 - [`lg-navbar`](https://liquidglass.dev/pt-BR/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt-BR/docs/#menubar) — Os menus da barra se abrem em painéis de vidro fosco. O destaque desliza de um item para outro. Use as setas, Enter e Esc para navegar.
@@ -133,7 +139,7 @@ A propriedade CSS `filter` aplica um filtro SVG ao elemento. Dentro do filtro, `
 Coloque este código em um bloco `<script type="module">` depois do exemplo da foto. A lente se desloca até `x = 120`. Clique duas vezes na foto para remover a lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

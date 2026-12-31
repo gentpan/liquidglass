@@ -8,6 +8,12 @@ Read this to tune parameters, explain an effect, or hand-write a filter where th
 - Use `glass.flush()` after a same-size change to the CSS `cornerFrame`. Setting `lightAngle` or `specularSecondary` at creation prepares the reusable lighting map up front. Otherwise the first dynamic change can allocate it. Later direction changes reuse the map.
 - WebGL tracks decoded video frames where supported. Lens-only motion reuses the current texture. Automatic quality considers active rendering pressure, then restores the full resolution after settling. The optional renderer stays separate from the component bundle.
 
+## Cutouts and motion
+
+Pass `cutouts: [{x: 12, y: 12, width: 44, height: 44, radius: 16}]` to a lens or contour group. Use local CSS pixels. Set `cutoutSmooth` to blend each opening with the outer silhouette. Pass a new array when geometry changes, or an empty array to restore the full lens. The low-level renderer controls pixels. Use the components' `cutout` attribute or a matching CSS clip path when pointer events should pass through the opening.
+
+The SVG controller suspends zero-sized lenses, and restores the inline styles it owns on teardown. Under automatic quality control, translation alone reuses the map. Springs use a closed-form damped oscillator and share a frame clock.
+
 ## Parameters
 
 | Parameter | Default | Meaning | Typical |
@@ -59,7 +65,7 @@ rim       = feColorMatrix(map): RGB = 1, A = 2·B - 256/255
 lit       = rim + refracted                                 (arithmetic k2=1 k3=1)
 lens      = lit IN lensShape                                (clipped by the map's alpha)
 outside   = SourceGraphic OUT lensShape
-result    = lens OVER outside
+result    = lens + outside                                   (add complementary premultiplied coverage)
 ```
 
 `<filter filterUnits="objectBoundingBox" x=0 y=0 width=1 height=1 primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">`.
@@ -79,7 +85,7 @@ Refraction only (no chroma or highlight), for static pages that can't run JavaSc
     <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
     <feComposite in="refracted" in2="lensShape" operator="in" result="lens"/>
     <feComposite in="SourceGraphic" in2="lensShape" operator="out" result="outside"/>
-    <feComposite in="lens" in2="outside" operator="over"/>
+    <feComposite in="lens" in2="outside" operator="arithmetic" k2="1" k3="1"/>
   </filter>
 </svg>
 <div style="filter: url(#glass-v1)">…</div>

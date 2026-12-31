@@ -145,7 +145,7 @@ export const readme = {
     build: "Die Übersetzungen der Website liegen in `assets/locales/`, die Beschreibungen für Suchmaschinen in `scripts/languages.mjs`. Texte speziell für die README findest du in `scripts/readme.mjs`, die Vorlage in `scripts/guides.mjs`. Erzeuge die Seiten und Anleitungen mit `npm run build` neu und prüfe mit `npm run check:build`, ob alle Dateien aktuell sind.",
     sync: "Aktualisiere nach Änderungen an der Bibliothek die Kopien im Skill mit `scripts/sync-skill.sh`. Führe vor dem Einreichen `npm run check:sync` und `npm run check:types` aus.",
     rights: "Die Rechte an den Hintergrundbildern der Demos liegen bei den jeweiligen Rechteinhabern. Die MIT-Lizenz des Codes gilt für diese Bilder nicht.",
-    intro: "Mit den 59 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code."
+    intro: "Mit den 65 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code."
   },
   pt: {
     try: "Salve o exemplo em um arquivo HTML e abra-o no navegador. Mantenha o interruptor pressionado. O botão branco aumenta de tamanho e se transforma em uma lente de vidro que refrata a trilha abaixo dele.",

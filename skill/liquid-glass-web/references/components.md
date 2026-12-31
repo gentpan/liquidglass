@@ -1,6 +1,6 @@
 # liquidglass.dev web components
 
-`assets/components.js` (also hosted at `https://liquidglass.dev/lib/components.js`) defines light-DOM custom elements on top of the engine. They need `liquid-glass.js` in the same directory. Styles are injected once; theme them with the `--lg-*` custom properties below. Full docs with live demos: https://liquidglass.dev/docs/.
+`assets/components.js` (also hosted at `https://liquidglass.dev/lib/components.js`) defines 65 light-DOM custom elements on top of the engine. They need `liquid-glass.js` in the same directory. Styles are injected once; theme them with the `--lg-*` custom properties below. Full docs with live demos: https://liquidglass.dev/docs/.
 
 Contents: loading · backdrops · theming · each element · optics attributes
 
@@ -47,6 +47,53 @@ With a marked backdrop every engine refracts (an aligned copy is bent). With non
 - `<lg-datepicker name="date" label="Date" value="2028-02-29"></lg-datepicker>` shows localized Gregorian wheels backed by a native date input. Use ISO dates for value, min and max. Listen for input and change.
 - Give `lg-carousel` one child per slide. Use zero-based `index`, `goTo(i)`, `previous()` and `next()`. Provide a label and localized previous-label and next-label. Refraction applies to the stationary viewport.
 - Use direct `details` children with `summary` headings in `lg-accordion`. Add multiple for independent sections. Read openIndices and call open(i), close(i) or toggle(i). A change event reports detail.index and detail.expanded.
+
+### Verification codes, split buttons and content tabs
+
+```html
+<lg-pin-input label="Verification code" name="code" length="6" required></lg-pin-input>
+
+<lg-split-button label="Save" menu-label="More save options" value="save">
+  <button value="copy">Save a copy</button>
+  <button value="export">Export</button>
+</lg-split-button>
+
+<lg-tabs label="Document" value="overview" activation="manual">
+  <button value="overview">Overview</button>
+  <button value="notes">Notes</button>
+  <div data-panel="overview">Document details</div>
+  <div data-panel="notes"><textarea aria-label="Notes"></textarea></div>
+</lg-tabs>
+```
+
+- `lg-pin-input` uses one native text input for all digits. It preserves leading zeros, accepts pasted codes and defaults to `autocomplete="one-time-code"`. Set `length` from 1 to 12 (default 6). Use `name`, `form`, `value`, `required`, `readonly` and `disabled` as on a native field. Listen for `input` or `change`, or read `event.detail.value` on `complete` when the user fills the code. Access the input via `.control`, call `.focus()` or `.clear()`, and verify submitted codes on the server.
+- `lg-split-button` has two focusable buttons, `.primary` and `.trigger`. Only the primary button submits a form when you set `type="submit"`. It accepts `name`, `value` and `form`. Cancel the `primary` event to prevent submission. Menu choices emit `select`. Both events expose `detail.item` and `detail.value`. Use Alt+Down to open the menu, arrows to move and Escape to return. The host supports `disabled`, `open`, `.show()` and `.close()`.
+- Pair each direct button in `lg-tabs` with a direct `data-panel` child using the same unique value. Inactive panels stay mounted, preserving edits and scroll positions. Left and Right follow the writing direction. Home and End move to the first and last available tabs. Activation follows focus by default. With `activation="manual"`, use Enter or Space to select. Set `.value` in code and listen for user changes on `change` (`detail.value`). When panels contain form controls, check `event.target === tabs` to distinguish tab selection from a child field change.
+
+### Viewing photos, editing objects and linking controls
+
+```html
+<lg-image-viewer label="Image viewer" full-src="original.jpg" max-zoom="5">
+  <img src="preview.jpg" alt="Mountain">
+</lg-image-viewer>
+
+<lg-transform-box label="Move" scale-label="Scale" rotate-label="Rotate" rotation="-8">
+  <img src="city.jpg" alt="City">
+</lg-transform-box>
+
+<lg-control-center label="Audio" on-label="On" off-label="Off">
+  <div data-unit="sound" data-title="Sounds">
+    <lg-switch checked>Sounds</lg-switch>
+  </div>
+  <div data-unit="volume" data-title="Volume" data-suffix="%" data-requires="sound">
+    <lg-slider label="Volume" value="45"></lg-slider>
+  </div>
+</lg-control-center>
+```
+
+- Give `lg-image-viewer` an `img` or `picture` child. The thumbnail opens a full-viewport dialog. The optional `full-src` loads when opened. Pinch, double-tap or use + and − to zoom. Pan by dragging or pressing arrow keys. Press 0 to fit, Escape to close, or swipe down at fit size. Use `show()`, `close()`, `zoomTo(factor)` and `reset()`. Listen for `zoom` to read `detail.zoom`, `detail.x` and `detail.y`.
+- Set the height of `lg-transform-box` in CSS. Move the content with a drag, scale it with a corner, or rotate it with the top handle. Two fingers combine all three gestures. The arrow keys move the frame, + and − change scale, and [ and ] rotate it. Escape cancels a drag. Home and `reset()` restore the attribute values. Read `value` or pass a partial object to `setTransform({x, y, scale, rotation})`. Offsets use CSS pixels from the centre, rotation uses degrees. The box keeps the handles reachable. Listen for `input` to preview and `change` to save a gesture.
+- Each direct child of `lg-control-center` needs a unique `data-unit`. Use `data-title` for its label, `data-suffix` for units and `data-primary` to choose the control whose value appears on a tile. An optional `svg` with `slot="icon"` replaces the default icon. Set `data-requires` to the key of a switch tile to gate expansion while preserving the linked value. The example only controls the local panel. Use `expand(key)`, `collapse()`, `toggle(key)` or `refresh()`. Cancel `beforetoggle` to prevent a user or method request. Read `detail.previous` and `detail.expanded` on `toggle`.
 
 ### Split layouts, colour choices and local navigation
 
@@ -244,6 +291,27 @@ menu.addEventListener('select', ({ detail: { value, range } }) => {
 - Chips use native checkboxes. Read or write `selected`, listen for `change` and cancel `remove` with `event.preventDefault()` to keep a removable chip. Delete and Backspace also request removal. Use `remove-label` to translate the verb.
 - Text areas use a native textarea and grow from `rows` to `max-rows` (defaults 3 and 8). `show-count` follows the native maxlength unit. Use `required`, `readonly`, `maxlength` and `form` as usual.
 - The single-column picker uses a native select and the same seven recycled rows as the date and time wheels. Give each option a unique value. Disabled and hidden options are skipped. Use arrow keys, Home/End, drag, click or wheel. Use `value` for programmatic changes and `change` for commits.
+
+### Glass cutouts and popup motion
+
+Use `cutout="x y width height radius"` on `lg-panel` or `lg-glass-group`. Coordinates are local CSS pixels with the origin at the top left. The optional radius controls the inner superellipse. Both the glass and pointer hit area have an opening, so a button behind it stays clickable. Keep interactive descendants outside the opening.
+
+```html
+<lg-panel class="squircle" cutout="12 12 56 56 22" materialize>
+  <div style="padding: 28px 20px 28px 84px">Playback</div>
+</lg-panel>
+<lg-popover liquid-bridge materialize>
+  <button slot="trigger" type="button">Options</button>
+  <lg-switch checked>Repeat</lg-switch>
+  <button type="button" data-lg-close>Done</button>
+</lg-popover>
+```
+
+- Add `liquid-bridge` to `lg-popover`, `lg-menu`, `lg-select` or `lg-split-button` for a temporary glass connection across a short vertical gap. The decoration ignores pointer input and disappears when the page scrolls. Browsers without the Popover API skip the connector.
+- Add `materialize` to a panel, popover, sheet or dialog for a reversible glass and content transition. Call `panel.reveal(false)` and `panel.reveal()` to hide and restore an existing panel. Reduced motion skips the transition.
+- With `lg-sheet`, `fade-from="1"` starts dimming as the sheet moves from its first stop to its second. Stops are zero-indexed. `scroll-lock` sets the delay in milliseconds after touch scrolling (default 100). With `dismissible="false"`, provide a visible `data-lg-close` button. Escape, backdrop clicks and pulling down will leave the sheet open.
+- Long-press the Back button in `lg-nav-stack` or use Alt+ArrowDown to select an ancestor. Call `popTo(key)` to return to it directly. On `lg-transform-box`, enable `snap-edges="6"` for a six-pixel threshold or `snap-angle="15"` for fifteen-degree steps. Shift bypasses snapping while dragging.
+- Set `lighting`, `refraction`, `blur` or `quality` directly on a mounted glass surface to update it. Automatic ink accounts for visibility and the brightness, contrast and grayscale filters on selected layers. Offscreen surfaces defer map encoding until they approach the viewport.
 
 ### Backgrounds, motion and rendering cost
 
