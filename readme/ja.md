@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -89,7 +89,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

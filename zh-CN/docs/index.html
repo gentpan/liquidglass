@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=controls-1">
 <link rel="modulepreload" href="/lib/components.min.js?v=controls-1">
-<script type="module" src="/assets/site.js?v=controls-1"></script>
+<script type="module" src="/assets/site.js?v=controls-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -163,9 +163,9 @@
       <h2><span data-i18n="docs.install">安装</span></h2>
       <p data-i18n="docs.load">每页只需引入一次，可选压缩版 <code>components.min.js</code> 或未压缩版 <code>components.js</code>。两者都会自动启用所有 <code>lg-*</code> 元素。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"><\/script>
       </script>
-      <p data-i18n="docs.self">自托管只需下载 <a href="/lib/components.min.js" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href="/lib/liquid-glass.js" download>liquid-glass.js</a> 和 <a href="/lib/components.js" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。</p>
+      <p data-i18n="docs.self">自托管只需下载 <a href="/lib/components.min.js?v=controls-1" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href="/lib/liquid-glass.js?v=controls-1" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=controls-1" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。</p>
       <p data-i18n="docs.engine">如果只需要折射引擎，可从 <code>liquid-glass.js</code> 导入 <code>createGlass</code>。用法见<a href="#api">核心 API</a>。</p>
       <p data-i18n="docs.types">查看 TypeScript 类型声明：<a href="/lib/components.d.ts">组件</a>、<a href="/lib/liquid-glass.d.ts">核心 API</a> 和 <a href="/lib/glass-webgl.d.ts">WebGL 渲染器</a>。</p>
     </section>
@@ -182,7 +182,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -207,7 +207,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -576,7 +576,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-1';
 
 toast("已保存到「照片」", { icon: 'check' });
 
@@ -671,7 +671,7 @@ if (stage) toast("新消息", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> 为指定元素添加透镜，通过移动元素自身的像素模拟折射。移动透镜时会复用位移贴图。更改透镜形状或光学参数时可能需要生成新贴图。</p>
       <p data-i18n="docs.spring">示例通过弹簧动画改变 <code>.card</code> 上透镜的宽度。移除卡片时，请依次调用 <code>press.stop()</code> 和 <code>glass.destroy()</code>。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -703,9 +703,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">要对正在播放的 <code>&lt;video&gt;</code> 或画布内容应用折射效果，请使用 <a href="/lib/glass-webgl.js">glass-webgl.js</a>。它使用与 SVG 渲染器相同的位移贴图，通过 WebGL 绘制透镜。请让输出画布与源画面的宽高比保持一致，避免画面拉伸。</p>
+      <p data-i18n="docs.webgl">要对正在播放的 <code>&lt;video&gt;</code> 或画布内容应用折射效果，请使用 <a href="/lib/glass-webgl.js?v=controls-1">glass-webgl.js</a>。它使用与 SVG 渲染器相同的位移贴图，通过 WebGL 绘制透镜。请让输出画布与源画面的宽高比保持一致，避免画面拉伸。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-1';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -786,8 +786,8 @@ done
       <a href="./" data-i18n="nav.docs">文档</a>
       <a href="../#playground" data-i18n="nav.playground">调参</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js">components.js</a>
-      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-1">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-1">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

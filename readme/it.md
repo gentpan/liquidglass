@@ -17,7 +17,7 @@ Salva l’esempio in un file HTML e aprilo nel browser. Tieni premuto l’interr
 <html lang="it-IT">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -89,7 +89,7 @@ La proprietà CSS `filter` applica un filtro SVG all’elemento. Al suo interno,
 Inserisci questo codice in un blocco `<script type="module">` dopo l’esempio della foto. La lente si sposta fino a `x = 120`. Fai doppio clic sulla foto per rimuovere la lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

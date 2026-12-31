@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=controls-1">
 <link rel="modulepreload" href="/lib/components.min.js?v=controls-1">
-<script type="module" src="/assets/site.js?v=controls-1"></script>
+<script type="module" src="/assets/site.js?v=controls-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -163,9 +163,9 @@
       <h2><span data-i18n="docs.install">Instalación</span></h2>
       <p data-i18n="docs.load">Carga una sola versión por página, la minificada <code>components.min.js</code> o la original <code>components.js</code>. Ambas activan automáticamente todos los elementos <code>lg-*</code>.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"><\/script>
       </script>
-      <p data-i18n="docs.self">Para alojarlo en tu servidor, descarga <a href="/lib/components.min.js" download>components.min.js</a>, que incluye el motor. Si prefieres el código fuente sin minificar, guarda <a href="/lib/liquid-glass.js" download>liquid-glass.js</a> y <a href="/lib/components.js" download>components.js</a> en la misma carpeta e importa <code>components.js</code>. También puedes importar los archivos alojados con CORS habilitado.</p>
+      <p data-i18n="docs.self">Para alojarlo en tu servidor, descarga <a href="/lib/components.min.js?v=controls-1" download>components.min.js</a>, que incluye el motor. Si prefieres el código fuente sin minificar, guarda <a href="/lib/liquid-glass.js?v=controls-1" download>liquid-glass.js</a> y <a href="/lib/components.js?v=controls-1" download>components.js</a> en la misma carpeta e importa <code>components.js</code>. También puedes importar los archivos alojados con CORS habilitado.</p>
       <p data-i18n="docs.engine">Si solo necesitas el motor, importa <code>createGlass</code> de <code>liquid-glass.js</code> y consulta la <a href="#api">API principal</a>.</p>
       <p data-i18n="docs.types">Consulta las declaraciones de tipos de TypeScript para los <a href="/lib/components.d.ts">componentes</a>, la <a href="/lib/liquid-glass.d.ts">API principal</a> y el <a href="/lib/glass-webgl.d.ts">motor de renderizado WebGL</a>.</p>
     </section>
@@ -182,7 +182,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -207,7 +207,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -576,7 +576,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-1';
 
 toast("Guardado en Fotos", { icon: 'check' });
 
@@ -671,7 +671,7 @@ if (stage) toast("Mensaje nuevo", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> añade una lente que desplaza los píxeles del propio elemento. Al mover la lente se reutiliza el mapa de desplazamiento. Cambiar su forma o sus ajustes ópticos puede requerir un mapa nuevo.</p>
       <p data-i18n="docs.spring">El ejemplo anima el ancho de la lente sobre <code>.card</code>. Al retirar la tarjeta, llama primero a <code>press.stop()</code> y después a <code>glass.destroy()</code>.</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -703,9 +703,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Para aplicar la refracción a un elemento <code>&lt;video&gt;</code> en reproducción o al contenido de un lienzo, usa <a href="/lib/glass-webgl.js">glass-webgl.js</a>. El módulo dibuja la lente en WebGL con los mismos mapas de desplazamiento que el motor SVG. Mantén la relación de aspecto de la fuente en el lienzo de salida para evitar que la imagen se estire.</p>
+      <p data-i18n="docs.webgl">Para aplicar la refracción a un elemento <code>&lt;video&gt;</code> en reproducción o al contenido de un lienzo, usa <a href="/lib/glass-webgl.js?v=controls-1">glass-webgl.js</a>. El módulo dibuja la lente en WebGL con los mismos mapas de desplazamiento que el motor SVG. Mantén la relación de aspecto de la fuente en el lienzo de salida para evitar que la imagen se estire.</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-1';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -786,8 +786,8 @@ done
       <a href="./" data-i18n="nav.docs">Guía</a>
       <a href="../#playground" data-i18n="nav.playground">Laboratorio</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js">components.js</a>
-      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-1">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-1">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

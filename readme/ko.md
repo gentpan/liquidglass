@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -89,7 +89,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

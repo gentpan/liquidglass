@@ -471,7 +471,7 @@ if (pgLens) {
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
         .join('\n  ');
-      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
 
 <lg-lens
   ${attrs}>

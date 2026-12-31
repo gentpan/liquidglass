@@ -7,7 +7,8 @@ const elements = {
 };
 const site = 'https://liquidglass.dev';
 const entries = Object.entries(languages);
-const markdown = html => html.replaceAll(/<\/?code>/g, '`').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
+// Repository links in the README point directly at files, without the site's cache key.
+const markdown = html => html.replaceAll('.js?v=controls-1"', '.js"').replaceAll(/<\/?code>/g, '`').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
   .replaceAll('&amp;', '&').replaceAll(/<a href="([^"]+)"(?: download)?>([^<]+)<\/a>/g, '[$2]($1)');
 const text = (strings, name) => markdown(strings['docs.' + name]);
 const link = (title, url) => `[${title}](${url})`;
@@ -35,7 +36,7 @@ export function guide(code, messages) {
 <html lang="${lang.tag}">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="${site}/lib/components.min.js"></script>
+<script type="module" src="${site}/lib/components.min.js?v=controls-1"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="${messages.ui.labels.Volume}"></lg-slider>
@@ -65,7 +66,7 @@ export function guide(code, messages) {
     [link(h('optics'), docs + '#optics'), link(h('theme'), docs + '#theming'), link(h('a11y'), docs + '#a11y')].join(' · '),
     '## ' + h('api'), markdown(messages['how.f1.text']), h('create'), copy.lens,
     `\`\`\`js
-import { createGlass } from '${site}/lib/liquid-glass.js'
+import { createGlass } from '${site}/lib/liquid-glass.js?v=controls-1'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -123,7 +124,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
     copy.usage, '', copy.fallback, '',
     '```html',
-    `<script type="module" src="${site}/lib/components.min.js"></script>`,
+    `<script type="module" src="${site}/lib/components.min.js?v=controls-1"></script>`,
     '<lg-switch checked>Wi-Fi</lg-switch>',
     '```',
     '', '## ' + copy.docs, '',
@@ -131,7 +132,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '- ' + link(homeSections.get('components'), home + '#components'),
     '- ' + link(homeSections.get('how'), home + '#how'),
     ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
-    '- ' + link('components.min.js', site + '/lib/components.min.js'),
+    '- ' + link('components.min.js', site + '/lib/components.min.js?v=controls-1'),
     '- ' + link('TypeScript · components.d.ts', site + '/lib/components.d.ts'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + copy.languages, '',

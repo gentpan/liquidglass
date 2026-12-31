@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=controls-1">
 <link rel="modulepreload" href="/lib/components.min.js?v=controls-1">
-<script type="module" src="/assets/site.js?v=controls-1"></script>
+<script type="module" src="/assets/site.js?v=controls-2"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -163,9 +163,9 @@
       <h2><span data-i18n="docs.install">インストール</span></h2>
       <p data-i18n="docs.load">圧縮版の <code>components.min.js</code> または非圧縮版の <code>components.js</code> のどちらか一方をページで一度読み込むと、すべての <code>lg-*</code> 要素が自動で有効になります。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"><\/script>
       </script>
-      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js" download>liquid-glass.js</a> と <a href="/lib/components.js" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
+      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=controls-1" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=controls-1" download>liquid-glass.js</a> と <a href="/lib/components.js?v=controls-1" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
       <p data-i18n="docs.engine">エンジンだけ使う場合は <code>liquid-glass.js</code> から <code>createGlass</code> を読み込み、<a href="#api">コア API</a> を参照してください。</p>
       <p data-i18n="docs.types"><a href="/lib/components.d.ts">コンポーネント</a>、<a href="/lib/liquid-glass.d.ts">コア API</a>、<a href="/lib/glass-webgl.d.ts">WebGL レンダラー</a>の TypeScript 型定義を参照できます。</p>
     </section>
@@ -182,7 +182,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -207,7 +207,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -576,7 +576,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-1';
 
 toast("「写真」に保存しました", { icon: 'check' });
 
@@ -671,7 +671,7 @@ if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> は要素自体のピクセルをずらすレンズを追加します。レンズの移動時には変位マップを再利用します。形状や光学設定を変更すると、新しいマップが必要になる場合があります。</p>
       <p data-i18n="docs.spring">この例では <code>.card</code> 上のレンズの幅をアニメーションで変えます。カードを削除するときは、<code>press.stop()</code>、<code>glass.destroy()</code> の順に呼び出してください。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -703,9 +703,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
+      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js?v=controls-1">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-1';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -786,8 +786,8 @@ done
       <a href="./" data-i18n="nav.docs">ドキュメント</a>
       <a href="../#playground" data-i18n="nav.playground">実験室</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js">components.js</a>
-      <a href="/lib/liquid-glass.js">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-1">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-1">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
