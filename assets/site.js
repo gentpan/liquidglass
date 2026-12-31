@@ -1,6 +1,6 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
 import './header.js?v=locales-2';
-import { toast, renderLensMap } from '../lib/components.min.js?v=contours-17';
+import { toast, renderLensMap } from '../lib/components.min.js?v=contours-18';
 import { notifyCopy } from './toast/notify.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -634,7 +634,7 @@ if (pgLens) {
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
         .join('\n  ');
-      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-lens
   ${attrs}>
@@ -671,7 +671,7 @@ $('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
   const input = $('input', stage);
   start.disabled = true;
   try {
-    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=contours-17');
+    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=contours-18');
     const source = document.createElement('canvas');
     source.width = 1440;
     source.height = 576;

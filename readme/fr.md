@@ -17,7 +17,7 @@ Enregistrez cet exemple dans un fichier HTML et ouvrez-le dans votre navigateur.
 <html lang="fr-FR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -141,6 +141,15 @@ Par défaut, ces 12 composants adoptent des angles plus doux en forme de superel
 - Navigation et barres d’outils (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - Panneau (K = 1.46) · `lg-panel`
 
+40 autres composants appliquent ces courbes à certaines parties seulement. Par exemple, `lg-sheet` adoucit uniquement les angles supérieurs et `lg-split-button` arrondit les extrémités en gardant le trait de séparation droit. Au total, 52 composants proposent les deux styles.
+
+<details>
+<summary>16 composants qui conservent leur forme initiale</summary>
+
+`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+
+</details>
+
 Appliquez `data-lg-shape="classic"` au composant ou à un élément ancêtre pour rétablir les angles d’origine. Sur un descendant, `data-lg-shape="soft"` remplace le réglage hérité par la nouvelle courbe.
 
 En SVG et en WebGL, `cornerK` définit le contour selon la fonction CSS `superellipse(K)`. La valeur de K est limitée à l’intervalle de 1 à 2 et prime sur `squircle`. L’option `curvature` règle le profil en coupe du bord qui réfracte la lumière.
@@ -154,7 +163,7 @@ La propriété CSS `filter` applique un filtre SVG à l’élément. La primitiv
 Placez ce code dans un bloc `<script type="module">` après l’exemple de la photo. La lentille se déplace jusqu’à `x = 120`. Double-cliquez sur la photo pour la retirer.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

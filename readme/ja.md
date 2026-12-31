@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -141,6 +141,15 @@
 - ナビゲーションとツールバー (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - パネル (K = 1.46) · `lg-panel`
 
+ほかの 40 個のコンポーネントでは、特定の部分にこの曲線を使います。例えば、`lg-sheet` は上の 2 つの角だけを丸め、`lg-split-button` は両端を丸めても区切り線は直線のままです。合計 52 個のコンポーネントで角の形を切り替えられます。
+
+<details>
+<summary>元の形を保つ 16 個のコンポーネント</summary>
+
+`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+
+</details>
+
 コンポーネントまたは祖先要素に `data-lg-shape="classic"` を指定すると、従来の角の形に戻ります。子孫要素に `data-lg-shape="soft"` を指定すると、継承した設定を上書きして新しい曲線を使えます。
 
 SVG と WebGL では、`cornerK` が CSS の `superellipse(K)` に対応する輪郭を指定します。K は 1〜2 の範囲に制限され、`squircle` より優先されます。`curvature` は光が屈折する縁の断面形状を制御します。
@@ -154,7 +163,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

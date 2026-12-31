@@ -13,9 +13,9 @@
  *
  * Toast icons are from Lucide (ISC license).
  */
-import { DEFAULTS, createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js?v=contours-17';
+import { DEFAULTS, createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js?v=contours-18';
 
-export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js?v=contours-17';
+export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js?v=contours-18';
 
 /* ------------------------------------------------------------------------------------------------ */
 /* Styles                                                                                             */
@@ -71,7 +71,9 @@ lg-switch, lg-slider, lg-range-slider, lg-segmented, lg-button, lg-panel, lg-nav
 
 /* Keep the optical copy inside its own native border. Its shadow and the
    actual focusable controls remain siblings, outside this decorative layer. */
-.lg-corner { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* positionFrame uses physical offsets. With both insets specified RTL
+   would align the sized frame to the right before applying that offset. */
+.lg-corner { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .lg-surface > .lg-corner { left: calc(-1 * var(--lg-edge-l, 0px)); top: calc(-1 * var(--lg-edge-t, 0px)); }
 .lg-corner > .lg-surface__glass { inset: 0; }
 .lg-switch__control .lg-corner > .lg-refract { width: auto; height: auto; }
@@ -228,7 +230,7 @@ lg-action-button, lg-slide-confirm { position: relative; display: inline-flex; m
 .lg-task { display: flex; position: relative; isolation: isolate; align-items: center; padding: 0; gap: 8px; margin: 0;
   border: none; background: transparent; color: white; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3;
   cursor: pointer; direction: ltr; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-.lg-task:focus-visible, .lg-sheet__handle:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: 3px; }
+.lg-task:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: 3px; }
 .lg-task[aria-disabled=true] { cursor: default; }
 .lg-task:disabled { opacity: .5; }
 .lg-task__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -251,7 +253,12 @@ lg-action-button, lg-slide-confirm { position: relative; display: inline-flex; m
 .lg-task .lg-surface__tint { background: color-mix(in srgb, var(--lg-action) 84%, transparent); }
 [data-state=pending] .lg-task__mark::before { content: ''; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: lg-turn .7s linear infinite; }
 @keyframes lg-turn { to { rotate: 360deg; } }
-lg-slide-confirm { width: 300px; --lg-corner: 22px; }
+lg-slide-confirm { width: 300px; --lg-corner: 22px; --_lg-size: calc(var(--lg-corner) + var(--_lg-soft)*6px); }
+/* The handle is inset 4px from the ends of the 56px track. */
+lg-slide-confirm .lg-task > .lg-profile { --_lg-size: calc(var(--lg-corner) + var(--_lg-soft)*2px); }
+@supports not (corner-shape: superellipse(1.16)) {
+  lg-slide-confirm .lg-task > .lg-confirm__track { clip-path: polygon(var(--_lg-points)); }
+}
 lg-slide-confirm .lg-task { display: block; width: 100%; height: 56px; color: #111; cursor: grab; }
 lg-slide-confirm[dragging] .lg-task { cursor: grabbing; }
 .lg-confirm__track, .lg-confirm__ink { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px 0 56px; overflow: hidden; background: #eee; }
@@ -265,13 +272,15 @@ lg-slide-confirm[data-state=success] .lg-confirm__track:not(.lg-confirm__copy) {
 lg-slide-confirm .lg-confirm__fill { opacity: var(--lg-filled,0); }
 lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-confirm__fill { display: none; }
 lg-slide-confirm .lg-corner { z-index: 1; }
-lg-slide-confirm .lg-lens-shadow { opacity: 1; background: rgb(255 255 255 / 35%); box-shadow: var(--lg-shadow-2), inset 0 0 0 1px rgb(255 255 255 / 60%); }
+/* The fallback shadow masks its interior. Keep the tint in the clipped handle. */
+lg-slide-confirm .lg-corner::after { content: ''; position: absolute; inset: 0; background: rgb(255 255 255 / 35%); }
+lg-slide-confirm .lg-lens-shadow { opacity: 1; box-shadow: var(--lg-shadow-2), inset 0 0 0 1px rgb(255 255 255 / 60%); }
 lg-slide-confirm .lg-task__mark { position: absolute; z-index: 3; top: 16px; left: calc(var(--lg-travel,28px) - 12px); color: #111; }
 lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-confirm__track:not(.lg-confirm__copy) { color: white; padding: 0 56px 0 16px; background: var(--lg-action); }
 lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-confirm__copy { color: transparent; background: var(--lg-action); }
 lg-slide-confirm:is([data-state=idle],[data-state=error]) .lg-task__mark { opacity: calc(1 - var(--lg-filled,0)); }
 lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-task__mark { color: white; }
-lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-lens-shadow { background: rgb(0 0 0 / 12%); }
+lg-slide-confirm:is([data-state=pending],[data-state=success]) .lg-corner::after { background: rgb(0 0 0 / 12%); }
 
 /* Editable surfaces and detachable field actions */
 :is(lg-textarea,lg-search,lg-input,lg-select,lg-tabbar), :is(lg-textarea,lg-search,lg-input,lg-select,lg-tabbar) * { box-sizing: border-box; }
@@ -939,6 +948,9 @@ lg-range-slider .lg-thumb { display: grid; place-items: center; --lg-corner: 12p
 lg-range-slider .lg-thumb::after { content: ''; width: 7px; height: 10px; border-inline: 2px solid #666; }
 lg-range-slider[data-joined] .lg-thumb::after { width: 17px; }
 lg-range-slider[data-joined]:has(input:focus-visible) .lg-thumb { outline: 2px solid var(--lg-focus); outline-offset: 2px; }
+@supports not (corner-shape: superellipse(1.16)) {
+  lg-range-slider[data-joined]:has(input:focus-visible) .lg-thumb { outline-offset: -6px; }
+}
 lg-tooltip { display: contents; }
 .lg-tip { position: fixed; inset: auto; isolation: isolate; margin: 0; padding: 9px 13px; border: 0; color: var(--lg-text); background: transparent;
   width: max-content; max-width: min(280px,100vw - 16px); font: inherit; font-size: 14px; line-height: 1.4; pointer-events: none; overflow-wrap: anywhere;
@@ -1064,24 +1076,38 @@ lg-progress.lg-task__progress:not([hidden]) { position: absolute; width: 65%; bo
 lg-sheet, lg-popover { display: contents; }
 .lg-overlay { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden;
   color: var(--lg-text); font: inherit; isolation: isolate; outline: none; --lg-corner: 26px; box-shadow: 0 16px 48px rgb(0 0 0 / 22%); }
-.lg-overlay > .lg-surface .lg-surface__tint { background: color-mix(in srgb, var(--lg-surface) 78%, transparent); }
+.lg-overlay > :is(.lg-surface,.lg-sheet__face) .lg-surface__tint { background: color-mix(in srgb, var(--lg-surface) 78%, transparent); }
 lg-popover > .lg-overlay { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .lg-overlay__body { position: relative; overflow: auto; overscroll-behavior: contain; padding: 22px; overflow-wrap: anywhere; }
 lg-popover > .lg-overlay { width: min(var(--lg-popover-width,320px),100vw - 24px); z-index: 1000; }
-lg-sheet > .lg-overlay { left: 50%; translate: -50% 0; bottom: 0; width: min(var(--lg-sheet-width,560px),100%); max-height: none; max-width: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+lg-sheet > .lg-overlay {
+  left: 50%; translate: -50% 0; bottom: 0; width: min(var(--lg-sheet-width,560px),100%); max-height: none; max-width: none;
+  --_lg-size: calc(var(--lg-corner) + var(--_lg-soft)*8px);
+  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+/* Carry the lens past the bottom of the dialog. Its lower corners and
+   highlights stay out of view even at the highest snap point. */
+.lg-sheet__face { position: absolute; inset: 0 0 calc(-1 * var(--_lg-size)); pointer-events: none; }
+@supports (corner-shape: superellipse(1.46)) {
+  lg-sheet > .lg-overlay { corner-shape: superellipse(var(--_lg-panel)); border-radius: var(--_lg-size) var(--_lg-size) 0 0; }
+}
+@supports not (corner-shape: superellipse(1.46)) {
+  lg-sheet > .lg-overlay { box-shadow: none; }
+}
 lg-sheet > .lg-overlay::backdrop { background: rgb(0 0 0 / var(--lg-dim,.34)); }
 html:has(lg-sheet > dialog[open]) { overflow: hidden; }
 lg-sheet > .lg-overlay > .lg-overlay__body { padding-top: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .lg-sheet__handle { z-index: 1; display: grid; place-items: center; position: relative; width: 100%; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: ns-resize; touch-action: none; }
-.lg-sheet__handle:focus-visible { outline-offset: -4px; }
+.lg-sheet__handle:focus-visible { outline: none; }
 .lg-sheet__handle::after { content: ''; width: 44px; height: 4px; background: currentColor; opacity: .42; }
+.lg-sheet__handle:focus-visible::after { outline: 2px solid var(--lg-focus); outline-offset: 6px; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .lg-task__mark::before { animation: none !important; }
   .lg-confirm__track:not(.lg-confirm__copy), .lg-press-light, [data-lg-ink] > .lg-surface .lg-surface__tint { transition: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .lg-task .lg-surface__tint { background: var(--lg-action); }
-  .lg-overlay > .lg-surface .lg-surface__tint { background: var(--lg-surface); }
+  .lg-overlay > :is(.lg-surface,.lg-sheet__face) .lg-surface__tint { background: var(--lg-surface); }
 }
 
 /* lens (magnifier) */
@@ -1553,9 +1579,11 @@ lg-pin-input:not([hidden]) {
 lg-split-button:not([hidden]) { display: inline-flex; vertical-align: middle; max-width: 100%; }
 .lg-split-action {
   display: inline-flex; align-items: stretch; position: relative; isolation: isolate;
-  --lg-corner: 20px; min-width: 0;
+  --lg-corner: 20px; --_lg-size: calc(var(--lg-corner) + var(--_lg-soft)*2px); min-width: 0;
+  --_lg-disclosure: 44px;
 }
 .lg-split-action .lg-surface__tint {
+  overflow: hidden;
   background: color-mix(in srgb,var(--lg-on) 87%, transparent);
   box-shadow: inset 0 1px rgb(255 255 255 / .6), inset 0 -1px rgb(0 0 0 / .17);
 }
@@ -1565,24 +1593,35 @@ lg-split-button:not([hidden]) { display: inline-flex; vertical-align: middle; ma
   cursor: pointer; padding: 0 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   -webkit-tap-highlight-color: transparent;
 }
-.lg-split-action > button + button { display: grid; place-items: center; padding: 0; width: 44px; flex: none; }
+.lg-split-action > button + button { display: grid; place-items: center; padding: 0; width: var(--_lg-disclosure); flex: none; }
 .lg-split-action > button + button::before {
   content: ''; position: absolute; inset-block: 24%; inset-inline-start: 0; width: 1px; background: rgb(255 255 255 / .55);
 }
 .lg-split-action svg { width: 17px; height: 17px; pointer-events: none; }
 .lg-split-action [aria-expanded=true] svg { transform: rotate(180deg); }
-.lg-split-action > button:is(:hover,:active,[aria-expanded=true]):enabled { background: rgb(0 0 0 / .14); }
+/* Paint feedback inside the same moving silhouette as the glass. The
+   two hit targets and the vertical seam stay fixed, including in RTL. */
+.lg-split-action .lg-surface__tint::after { content: ''; position: absolute; inset-block: 0; background: rgb(0 0 0 / .14); }
+/* WebKit can miss the first hover inside a nested :is() in :has(). */
+.lg-split-action:has(> .lg-split-action__primary:enabled:hover, > .lg-split-action__primary:enabled:active)
+  .lg-surface__tint::after { inset-inline: 0 var(--_lg-disclosure); }
+.lg-split-action:has(> .lg-split-action__trigger:enabled:hover, > .lg-split-action__trigger:enabled:active, > .lg-split-action__trigger[aria-expanded=true])
+  .lg-surface__tint::after { inset-inline: calc(100% - var(--_lg-disclosure)) 0; }
 .lg-split-action > button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 .lg-split-action > button:disabled { opacity: .56; cursor: default; }
-@supports (corner-shape: squircle) {
+@supports (corner-shape: superellipse(1.16)) {
   .lg-split-action > button:first-of-type {
-    corner-shape: squircle; border-start-start-radius: var(--lg-corner); border-end-start-radius: var(--lg-corner);
+    corner-shape: superellipse(var(--_lg-small)); border-start-start-radius: var(--_lg-size); border-end-start-radius: var(--_lg-size);
   }
   .lg-split-action > button:last-of-type {
-    corner-shape: squircle; border-start-end-radius: var(--lg-corner); border-end-end-radius: var(--lg-corner);
+    corner-shape: superellipse(var(--_lg-small)); border-start-end-radius: var(--_lg-size); border-end-end-radius: var(--_lg-size);
   }
 }
-lg-split-button > .lg-overlay { width: min(var(--lg-menu-width,224px),100vw - 24px); z-index: 1000; --lg-corner: 20px; }
+lg-split-button > .lg-overlay { width: min(var(--lg-menu-width,224px),100vw - 24px); z-index: 1000; --lg-corner: 20px; --_lg-size: calc(var(--lg-corner) + var(--_lg-soft)*2px); }
+@supports not (corner-shape: superellipse(1.16)) {
+  .lg-split-action > button:focus-visible { outline-offset: -8px; }
+  lg-split-button > .lg-overlay { clip-path: polygon(var(--_lg-points)); }
+}
 lg-split-button > .lg-overlay > .lg-overlay__body { padding: 6px; }
 lg-split-button .lg-overlay__body > button {
   display: block; width: 100%; --lg-corner: 13px; min-height: 40px; text-align: start;
@@ -1796,8 +1835,46 @@ lg-switch { --_lg-size: 12px; }
 lg-switch.squircle { --_lg-size: calc(11px + var(--_lg-soft)*1px); }
 lg-switch :is(.lg-switch__track,.lg-switch__fill) { --_lg-size: calc(12px + var(--_lg-soft)*2px); }
 lg-switch.squircle :is(.lg-switch__track,.lg-switch__fill) { --_lg-size: calc(13px + var(--_lg-soft)*1px); }
-lg-slider { --_lg-size: calc(20px - var(--_lg-soft)*8px); }
-lg-slider .lg-slider__track { --_lg-size: 3px; }
+
+/* Local profiles change only the named surfaces. Keep row heights, form
+   hit areas, wheel bands, calendar cells and drag coordinates independent. */
+@property --_lg-cap { syntax: '<length>'; inherits: false; initial-value: 9999px; }
+:is(lg-slider,lg-range-slider) { --_lg-size: calc(20px - var(--_lg-soft)*8px); }
+:is(lg-slider,lg-range-slider) .lg-slider__track { --_lg-size: 3px; }
+lg-menubar { --_lg-size: 22px; }
+lg-menubar.squircle { --_lg-size: calc(var(--sq-r,20px) + var(--_lg-soft)*2px); }
+lg-menu { --_lg-size: calc(18px + var(--_lg-soft)*4px); }
+lg-menu.squircle { --_lg-size: calc(var(--sq-r,20px) + var(--_lg-soft)*2px); }
+lg-menu > .lg-menu__trigger { --_lg-size: 16px; }
+lg-menu > .lg-menu__panel > .lg-profile { --_lg-size: calc(var(--lg-radius-sm) + var(--_lg-soft)*8px); }
+lg-menu.squircle > .lg-menu__panel > .lg-profile,
+lg-menu.squircle > .lg-menu__trigger { --_lg-size: calc(var(--sq-inner,14px) + var(--_lg-soft)*2px); }
+lg-edit-menu > .lg-edit__bar { --_lg-size: calc(22px + var(--_lg-soft)*5px); }
+lg-edit-menu > .lg-edit__bar > :is(button,a) { --_lg-size: calc(16px + var(--_lg-soft)*4px); }
+/* Paint only the header. Clipping the stack would also clip its history
+   menu and the translated pages during interactive navigation. */
+.lg-stack__bar::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: rgb(128 128 128 / calc(8% * var(--_lg-soft)));
+  border-radius: inherit; corner-shape: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+.lg-stack__back:enabled:is(:hover,:active) { background: rgb(128 128 128 / calc(14% * var(--_lg-soft))); }
+.lg-command__field { background: rgb(128 128 128 / calc(8% * var(--_lg-soft))); }
+.lg-command__field:has(:focus-visible) { outline: calc(2px * var(--_lg-soft)) solid var(--lg-focus); outline-offset: -2px; }
+@supports not (corner-shape: superellipse(1.16)) {
+  /* Clip the painted parts only. A menu, tooltip, focus ring or popover
+     connector must be able to extend beyond its parent's optical frame. */
+  .lg-stack__bar::before { bottom: -1px; clip-path: polygon(var(--_lg-top-points)); }
+  .lg-notes__rows[data-fold]::before,.lg-notes__rows[data-fold="2"]::after { clip-path: polygon(var(--_lg-points)); }
+  lg-popover > .lg-overlay {
+    box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  lg-popover > .lg-overlay::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); clip-path: polygon(var(--_lg-points));
+  }
+}
+
 lg-segmented { --_lg-size: calc(20px - var(--_lg-soft)*1px); }
 lg-segmented > :is(.lg-profile,button) { --_lg-size: calc(14px + var(--_lg-soft)*1px); }
 lg-segmented.squircle { --_lg-size: var(--sq-r,19px); }
@@ -1819,7 +1896,7 @@ lg-panel { --_lg-size: calc(24px + var(--_lg-soft)*10px); }
 :is(lg-panel,lg-dock).squircle { --_lg-size: var(--sq-r,24px); }
 
 @supports not (corner-shape: superellipse(1.16)) {
-  .lg-profile,lg-slider .lg-slider__track,lg-switch .lg-switch__fill,
+  .lg-profile,:is(lg-slider,lg-range-slider) .lg-slider__track,lg-switch .lg-switch__fill,
   lg-segmented,.lg-tabs__list,lg-toolbar > :is(button,a),lg-search > :is(.lg-field__clear,.lg-field__scope) {
     clip-path: polygon(var(--_lg-points));
   }
@@ -1835,7 +1912,7 @@ lg-panel { --_lg-size: calc(24px + var(--_lg-soft)*10px); }
   .lg-profile.lg-lens-shadow { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 14%)); }
   lg-segmented .lg-seg__option:focus-visible,lg-search .lg-field__clear:focus-visible,
   lg-search .lg-field__scope:focus-visible { outline-offset: -4px; }
-  :is(lg-switch,lg-slider) input:focus-visible ~ .lg-thumb { outline: 2px solid var(--lg-focus); outline-offset: -6px; }
+  :is(lg-switch,lg-slider,lg-range-slider) input:focus-visible ~ .lg-thumb { outline: 2px solid var(--lg-focus); outline-offset: -6px; }
 }
 
 `;
@@ -1843,13 +1920,21 @@ lg-panel { --_lg-size: calc(24px + var(--_lg-soft)*10px); }
 // overrides. Keep radii independent of K: changing the profile never moves a
 // hit target, a slider stop or a label.
 let usePolygon = false;
-const shapedControls = 'lg-switch,lg-slider,lg-segmented,lg-button,lg-action-button,lg-search,lg-navbar,lg-tabbar,lg-tabs,lg-toolbar,lg-dock,lg-panel';
+const shapedControls = [
+  'lg-switch,lg-slider,lg-segmented,lg-button,lg-action-button,lg-search,lg-navbar,lg-tabbar,lg-tabs,lg-toolbar,lg-dock,lg-panel',
+  'lg-split-button,lg-split-view,lg-palette,lg-token-input,lg-calendar,lg-submenu,lg-selection-list',
+  'lg-swipe-actions,lg-chip,lg-textarea,lg-picker,lg-radio-group,lg-range-slider,lg-timepicker',
+  'lg-tooltip,lg-context-menu,lg-stepper,lg-datepicker,lg-accordion,lg-input,lg-select',
+  'lg-dialog,lg-slide-confirm,lg-sheet,lg-popover,lg-sidebar,lg-speed-dial,lg-menubar',
+  'lg-menu,lg-toast,lg-reorder-list,lg-command-palette,lg-image-viewer,lg-control-center,lg-media-controls',
+  'lg-notification-stack',
+].join(',');
 
 function profileStyles() {
   const native = globalThis.CSS.supports('corner-shape','superellipse(1.16)');
   usePolygon = !native;
   const tokens = (small,bar,panel,soft) => {
-    const values = { small,bar,panel,plainPanel:soft?panel:1,plainDock:soft?bar:1 };
+    const values = { small,bar,panel,plainPanel:soft?panel:1,plainDock:soft?bar:1,plainSmall:soft?small:1,rest:2 };
     let css = '--_lg-soft:'+soft+';';
     for (const [name,k] of Object.entries(values)) {
       css += '--_lg-'+name+':'+k+';';
@@ -1866,17 +1951,102 @@ function profileStyles() {
   };
   let styles = ':where(:root,[data-lg-shape="soft"]){'+tokens(1.16,1.34,1.46,1)+'}'+
     ':where([data-lg-shape="classic"]){'+tokens(2,2,2,0)+'}';
-  // Only decorate a component's own layers. In particular a panel may
-  // contain another control with a different or explicitly set profile.
+  // Hosts and their *own* glass share a profile. A named inner part may
+  // have its own K and inset, without changing a nested component.
+  const layers = selector => ':is('+selector+') > .lg-surface .lg-profile';
+  const surface = selector => selector+','+layers(selector);
   const parts = [
-    ['small','lg-switch .lg-switch__control > .lg-profile,lg-switch .lg-switch__fill,lg-slider .lg-slider__control > .lg-profile,lg-slider .lg-slider__track,lg-segmented,lg-segmented > .lg-profile,lg-segmented > button,lg-button > .lg-button__el,lg-button > .lg-button__el > .lg-surface .lg-profile,lg-action-button .lg-task__body > .lg-surface .lg-profile,lg-action-button .lg-task__drop > .lg-surface .lg-profile,lg-search > .lg-field,lg-search > .lg-field > .lg-surface .lg-profile,lg-search > .lg-field__clear,lg-search > .lg-field__scope'],
-    ['bar','lg-navbar,lg-navbar > :is(.lg-profile,button,a),lg-navbar > .lg-surface .lg-profile,lg-tabbar > .lg-profile,lg-tabbar > .lg-surface .lg-profile,lg-tabs > .lg-tabs__list,lg-tabs > .lg-tabs__list > button,lg-tabs > .lg-tabs__list .lg-choice-glass .lg-profile,lg-toolbar > :is(button,a),lg-toolbar > .lg-surface .lg-profile,lg-dock.squircle,lg-dock.squircle > .lg-surface .lg-profile'],
-    ['panel','lg-panel.squircle,lg-panel.squircle > .lg-surface .lg-profile'],
-    ['plainPanel','lg-panel:not(.squircle) > .lg-surface .lg-profile'],
-    ['plainDock','lg-dock:not(.squircle) > .lg-surface .lg-profile'],
+    ['small',[
+      'lg-switch .lg-switch__control > .lg-profile','lg-switch .lg-switch__fill',
+      ':is(lg-slider,lg-range-slider) .lg-slider__control > .lg-profile',
+      ':is(lg-slider,lg-range-slider) .lg-slider__track',
+      'lg-segmented','lg-segmented > :is(.lg-profile,button)',
+      surface('lg-button > .lg-button__el'),
+      layers('lg-action-button .lg-task__body,lg-action-button .lg-task__drop'),
+      surface('lg-search > .lg-field'),'lg-search > :is(.lg-field__clear,.lg-field__scope)',
+      'lg-slide-confirm > .lg-task','lg-slide-confirm > .lg-task > :is(.lg-confirm__track,.lg-profile)',
+      surface('lg-split-button > .lg-split-action'),
+    ].join(',')],
+    ['bar',[
+      surface('lg-navbar'),'lg-navbar > :is(.lg-profile,button,a)',
+      'lg-tabbar > .lg-profile',layers('lg-tabbar'),
+      'lg-tabs > .lg-tabs__list','lg-tabs > .lg-tabs__list > button',
+      'lg-tabs > .lg-tabs__list .lg-choice-glass .lg-profile',
+      'lg-toolbar > :is(button,a)',layers('lg-toolbar'),surface('lg-dock.squircle'),
+      surface('lg-menubar.squircle'),surface('lg-menu.squircle > .lg-menu__panel'),
+      surface('lg-split-button > .lg-overlay'),
+    ].join(',')],
+    ['small','lg-menu.squircle > .lg-menu__trigger,lg-menu.squircle > .lg-menu__panel > .lg-profile'],
+    ['panel',surface('lg-panel.squircle')+','+layers('lg-sheet > .lg-overlay > .lg-sheet__face')],
+    ['plainPanel',layers('lg-panel:not(.squircle)')],
+    ['plainDock',layers('lg-dock:not(.squircle),lg-menubar:not(.squircle),lg-menu:not(.squircle) > .lg-menu__panel')],
+    ['plainSmall','lg-menu:not(.squircle) > .lg-menu__trigger,lg-menu:not(.squircle) > .lg-menu__panel > .lg-profile'],
   ];
-  for (const [name,selectors] of parts) {
-    const group = ':root :is('+selectors+')';
+
+  // A local adjustment is relative to that part's existing radius. Keep
+  // these separate from the optical frames for rows, chips and toolbars.
+  const painted = [];
+  function part(name, selector, extra, clip = false, base = 'var(--lg-corner,20px)') {
+    parts.push([name,selector]);
+    styles += ':root :is('+selector+'){--_lg-size:calc('+base+' + var(--_lg-soft)*'+extra+'px);}';
+    if (clip) painted.push(selector);
+  }
+  part('panel',surface('lg-split-view,lg-palette,lg-calendar,lg-selection-list,lg-sidebar'),6);
+  part('panel','.lg-split__body',6,true);
+  part('panel',surface('lg-control-center'),6);
+  part('bar','.lg-center__tile,lg-control-center > [data-unit]',4,true);
+  part('bar',surface('lg-token-input > .lg-field'),2);
+  part('small','.lg-token,.lg-cal__head > button',5,true);
+  part('panel',surface('lg-datepicker,lg-picker,lg-timepicker'),6);
+  part('panel',surface('lg-textarea > .lg-field'),5);
+  part('small',surface(':is(lg-input,lg-select) > .lg-field'),4);
+  part('small','lg-input > .lg-field__clear,lg-select > .lg-field > .lg-field__select',4,true);
+  part('bar',':is(lg-select,lg-token-input) > .lg-choices',3,true);
+  part('small',':is(lg-select,lg-token-input) > .lg-choices > :is(.lg-choice,.lg-corner)',4,true);
+  part('bar',surface('lg-radio-group'),4);
+  part('small','.lg-radio__band,.lg-radio__row',4,true);
+  part('small',surface('lg-chip:not(lg-glass-group > lg-chip)')+',lg-chip > .lg-chip__label',4);
+  part('small','lg-chip > .lg-chip__remove',4,true);
+  part('bar',surface('.lg-swipe__front')+',lg-swipe-actions,.lg-swipe__actions',6);
+  part('bar',surface('lg-accordion > details > summary,.lg-fold__panel'),5);
+  // Only the outside edge changes. The two inner button boundaries
+  // keep their original shape on either side of the numeric input.
+  part('small',surface('lg-stepper'),3);
+  part('small',surface('lg-speed-dial')+',.lg-dial__trigger',5);
+  part('bar',surface('.lg-dial__menu > :is(button,a)'),3);
+  part('panel','.lg-carousel__view',6,true);
+  part('small','.lg-carousel__controls,.lg-carousel__controls > button',4,true);
+  part('panel',surface('lg-popover > .lg-overlay'),5);
+  part('panel',surface(':is(lg-dialog,lg-command-palette) > .lg-overlay'),6);
+  // Keep authored form controls intact unless they opted into site corners.
+  part('small','lg-dialog form[method=dialog] button.squircle:not([type=button],[type=reset])',6,true,'var(--sq-r,16px)');
+  part('small','.lg-command__exit',5,true);
+  part('small','.lg-command__field',22,true,'0px');
+  part('bar',surface('lg-context-menu > .lg-overlay,.lg-sub__panel'),4);
+  part('small','lg-context-menu > .lg-overlay > .lg-overlay__body > .lg-profile',5);
+  part('bar',surface('.lg-tip'),3);
+  part('bar',surface('lg-toast'),3);
+  part('bar','.lg-stack__bar',0);
+  part('small','.lg-title__bar > :is(button,a),.lg-stack__back',6,true);
+  part('rest',surface('.lg-reorder__row:not([data-lg-lift])'),0);
+  part('bar',surface('.lg-reorder__row[data-lg-lift]'),6);
+  part('bar',surface('.lg-view__bar,.lg-media'),5);
+  part('small','.lg-view__bar > button,.lg-media > .lg-media__play',6,true);
+  part('panel',surface('.lg-notes__card')+',.lg-notes__row,.lg-notes__rows',5);
+  if (!native) {
+    painted.push('.lg-dial__trigger','.lg-swipe__actions','.lg-notes__row','.lg-sub__panel','.lg-tip','.lg-menu__trigger',
+      ':is(lg-dialog,lg-command-palette,lg-context-menu) > .lg-overlay');
+    const selector = ':root :is('+painted.join(',')+')';
+    styles += selector+'{clip-path:polygon(var(--_lg-points));}'+selector+':focus-visible{outline-offset:-3px;}';
+  }
+  // Emit the long polygon once per K, not once per component.
+  const grouped = new Map();
+  for (const [name,selector] of parts) {
+    if (!grouped.has(name)) grouped.set(name,[]);
+    grouped.get(name).push(selector);
+  }
+  for (const [name,selectors] of grouped) {
+    const group = ':root :is('+selectors.join(',')+')';
     styles += group+'{--_lg-k:var(--_lg-'+name+');';
     if (native) {
       styles += '--_lg-r:var(--_lg-size);corner-shape:superellipse(var(--_lg-k));border-radius:var(--_lg-r);}';
@@ -1885,7 +2055,10 @@ function profileStyles() {
       // mask over the entire component (which could cut off focus/dropdowns).
       styles += '--_lg-r:min(var(--_lg-size),var(--_lg-cap,9999px));';
       const axis = (i,flip) => {
-        const v = i===0 ? '0px' : i===8 ? 'var(--_lg-r)' : 'var(--_lg-r) * var(--_lg-'+name+i+')';
+        // Standalone decorations (e.g. a one-character tooltip) have no
+        // place() pass. Limit each axis there to avoid crossing corners.
+        const r = 'min(50%,var(--_lg-r))';
+        const v = i===0 ? '0px' : i===8 ? r : r+' * var(--_lg-'+name+i+')';
         return 'calc('+(flip?'100% - ':'')+v+')';
       };
       const points = [];
@@ -1893,6 +2066,7 @@ function profileStyles() {
         const j = q%2===0 ? i : 8-i;
         points.push(axis(j,q===1||q===2)+' '+axis(8-j,q>=2));
       }
+      if (name==='bar') styles += '--_lg-top-points:'+points.slice(0,18).join(',')+',100% 100%,0 100%;';
       styles += '--_lg-points:'+points.concat(points[0]).join(',')+';border-radius:0;}';
     }
   }
@@ -1912,11 +2086,11 @@ function observeProfiles() {
   const observer = new MutationObserver(records => {
     const frames = new Set();
     for (const {target} of records) {
-      for (const frame of target.querySelectorAll('.lg-corner.lg-profile')) frames.add(frame);
+      for (const frame of target.querySelectorAll('.lg-corner.lg-profile,.lg-carousel__view.lg-profile')) frames.add(frame);
     }
     for (const frame of frames) profiledGlass.get(frame)?.flush();
   });
-  observer.observe(document.documentElement, {subtree:true,attributeFilter:['data-lg-shape']});
+  observer.observe(document.documentElement, {subtree:true,attributeFilter:['data-lg-shape','data-lg-lift']});
 }
 
 let styled = false;
@@ -1959,14 +2133,14 @@ function place(node, x, y, w, h, r) {
 
 // A native corner belongs to a box, while the refracted copy can be much larger.
 // Keep only the decorative pixels inside that box, never the controls or shadow.
-function cornerFrame(owner, copy, shadow, tint) {
-  const useDefault = owner.matches('lg-button,lg-navbar,lg-segmented,lg-switch,lg-panel,lg-dock') && !owner.matches('.squircle,[radius]');
+function cornerFrame(owner, copy, shadow, tint, host = owner) {
+  const useDefault = owner.matches('lg-button,lg-navbar,lg-segmented,lg-switch,lg-panel,lg-dock,lg-menu,lg-menubar') && !owner.matches('.squircle,[radius]');
   const shape = useDefault || owner.matches('lg-media-controls,lg-notification-stack,lg-dial,lg-pin-input,lg-split-button,lg-tabs,lg-image-viewer,.lg-view__badge,.lg-view__bar,lg-control-center,lg-transform-box,lg-split-view,lg-palette,lg-nav-stack,lg-token-input,lg-calendar,lg-selection-list,lg-submenu,.lg-mag__lens,lg-text-magnifier,lg-morph,lg-spotlight,lg-large-title,lg-page-control,lg-edit-menu,lg-reorder-list,lg-command-palette,lg-pull-refresh,lg-textarea,lg-chip,lg-swipe-actions,lg-picker,lg-action-button,lg-slide-confirm,lg-sheet,lg-popover,lg-dialog,lg-tabbar,lg-input,lg-search,lg-select,lg-datepicker,lg-accordion,lg-stepper,lg-context-menu,lg-progress,lg-toast,lg-slider,lg-range-slider,lg-checkbox,lg-radio-group,lg-timepicker,lg-tooltip,lg-spinner,lg-counter,lg-badge,lg-toolbar,lg-sidebar,lg-speed-dial,lg-glass-group') ? 'lg-contour' : 'squircle';
   if (shape === 'squircle' && !owner.classList.contains(shape)) return null;
   const frame = el('span', 'lg-corner ' + shape, { 'aria-hidden': 'true' });
   shadow.classList.add(shape);
   tint?.classList.add(shape);
-  if (owner.matches(shapedControls)) {
+  if (owner.matches(shapedControls) && !host.classList.contains('lg-bridge')) {
     frame.classList.add('lg-profile');
     shadow.classList.add('lg-profile');
     tint?.classList.add('lg-profile');
@@ -2539,7 +2713,7 @@ class Surface {
     this.layer = el('span', 'lg-surface__glass');
     this.tint = el('span', 'lg-surface__tint');
     this.root.append(this.shadow, this.layer, this.tint);
-    this.corner = cornerFrame(owner, this.layer, this.shadow, this.tint);
+    this.corner = cornerFrame(owner, this.layer, this.shadow, this.tint, host);
     host.prepend(this.root);
   }
 
@@ -3516,7 +3690,9 @@ class LgSlider extends LgElement {
       this.control.style.setProperty('--lg-split', split + 'px');
       this.control.style.setProperty('--lg-end', this.high.toFixed(4));
       if (this.highCorner) positionFrame(this.highCorner, x+16, y+16, w, h, width+32, 68, -16);
-      this.highGlass.update({ x: x+16, y: y+16, width: w, height: h, radius: h/2, mapWidth: 36, mapHeight: 24, mapRadius: 12 });
+      const pressed = this.hp > 0.5;
+      this.highGlass.update({ x: x+16, y: y+16, width: w, height: h, radius: h/2,
+        mapWidth: pressed ? 52 : 36, mapHeight: pressed ? 34 : 24, mapRadius: pressed ? 17 : 12 });
       place(this.highThumb, x, y, w, h, h/2);
       place(this.highShadow, x, y, w, h, h/2);
       this.highThumb.style.opacity = (1 - this.hp) * (1 - join);
@@ -3538,7 +3714,9 @@ class LgSlider extends LgElement {
     const top = 18 - h / 2;
     if (this.corner) positionFrame(this.corner, left + 16, top + 16, w, h, width + 32, 68, -16);
     this.control.style.setProperty('--lg-slider-progress', this.t.toFixed(4));
-    const mapW = press > 0.5 ? 52 : 36;
+    // A joined lens can be almost twice as wide as a single thumb. Add
+    // the span to its map so the end highlights do not stretch apart.
+    const mapW = (press > 0.5 ? 52 : 36) + Math.round(gap * join);
     const mapH = press > 0.5 ? 34 : 24;
     this.glass.update({ x: left + 16, y: top + 16, width: w, height: h, radius: h / 2, mapWidth: mapW, mapHeight: mapH, mapRadius: mapH / 2 });
     place(this.thumb, left, top, w, h, h / 2);
@@ -4101,7 +4279,7 @@ class LgMenu extends withMenuLens(LgElement) {
   }
 
   attach() {
-    this.lens = createGlass(this.copy, { ...glassShape(this.corner), hidden: true, refraction: 6, bezel: 0.5, curvature: 3, chroma: 0.15, specular: 0.4, specularWidth: 1.5 });
+    this.lens = framedGlass(this.copy, { ...glassShape(this.corner), hidden: true, refraction: 6, bezel: 0.5, curvature: 3, chroma: 0.15, specular: 0.4, specularWidth: 1.5 });
   }
 
   detach() {
@@ -4736,10 +4914,21 @@ class LgSlideConfirm extends AsyncControl {
     this.progress.set(locked ? 1 : 0);
   }
   attach() {
-    this.glass = createGlass(this.copy, { ...glassShape(this.corner),
+    this.glass = framedGlass(this.copy, { ...glassShape(this.corner),
       ...optics(this, { refraction: 9, chroma: 0.08, specular: 0.72, bezel: 0.8 }) });
-    this.resize = new ResizeObserver(() => this.draw(this.progress.value, 0));
+    this.resize = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === this.button) this.draw(this.progress.value, 0);
+        else {
+          // The success track contracts independently of its hit area.
+          const box = entry.borderBoxSize?.[0];
+          const side = box ? Math.min(box.inlineSize,box.blockSize) : Math.min(entry.target.offsetWidth,entry.target.offsetHeight);
+          entry.target.style.setProperty('--_lg-cap', side/2 + 'px');
+        }
+      }
+    });
     this.resize.observe(this.button);
+    if (usePolygon) this.resize.observe(this.sweepTrack, { box:'border-box' });
     this.draw(this.progress.value, 0);
   }
   draw(v, speed) {
@@ -5016,6 +5205,10 @@ class LgSheet extends Overlay {
 
   build() {
     super.build();
+    const face = el('span','lg-sheet__face',{'aria-hidden':'true'});
+    this.panel.prepend(face);
+    face.append(this.surface.root);
+    this.surface.host = face;
     this.handle = el('button', 'lg-sheet__handle', { type: 'button',
       'aria-label': this.getAttribute('handle-label') || 'Resize sheet' });
     this.panel.insertBefore(this.handle, this.body);
@@ -5444,7 +5637,8 @@ class ChoiceList {
       this.frame.append(copy);
       panel.append(this.frame);
       panel.toggleAttribute('data-lens', true);
-      this.lens = createGlass(copy, { cornerFrame: this.frame, hidden: true,
+      if (host.matches('lg-select,lg-token-input')) this.frame.classList.add('lg-profile');
+      this.lens = framedGlass(copy, { cornerFrame: this.frame, hidden: true,
         refraction: 6, bezel: .55, specular: .56, chroma: .08 });
       this.motion = createSpring(0, (y, velocity) => {
         const row = this.rows[this.active];
@@ -6241,7 +6435,7 @@ class LgCarousel extends LgElement {
     const content = [...this.children];
     this.setAttribute('role', this.getAttribute('role') || 'region');
     if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', this.getAttribute('label') || 'Carousel');
-    this.viewport = el('div', 'lg-carousel__view lg-contour');
+    this.viewport = el('div', 'lg-carousel__view lg-contour lg-profile');
     this.track = el('div', 'lg-carousel__track');
     this.slides = content.map((child, i) => {
       const slide = el('div', 'lg-carousel__slide', { role: 'group', 'aria-label': (i + 1) + ' / ' + content.length });
@@ -6340,7 +6534,7 @@ class LgCarousel extends LgElement {
     this.direction = getComputedStyle(this).direction === 'rtl' ? -1 : 1;
     this.goTo(this.index);
     this.motion.set(this.index, { immediate: true });
-    this.glass = createGlass(this.viewport, { fit: true, cornerFrame: this.viewport,
+    this.glass = framedGlass(this.viewport, { fit: true, cornerFrame: this.viewport,
       ...optics(this, { refraction: 16, bezel: .21, curvature: 3, chroma: .08, specular: .55 }) });
   }
   detach() {
@@ -6559,7 +6753,7 @@ class LgContextMenu extends withMenuLens(LgPopover) {
   }
   present(signal) {
     super.present(signal);
-    this.lens = createGlass(this.copy, { cornerFrame: this.corner, hidden: true, refraction: 6, bezel: .5, specular: .4 });
+    this.lens = framedGlass(this.copy, { cornerFrame: this.corner, hidden: true, refraction: 6, bezel: .5, specular: .4 });
     queueMicrotask(() => {
       if (!signal.aborted) this.items.find(item => !item.disabled && !item.hidden)?.focus();
     });
@@ -6962,7 +7156,7 @@ class LgRadioGroup extends LgElement {
     this.setAttribute('role', 'radiogroup');
     this.options = [...this.querySelectorAll(':scope > option')];
     this.list = el('div', 'lg-radio__list');
-    this.band = el('span', 'lg-corner lg-contour lg-radio__band', { 'aria-hidden': 'true', hidden: '' });
+    this.band = el('span', 'lg-corner lg-contour lg-profile lg-radio__band', { 'aria-hidden': 'true', hidden: '' });
     this.copy = el('div', 'lg-radio__list lg-radio__copy');
     this.band.append(this.copy);
     this.inputs = this.options.map(option => {
@@ -7051,7 +7245,7 @@ class LgRadioGroup extends LgElement {
   }
   attach() {
     this.surface.attach();
-    this.lens = createGlass(this.copy, { cornerFrame: this.band, refraction: 7, bezel: .55, chroma: .05, specular: .62 });
+    this.lens = framedGlass(this.copy, { cornerFrame: this.band, refraction: 7, bezel: .55, chroma: .05, specular: .62 });
     this.resize = new ResizeObserver(() => this.sync(true));
     this.resize.observe(this.list);
     for (const input of this.inputs) this.resize.observe(input.parentElement);

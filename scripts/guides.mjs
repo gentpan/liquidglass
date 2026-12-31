@@ -53,7 +53,7 @@ export function guide(code, messages) {
 <html lang="${lang.tag}">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="${site}/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="${site}/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="${messages.ui.labels.Volume}"></lg-slider>
@@ -87,10 +87,12 @@ export function guide(code, messages) {
       '- ' + h('navigationBars') + ' (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`',
       '- ' + h('panel') + ' (K = 1.46) · `lg-panel`',
     ].join('\n'),
+    h('shapeParts'),
+    '<details>\n<summary>' + h('shapeKept') + '</summary>\n\n`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`\n\n</details>',
     h('shapeOverride'), h('cornerK'),
     '## ' + h('api'), markdown(messages['how.f1.text']), h('create'), copy.lens,
     `\`\`\`js
-import { createGlass } from '${site}/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from '${site}/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -148,7 +150,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
     copy.usage, '', copy.fallback, '',
     '```html',
-    `<script type="module" src="${site}/lib/components.min.js?v=contours-17"></script>`,
+    `<script type="module" src="${site}/lib/components.min.js?v=contours-18"></script>`,
     '<lg-switch checked>Wi-Fi</lg-switch>',
     '```',
     '', '## ' + copy.docs, '',
@@ -156,7 +158,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '- ' + link(homeSections.get('components'), home + '#components'),
     '- ' + link(homeSections.get('how'), home + '#how'),
     ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
-    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-17'),
+    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-18'),
     '- ' + link('TypeScript · components.d.ts', site + '/lib/components.d.ts'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + copy.languages, '',

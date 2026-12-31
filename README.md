@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -98,6 +98,15 @@ The default `soft` preset matches the live homepage. The glass, tint, shadow and
 | `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock` | 1.34 |
 | `lg-panel` | 1.46 |
 
+Another 40 components use these curves on selected parts. For example, `lg-sheet` softens the top corners and `lg-split-button` keeps its divider straight. In total, 52 components support the two presets.
+
+<details>
+<summary>16 components that keep their original shape</summary>
+
+`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+
+</details>
+
 Set `data-lg-shape="classic"` to restore the previous geometry. Use `data-lg-shape="soft"` on a child to opt back in. Explicit standalone radius overrides remain supported. Browsers without native continuous corners use a polygonal approximation on the decorative layers.
 
 ## How does refraction work?
@@ -107,7 +116,7 @@ The engine computes a displacement map from the lens shape. The SVG `feDisplacem
 Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

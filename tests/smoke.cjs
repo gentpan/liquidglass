@@ -209,9 +209,9 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
     '.cc lg-segmented button': 15,
     '.cc lg-segmented > .lg-corner': 15,
     '.cc lg-segmented > .lg-lens-shadow': 15,
-    '.scene-desktop lg-menubar > .lg-surface > .lg-surface__shadow': 20,
-    '.scene-desktop .lg-menu__panel > .lg-corner': 14,
-    '.scene-desktop .lg-menu__panel > .lg-lens-shadow': 14,
+    '.scene-desktop lg-menubar > .lg-surface > .lg-surface__shadow': 22,
+    '.scene-desktop .lg-menu__panel > .lg-corner': 16,
+    '.scene-desktop .lg-menu__panel > .lg-lens-shadow': 16,
   };
   const samples = await page.evaluate((selectors) => {
     const measure = () => selectors.map((selector) => {
@@ -227,12 +227,13 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
   }, Object.keys(expected));
   for (const { selector, radius, shape } of samples.native) {
     assert.equal(radius, expected[selector], selector);
-    if ((selector === '.btn' || selector.startsWith('.cc ')) && samples.soft) assert.equal(shape, 'superellipse(1.16)');
+    if (samples.soft && selector.includes('lg-menubar')) assert.equal(shape, 'superellipse(1.34)');
+    else if (samples.soft && selector !== '.playground-card') assert.equal(shape, 'superellipse(1.16)');
     else assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
   }
   for (const { selector, radius } of samples.fallback) {
     // The component stylesheet is self-contained even without site.css.
-    assert.equal(radius, selector.startsWith('.cc ') && samples.soft ? expected[selector] : 0, selector);
+    assert.equal(radius, samples.soft && (selector.startsWith('.cc ') || selector.startsWith('.scene-desktop')) ? expected[selector] : 0, selector);
   }
 });
 

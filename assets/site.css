@@ -960,6 +960,8 @@ code.inline {
 .docs__main p { margin-top: var(--space-3); }
 .docs__main ul { margin: var(--space-3) 0 0; padding-left: var(--space-6); }
 .docs__main li + li { margin-top: var(--space-1); }
+#theming > details summary { margin-top: var(--space-3); color: var(--color-primary); cursor: pointer; }
+#theming > details a, #theming > ul a, #theming > p code { white-space: nowrap; }
 .docs__main p code, .docs__main li code, .docs__main td code {
   padding: 2px var(--space-1);
   border-radius: var(--inline-radius, 0);

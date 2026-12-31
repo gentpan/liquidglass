@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -141,6 +141,15 @@
 - 탐색 및 도구 모음 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - 패널 (K = 1.46) · `lg-panel`
 
+다른 40개 컴포넌트는 일부에만 이 곡선을 적용합니다. 예를 들어 `lg-sheet`는 위쪽 두 모서리만 부드럽게 처리하고, `lg-split-button`은 양 끝에 곡선을 적용하면서 구분선은 직선으로 유지합니다. 총 52개 컴포넌트에서 모서리 모양을 전환할 수 있습니다.
+
+<details>
+<summary>기존 모양을 유지하는 16개 컴포넌트</summary>
+
+`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+
+</details>
+
 컴포넌트나 상위 요소에 `data-lg-shape="classic"`을 지정하면 이전 모서리 모양으로 돌아갑니다. 하위 요소에 `data-lg-shape="soft"`를 지정하면 상속된 설정을 재정의하고 새 곡선을 적용합니다.
 
 SVG와 WebGL에서 `cornerK`는 CSS `superellipse(K)`에 맞춰 윤곽선을 지정합니다. K는 1~2 범위로 제한되며 `squircle`보다 우선합니다. `curvature`는 빛이 굴절되는 가장자리의 단면 모양을 제어합니다.
@@ -154,7 +163,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

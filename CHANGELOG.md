@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended `data-lg-shape` to selected parts of 40 more components. The presets now cover 52 of the 68 components. The other 16 retain their original shapes.
+
 - Aligned the optical edges and shadows of twelve controls with the homepage. Set `data-lg-shape="classic"` on an element or a container to keep the previous corners. Use `soft` to opt back in.
 - Added `cornerK` to SVG and WebGL lenses, including merged contours and cutouts. Added a polygon fallback for browsers without native superellipse corners. No runtime dependencies were added.
 

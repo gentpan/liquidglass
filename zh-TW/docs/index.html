@@ -47,9 +47,9 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=contours-17">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-17">
-<script type="module" src="/assets/site.js?v=contours-17"></script>
+<link rel="stylesheet" href="/assets/site.css?v=contours-18">
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-18">
+<script type="module" src="/assets/site.js?v=contours-18"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">安裝</span></h2>
       <p data-i18n="docs.load">每頁只需引入一次，可選壓縮版 <code>components.min.js</code> 或未壓縮版 <code>components.js</code>。兩者都會自動啟用所有 <code>lg-*</code> 元素。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"><\/script>
       </script>
-      <p data-i18n="docs.self">若要自行託管，只需下載 <a href="/lib/components.min.js?v=contours-17" download>components.min.js</a>，其中已包含折射引擎。若使用未壓縮的原始碼，請將 <a href="/lib/liquid-glass.js?v=contours-17" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=contours-17" download>components.js</a> 放在同一目錄，再引入 <code>components.js</code>。本站託管的檔案支援跨域匯入。</p>
+      <p data-i18n="docs.self">若要自行託管，只需下載 <a href="/lib/components.min.js?v=contours-18" download>components.min.js</a>，其中已包含折射引擎。若使用未壓縮的原始碼，請將 <a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=contours-18" download>components.js</a> 放在同一目錄，再引入 <code>components.js</code>。本站託管的檔案支援跨域匯入。</p>
       <p data-i18n="docs.engine">如果只需要折射引擎，可從 <code>liquid-glass.js</code> 匯入 <code>createGlass</code>。用法見<a href="#api">核心 API</a>。</p>
       <p data-i18n="docs.types">檢視 TypeScript 型別宣告：<a href="/lib/components.d.ts">元件</a>、<a href="/lib/liquid-glass.d.ts">核心 API</a> 和 <a href="/lib/glass-webgl.d.ts">WebGL 算繪器</a>。</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -296,11 +296,17 @@ createApp(App).mount('#app');
         <li><strong data-i18n="docs.navigationBars">導覽與工具列</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
         <li><strong data-i18n="docs.panel">面板</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
       </ul>
+      <p data-i18n="docs.shapeParts">另有 40 個元件僅在部分位置採用柔和曲線。例如，<code>lg-sheet</code> 只調整上方兩角，<code>lg-split-button</code> 讓兩端更圓滑，並保留筆直的分隔線。共 52 個元件支援切換弧度。</p>
+      <details>
+        <summary data-i18n="docs.shapeKept">保留原有輪廓的 16 個元件</summary>
+        <p><a href="#badge"><code>lg-badge</code></a>, <a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#counter"><code>lg-counter</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#morph"><code>lg-morph</code></a>, <a href="#page-control"><code>lg-page-control</code></a>, <a href="#pin-input"><code>lg-pin-input</code></a>, <a href="#progress"><code>lg-progress</code></a>, <a href="#pull-refresh"><code>lg-pull-refresh</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a>, <a href="#spotlight"><code>lg-spotlight</code></a>, <a href="#text-magnifier"><code>lg-text-magnifier</code></a>, <a href="#transform-box"><code>lg-transform-box</code></a></p>
+      </details>
       <p data-i18n="docs.shapeOverride">在元件或任一祖先元素上設定 <code>data-lg-shape="classic"</code> 即可還原原有弧度。在後代元素上設定 <code>data-lg-shape="soft"</code> 可覆寫繼承的設定，單獨使用新版弧度。</p>
       <script type="text/plain" data-code="html">
 <div data-lg-shape="classic">
   <lg-switch checked>Wi-Fi</lg-switch>
-  <lg-slider data-lg-shape="soft" label="音量" value="65"></lg-slider>
+  <lg-range-slider data-lg-shape="soft" value="20" end="75"
+    start-label="最小值" end-label="最大值"></lg-range-slider>
 </div>
       </script>
       <p data-i18n="docs.vars">可在 <code>:root</code> 或任意容器上設定以下 CSS 自訂屬性，調整元件的外觀。</p>
@@ -1943,7 +1949,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-17';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-18';
 
 toast("已儲存到「照片」", { icon: 'check' });
 
@@ -2039,7 +2045,7 @@ if (stage) toast("新訊息", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> 為指定元素新增透鏡，透過移動元素自身的像素模擬折射。移動透鏡時會複用位移貼圖。更改透鏡形狀或光學參數時可能需要生成新貼圖。</p>
       <p data-i18n="docs.spring">範例透過彈簧動畫改變 <code>.card</code> 上透鏡的寬度。移除卡片時，請依次呼叫 <code>press.stop()</code> 和 <code>glass.destroy()</code>。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -2072,9 +2078,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">要對正在播放的 <code>&lt;video&gt;</code> 或畫布內容應用折射效果，請使用 <a href="/lib/glass-webgl.js?v=contours-17">glass-webgl.js</a>。它使用與 SVG 算繪器相同的位移貼圖，透過 WebGL 繪製透鏡。請讓輸出畫布與源畫面的寬高比保持一致，避免畫面拉伸。</p>
+      <p data-i18n="docs.webgl">要對正在播放的 <code>&lt;video&gt;</code> 或畫布內容應用折射效果，請使用 <a href="/lib/glass-webgl.js?v=contours-18">glass-webgl.js</a>。它使用與 SVG 算繪器相同的位移貼圖，透過 WebGL 繪製透鏡。請讓輸出畫布與源畫面的寬高比保持一致，避免畫面拉伸。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-17';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-18';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2157,8 +2163,8 @@ done
       <a href="./" data-i18n="nav.docs">文件</a>
       <a href="../#playground" data-i18n="nav.playground">調整</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-17">components.js</a>
-      <a href="/lib/liquid-glass.js?v=contours-17">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-18">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -141,6 +141,15 @@
 - 導覽與工具列 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - 面板 (K = 1.46) · `lg-panel`
 
+另有 40 個元件僅在部分位置採用柔和曲線。例如，`lg-sheet` 只調整上方兩角，`lg-split-button` 讓兩端更圓滑，並保留筆直的分隔線。共 52 個元件支援切換弧度。
+
+<details>
+<summary>保留原有輪廓的 16 個元件</summary>
+
+`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+
+</details>
+
 在元件或任一祖先元素上設定 `data-lg-shape="classic"` 即可還原原有弧度。在後代元素上設定 `data-lg-shape="soft"` 可覆寫繼承的設定，單獨使用新版弧度。
 
 在 SVG 和 WebGL 中，`cornerK` 依照 CSS `superellipse(K)` 定義輪廓，K 限制在 1 到 2 之間。這個設定優先於 `squircle`。`curvature` 控制折射邊緣的截面形狀。
@@ -154,7 +163,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
