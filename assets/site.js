@@ -2,10 +2,24 @@
 import './header.js?v=locales-2';
 import { toast, renderLensMap } from '../lib/components.min.js?v=controls-16';
 import { notifyCopy } from './toast/notify.js';
-import { t, localLabel } from './i18n.js?v=regions-2';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+// Localized pages can wait on a language pack. Fit the lens before that wait.
+const lens = $('.hero__lens');
+if (lens) {
+  let currentSize = 0;
+  function sizeLens({ width, height }) {
+    const size = Math.round(Math.min(300, width * .34, height * .62));
+    if (!size || size === currentSize) return;
+    lens.configure({ width: size, height: size });
+    currentSize = size;
+  }
+  sizeLens(lens.getBoundingClientRect());
+  new ResizeObserver(([entry]) => sizeLens(entry.contentRect)).observe(lens);
+}
+const { t, localLabel } = await import('./i18n.js?v=regions-2');
 
 for (const demo of $$('.fx-count')) {
   const number = $('lg-counter,lg-badge', demo);
@@ -274,7 +288,6 @@ for (const script of $$('script[type="text/plain"][data-code]')) {
 
 /* ---------------------------------------------------------------- demos */
 
-const lens = $('.hero__lens');
 if (lens) {
   const controls = $('.hero__control');
   const sliders = $$('lg-slider', controls);
@@ -297,16 +310,6 @@ if (lens) {
       slider.dispatchEvent(new Event('input'));
     });
   });
-  // Fit the lens before the first paint, then follow changes to the stage.
-  let currentSize = 0;
-  function sizeLens({ width, height }) {
-    const size = Math.round(Math.min(300, width * .34, height * .62));
-    if (!size || size === currentSize) return;
-    lens.configure({ width: size, height: size });
-    currentSize = size;
-  }
-  sizeLens(lens.getBoundingClientRect());
-  new ResizeObserver(([entry]) => sizeLens(entry.contentRect)).observe(lens);
 }
 
 // On small line icons a full dome bends individual strokes. Keep the centre clear.

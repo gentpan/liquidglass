@@ -123,7 +123,7 @@ test('site and docs load without errors', async ({ page, base }) => {
     page.off('request', collect);
     page.removeAllListeners('pageerror');
     assert.deepEqual(errors, [], `${url}: ${errors.join('; ')}`);
-    const preload = await page.locator('link[rel="modulepreload"]').evaluate(link => link.href);
+    const preload = await page.locator('link[rel="modulepreload"][href*="lib/"]').evaluate(link => link.href);
     assert.equal(new URL(preload).pathname, '/lib/components.min.js');
     assert.deepEqual(modules, [preload.slice(base.length)]);
     const media = page.locator('lg-media-controls');
@@ -512,21 +512,34 @@ test('full-width headers show profile names on hover and keyboard focus', async 
   }
 });
 
-test('the mobile studio reserves its height and fits the lens before the first resize', async ({ page, base }) => {
+test('the mobile studio reserves its height and fits the lens before translations arrive', async ({ page, base }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/assets/site.js?*', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
-  await page.goto(base + '/');
-  const layout = await page.evaluate(async () => {
-    const stage = document.querySelector('.hero__stage');
-    const before = stage.offsetHeight;
-    await import('/assets/site.js');
-    const lens = stage.querySelector('.lg-lens-shadow').getBoundingClientRect();
-    const panel = stage.querySelector('.hero__control').getBoundingClientRect();
-    return { before, after: stage.offsetHeight, gap: panel.top - lens.bottom };
+  await page.goto(base + '/zh-CN/');
+  const stage = page.locator('.hero__stage');
+  const before = await stage.evaluate(el => el.offsetHeight);
+  assert.ok(before > 0);
+  let release;
+  const pause = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/locales/zh.js?*', async route => {
+    await pause;
+    await route.continue();
   });
-  assert.ok(layout.before > 0);
-  assert.equal(layout.before, layout.after);
-  assert.ok(layout.gap > 0, 'The initial lens must clear the control panel');
+  const requested = page.waitForRequest('**/assets/locales/zh.js?*');
+  const ready = page.evaluate(() => import('/assets/site.js').then(() => true));
+  try {
+    await requested;
+    const layout = await stage.evaluate(el => {
+      const lens = el.querySelector('.lg-lens-shadow').getBoundingClientRect();
+      const panel = el.querySelector('.hero__control').getBoundingClientRect();
+      return { height: el.offsetHeight, gap: panel.top - lens.bottom };
+    });
+    assert.equal(before, layout.height);
+    assert.ok(layout.gap > 0, 'The initial lens must clear the control panel');
+  } finally {
+    release();
+    await ready;
+  }
 });
 
 test('the photo studio is ready by default and resets all lens controls', async ({ page, base }) => {
