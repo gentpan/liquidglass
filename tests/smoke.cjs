@@ -203,7 +203,7 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
   await menu.locator('.lg-menu__panel > .lg-corner').waitFor({ state: 'visible' });
 
   const expected = {
-    '.btn': 22,
+    '.btn': 23,
     '.playground-card': 22,
     '.cc lg-segmented': 19,
     '.cc lg-segmented button': 15,
@@ -223,11 +223,12 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
     const sheet = document.querySelector('link[href*="site.css"]').sheet;
     const index = [...sheet.cssRules].findIndex(rule => rule instanceof CSSSupportsRule && rule.conditionText.includes('corner-shape'));
     if (index >= 0) sheet.deleteRule(index);
-    return { native, fallback: measure() };
+    return { native, fallback: measure(), soft: CSS.supports('corner-shape', 'superellipse(1.46)') };
   }, Object.keys(expected));
   for (const { selector, radius, shape } of samples.native) {
     assert.equal(radius, expected[selector], selector);
-    assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
+    if (selector === '.btn' && samples.soft) assert.equal(shape, 'superellipse(1.16)');
+    else assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
   }
   for (const { selector, radius } of samples.fallback) {
     assert.equal(radius, 0, selector);
@@ -523,9 +524,31 @@ test('the photo studio is ready by default and resets all lens controls', async 
   });
   const initial = await settings();
   for (const input of await page.locator('.hero__control input').all()) await input.press('ArrowRight');
-  assert.deepEqual(await settings(), [39, .19, .5]);
+  assert.deepEqual(initial, [26, .05, 0]);
+  assert.deepEqual(await settings(), [27, .06, .5]);
   await page.locator('.studio-title button').click();
   assert.deepEqual(await settings(), initial);
+  const panel = page.locator('.hero__control');
+  await page.waitForFunction(() => document.querySelector('.hero__control').surface?.mode === 'copy');
+  for (const width of [1440, 768, 740, 390, 320]) {
+    await page.setViewportSize({width, height: 850});
+    await page.waitForFunction(() => {
+      const image = document.querySelector('.hero__img').getBoundingClientRect();
+      const copy = document.querySelector('.hero__control .lg-surface__copy').getBoundingClientRect();
+      return ['left', 'top', 'width', 'height'].every(key => Math.abs(copy[key] - image[key]) < 1);
+    });
+    const safe = await panel.evaluate(node => {
+      const panel = node.getBoundingClientRect();
+      const stage = node.parentNode.getBoundingClientRect();
+      const lens = document.querySelector('.hero__lens .lg-lens-shadow').getBoundingClientRect();
+      const inside = [...node.querySelectorAll('label, output, input, button')].every(child => {
+        const rect = child.getBoundingClientRect();
+        return rect.left >= panel.left && rect.right <= panel.right && rect.top >= panel.top && rect.bottom <= panel.bottom;
+      });
+      return inside && panel.left > stage.left && panel.right < stage.right && lens.bottom < panel.top;
+    });
+    assert.ok(safe, 'Separate the resting lens and controls at ' + width);
+  }
 });
 
 test('home, Playground, copied HTML and docs share the same backdrop', async ({ page, base }) => {
@@ -1107,8 +1130,8 @@ test('live lens, share links, reset and clipboard fallback', async ({ page, base
   });
   await page.goto(base + '/?utm_source=social&width=99999&blur=invalid');
   await page.locator('#bend input').press('ArrowRight');
-  assert.equal(await page.locator('.hero__control [data-prop=refraction] output').textContent(), '39');
-  assert.equal(await page.locator('.hero__lens').evaluate((el) => el.glass.params.refraction), 39);
+  assert.equal(await page.locator('.hero__control [data-prop=refraction] output').textContent(), '27');
+  assert.equal(await page.locator('.hero__lens').evaluate((el) => el.glass.params.refraction), 27);
 
   await page.locator('#pg-width input').press('ArrowRight');
   await page.waitForFunction(() => document.querySelector('#pg-code code').textContent.includes('width="242"'));

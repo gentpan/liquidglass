@@ -48,7 +48,7 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=controls-16">
-<link rel="stylesheet" href="/assets/home.css?v=alpine-1">
+<link rel="stylesheet" href="/assets/home.css?v=alpine-2">
 <link rel="modulepreload" href="/lib/components.min.js?v=controls-16">
 <script type="module" src="/assets/site.js?v=controls-16"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
@@ -130,28 +130,31 @@
       </div>
     </div>
     <div class="hero__stage squircle" id="hero">
-      <lg-lens class="hero__lens" width="238" height="238" x="66" y="51" refraction="38" chroma="0.18" specular="0.8">
+      <lg-lens class="hero__lens" width="280" height="280" x="65" y="36" refraction="26" chroma="0.05"
+               bezel="0.43" curvature="3.4" specular="1" specular-secondary="0.55">
         <img class="hero__img" src="/images/alpine.webp" width="1920" height="819" fetchpriority="high" alt="Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.">
         <span class="glass-sample" aria-hidden="true">Glass</span>
       </lg-lens>
-      <div class="hero__control">
-        <div class="studio-title">
-          <code>&lt;lg-lens&gt;</code>
-          <button class="squircle" type="button" data-i18n="pg.reset">Zurücksetzen</button>
-        </div>
+      <lg-panel class="hero__control squircle" backdrop=".hero__img" blur="7" refraction="18" bezel="0.5" chroma="0.03" specular="0.8">
         <div class="param" data-prop="refraction">
-          <label for="bend-input">Brechung</label><output for="bend-input">38</output>
-          <lg-slider class="squircle" id="bend" min="0" max="64" step="1" value="38"></lg-slider>
+          <label for="bend-input">Brechung</label><output for="bend-input">26</output>
+          <lg-slider class="squircle" id="bend" min="0" max="64" step="1" value="26"></lg-slider>
         </div>
         <div class="param" data-prop="chroma">
-          <label for="demo-chroma-input">Farbsaum</label><output for="demo-chroma-input">0.18</output>
-          <lg-slider class="squircle" id="demo-chroma" min="0" max="0.5" step="0.01" value="0.18"></lg-slider>
+          <label for="demo-chroma-input">Farbsaum</label><output for="demo-chroma-input">0.05</output>
+          <lg-slider class="squircle" id="demo-chroma" min="0" max="0.5" step="0.01" value="0.05"></lg-slider>
         </div>
         <div class="param" data-prop="blur">
           <label for="demo-blur-input">Unschärfe</label><output for="demo-blur-input">0</output>
           <lg-slider class="squircle" id="demo-blur" min="0" max="8" step="0.5" value="0"></lg-slider>
         </div>
-      </div>
+        <div class="studio-title">
+          <button class="squircle" type="button">
+            <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5v5h5M4 10a8.25 8.25 0 1 1 1.75 7.8"/></svg>
+            <span class="visually-hidden" data-i18n="pg.reset">Zurücksetzen</span>
+          </button>
+        </div>
+      </lg-panel>
     </div>
   </section>
 

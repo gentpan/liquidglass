@@ -1,99 +1,213 @@
-/* Live lens studio */
-.hero { display: grid; gap: 36px; padding-block: 52px; }
-.hero__copy {
+/* Home only. The optical frames keep the contour measured by the glass engine. */
+.home {
+  --stage-corner: clamp(28px, 3.6vw, 48px);
+  --studio-white: #fff;
+  --studio-edge: rgb(255 255 255 / 42%);
+  --studio-reflection: rgb(255 255 255 / 16%);
+}
+.home .topbar {
+  background: color-mix(in srgb, var(--page) 80%, transparent);
+  border-bottom-color: rgb(var(--ink) / 7%);
+}
+.home .star-count svg { color: var(--action); }
+.home .showcase__item .stage { --sq-r: clamp(24px, 3vw, 36px); }
+.home .showcase__item--wide .stage { --sq-r: var(--stage-corner); }
+@supports (corner-shape: superellipse(1.46)) {
+  .home :is(.hero__stage, .showcase__stage).squircle { corner-shape: superellipse(1.46); }
+  .home .topbar__links > lg-navbar.squircle { corner-shape: superellipse(1.34); }
+  .home :is(.btn, .studio-title button, .topbar__links, .preferences button, .btn-github).squircle,
+  .home .hero__control :is(.lg-thumb, .lg-slider__track) { corner-shape: superellipse(1.16); }
+}
+
+/* On browsers without corner-shape, approximate the same continuous corners
+   on the home page with a cubic curve. Unsupported shape() leaves square edges. */
+@supports not (corner-shape: superellipse(1.46)) {
+  .home .hero__control .lg-slider__track { --sq-r: 3px; }
+  .home :is(.hero__stage, .hero__actions .btn, .hero__control, .studio-title button, .showcase__stage),
+  .home .hero__control :is(.lg-thumb, .lg-slider__track) {
+    --r: min(var(--sq-r), 50%);
+    --p: calc(var(--r) * .28);
+    clip-path: shape(from var(--r) 0,
+      hline to calc(100% - var(--r)),
+      curve to 100% var(--r) with calc(100% - var(--p)) 0 / 100% var(--p),
+      vline to calc(100% - var(--r)),
+      curve to calc(100% - var(--r)) 100% with 100% calc(100% - var(--p)) / calc(100% - var(--p)) 100%,
+      hline to var(--r),
+      curve to 0 calc(100% - var(--r)) with var(--p) 100% / 0 calc(100% - var(--p)),
+      vline to var(--r),
+      curve to var(--r) 0 with 0 var(--p) / var(--p) 0, close);
+  }
+  .home :is(.hero__actions .btn, .studio-title button),
+  .home .hero__control :is(.lg-thumb, .lg-slider__track) { --p: calc(var(--r) * .38); }
+  .home .hero__control input:focus-visible ~ .lg-thumb { outline: 2px solid #111; outline-offset: -5px; }
+  .home :is(.hero__actions .btn, .studio-title button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -6px;
+  }
+}
+
+.hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px 32px;
-  align-items: end;
+  gap: var(--space-8);
+  padding-block: clamp(34px, 5vh, 60px) var(--space-12);
+}
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
 }
 .hero h1 {
-  grid-column: 1 / -1;
-  font-size: 68px;
-  font-weight: 760;
-  line-height: 1.04;
-  letter-spacing: -.058em;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.055em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 {
-  font-size: 62px;
-  line-height: 1.2;
-  letter-spacing: -.04em;
+.hero h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+  font-size: 58px;
+  line-height: 1.17;
+  letter-spacing: -.035em;
   word-break: keep-all;
+}
+@media (max-width: 960px) {
+  .hero h1 { font-size: clamp(42px, 6.6vw, 64px); }
+  .hero h1:is(:lang(zh), :lang(ja), :lang(ko)) { font-size: clamp(36px, 6vw, 58px); }
 }
 @media (width > 740px) { .hero h1 br { display: none; } }
 .hero__lede {
   max-width: 640px;
   color: var(--text-secondary);
-  font-size: 18px;
-  line-height: 1.62;
+  font-size: clamp(var(--text-base), 1.25vw, 18px);
+  line-height: 1.55;
   text-wrap: balance;
 }
-.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__lede:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-1);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.hero__actions .btn {
+  --sq-r: 23px;
+  min-height: 46px;
+  padding-inline: var(--space-6);
+  flex: 0 1 auto;
+  font-size: 15px;
+}
+
+/* Keep one photograph behind both the movable lens and the glass controls. */
 .hero__stage {
-  --sq-r: var(--radius-xl);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 318px;
+  --sq-r: var(--stage-corner);
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--border-subtle);
 }
-.hero__lens {
-  position: relative;
-  min-height: 384px;
-  container-type: inline-size;
-}
+.hero__lens { height: clamp(425px, min(43vw, 55vh), 560px); container-type: inline-size; }
 .hero__img, .glass-sample { position: absolute; inset: 0; }
+.hero__img { filter: brightness(.83); }
 .glass-sample {
   display: grid;
+  grid-template-rows: 74%;
   place-items: center;
-  color: #fff;
-  background: rgb(0 0 0 / 24%);
-  font: 740 min(24cqi, 204px)/1 Manrope, sans-serif;
+  color: var(--studio-white);
+  font: 700 min(23cqi, 25vh, 244px)/1 Manrope, sans-serif;
   letter-spacing: -.065em;
   padding-right: .065em;
   user-select: none;
 }
-.hero__control { padding: 28px; display: grid; gap: 18px; min-width: 0; }
-.hero__control .param label { font-size: 14px; }
-.hero__control output { font: 13px var(--mono); text-align: right; }
-.studio-title { display: flex; align-items: center; justify-content: space-between; }
-.studio-title code { font: 600 17px var(--mono); }
-.studio-title button {
-  --sq-r: 15px;
-  border: 0;
-  background: var(--control);
-  color: var(--text-primary);
-  padding: 7px 12px;
-  font-size: 13px;
+.hero__lens .lg-lens-shadow {
+  box-shadow: inset 1px 1px 1px var(--studio-edge), inset 0 -1px 2px rgb(255 255 255 / 32%),
+    inset 0 0 20px rgb(255 255 255 / 14%), 0 12px 30px rgb(0 0 0 / 24%);
 }
-.studio-title button:hover { background: var(--control-hover); }
+.hero__control {
+  --sq-r: 40px;
+  --lg-track: rgb(255 255 255 / 30%);
+  --lg-accent: var(--studio-white);
+  --lg-tint: rgb(0 0 0 / 50%);
+  --lg-shadow-2: 0 10px 26px rgb(0 0 0 / 22%), 0 1px 3px rgb(0 0 0 / 14%);
+  position: absolute;
+  inset: auto 0 var(--space-6);
+  z-index: 3;
+  width: min(calc(100% - 2 * var(--space-6)), 796px);
+  margin-inline: auto;
+}
+.hero__control:not(:defined) { visibility: hidden; }
+.hero__control .lg-surface__tint {
+  box-shadow: inset 0 1px 1px var(--studio-edge), inset 0 -1px 2px var(--studio-reflection);
+}
+.hero__control .lg-panel__body {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: var(--space-8);
+  padding: 14px var(--space-5) 10px 30px;
+}
+.hero__control .param { gap: 0 var(--space-2); }
+.hero__control .param :is(label,output) {
+  color: var(--studio-white);
+  line-height: 1.45;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.hero__control .param label { font-weight: 600; }
+.hero__control lg-slider { --lg-surface: transparent; --lg-focus: var(--studio-white); }
+.studio-title button {
+  --sq-r: 22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-bottom: var(--space-1);
+  border: 0;
+  color: var(--studio-white);
+  background: var(--studio-reflection);
+}
+.studio-title button:hover { background: rgb(255 255 255 / 32%); }
+.studio-title button:focus-visible { outline-color: var(--studio-white); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hero__control { --lg-tint: #111; --lg-tint-strong: #111; }
+}
+
 @media (width > 960px) {
   .section__head {
     display: grid;
     max-width: none;
     grid-template-columns: 1fr 1fr;
     align-items: end;
-    gap: 0 32px;
+    gap: 0 var(--space-8);
   }
   .section__eyebrow { grid-column: 1 / -1; }
   .section__lede { margin: 0; }
 }
-@media (max-width: 960px) {
-  .hero { gap: 32px; padding-block: 44px; }
-  .hero .hero__copy h1 { font-size: clamp(40px, 8vw, 58px); }
-  .hero__copy { display: block; }
-  .hero__lede { margin-top: 16px; max-width: 560px; font-size: 16px; }
-  .hero__actions { margin-top: 24px; }
-  .hero__stage { grid-template-columns: minmax(0, 1fr) 245px; }
-  .hero__control { padding: 20px; }
-}
 @media (max-width: 740px) {
-  .hero { padding-block: 36px; }
-  .hero__actions { gap: 8px; }
-  .hero__actions .btn { flex: 0 1 auto; min-height: 44px; --sq-r: 20px; }
-  .hero__stage { grid-template-columns: minmax(0, 1fr); }
-  .hero__lens { min-height: clamp(200px, 52vw, 280px); }
-  .hero__control { gap: 10px; }
+  .hero { padding-block: var(--space-8); gap: var(--space-6); }
+  .hero__copy { gap: var(--space-3); }
+  .hero__actions { gap: var(--space-2); }
+  .hero__actions .btn { --sq-r: 22px; padding-inline: var(--space-4); min-height: 44px; font-size: var(--text-sm); }
+  .hero__lede { font-size: 15px; }
+  .hero__lens { height: calc(388px + 26vw); }
+  .glass-sample { grid-template-rows: 69%; font-size: 27cqi; }
+  .hero__control {
+    --sq-r: 34px;
+    bottom: var(--space-4);
+    width: calc(100% - 2 * var(--space-4));
+  }
+  .hero__control .lg-panel__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-4) var(--space-5);
+  }
+  .hero__control .param { grid-column: 1; }
+  .hero__control .param :is(label,output) { font-size: 13px; }
+  .studio-title { grid-area: 1 / 2 / 4; }
+  .studio-title button { margin: 0; }
 }
