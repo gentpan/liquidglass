@@ -7,7 +7,7 @@
 未指定背景時，`lg-panel` 等玻璃元件在 Chromium 中會折射下方的頁面內容。Safari 和 Firefox 則使用 `--lg-fallback`，預設呈現霧面玻璃效果。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -89,7 +89,7 @@
 - [瀏覽器支援](https://liquidglass.dev/zh-TW/docs/#support)
 - [無障礙](https://liquidglass.dev/zh-TW/docs/#a11y)
 - [AI 程式設計助手技能 · liquid-glass-web](https://liquidglass.dev/zh-TW/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-13)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

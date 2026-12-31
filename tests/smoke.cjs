@@ -47,6 +47,27 @@ test('source and standalone bundle expose the same API outside a browser (SSR)',
   assert.deepEqual(bundle.DEFAULTS, source.DEFAULTS);
 });
 
+test('source modules reuse the documented engine URL even with a stale unversioned cache', async ({ page, base }) => {
+  const docs = fs.readFileSync(path.join(ROOT, 'docs/index.html'), 'utf8');
+  const version = docs.match(/\/lib\/liquid-glass\.js(\?v=[\w-]+)/)[1];
+  const engines = [];
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (url.pathname === '/lib/liquid-glass.js') engines.push(url.search);
+  });
+  await page.route('**/lib/liquid-glass.js', route => route.abort());
+  await page.route('**/__engine.html', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><body>' }));
+  await page.goto(base + '/__engine.html');
+  const shared = await page.evaluate(async version => {
+    const source = await import('/lib/components.js' + version);
+    await import('/lib/glass-webgl.js' + version);
+    const core = await import('/lib/liquid-glass.js' + version);
+    return source.createGlass === core.createGlass && source.renderLensMap === core.renderLensMap;
+  }, version);
+  assert.equal(shared, true);
+  assert.deepEqual(engines, [version]);
+});
+
 test('README links and runnable examples work in every language', async ({ page, base }) => {
   const { languages, route } = await import('../scripts/languages.mjs');
   const errors = [];

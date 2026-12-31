@@ -13,9 +13,9 @@
  *
  * Toast icons are from Lucide (ISC license).
  */
-import { createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js';
+import { createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js?v=controls-13';
 
-export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js';
+export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js?v=controls-13';
 
 /* ------------------------------------------------------------------------------------------------ */
 /* Styles                                                                                             */

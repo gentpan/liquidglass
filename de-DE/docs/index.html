@@ -47,9 +47,9 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=controls-12">
-<link rel="modulepreload" href="/lib/components.min.js?v=controls-12">
-<script type="module" src="/assets/site.js?v=controls-12"></script>
+<link rel="stylesheet" href="/assets/site.css?v=controls-13">
+<link rel="modulepreload" href="/lib/components.min.js?v=controls-13">
+<script type="module" src="/assets/site.js?v=controls-13"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -207,9 +207,9 @@
       <h2><span data-i18n="docs.install">Installation</span></h2>
       <p data-i18n="docs.load">Lade pro Seite einmal entweder die minimierte Datei <code>components.min.js</code> oder den Quellcode <code>components.js</code>. Beide aktivieren automatisch alle <code>lg-*</code>-Elemente.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-13"><\/script>
       </script>
-      <p data-i18n="docs.self">Zum Selbsthosten genügt <a href="/lib/components.min.js?v=controls-12" download>components.min.js</a>. Die Engine ist enthalten. Für den unkomprimierten Quellcode speichere <a href="/lib/liquid-glass.js?v=controls-12" download>liquid-glass.js</a> und <a href="/lib/components.js?v=controls-12" download>components.js</a> im selben Ordner und importiere <code>components.js</code>. Dank CORS kannst du die gehosteten Dateien auch direkt importieren.</p>
+      <p data-i18n="docs.self">Zum Selbsthosten genügt <a href="/lib/components.min.js?v=controls-13" download>components.min.js</a>. Die Engine ist enthalten. Für den unkomprimierten Quellcode speichere <a href="/lib/liquid-glass.js?v=controls-13" download>liquid-glass.js</a> und <a href="/lib/components.js?v=controls-13" download>components.js</a> im selben Ordner und importiere <code>components.js</code>. Dank CORS kannst du die gehosteten Dateien auch direkt importieren.</p>
       <p data-i18n="docs.engine">Wenn du nur die Engine brauchst, importiere <code>createGlass</code> aus <code>liquid-glass.js</code>. Weitere Informationen findest du in der <a href="#api">Kern-API</a>.</p>
       <p data-i18n="docs.types">Die TypeScript-Deklarationen findest du hier für die <a href="/lib/components.d.ts">Komponenten</a>, die <a href="/lib/liquid-glass.d.ts">Kern-API</a> und den <a href="/lib/glass-webgl.d.ts">WebGL-Renderer</a>.</p>
     </section>
@@ -226,7 +226,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-13');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -251,7 +251,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-13');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -1669,7 +1669,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-12';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-13';
 
 toast("In „Fotos“ gesichert", { icon: 'check' });
 
@@ -1765,7 +1765,7 @@ if (stage) toast("Neue Nachricht", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> legt eine Linse über das Element und verschiebt dessen Pixel. Beim Verschieben der Linse wird die vorhandene Verschiebungskarte wiederverwendet. Änderungen an der Form oder Optik können eine neue Karte erfordern.</p>
       <p data-i18n="docs.spring">Das Beispiel animiert die Breite der Linse auf <code>.card</code>. Rufe beim Entfernen der Karte zuerst <code>press.stop()</code> und dann <code>glass.destroy()</code> auf.</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-13';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -1797,9 +1797,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Für laufende <code>&lt;video&gt;</code>-Elemente und Canvas-Inhalte kannst du <a href="/lib/glass-webgl.js?v=controls-12">glass-webgl.js</a> verwenden. Es zeichnet die Linse in WebGL mit denselben Verschiebungskarten wie der SVG-Renderer. Übernimm für die Ausgabe das Seitenverhältnis der Quelle, damit das Bild unverzerrt bleibt.</p>
+      <p data-i18n="docs.webgl">Für laufende <code>&lt;video&gt;</code>-Elemente und Canvas-Inhalte kannst du <a href="/lib/glass-webgl.js?v=controls-13">glass-webgl.js</a> verwenden. Es zeichnet die Linse in WebGL mit denselben Verschiebungskarten wie der SVG-Renderer. Übernimm für die Ausgabe das Seitenverhältnis der Quelle, damit das Bild unverzerrt bleibt.</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-12';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-13';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -1882,8 +1882,8 @@ done
       <a href="./" data-i18n="nav.docs">Doku</a>
       <a href="../#playground" data-i18n="nav.playground">Labor</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=controls-12">components.js</a>
-      <a href="/lib/liquid-glass.js?v=controls-12">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-13">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-13">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>
