@@ -14,7 +14,7 @@
  * ratio. A cross-origin <video>/<img> needs crossorigin="anonymous" and CORS headers, or WebGL
  * refuses to read it.
  */
-import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=controls-16';
+import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=contours-17';
 
 const VERT = `
 attribute vec2 aPos;
@@ -43,7 +43,7 @@ uniform vec4 uShape; // radii, blend distance, bezel width
 uniform vec4 uLight; // direction, strength, rim width
 uniform vec4 uProfile; // curvature, ior, sign, gradient atlas present
 uniform vec4 uSurface; // depth, dispersion, opposing light, reflection
-uniform vec2 uZone; // map step, second bezel width
+uniform vec4 uZone; // map step, second bezel width, two contour exponents (2^K)
 uniform vec2 uBlur; // top and bottom blur
 uniform bool uOpaque;
 uniform vec2 uStep;
@@ -61,23 +61,40 @@ vec4 frost(vec2 p, float radius) {
   return mix(texture2D(uB5,uv),texture2D(uB6,uv),min(1.0,radius*.0625-1.0));
 }
 
-// A pair shares one fourth-power contour. Differentiate the *merged* distance
-// so neither the refraction nor the highlight has a seam at the junction.
-float shape(vec2 p, vec4 box, float radius) {
+// Normalize the smaller axis before pow() to avoid overflowing mediump
+// on large, widely separated corners. Keep both common fast paths.
+float cornerLength(vec2 o, float exponent) {
+  float hi = max(o.x,o.y), lo = min(o.x,o.y);
+  if (lo == 0.0) return hi;
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+  if (exponent == 4.0) return sqrt(length(o*o));
+  if (exponent == 2.0) return length(o);
+#endif
+  return hi * pow(1.0 + pow(lo/hi,exponent),1.0/exponent);
+}
+float shape(vec2 p, vec4 box, float radius, float exponent) {
   vec2 halfSize = box.zw * 0.5;
   float r = clamp(radius, 0.0, min(halfSize.x,halfSize.y));
   vec2 q = abs(p-box.xy-halfSize)-halfSize+r;
   vec2 o = max(q, vec2(0.0));
-  return sqrt(length(o*o)) + min(max(q.x,q.y),0.0) - r;
+  return cornerLength(o,exponent) + min(max(q.x,q.y),0.0) - r;
 }
-float field(vec2 p) {
-  float a = shape(p,uLens,uShape.x);
-  float b = shape(p,uOther,uShape.y);
-  float h = max(0.0, 1.0-abs(a-b)/uShape.z);
+// Differentiate the merged distance, even when its two members have
+// different outlines, so the bend and highlight meet without a seam.
+float field(vec2 p, out float delta) {
+  float a = shape(p,uLens,uShape.x,uZone.z);
+  float b = shape(p,uOther,uShape.y,uZone.w);
+  delta = a-b;
+  float h = max(0.0, 1.0-abs(delta)/uShape.z);
   return min(a,b) - 0.25*uShape.z*h*h;
 }
+float field(vec2 p) {
+  float delta;
+  return field(p,delta);
+}
 vec4 joined(vec2 p, out vec2 normal, inout float gradient) {
-  float d = field(p);
+  float delta;
+  float d = field(p,delta);
   if (d > 0.5) discard;
   vec2 dx = vec2(uZone.x,0.0);
   vec2 n = vec2(field(p+dx)-field(p-dx),field(p+dx.yx)-field(p-dx.yx));
@@ -85,7 +102,6 @@ vec4 joined(vec2 p, out vec2 normal, inout float gradient) {
   // gradient would flip the full bend across a single pixel.
   n /= max(length(n),1.5*uZone.x);
   normal = n;
-  float delta = shape(p,uLens,uShape.x)-shape(p,uOther,uShape.y);
   // Match paintContours' local-height weights on both sides of a
   // pair <-> group transition. A distant new member must not shift frost.
   float weight = clamp(.5+.5*delta/uShape.z,0.0,1.0);
@@ -164,6 +180,9 @@ void main() {
 
 const unit = n => Math.min(1, Math.max(0, Number(n) || 0));
 const smooth = t => t*t*(3-2*t);
+// A merged contour keeps its own geometry, independent of the material
+// shared by the group. The original joined outline is superellipse(2).
+const cornerK = (box, fallback = 2) => Number.isFinite(box.cornerK) ? Math.max(1,Math.min(2,box.cornerK)) : fallback;
 
 // Partition before choosing a rendering path. The smooth-min kernel has
 // support out to twice the bridge distance. A disjoint lens must not resize
@@ -172,7 +191,8 @@ function fusedDraws(list, distance) {
   const live = list.filter(l => l.width > 0 && l.height > 0);
   if (live.length < 2) return live;
   const material = live[0];
-  const order = (a,b) => a.x-b.x || a.y-b.y || a.width-b.width || a.height-b.height || a.radius-b.radius;
+  const order = (a,b) => a.x-b.x || a.y-b.y || a.width-b.width || a.height-b.height ||
+    a.radius-b.radius || cornerK(a)-cornerK(b);
   live.sort(order);
   const roots = live.map((_,i) => i);
   const root = i => {
@@ -198,7 +218,7 @@ function fusedDraws(list, distance) {
   return Array.from(groups.values(),group => {
     const [a,b]=group;
     const lens={...material,x:a.x,y:a.y,width:a.width,height:a.height,radius:a.radius,squircle:true,
-      cutouts:a.cutouts,cutoutSmooth:a.cutoutSmooth};
+      cornerK:cornerK(a),cutouts:a.cutouts,cutoutSmooth:a.cutoutSmooth};
     if (!b) return lens;
     const top = Math.min(...group.map(l => l.y));
     const right = Math.max(...group.map(l => l.x+l.width));
@@ -224,7 +244,7 @@ function fusedDraws(list, distance) {
       }));
       lens.cutoutSmooth = material.cutoutSmooth;
     }
-    const contours = group.map(l => ({ x:l.x-x, y:l.y-y, width:l.width, height:l.height, radius:l.radius }));
+    const contours = group.map(l => ({ x:l.x-x, y:l.y-y, width:l.width, height:l.height, radius:l.radius, cornerK:cornerK(l) }));
     return { ...lens, x, y, width, height, mapWidth:width, mapHeight:height, contours, mergeDistance:distance };
   });
 }
@@ -406,7 +426,7 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
     const scale = lens.mapScale > 0 ? lens.mapScale :
       Math.min(ratio(), 2048 / Math.max(width,gradient ? height*2 : height), Math.sqrt(524288 / (width*height)));
     const key = [width, height, radius, scale, lens.bezel, lens.curvature, lens.ior,
-      lens.invert, lens.specularWidth, lens.depth, lens.squircle, lens.mergeDistance, JSON.stringify(lens.contours),
+      lens.invert, lens.specularWidth, lens.depth, lens.squircle, cornerK(lens,''), lens.mergeDistance, JSON.stringify(lens.contours),
       gradient, lens.cutoutSmooth, JSON.stringify(lens.cutouts)].join('|');
     let entry = maps.get(key);
     if (entry) {
@@ -526,20 +546,19 @@ export function createGlassRenderer(canvas, source, { pixelRatio, quality = 'hig
       gl.uniform4f(loc.uSurface, unit(lens.depth), unit(lens.dispersion), unit(lens.specularSecondary),
         cheap ? 0 : unit(lens.reflection));
       const other = lens.other;
-      let step;
       if (other) {
         // Keep the unused map sampler complete on WebGL 1 as well.
         gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
         gl.uniform4f(loc.uOther, other.x, other.y, other.width, other.height);
         gl.uniform4f(loc.uShape, lens.radius, other.radius, lens.blend, half(lens)*lens.bezel);
-        step = 1/(lens.mapScale > 0 ? lens.mapScale : r);
+        const step = 1/(lens.mapScale > 0 ? lens.mapScale : r);
+        gl.uniform4f(loc.uZone, step, half(other)*lens.bezel, 2**lens.cornerK, 2**cornerK(other));
+        rect(...lens.bounds);
       } else {
         gl.uniform4f(loc.uShape, 0, 0, 0, 0);
-        step = lensTexture(lens,gradient);
+        gl.uniform4f(loc.uZone, lensTexture(lens,gradient), 0, 0, 0);
+        rect(lens.x, lens.y, lens.width, lens.height);
       }
-      gl.uniform2f(loc.uZone, step, other ? half(other)*lens.bezel : 0);
-      if (other) rect(...lens.bounds);
-      else rect(lens.x, lens.y, lens.width, lens.height);
     }
   }
 

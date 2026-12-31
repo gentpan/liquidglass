@@ -47,9 +47,9 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=controls-16">
-<link rel="modulepreload" href="/lib/components.min.js?v=controls-16">
-<script type="module" src="/assets/site.js?v=controls-16"></script>
+<link rel="stylesheet" href="/assets/site.css?v=contours-17">
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-17">
+<script type="module" src="/assets/site.js?v=contours-17"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">安裝</span></h2>
       <p data-i18n="docs.load">每頁只需引入一次，可選壓縮版 <code>components.min.js</code> 或未壓縮版 <code>components.js</code>。兩者都會自動啟用所有 <code>lg-*</code> 元素。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"><\/script>
       </script>
-      <p data-i18n="docs.self">若要自行託管，只需下載 <a href="/lib/components.min.js?v=controls-16" download>components.min.js</a>，其中已包含折射引擎。若使用未壓縮的原始碼，請將 <a href="/lib/liquid-glass.js?v=controls-16" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=controls-16" download>components.js</a> 放在同一目錄，再引入 <code>components.js</code>。本站託管的檔案支援跨域匯入。</p>
+      <p data-i18n="docs.self">若要自行託管，只需下載 <a href="/lib/components.min.js?v=contours-17" download>components.min.js</a>，其中已包含折射引擎。若使用未壓縮的原始碼，請將 <a href="/lib/liquid-glass.js?v=contours-17" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=contours-17" download>components.js</a> 放在同一目錄，再引入 <code>components.js</code>。本站託管的檔案支援跨域匯入。</p>
       <p data-i18n="docs.engine">如果只需要折射引擎，可從 <code>liquid-glass.js</code> 匯入 <code>createGlass</code>。用法見<a href="#api">核心 API</a>。</p>
       <p data-i18n="docs.types">檢視 TypeScript 型別宣告：<a href="/lib/components.d.ts">元件</a>、<a href="/lib/liquid-glass.d.ts">核心 API</a> 和 <a href="/lib/glass-webgl.d.ts">WebGL 算繪器</a>。</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-16');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-16');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -290,6 +290,19 @@ createApp(App).mount('#app');
     <!-- ======================================================== theming -->
     <section id="theming">
       <h2><span data-i18n="docs.theme">佈景主題設定</span></h2>
+      <p data-i18n="docs.shapes">以下 12 個元件預設採用較柔和的超橢圓轉角。外框、折射和陰影沿用同一條曲線。</p>
+      <ul>
+        <li><strong data-i18n="docs.smallControls">小型控制項</strong> <code>K = 1.16</code> · <a href="#switch"><code>lg-switch</code></a>, <a href="#slider"><code>lg-slider</code></a>, <a href="#segmented"><code>lg-segmented</code></a>, <a href="#button"><code>lg-button</code></a>, <a href="#action-button"><code>lg-action-button</code></a>, <a href="#search"><code>lg-search</code></a></li>
+        <li><strong data-i18n="docs.navigationBars">導覽與工具列</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
+        <li><strong data-i18n="docs.panel">面板</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
+      </ul>
+      <p data-i18n="docs.shapeOverride">在元件或任一祖先元素上設定 <code>data-lg-shape="classic"</code> 即可還原原有弧度。在後代元素上設定 <code>data-lg-shape="soft"</code> 可覆寫繼承的設定，單獨使用新版弧度。</p>
+      <script type="text/plain" data-code="html">
+<div data-lg-shape="classic">
+  <lg-switch checked>Wi-Fi</lg-switch>
+  <lg-slider data-lg-shape="soft" label="音量" value="65"></lg-slider>
+</div>
+      </script>
       <p data-i18n="docs.vars">可在 <code>:root</code> 或任意容器上設定以下 CSS 自訂屬性，調整元件的外觀。</p>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">屬性</span></th><th><span data-i18n="docs.default">預設值</span></th><th><span data-i18n="docs.usage">用途</span></th></tr></thead>
@@ -422,7 +435,7 @@ createApp(App).mount('#app');
           <tr><td><code>tone</code></td><td><span data-i18n="docs.tones"><code>clear</code>（預設）、<code>tinted</code>（強調色）或 <code>light</code>（白色玻璃、深色文字）。</span></td></tr>
           <tr><td><code>href</code>, <code>target</code></td><td><span data-i18n="docs.link">算繪成連結而不是按鈕。</span></td></tr>
           <tr><td><code>type</code>, <code>disabled</code></td><td><span data-i18n="docs.pass">傳遞給內部的原生按鈕。</span></td></tr>
-          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">圓角半徑（預設為膠囊形）和背景選擇器。</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">轉角半徑（像素）和背景選擇器。省略 <code>radius</code> 時使用預設弧度。</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -1802,7 +1815,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         <thead><tr><th>API</th><th><span data-i18n="docs.description">說明</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> 為白色玻璃、深色文字。</span></td></tr>
-          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">圓角半徑（預設 24 px）和背景選擇器。</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">轉角半徑（像素）和背景選擇器。省略 <code>radius</code> 時使用預設弧度。</span></td></tr>
           <tr><td><a href="#optics"><span data-i18n="docs.optical">光學屬性</span></a></td><td><span data-i18n="docs.blur">折射模式的預設模糊半徑為 2 px，設定 <code>blur="0"</code> 即可關閉模糊效果。未指定背景時，Safari 和 Firefox 會改用 <code>--lg-fallback</code>，將它設為 <code>none</code> 即可關閉備用濾鏡。玻璃疊色由 <code>--lg-tint</code> 另行控制。</span></td></tr>
         </tbody>
       </table></div>
@@ -1930,7 +1943,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-16';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-17';
 
 toast("已儲存到「照片」", { icon: 'check' });
 
@@ -2026,11 +2039,11 @@ if (stage) toast("新訊息", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> 為指定元素新增透鏡，透過移動元素自身的像素模擬折射。移動透鏡時會複用位移貼圖。更改透鏡形狀或光學參數時可能需要生成新貼圖。</p>
       <p data-i18n="docs.spring">範例透過彈簧動畫改變 <code>.card</code> 上透鏡的寬度。移除卡片時，請依次呼叫 <code>press.stop()</code> 和 <code>glass.destroy()</code>。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
-  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  x: 40, y: 40, width: 180, height: 120, radius: 60, cornerK: 1.46, refraction: 28,
   mapWidth: 180, mapHeight: 120, mapRadius: 60
 });
 glass.update({ x: 120 });
@@ -2041,6 +2054,7 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">選項</span></th><th><span data-i18n="docs.description">說明</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">透鏡的位置和尺寸，單位為 CSS 像素。座標原點為元素邊框盒的左上角。</span></td></tr>
+          <tr><td><code>cornerK</code></td><td><span data-i18n="docs.cornerK">在 SVG 和 WebGL 中，<code>cornerK</code> 依照 CSS <code>superellipse(K)</code> 定義輪廓，K 限制在 1 到 2 之間。這個設定優先於 <code>squircle</code>。<code>curvature</code> 控制折射邊緣的截面形狀。</span></td></tr>
           <tr><td><span data-i18n="docs.opticsLabel">光學參數</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
           <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">快取貼圖的寬度與高度，單位為 CSS 像素。兩者預設為 0，分別跟隨透鏡的寬度與高度。固定貼圖尺寸後，拉伸透鏡時就能重複使用貼圖。</span></td></tr>
           <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">快取貼圖的圓角半徑，單位為 CSS 像素。預設值 −1 表示沿用透鏡的圓角半徑。</span></td></tr>
@@ -2052,15 +2066,15 @@ press.set(1);
         </tbody>
       </table></div>
       <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code> 返回 <code>{ canvas, width, height, scale }</code>。兩個算繪器都使用 <code>canvas</code> 中的位移貼圖。執行環境沒有 <code>document</code> 時，畫布為 <code>null</code>。<code>engine</code> 的值可能是 <code>blink</code>、<code>webkit</code>、<code>gecko</code> 或 <code>unknown</code>。</p>
-      <p data-i18n="docs.mapShape"><code>scale</code> 預設為 1。將 <code>options.squircle</code> 設為 <code>true</code>，即可讓貼圖的角落輪廓符合四次超橢圓。</p>
+      <p data-i18n="docs.mapShape"><code>scale</code> 預設為 1。對於單一透鏡，<code>cornerK: 2</code> 和 <code>squircle: true</code> 都會產生四次超橢圓輪廓。</p>
       <p data-i18n="docs.encoding">第三個參數可省略，兩個選項預設為 <code>false</code>。<code>opaque</code> 會以不透明的中性灰填滿透鏡外部。<code>normalizedSpecular</code> 會將正規化的反光值寫入藍色通道，讓算繪器直接調整反光強度，無須重新產生貼圖。</p>
     </section>
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">要對正在播放的 <code>&lt;video&gt;</code> 或畫布內容應用折射效果，請使用 <a href="/lib/glass-webgl.js?v=controls-16">glass-webgl.js</a>。它使用與 SVG 算繪器相同的位移貼圖，透過 WebGL 繪製透鏡。請讓輸出畫布與源畫面的寬高比保持一致，避免畫面拉伸。</p>
+      <p data-i18n="docs.webgl">要對正在播放的 <code>&lt;video&gt;</code> 或畫布內容應用折射效果，請使用 <a href="/lib/glass-webgl.js?v=contours-17">glass-webgl.js</a>。它使用與 SVG 算繪器相同的位移貼圖，透過 WebGL 繪製透鏡。請讓輸出畫布與源畫面的寬高比保持一致，避免畫面拉伸。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-16';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-17';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2143,8 +2157,8 @@ done
       <a href="./" data-i18n="nav.docs">文件</a>
       <a href="../#playground" data-i18n="nav.playground">調整</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=controls-16">components.js</a>
-      <a href="/lib/liquid-glass.js?v=controls-16">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-17">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-17">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

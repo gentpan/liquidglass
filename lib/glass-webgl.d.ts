@@ -1,6 +1,6 @@
 import type { GlassOptions, LensContours } from './liquid-glass.js';
 
-export interface WebGLLens extends GlassOptions, Pick<LensContours,'squircle' | 'cutouts' | 'cutoutSmooth'> {
+export interface WebGLLens extends GlassOptions, Pick<LensContours,'cornerK' | 'squircle' | 'cutouts' | 'cutoutSmooth'> {
   /** Force opaque lens interiors. By default the source alpha is preserved. */
   opaque?: boolean;
   /** Edge with maximum blur. Omit for uniform blur. */
@@ -10,7 +10,7 @@ export interface WebGLLens extends GlassOptions, Pick<LensContours,'squircle' | 
 }
 
 export interface GlassRenderer {
-  /** Join two or more superellipses at the given CSS gap using the first lens's optics. Zero disables. */
+  /** Share the first lens's optics while preserving each outline's cornerK (default 2 when joined). Zero disables. */
   setMergeDistance(px: number): void;
   /** Replace all lenses. */
   setLenses(list: WebGLLens[]): void;

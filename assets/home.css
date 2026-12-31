@@ -14,17 +14,14 @@
 .home .showcase__item--wide .stage { --sq-r: var(--stage-corner); }
 @supports (corner-shape: superellipse(1.46)) {
   .home :is(.hero__stage, .showcase__stage).squircle { corner-shape: superellipse(1.46); }
-  .home .topbar__links > lg-navbar.squircle { corner-shape: superellipse(1.34); }
-  .home :is(.btn, .studio-title button, .topbar__links, .preferences button, .btn-github).squircle,
-  .home .hero__control :is(.lg-thumb, .lg-slider__track) { corner-shape: superellipse(1.16); }
+  .home .topbar__links.squircle { corner-shape: superellipse(var(--_lg-bar,1.34)); }
+  .home :is(.btn, .studio-title button, .preferences button, .btn-github).squircle { corner-shape: superellipse(1.16); }
 }
 
 /* On browsers without corner-shape, approximate the same continuous corners
    on the home page with a cubic curve. Unsupported shape() leaves square edges. */
 @supports not (corner-shape: superellipse(1.46)) {
-  .home .hero__control .lg-slider__track { --sq-r: 3px; }
-  .home :is(.hero__stage, .hero__actions .btn, .hero__control, .studio-title button, .showcase__stage),
-  .home .hero__control :is(.lg-thumb, .lg-slider__track) {
+  .home :is(.hero__stage, .hero__actions .btn, .studio-title button, .showcase__stage) {
     --r: min(var(--sq-r), 50%);
     --p: calc(var(--r) * .28);
     clip-path: shape(from var(--r) 0,
@@ -37,8 +34,7 @@
       vline to var(--r),
       curve to var(--r) 0 with 0 var(--p) / var(--p) 0, close);
   }
-  .home :is(.hero__actions .btn, .studio-title button),
-  .home .hero__control :is(.lg-thumb, .lg-slider__track) { --p: calc(var(--r) * .38); }
+  .home :is(.hero__actions .btn, .studio-title button) { --p: calc(var(--r) * .38); }
   .home .hero__control input:focus-visible ~ .lg-thumb { outline: 2px solid #111; outline-offset: -5px; }
   .home :is(.hero__actions .btn, .studio-title button):focus-visible {
     outline: 2px solid currentColor;

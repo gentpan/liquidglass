@@ -22,6 +22,7 @@ The SVG controller suspends zero-sized lenses, and restores the inline styles it
 | `radius` | 32 | corner radius; half the short side = capsule/circle | 0 – short/2 |
 | `refraction` | 18 | maximum bend at the rim, px | 4–40 |
 | `bezel` | 0.6 | curved-rim width as a share of the half short side; 1 = full dome (a rod for thin bars) | 0.3–1 |
+| `cornerK` | automatic | CSS superellipse outline, exponent 2^K. Takes precedence over `squircle`. Each merged contour and cutout can override K. | 1–2 |
 | `curvature` | 4 | surface profile exponent: 2 circular, 4 squircle-like, higher = steeper rim | 2–6 |
 | `ior` | 1.5 | index of refraction; how fast the bend fades inward | 1.3–2 |
 | `invert` | false | concave lens (content pushed outward) | — |

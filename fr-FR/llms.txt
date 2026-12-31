@@ -7,7 +7,7 @@ Chargez `components.min.js` une seule fois par page avec `type="module"`. Pour o
 Dans Chromium, si aucun arrière-plan n’est défini, les composants en verre comme `lg-panel` réfractent le contenu de la page situé derrière eux. Safari et Firefox utilisent `--lg-fallback`, qui applique par défaut un flou de type verre dépoli.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -98,7 +98,7 @@ Dans Chromium, si aucun arrière-plan n’est défini, les composants en verre c
 - [Navigateurs](https://liquidglass.dev/fr-FR/docs/#support)
 - [Accessibilité](https://liquidglass.dev/fr-FR/docs/#a11y)
 - [Compétence pour agent IA · liquid-glass-web](https://liquidglass.dev/fr-FR/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-16)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=contours-17)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

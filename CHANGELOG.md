@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Aligned the optical edges and shadows of twelve controls with the homepage. Set `data-lg-shape="classic"` on an element or a container to keep the previous corners. Use `soft` to opt back in.
+- Added `cornerK` to SVG and WebGL lenses, including merged contours and cutouts. Added a polygon fallback for browsers without native superellipse corners. No runtime dependencies were added.
+
 - Added media playback controls, a grouped notification stack with undo and a precision dial with bounded and cyclic input. The library now registers 68 components with zero runtime dependencies.
 - Added interactive examples in all ten languages and support for seeking through the demo recording on the local preview server.
 

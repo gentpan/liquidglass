@@ -7,7 +7,7 @@ Carica `components.min.js` una sola volta per pagina con `type="module"`. Per ap
 Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` rifrangono il contenuto della pagina dietro di loro. Safari e Firefox usano `--lg-fallback`, che per impostazione predefinita crea un effetto vetro satinato.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -98,7 +98,7 @@ Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` 
 - [Browser supportati](https://liquidglass.dev/it-IT/docs/#support)
 - [Accessibilità](https://liquidglass.dev/it-IT/docs/#a11y)
 - [Skill per agenti IA · liquid-glass-web](https://liquidglass.dev/it-IT/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-16)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=contours-17)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

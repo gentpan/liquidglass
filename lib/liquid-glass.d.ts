@@ -46,12 +46,18 @@ export interface LensContour {
   width: number;
   height: number;
   radius?: number;
+  /** CSS superellipse(K), clamped to 1..2. Joined shapes inherit the lens's K.
+   * Cutouts default to K=2 independently of the surrounding surface. */
+  cornerK?: number;
   /** CSS 2D matrix from the contour's local border box to lens coordinates, replacing x/y. */
   transform?: readonly [number, number, number, number, number, number];
 }
 
 export interface LensContours {
-  /** Use a fourth-power superellipse for a single lens. */
+  /** CSS superellipse(K), clamped to 1..2. Replaces squircle when set.
+   * Without a value, single lenses follow squircle and joined contours use K=2. */
+  cornerK?: number;
+  /** Use a fourth-power superellipse (K=2) for a single lens. */
   squircle?: boolean;
   /** Superellipse bounds in lens-local CSS pixels. Supply a new array when layout changes. */
   contours?: ReadonlyArray<LensContour>;
@@ -74,7 +80,8 @@ export interface CreateGlassOptions extends GlassOptions, LensContours {
   fit?: boolean;
   /** Clip the target to the lens shape. */
   clip?: boolean;
-  /** Match the optical rim to a CSS frame with uniform pixel radii and round or squircle corners. */
+  /** Match the optical rim to a CSS frame with uniform pixel radii and
+   * superellipse corners. Call flush() after changing the frame's style. */
   cornerFrame?: HTMLElement;
   /** backdrop-filter used by mode 'backdrop' outside Chromium. */
   fallback?: string;

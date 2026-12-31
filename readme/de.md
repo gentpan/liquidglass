@@ -17,7 +17,7 @@ Speichere das Beispiel als HTML-Datei und öffne sie im Browser. Halte den Schal
 <html lang="de-DE">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Lautstärke"></lg-slider>
@@ -133,6 +133,18 @@ Füge diesen Code unter dem ersten Beispiel ein und ersetze `photo.jpg` durch di
 
 [Optische Attribute](https://liquidglass.dev/de-DE/docs/#optics) · [Design](https://liquidglass.dev/de-DE/docs/#theming) · [Barrierefreiheit](https://liquidglass.dev/de-DE/docs/#a11y)
 
+## Design
+
+Diese 12 Komponenten haben standardmäßig weichere Ecken in Form einer Superellipse. Umriss, Lichtbrechung und Schatten folgen derselben Kurve.
+
+- Kleine Bedienelemente (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- Navigation und Werkzeugleisten (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- Panel (K = 1.46) · `lg-panel`
+
+Setze `data-lg-shape="classic"` auf einer Komponente oder einem übergeordneten Element, um die bisherige Form wiederherzustellen. Mit `data-lg-shape="soft"` kannst du die geerbte Einstellung für ein untergeordnetes Element überschreiben.
+
+In SVG und WebGL legt `cornerK` den Umriss nach der CSS-Funktion `superellipse(K)` fest. K ist auf den Bereich von 1 bis 2 begrenzt und hat Vorrang vor `squircle`. Mit `curvature` steuerst du das Querschnittsprofil des lichtbrechenden Rands.
+
 ## Kern-API
 
 Die CSS-Eigenschaft `filter` wendet einen SVG-Filter auf das Element an. Darin verschiebt `feDisplacementMap` die Pixel anhand der Karte.
@@ -142,7 +154,7 @@ Die CSS-Eigenschaft `filter` wendet einen SVG-Filter auf das Element an. Darin v
 Füge den Code nach dem Fotobeispiel in einen `<script type="module">`-Block ein. Die Linse bewegt sich zu `x = 120`. Mit einem Doppelklick auf das Foto entfernst du sie.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)` gibt `{ canvas, width, height, scale }` zurück. Beide Renderer nutzen die Verschiebungskarte in `canvas`. Ohne `document` ist der Wert dieses Felds `null`. `engine` hat den Wert `blink`, `webkit`, `gecko` oder `unknown`.
 
-Der Standardwert für `scale` ist 1. Setze `options.squircle` auf `true`, damit die Ecken der Karte einer Superellipse mit dem Exponenten 4 folgen.
+Der Standardwert für `scale` ist 1. Bei einer einzelnen Linse erzeugen `cornerK: 2` und `squircle: true` dieselbe Superellipse mit dem Exponenten 4.
 
 Das dritte Argument ist optional. Beide Optionen sind standardmäßig `false`. `opaque` füllt den Bereich außerhalb der Linse mit undurchsichtigem Neutralgrau. `normalizedSpecular` speichert das normalisierte Glanzlicht im Blaukanal. So kann der Renderer die Intensität anpassen, ohne die Karte neu zu erzeugen.
 

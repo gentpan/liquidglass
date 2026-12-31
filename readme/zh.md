@@ -17,7 +17,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -133,6 +133,18 @@
 
 [光学属性](https://liquidglass.dev/zh-CN/docs/#optics) · [主题设置](https://liquidglass.dev/zh-CN/docs/#theming) · [无障碍](https://liquidglass.dev/zh-CN/docs/#a11y)
 
+## 主题设置
+
+以下 12 个组件默认使用更柔和的超椭圆转角。外框、折射和阴影沿用同一条曲线。
+
+- 小型控件 (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- 导航与工具栏 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- 面板 (K = 1.46) · `lg-panel`
+
+在组件或任意祖先元素上设置 `data-lg-shape="classic"` 可恢复原有弧度。在后代元素上设置 `data-lg-shape="soft"` 可覆盖继承的设置，单独使用新版弧度。
+
+在 SVG 和 WebGL 中，`cornerK` 按 CSS `superellipse(K)` 定义轮廓，K 限定在 1 到 2 之间。它优先于 `squircle`。`curvature` 控制折射边缘的截面形状。
+
 ## 核心 API
 
 组件通过 CSS 的 `filter` 属性应用 SVG 滤镜。滤镜中的 `feDisplacementMap` 根据位移贴图移动像素。
@@ -142,7 +154,7 @@
 在图片示例后添加一对 `<script type="module">` 和 `</script>` 标签，将下面的代码放在标签之间。透镜会移到 `x = 120` 的位置。双击图片即可移除透镜。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)` 返回 `{ canvas, width, height, scale }`。两个渲染器都使用 `canvas` 中的位移贴图。运行环境没有 `document` 时，画布为 `null`。`engine` 的值可能是 `blink`、`webkit`、`gecko` 或 `unknown`。
 
-`scale` 默认为 1。将 `options.squircle` 设为 `true`，贴图的角部轮廓就会与四次超椭圆匹配。
+`scale` 默认为 1。对于单个透镜，`cornerK: 2` 和 `squircle: true` 都会生成四次超椭圆轮廓。
 
 第三个参数可省略，两个选项默认为 `false`。`opaque` 用不透明的中性灰填充透镜外部。`normalizedSpecular` 将归一化的高光写入蓝色通道，渲染器可直接调整高光强度，无需重新生成贴图。
 

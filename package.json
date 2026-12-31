@@ -38,8 +38,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:build": "node scripts/build.mjs --check",
-    "test": "node tests/smoke.cjs && node tests/interactions.cjs && node tests/surfaces.cjs && node tests/optics.cjs && node tests/collections.cjs && node tests/workspace.cjs && node tests/gestures65.cjs && node tests/engine65.cjs && node tests/materials65.cjs && node tests/controls65.cjs && node tests/media68.cjs && node tests/stack68.cjs && node tests/dial68.cjs",
-    "test:browsers": "node tests/interactions.cjs --all && node tests/surfaces.cjs --all && node tests/optics.cjs --all && node tests/collections.cjs --all && node tests/workspace.cjs --all && node tests/gestures65.cjs --all && node tests/engine65.cjs --all && node tests/materials65.cjs --all && node tests/controls65.cjs --all && node tests/media68.cjs --all && node tests/stack68.cjs --all && node tests/dial68.cjs --all",
+    "test": "node tests/smoke.cjs && node tests/interactions.cjs && node tests/surfaces.cjs && node tests/optics.cjs && node tests/collections.cjs && node tests/workspace.cjs && node tests/gestures65.cjs && node tests/engine65.cjs && node tests/materials65.cjs && node tests/controls65.cjs && node tests/media68.cjs && node tests/stack68.cjs && node tests/dial68.cjs && node tests/corner-engine.cjs && node tests/corner-webgl.cjs && node tests/corner-controls.cjs",
+    "test:browsers": "node tests/interactions.cjs --all && node tests/surfaces.cjs --all && node tests/optics.cjs --all && node tests/collections.cjs --all && node tests/workspace.cjs --all && node tests/gestures65.cjs --all && node tests/engine65.cjs --all && node tests/materials65.cjs --all && node tests/controls65.cjs --all && node tests/media68.cjs --all && node tests/stack68.cjs --all && node tests/dial68.cjs --all && node tests/corner-engine.cjs --all && node tests/corner-webgl.cjs --all && node tests/corner-controls.cjs --all",
     "check:sync": "for f in liquid-glass.js glass-webgl.js components.js; do cmp lib/$f skill/liquid-glass-web/assets/$f || exit 1; done",
     "check:types": "tsc --noEmit --strict lib/*.d.ts"
   },

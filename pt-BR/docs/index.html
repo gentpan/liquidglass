@@ -47,9 +47,9 @@
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=controls-16">
-<link rel="modulepreload" href="/lib/components.min.js?v=controls-16">
-<script type="module" src="/assets/site.js?v=controls-16"></script>
+<link rel="stylesheet" href="/assets/site.css?v=contours-17">
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-17">
+<script type="module" src="/assets/site.js?v=contours-17"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">Instalação</span></h2>
       <p data-i18n="docs.load">Carregue apenas uma versão por página, a minificada <code>components.min.js</code> ou a original <code>components.js</code>. Ambas ativam automaticamente todos os elementos <code>lg-*</code>.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"><\/script>
       </script>
-      <p data-i18n="docs.self">Para hospedar por conta própria, baixe <a href="/lib/components.min.js?v=controls-16" download>components.min.js</a>, que já inclui o motor. Para usar o código original, salve <a href="/lib/liquid-glass.js?v=controls-16" download>liquid-glass.js</a> e <a href="/lib/components.js?v=controls-16" download>components.js</a> na mesma pasta e importe <code>components.js</code>. Os arquivos hospedados também permitem importação direta via CORS.</p>
+      <p data-i18n="docs.self">Para hospedar por conta própria, baixe <a href="/lib/components.min.js?v=contours-17" download>components.min.js</a>, que já inclui o motor. Para usar o código original, salve <a href="/lib/liquid-glass.js?v=contours-17" download>liquid-glass.js</a> e <a href="/lib/components.js?v=contours-17" download>components.js</a> na mesma pasta e importe <code>components.js</code>. Os arquivos hospedados também permitem importação direta via CORS.</p>
       <p data-i18n="docs.engine">Para usar apenas o motor, importe <code>createGlass</code> de <code>liquid-glass.js</code> e consulte a <a href="#api">API principal</a>.</p>
       <p data-i18n="docs.types">Consulte as declarações de tipos do TypeScript para os <a href="/lib/components.d.ts">componentes</a>, a <a href="/lib/liquid-glass.d.ts">API principal</a> e o <a href="/lib/glass-webgl.d.ts">renderizador WebGL</a>.</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-16');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-16');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-17');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -290,6 +290,19 @@ createApp(App).mount('#app');
     <!-- ======================================================== theming -->
     <section id="theming">
       <h2><span data-i18n="docs.theme">Temas</span></h2>
+      <p data-i18n="docs.shapes">Por padrão, estes 12 componentes usam cantos mais suaves em forma de superelipse. O contorno, a refração e a sombra seguem a mesma curva.</p>
+      <ul>
+        <li><strong data-i18n="docs.smallControls">Controles pequenos</strong> <code>K = 1.16</code> · <a href="#switch"><code>lg-switch</code></a>, <a href="#slider"><code>lg-slider</code></a>, <a href="#segmented"><code>lg-segmented</code></a>, <a href="#button"><code>lg-button</code></a>, <a href="#action-button"><code>lg-action-button</code></a>, <a href="#search"><code>lg-search</code></a></li>
+        <li><strong data-i18n="docs.navigationBars">Navegação e barras de ferramentas</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
+        <li><strong data-i18n="docs.panel">Painel</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
+      </ul>
+      <p data-i18n="docs.shapeOverride">Defina <code>data-lg-shape="classic"</code> no componente ou em um elemento ancestral para restaurar os cantos originais. Em um descendente, use <code>data-lg-shape="soft"</code> para substituir a configuração herdada pela nova curva.</p>
+      <script type="text/plain" data-code="html">
+<div data-lg-shape="classic">
+  <lg-switch checked>Wi-Fi</lg-switch>
+  <lg-slider data-lg-shape="soft" label="Volume" value="65"></lg-slider>
+</div>
+      </script>
       <p data-i18n="docs.vars">Defina estas propriedades personalizadas do CSS em <code>:root</code> ou em um contêiner.</p>
       <div class="props-wrap"><table class="props">
         <thead><tr><th><span data-i18n="docs.property">Propriedade</span></th><th><span data-i18n="docs.default">Padrão</span></th><th><span data-i18n="docs.usage">Uso</span></th></tr></thead>
@@ -422,7 +435,7 @@ createApp(App).mount('#app');
           <tr><td><code>tone</code></td><td><span data-i18n="docs.tones"><code>clear</code> por padrão, <code>tinted</code> com cor de destaque ou <code>light</code> com texto escuro sobre branco.</span></td></tr>
           <tr><td><code>href</code>, <code>target</code></td><td><span data-i18n="docs.link">Exibe um link.</span></td></tr>
           <tr><td><code>type</code>, <code>disabled</code></td><td><span data-i18n="docs.pass">Os dois atributos são repassados ao botão.</span></td></tr>
-          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">Raio dos cantos (cápsula por padrão) e seletor de fundo.</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">Raio dos cantos em pixels e seletor de fundo. Omita <code>radius</code> para usar a forma predefinida.</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -1802,7 +1815,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         <thead><tr><th>API</th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
         <tbody>
           <tr><td><code>tone</code></td><td><span data-i18n="docs.bright"><code>light</code> exibe texto escuro sobre vidro branco.</span></td></tr>
-          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.panelRadius">Raio (padrão 24) e seletor de fundo.</span></td></tr>
+          <tr><td><code>radius</code>, <code>backdrop</code></td><td><span data-i18n="docs.radius">Raio dos cantos em pixels e seletor de fundo. Omita <code>radius</code> para usar a forma predefinida.</span></td></tr>
           <tr><td><a href="#optics"><span data-i18n="docs.optical">Óptica</span></a></td><td><span data-i18n="docs.blur">O desfoque padrão na refração é de 2 px. Use <code>blur="0"</code> para desativá-lo. Sem um fundo definido, o Safari e o Firefox usam <code>--lg-fallback</code>. Defina o valor como <code>none</code> para desativar esse filtro. Ajuste a tonalidade separadamente com <code>--lg-tint</code>.</span></td></tr>
         </tbody>
       </table></div>
@@ -1930,7 +1943,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-16';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-17';
 
 toast("Salvo no app Fotos", { icon: 'check' });
 
@@ -2026,11 +2039,11 @@ if (stage) toast("Nova mensagem", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> adiciona uma lente que desloca os pixels do próprio elemento. O mapa de deslocamento é reutilizado quando a lente se move. Alterações no formato ou nas configurações ópticas podem exigir um novo mapa.</p>
       <p data-i18n="docs.spring">O exemplo anima a largura da lente sobre <code>.card</code>. Ao remover o cartão, chame <code>press.stop()</code> e depois <code>glass.destroy()</code>.</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
-  x: 40, y: 40, width: 180, height: 120, radius: 60, refraction: 28,
+  x: 40, y: 40, width: 180, height: 120, radius: 60, cornerK: 1.46, refraction: 28,
   mapWidth: 180, mapHeight: 120, mapRadius: 60
 });
 glass.update({ x: 120 });
@@ -2041,6 +2054,7 @@ press.set(1);
         <thead><tr><th><span data-i18n="docs.option">Opção</span></th><th><span data-i18n="docs.description">Descrição</span></th></tr></thead>
         <tbody>
           <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>radius</code></td><td><span data-i18n="docs.rect">Retângulo em px CSS relativo à caixa de borda.</span></td></tr>
+          <tr><td><code>cornerK</code></td><td><span data-i18n="docs.cornerK">Em SVG e WebGL, <code>cornerK</code> define o contorno de acordo com a função CSS <code>superellipse(K)</code>. O valor de K é limitado ao intervalo de 1 a 2 e tem prioridade sobre <code>squircle</code>. A opção <code>curvature</code> controla o perfil transversal da borda que refrata a luz.</span></td></tr>
           <tr><td><span data-i18n="docs.opticsLabel">óptica</span></td><td><code>refraction</code>, <code>bezel</code>, <code>curvature</code>, <code>ior</code>, <code>chroma</code>, <code>blur</code>, <code>specular</code>, <code>specularWidth</code>, <code>lightAngle</code>, <code>invert</code></td></tr>
           <tr id="map-options"><td><code>mapWidth</code>, <code>mapHeight</code></td><td><span data-i18n="docs.mapSize">Largura e altura do mapa em cache, em pixels CSS. O valor padrão de cada dimensão é 0 e acompanha a dimensão correspondente da lente. Fixe as dimensões para reutilizar o mapa ao esticar a lente.</span></td></tr>
           <tr><td><code>mapRadius</code></td><td><span data-i18n="docs.mapRadius">Raio dos cantos do mapa em cache, em pixels CSS. O valor padrão −1 usa o raio da lente.</span></td></tr>
@@ -2052,15 +2066,15 @@ press.set(1);
         </tbody>
       </table></div>
       <p id="render-lens-map" data-i18n="docs.map"><code>renderLensMap(options, scale, encoding)</code> retorna <code>{ canvas, width, height, scale }</code>. Os dois renderizadores usam o mapa de deslocamento em <code>canvas</code>. Se <code>document</code> não existir, esse campo terá o valor <code>null</code>. Os valores possíveis de <code>engine</code> são <code>blink</code>, <code>webkit</code>, <code>gecko</code> e <code>unknown</code>.</p>
-      <p data-i18n="docs.mapShape">O valor padrão de <code>scale</code> é 1. Defina <code>options.squircle</code> como <code>true</code> para ajustar os cantos do mapa a uma superelipse de expoente 4.</p>
+      <p data-i18n="docs.mapShape">O valor padrão de <code>scale</code> é 1. Para uma única lente, <code>cornerK: 2</code> e <code>squircle: true</code> produzem a mesma superelipse de expoente 4.</p>
       <p data-i18n="docs.encoding">O terceiro argumento é opcional. As duas opções têm valor padrão <code>false</code>. <code>opaque</code> preenche a área externa à lente com cinza neutro opaco. <code>normalizedSpecular</code> armazena o reflexo normalizado no canal azul para que o renderizador ajuste a intensidade sem gerar o mapa novamente.</p>
     </section>
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Para aplicar a refração a um elemento <code>&lt;video&gt;</code> em reprodução ou ao conteúdo de um canvas, use <a href="/lib/glass-webgl.js?v=controls-16">glass-webgl.js</a>. O módulo desenha a lente em WebGL com os mesmos mapas de deslocamento do renderizador SVG. Mantenha a proporção da imagem original no canvas de saída para evitar distorções.</p>
+      <p data-i18n="docs.webgl">Para aplicar a refração a um elemento <code>&lt;video&gt;</code> em reprodução ou ao conteúdo de um canvas, use <a href="/lib/glass-webgl.js?v=contours-17">glass-webgl.js</a>. O módulo desenha a lente em WebGL com os mesmos mapas de deslocamento do renderizador SVG. Mantenha a proporção da imagem original no canvas de saída para evitar distorções.</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-16';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-17';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2143,8 +2157,8 @@ done
       <a href="./" data-i18n="nav.docs">Guia</a>
       <a href="../#playground" data-i18n="nav.playground">Laboratório</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=controls-16">components.js</a>
-      <a href="/lib/liquid-glass.js?v=controls-16">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-17">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-17">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

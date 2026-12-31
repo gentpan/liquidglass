@@ -120,9 +120,11 @@ kbd { font-family: var(--mono); }
    the fallback multiplier so that the radius is scaled exactly once. */
 lg-segmented.squircle { --sq-r: 19px; --sq-inner: calc(var(--sq-r) - 4px); }
 lg-navbar.squircle { --sq-r: 20px; --sq-inner: calc(var(--sq-r) - 4px); }
-lg-menubar.squircle, lg-button.squircle { --sq-r: 20px; }
+lg-menubar.squircle { --sq-r: 20px; }
+lg-button.squircle { --sq-r: calc(20px + var(--_lg-soft,1)*2px); }
 lg-menu.squircle { --sq-r: 20px; --sq-inner: calc(var(--sq-r) - 6px); }
-lg-dock.squircle, .demo-weather.squircle { --sq-r: 22px; }
+lg-dock.squircle { --sq-r: calc(22px + var(--_lg-soft,1)*8px); }
+.demo-weather.squircle { --sq-r: calc(22px + var(--_lg-soft,1)*12px); }
 .nav-toggle, .btn-github { --sq-r: 16px; }
 .share-url { --sq-r: 15px; }
 :is(lg-segmented, lg-navbar, .lg-menu__panel) > :is(.lg-corner, .lg-lens-shadow),
@@ -567,7 +569,7 @@ body .app-icon:is(:hover, :focus-visible) { background: var(--action); color: wh
   lg-menubar .lg-menu__trigger { transition: background-color .12s, color .12s; }
 }
 /* Clip the flat glass edges to the same continuous corners as the host panel. */
-.stage lg-panel { overflow: hidden; --sq-r: var(--radius-xl); }
+.stage lg-panel { overflow: hidden; --sq-r: calc(var(--radius-xl) + var(--_lg-soft,1)*12px); }
 .player__controls button:hover { background: var(--lg-track); }
 
 /* notification scene */

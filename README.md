@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -88,6 +88,18 @@ Add this example below the first one and replace `photo.jpg` with your image URL
 
 See [optical parameters](https://liquidglass.dev/docs/#optics), [CSS theme variables](https://liquidglass.dev/docs/#theming) and [accessibility](https://liquidglass.dev/docs/#a11y).
 
+## Continuous corners
+
+The default `soft` preset matches the live homepage. The glass, tint, shadow and moving indicator share their outline. The shape can be changed on a component or inherited from any ancestor, including `<html>`.
+
+| Controls | CSS superellipse K |
+| --- | --- |
+| `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search` | 1.16 |
+| `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock` | 1.34 |
+| `lg-panel` | 1.46 |
+
+Set `data-lg-shape="classic"` to restore the previous geometry. Use `data-lg-shape="soft"` on a child to opt back in. Explicit standalone radius overrides remain supported. Browsers without native continuous corners use a polygonal approximation on the decorative layers.
+
 ## How does refraction work?
 
 The engine computes a displacement map from the lens shape. The SVG `feDisplacementMap` filter shifts the element’s own pixels to simulate refraction. Moving the lens reuses the map. Changing its shape or the width of the rim highlight can require a new one.
@@ -95,7 +107,7 @@ The engine computes a displacement map from the lens shape. The SVG `feDisplacem
 Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -107,7 +119,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 - `mapRadius` — Corner radius of the cached map in CSS pixels. The default of −1 follows the lens radius.
 - `mapScale` — Map pixels per CSS pixel. The default of 0 uses the device pixel ratio, capped at 2 and reduced further for large surfaces.
 
-[`renderLensMap(options, scale, encoding)`](https://liquidglass.dev/docs/#render-lens-map) returns `{ canvas, width, height, scale }`. Without a DOM, `canvas` is `null`. The default `scale` is 1. Set `options.squircle` to `true` for corners that follow a fourth-power superellipse.
+[`renderLensMap(options, scale, encoding)`](https://liquidglass.dev/docs/#render-lens-map) returns `{ canvas, width, height, scale }`. Without a DOM, `canvas` is `null`. The default `scale` is 1. Use `cornerK` from 1 to 2 for the outline. It uses the CSS exponent 2^K and takes precedence over `squircle`. The legacy `squircle: true` is equivalent to `cornerK: 2`. The `curvature` option controls the cross section of the refracting rim. SVG and WebGL also accept per-lens values in a merged shape. Each cutout has its own independent value.
 
 The optional third argument accepts two flags, both `false` by default. `opaque` fills the area outside the lens with opaque neutral grey. `normalizedSpecular` stores a normalized highlight in the blue channel so the renderer can adjust its intensity without rebuilding the map.
 

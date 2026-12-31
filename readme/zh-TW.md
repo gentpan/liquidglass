@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -133,6 +133,18 @@
 
 [光學屬性](https://liquidglass.dev/zh-TW/docs/#optics) · [佈景主題設定](https://liquidglass.dev/zh-TW/docs/#theming) · [無障礙](https://liquidglass.dev/zh-TW/docs/#a11y)
 
+## 佈景主題設定
+
+以下 12 個元件預設採用較柔和的超橢圓轉角。外框、折射和陰影沿用同一條曲線。
+
+- 小型控制項 (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- 導覽與工具列 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- 面板 (K = 1.46) · `lg-panel`
+
+在元件或任一祖先元素上設定 `data-lg-shape="classic"` 即可還原原有弧度。在後代元素上設定 `data-lg-shape="soft"` 可覆寫繼承的設定，單獨使用新版弧度。
+
+在 SVG 和 WebGL 中，`cornerK` 依照 CSS `superellipse(K)` 定義輪廓，K 限制在 1 到 2 之間。這個設定優先於 `squircle`。`curvature` 控制折射邊緣的截面形狀。
+
 ## 核心 API
 
 元件透過 CSS 的 `filter` 屬性套用 SVG 濾鏡。濾鏡中的 `feDisplacementMap` 會依照位移貼圖移動像素。
@@ -142,7 +154,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)` 返回 `{ canvas, width, height, scale }`。兩個算繪器都使用 `canvas` 中的位移貼圖。執行環境沒有 `document` 時，畫布為 `null`。`engine` 的值可能是 `blink`、`webkit`、`gecko` 或 `unknown`。
 
-`scale` 預設為 1。將 `options.squircle` 設為 `true`，即可讓貼圖的角落輪廓符合四次超橢圓。
+`scale` 預設為 1。對於單一透鏡，`cornerK: 2` 和 `squircle: true` 都會產生四次超橢圓輪廓。
 
 第三個參數可省略，兩個選項預設為 `false`。`opaque` 會以不透明的中性灰填滿透鏡外部。`normalizedSpecular` 會將正規化的反光值寫入藍色通道，讓算繪器直接調整反光強度，無須重新產生貼圖。
 

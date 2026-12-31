@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -133,6 +133,18 @@
 
 [광학 속성](https://liquidglass.dev/ko-KR/docs/#optics) · [테마](https://liquidglass.dev/ko-KR/docs/#theming) · [접근성](https://liquidglass.dev/ko-KR/docs/#a11y)
 
+## 테마
+
+다음 12개 컴포넌트는 기본적으로 모서리에 부드러운 초타원 곡선을 사용합니다. 윤곽선과 굴절, 그림자에 같은 곡선을 적용합니다.
+
+- 소형 컨트롤 (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- 탐색 및 도구 모음 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- 패널 (K = 1.46) · `lg-panel`
+
+컴포넌트나 상위 요소에 `data-lg-shape="classic"`을 지정하면 이전 모서리 모양으로 돌아갑니다. 하위 요소에 `data-lg-shape="soft"`를 지정하면 상속된 설정을 재정의하고 새 곡선을 적용합니다.
+
+SVG와 WebGL에서 `cornerK`는 CSS `superellipse(K)`에 맞춰 윤곽선을 지정합니다. K는 1~2 범위로 제한되며 `squircle`보다 우선합니다. `curvature`는 빛이 굴절되는 가장자리의 단면 모양을 제어합니다.
+
 ## 핵심 API
 
 CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의 `feDisplacementMap`이 변위 맵에 따라 픽셀을 이동합니다.
@@ -142,7 +154,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)`은 `{ canvas, width, height, scale }` 객체를 반환합니다. 두 렌더러는 `canvas`에 그린 변위 맵을 사용합니다. `document`가 없는 환경에서는 캔버스 값이 `null`입니다. `engine`의 값은 `blink`, `webkit`, `gecko`, `unknown` 중 하나입니다.
 
-`scale`의 기본값은 1입니다. `options.squircle`을 `true`로 설정하면 맵 모서리가 지수 4인 초타원 곡선을 따릅니다.
+`scale`의 기본값은 1입니다. 단일 렌즈에서 `cornerK: 2`와 `squircle: true`는 모두 지수가 4인 초타원을 만듭니다.
 
 세 번째 인수는 생략할 수 있으며 두 옵션의 기본값은 `false`입니다. `opaque`는 렌즈 외부를 불투명한 중성 회색으로 채웁니다. `normalizedSpecular`는 정규화한 하이라이트를 파란색 채널에 저장합니다. 렌더러는 맵을 다시 생성하지 않고도 하이라이트 강도를 조절할 수 있습니다.
 

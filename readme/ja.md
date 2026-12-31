@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -133,6 +133,18 @@
 
 [光学属性](https://liquidglass.dev/ja-JP/docs/#optics) · [テーマ](https://liquidglass.dev/ja-JP/docs/#theming) · [アクセシビリティ](https://liquidglass.dev/ja-JP/docs/#a11y)
 
+## テーマ
+
+以下の 12 個のコンポーネントでは、角に緩やかな超楕円曲線を使うのが既定の設定です。輪郭、屈折、影に同じ曲線を適用します。
+
+- 小型コントロール (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- ナビゲーションとツールバー (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- パネル (K = 1.46) · `lg-panel`
+
+コンポーネントまたは祖先要素に `data-lg-shape="classic"` を指定すると、従来の角の形に戻ります。子孫要素に `data-lg-shape="soft"` を指定すると、継承した設定を上書きして新しい曲線を使えます。
+
+SVG と WebGL では、`cornerK` が CSS の `superellipse(K)` に対応する輪郭を指定します。K は 1〜2 の範囲に制限され、`squircle` より優先されます。`curvature` は光が屈折する縁の断面形状を制御します。
+
 ## コア API
 
 CSS の `filter` プロパティで要素に SVG フィルターを適用します。フィルター内の `feDisplacementMap` がマップに従ってピクセルを移動させます。
@@ -142,7 +154,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)` は `{ canvas, width, height, scale }` を返します。両レンダラーは `canvas` の変位マップを使います。`document` がない環境では、キャンバスは `null` です。`engine` の値は `blink`、`webkit`、`gecko`、`unknown` のいずれかです。
 
-`scale` の既定値は 1 です。`options.squircle` を `true` にすると、マップの角が指数 4 の超楕円に沿います。
+`scale` の既定値は 1 です。単一のレンズでは、`cornerK: 2` と `squircle: true` はどちらも指数 4 の超楕円を描きます。
 
 第 3 引数は省略可能で、どちらのオプションも既定値は `false` です。`opaque` はレンズの外側を不透明なニュートラルグレーで塗りつぶします。`normalizedSpecular` は正規化したハイライトを青チャンネルに格納します。これにより、レンダラーはマップを再生成せずにハイライトの強さを調整できます。
 

@@ -449,6 +449,17 @@ Set the mode attributes in the initial markup. Existing single-value controls ke
 
 ## Theming
 
+Continuous corners use the `soft` preset by default. The small controls (`lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`) use CSS superellipse K = 1.16. Navigation and tools (`lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`) use 1.34. A floating `lg-panel` uses 1.46. The library coordinates optical and decorative layers and uses a polygon fallback where native corner shapes are unavailable.
+
+Set `data-lg-shape="classic"` on a component, container or document root to keep the previous outline. Set `data-lg-shape="soft"` on a descendant to opt it back in. A live attribute change also updates the optical maps. Leave off the standalone `radius` override to use the preset.
+
+```html
+<section data-lg-shape="classic">
+  <lg-switch checked>Wi-Fi</lg-switch>
+  <lg-button data-lg-shape="soft">Connect</lg-button>
+</section>
+```
+
 | Property | Default | Used for |
 |---|---|---|
 | `--lg-accent` | #0a84ff | slider fill, selected labels, menu highlight |

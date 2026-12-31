@@ -17,7 +17,7 @@ Salva l’esempio in un file HTML e aprilo nel browser. Tieni premuto l’interr
 <html lang="it-IT">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-17"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -133,6 +133,18 @@ Aggiungi questo codice sotto il primo esempio e sostituisci `photo.jpg` con l’
 
 [Attributi ottici](https://liquidglass.dev/it-IT/docs/#optics) · [Temi](https://liquidglass.dev/it-IT/docs/#theming) · [Accessibilità](https://liquidglass.dev/it-IT/docs/#a11y)
 
+## Temi
+
+Questi 12 componenti usano per impostazione predefinita angoli più morbidi a forma di superellisse. Il contorno, la rifrazione e l’ombra seguono la stessa curva.
+
+- Controlli piccoli (K = 1.16) · `lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`
+- Navigazione e barre degli strumenti (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
+- Pannello (K = 1.46) · `lg-panel`
+
+Imposta `data-lg-shape="classic"` sul componente o su un elemento antenato per ripristinare gli angoli originali. Su un discendente, usa `data-lg-shape="soft"` per sostituire l’impostazione ereditata con la nuova curva.
+
+In SVG e WebGL, `cornerK` definisce il contorno secondo la funzione CSS `superellipse(K)`. Il valore di K è limitato all’intervallo da 1 a 2 e ha la precedenza su `squircle`. L’opzione `curvature` regola il profilo trasversale del bordo che rifrange la luce.
+
 ## API principale
 
 La proprietà CSS `filter` applica un filtro SVG all’elemento. Al suo interno, `feDisplacementMap` sposta i pixel in base ai valori della mappa.
@@ -142,7 +154,7 @@ La proprietà CSS `filter` applica un filtro SVG all’elemento. Al suo interno,
 Inserisci questo codice in un blocco `<script type="module">` dopo l’esempio della foto. La lente si sposta fino a `x = 120`. Fai doppio clic sulla foto per rimuovere la lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-17'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -156,7 +168,7 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 `renderLensMap(options, scale, encoding)` restituisce `{ canvas, width, height, scale }`. Entrambi i renderer usano la mappa di spostamento in `canvas`. Se `document` non è disponibile, il campo vale `null`. I valori possibili di `engine` sono `blink`, `webkit`, `gecko` e `unknown`.
 
-Il valore predefinito di `scale` è 1. Imposta `options.squircle` su `true` per adattare gli angoli della mappa a una superellisse di esponente 4.
+Il valore predefinito di `scale` è 1. Per una singola lente, `cornerK: 2` e `squircle: true` producono la stessa superellisse di esponente 4.
 
 Il terzo argomento è facoltativo. Entrambe le opzioni hanno valore predefinito `false`. `opaque` riempie l’area esterna alla lente con un grigio neutro opaco. `normalizedSpecular` salva il riflesso normalizzato nel canale blu, così il motore può regolarne l’intensità senza rigenerare la mappa.
 

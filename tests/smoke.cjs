@@ -227,11 +227,12 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
   }, Object.keys(expected));
   for (const { selector, radius, shape } of samples.native) {
     assert.equal(radius, expected[selector], selector);
-    if (selector === '.btn' && samples.soft) assert.equal(shape, 'superellipse(1.16)');
+    if ((selector === '.btn' || selector.startsWith('.cc ')) && samples.soft) assert.equal(shape, 'superellipse(1.16)');
     else assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
   }
   for (const { selector, radius } of samples.fallback) {
-    assert.equal(radius, 0, selector);
+    // The component stylesheet is self-contained even without site.css.
+    assert.equal(radius, selector.startsWith('.cc ') && samples.soft ? expected[selector] : 0, selector);
   }
 });
 
@@ -274,7 +275,7 @@ test('pressed switch glass and shadow follow the thumb corners', async ({ page, 
       // The filter itself can still draw a capsule even when the CSS frames agree.
       const params = sw.glass.params;
       const scale = params.mapScale || Math.min(devicePixelRatio, 2);
-      const map = renderLensMap({ ...params, radius: outlines[0].radius, squircle: CSS.supports('corner-shape', 'squircle') }, scale, { normalizedSpecular: true });
+      const map = renderLensMap({ ...params, radius: outlines[0].radius, cornerK: 1.16 }, scale, { normalizedSpecular: true });
       return { outlines, expected: map.canvas.toDataURL() };
     });
     assert.deepEqual(outlines[1], outlines[0]);
