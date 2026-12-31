@@ -109,7 +109,11 @@
   overflow: hidden;
   background: var(--surface);
 }
-.hero__lens { height: clamp(425px, min(43vw, 55vh), 560px); container-type: inline-size; }
+.hero__lens {
+  display: block; /* Reserve the scene before lg-lens upgrades. */
+  height: clamp(425px, min(43vw, 55vh), 560px);
+  container-type: inline-size;
+}
 .hero__img, .glass-sample { position: absolute; inset: 0; }
 .hero__img { filter: brightness(.83); }
 .glass-sample {

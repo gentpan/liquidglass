@@ -512,6 +512,23 @@ test('full-width headers show profile names on hover and keyboard focus', async 
   }
 });
 
+test('the mobile studio reserves its height and fits the lens before the first resize', async ({ page, base }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/assets/site.js?*', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.goto(base + '/');
+  const layout = await page.evaluate(async () => {
+    const stage = document.querySelector('.hero__stage');
+    const before = stage.offsetHeight;
+    await import('/assets/site.js');
+    const lens = stage.querySelector('.lg-lens-shadow').getBoundingClientRect();
+    const panel = stage.querySelector('.hero__control').getBoundingClientRect();
+    return { before, after: stage.offsetHeight, gap: panel.top - lens.bottom };
+  });
+  assert.ok(layout.before > 0);
+  assert.equal(layout.before, layout.after);
+  assert.ok(layout.gap > 0, 'The initial lens must clear the control panel');
+});
+
 test('the photo studio is ready by default and resets all lens controls', async ({ page, base }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base + '/');

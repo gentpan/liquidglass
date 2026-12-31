@@ -297,11 +297,16 @@ if (lens) {
       slider.dispatchEvent(new Event('input'));
     });
   });
-  new ResizeObserver(([entry]) => {
-    const { width, height } = entry.contentRect;
+  // Fit the lens before the first paint, then follow changes to the stage.
+  let currentSize = 0;
+  function sizeLens({ width, height }) {
     const size = Math.round(Math.min(300, width * .34, height * .62));
+    if (!size || size === currentSize) return;
     lens.configure({ width: size, height: size });
-  }).observe(lens);
+    currentSize = size;
+  }
+  sizeLens(lens.getBoundingClientRect());
+  new ResizeObserver(([entry]) => sizeLens(entry.contentRect)).observe(lens);
 }
 
 // On small line icons a full dome bends individual strokes. Keep the centre clear.
