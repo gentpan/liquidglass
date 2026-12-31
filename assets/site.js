@@ -6,7 +6,7 @@ import { notifyCopy } from './toast/notify.js';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-// Localized pages can wait on a language pack. Fit the lens before that wait.
+// Localized pages can wait on a language pack. Initialize the entire studio first.
 const lens = $('.hero__lens');
 if (lens) {
   let currentSize = 0;
@@ -18,7 +18,30 @@ if (lens) {
   }
   sizeLens(lens.getBoundingClientRect());
   new ResizeObserver(([entry]) => sizeLens(entry.contentRect)).observe(lens);
+
+  const controls = $('.hero__control');
+  const sliders = $$('lg-slider', controls);
+  const defaults = sliders.map(slider => slider.value);
+  for (const slider of sliders) {
+    const row = slider.parentElement;
+    const key = row.dataset.prop;
+    const output = $('output', row);
+    const input = $('input', slider);
+    input.id = slider.id + '-input';
+    input.removeAttribute('aria-label');
+    slider.addEventListener('input', () => {
+      output.value = slider.value;
+      lens.configure({ [key]: slider.value });
+    });
+  }
+  $('.studio-title button', controls).addEventListener('click', () => {
+    sliders.forEach((slider, index) => {
+      slider.value = defaults[index];
+      slider.dispatchEvent(new Event('input'));
+    });
+  });
 }
+
 const { t, localLabel } = await import('./i18n.js?v=regions-2');
 
 for (const demo of $$('.fx-count')) {
@@ -287,30 +310,6 @@ for (const script of $$('script[type="text/plain"][data-code]')) {
 }
 
 /* ---------------------------------------------------------------- demos */
-
-if (lens) {
-  const controls = $('.hero__control');
-  const sliders = $$('lg-slider', controls);
-  const defaults = sliders.map(slider => slider.value);
-  for (const slider of sliders) {
-    const row = slider.parentElement;
-    const key = row.dataset.prop;
-    const output = $('output', row);
-    const input = $('input', slider);
-    input.id = slider.id + '-input';
-    input.removeAttribute('aria-label');
-    slider.addEventListener('input', () => {
-      output.value = slider.value;
-      lens.configure({ [key]: slider.value });
-    });
-  }
-  $('.studio-title button', controls).addEventListener('click', () => {
-    sliders.forEach((slider, index) => {
-      slider.value = defaults[index];
-      slider.dispatchEvent(new Event('input'));
-    });
-  });
-}
 
 // On small line icons a full dome bends individual strokes. Keep the centre clear.
 for (const dock of $$('lg-dock')) {

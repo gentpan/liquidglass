@@ -512,7 +512,7 @@ test('full-width headers show profile names on hover and keyboard focus', async 
   }
 });
 
-test('the mobile studio reserves its height and fits the lens before translations arrive', async ({ page, base }) => {
+test('the mobile studio reserves its height and works before translations arrive', async ({ page, base }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/assets/site.js?*', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   await page.goto(base + '/zh-CN/');
@@ -536,6 +536,11 @@ test('the mobile studio reserves its height and fits the lens before translation
     });
     assert.equal(before, layout.height);
     assert.ok(layout.gap > 0, 'The initial lens must clear the control panel');
+    const chroma = () => stage.locator('.hero__lens').evaluate(el => el.glass.params.chroma);
+    await stage.locator('#demo-chroma input').press('ArrowRight');
+    assert.equal(await chroma(), .06);
+    await stage.locator('.hero__control button').click();
+    assert.equal(await chroma(), .05);
   } finally {
     release();
     await ready;
