@@ -2829,8 +2829,13 @@ test('automatic quality restores full resolution after sustained slow updates', 
       HTMLCanvasElement.prototype.toDataURL = encode;
       delete performance.now;
     }
-    await wait(()=>target.style.maskImage!==initial);
-    const low = await readWidth();
+    // Decodes complete asynchronously. The first replacement may still
+    // be a full-size map from one of the early curvature changes.
+    let low = full;
+    for (let i=0; i<80 && low===full; i++) {
+      if (target.style.maskImage!==initial) low = await readWidth();
+      if (low===full) await new Promise(requestAnimationFrame);
+    }
     await wait(()=>target.style.maskImage===initial);
     const restored = await readWidth();
     lens.destroy();
