@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "Registriere den Vorgang im Ereignis action oder confirm mit detail.waitUntil(). Mehrfaches Absenden wird während der Verarbeitung ignoriert. Bei Fehlern ist ein neuer Versuch möglich. reset() sendet ein Abbruchsignal und setzt den Zustand zurück.",
   "docs.home": "Startseite",
   "docs.showcase": "Beispiele",
   "docs.docs": "Doku",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "Barrierefreiheit",
   "docs.skill": "Skill für KI-Agenten",
   "docs.title": "Liquid Glass – Dokumentation",
-  "docs.lead": "Liquid Glass for the Web bietet 11 benutzerdefinierte HTML-Elemente, die den Brechungseffekt von Apples Liquid Glass in Chrome, Safari und Firefox in Echtzeit nachbilden. Die beiden zentralen ES-Module kommen ohne externe Abhängigkeiten aus. <code>liquid-glass.js</code> berechnet die Lichtbrechung und <code>components.js</code> definiert die Elemente.",
+  "docs.lead": "Liquid Glass for the Web bietet 15 benutzerdefinierte HTML-Elemente, die den Brechungseffekt von Apples Liquid Glass in Chrome, Safari und Firefox in Echtzeit nachbilden. Die beiden zentralen ES-Module kommen ohne externe Abhängigkeiten aus. <code>liquid-glass.js</code> berechnet die Lichtbrechung und <code>components.js</code> definiert die Elemente.",
   "docs.technique": "Die CSS-Eigenschaft <code>filter</code> verschiebt die Pixel des Elements anhand einer SVG-Verschiebungskarte. Bei einem angegebenen Hintergrundbild wirkt der Filter auf eine deckungsgleiche Kopie. So funktioniert die Brechung in allen drei Browser-Engines ohne <code>backdrop-filter: url()</code>.",
   "docs.load": "Lade pro Seite einmal entweder die minimierte Datei <code>components.min.js</code> oder den Quellcode <code>components.js</code>. Beide aktivieren automatisch alle <code>lg-*</code>-Elemente.",
   "docs.self": "Zum Selbsthosten genügt <a href=\"../lib/components.min.js\" download>components.min.js</a>. Die Engine ist enthalten. Für den unkomprimierten Quellcode speichere <a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> und <a href=\"../lib/components.js\" download>components.js</a> im selben Ordner und importiere <code>components.js</code>. Dank CORS kannst du die gehosteten Dateien auch direkt importieren.",

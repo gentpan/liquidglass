@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "action または confirm イベントで detail.waitUntil() に処理を登録します。処理中の重複送信は無視され、失敗時は再試行できます。reset() は中止を通知して状態を戻します。",
   "docs.home": "ホーム",
   "docs.showcase": "作例",
   "docs.docs": "ドキュメント",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "アクセシビリティ",
   "docs.skill": "AI エージェントのスキル",
   "docs.title": "Liquid Glass ドキュメント",
-  "docs.lead": "Liquid Glass for the Web は、Apple の Liquid Glass の屈折効果を Chrome、Safari、Firefox でリアルタイムに再現する 11 個のカスタム要素を提供します。外部ライブラリは不要です。中核となる ES モジュールのうち、<code>liquid-glass.js</code> は屈折処理を担い、<code>components.js</code> は各要素を定義します。",
+  "docs.lead": "Liquid Glass for the Web は、Apple の Liquid Glass の屈折効果を Chrome、Safari、Firefox でリアルタイムに再現する 15 個のカスタム要素を提供します。外部ライブラリは不要です。中核となる ES モジュールのうち、<code>liquid-glass.js</code> は屈折処理を担い、<code>components.js</code> は各要素を定義します。",
   "docs.technique": "CSS の <code>filter</code> プロパティで SVG 変位マップを適用し、要素自体のピクセルを移動させます。背景画像を指定すると、元の画像に位置を合わせたコピーにフィルターがかかります。<code>backdrop-filter: url()</code> に依存しないため、3 つのブラウザーエンジンで動作します。",
   "docs.load": "圧縮版の <code>components.min.js</code> または非圧縮版の <code>components.js</code> のどちらか一方をページで一度読み込むと、すべての <code>lg-*</code> 要素が自動で有効になります。",
   "docs.self": "自分で配信するには、エンジンを含む <a href=\"../lib/components.min.js\" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> と <a href=\"../lib/components.js\" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。",

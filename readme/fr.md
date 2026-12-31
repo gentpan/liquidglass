@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · **Français** · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-Créez des menus, interrupteurs et lentilles en verre avec 11 composants web sans dépendances. Réglez la réfraction et le flou en direct, puis copiez le HTML.
+Créez des menus, interrupteurs et lentilles en verre avec 15 composants web sans dépendances. Réglez la réfraction et le flou en direct, puis copiez le HTML.
 
 [Accueil](https://liquidglass.dev/fr-FR/) · [Exemples](https://liquidglass.dev/fr-FR/#components) · [Atelier](https://liquidglass.dev/fr-FR/#playground) · [Docs](https://liquidglass.dev/fr-FR/docs/) · [API principale](https://liquidglass.dev/fr-FR/docs/#api) · [Compétence pour agent IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@ Ajoutez ce code à la suite du premier exemple et remplacez `photo.jpg` par l’
 - [`lg-slider`](https://liquidglass.dev/fr-FR/docs/#slider) — Ce curseur utilise un champ natif de type `range`. Quand vous le maintenez enfoncé, la piste se déforme légèrement sous le bouton en verre. La limite de la zone remplie reste visible.
 - [`lg-segmented`](https://liquidglass.dev/fr-FR/docs/#segmented) — Groupe de boutons radio. La lentille de sélection rebondit et s’étire avec la vitesse. Utilisez les flèches pour changer d’option.
 - [`lg-button`](https://liquidglass.dev/fr-FR/docs/#button) — Ce bouton en verre en forme de capsule se comprime sous la pression. Avec `href`, il devient un lien.
+- [`lg-action-button`](https://liquidglass.dev/fr-FR/docs/#action-button) — Appuyez pour fusionner la flèche et le bouton. La démo simule l’enregistrement et se réinitialise.
+- [`lg-slide-confirm`](https://liquidglass.dev/fr-FR/docs/#slide-confirm) — Faites glisser la flèche jusqu’au bout et relâchez. Relâchez avant pour annuler. Les touches Entrée et Espace permettent de confirmer.
+- [`lg-sheet`](https://liquidglass.dev/fr-FR/docs/#sheet) — Déplacez la poignée ou utilisez les flèches pour régler la hauteur. Glissez vers le bas ou appuyez sur Échap pour fermer.
+- [`lg-popover`](https://liquidglass.dev/fr-FR/docs/#popover) — Le volet se déploie depuis le bouton, vers le haut si nécessaire. Cliquez ailleurs ou appuyez sur Échap pour fermer.
 - [`lg-panel`](https://liquidglass.dev/fr-FR/docs/#panel) — Carte en verre dépoli acceptant tout contenu. Appliquez `--lg-surface: transparent` aux contrôles internes.
 - [`lg-navbar`](https://liquidglass.dev/fr-FR/docs/#navbar) — Liens ou boutons avec un indicateur qui suit le pointeur et revient sur l’élément actif (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/fr-FR/docs/#menubar) — Les menus s’ouvrent dans des panneaux en verre dépoli. La surbrillance glisse d’une option à l’autre. Utilisez les flèches, Entrée et Échap pour naviguer.

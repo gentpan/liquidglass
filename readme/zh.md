@@ -2,7 +2,7 @@
 
 [English](../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-用 11 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在线调整折射、模糊和高光，实时预览效果，复制生成的 HTML 或分享设置链接。
+用 15 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在线调整折射、模糊和高光，实时预览效果，复制生成的 HTML 或分享设置链接。
 
 [首页](https://liquidglass.dev/zh-CN/) · [组件展示](https://liquidglass.dev/zh-CN/#components) · [调参](https://liquidglass.dev/zh-CN/#playground) · [文档](https://liquidglass.dev/zh-CN/docs/) · [核心 API](https://liquidglass.dev/zh-CN/docs/#api) · [AI 编程助手技能](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@
 - [`lg-slider`](https://liquidglass.dev/zh-CN/docs/#slider) — 滑块使用原生范围输入控件。按住时，玻璃滑钮会轻微折射下方的轨道，仍能看清填充部分的边界。
 - [`lg-segmented`](https://liquidglass.dev/zh-CN/docs/#segmented) — 分段控件是一组单选按钮。标示选中项的玻璃透镜在选项间弹性滑动，移动越快，拉伸越明显。可用方向键切换选项。
 - [`lg-button`](https://liquidglass.dev/zh-CN/docs/#button) — 胶囊形玻璃按钮，按下时会轻微变形。设置 `href` 后，组件会渲染为链接。
+- [`lg-action-button`](https://liquidglass.dev/zh-CN/docs/#action-button) — 点击后，箭头会融入按钮。示例模拟保存过程，完成后自动复位。
+- [`lg-slide-confirm`](https://liquidglass.dev/zh-CN/docs/#slide-confirm) — 从箭头拖至末端并松手确认，中途松手取消。也可用回车键或空格键确认。
+- [`lg-sheet`](https://liquidglass.dev/zh-CN/docs/#sheet) — 拖动顶部横条或按上下方向键切换高度。向下拖动或按 Esc 关闭。
+- [`lg-popover`](https://liquidglass.dev/zh-CN/docs/#popover) — 弹层从按钮处展开，下方空间不足时改为向上展开。点击外部或按 Esc 关闭。
 - [`lg-panel`](https://liquidglass.dev/zh-CN/docs/#panel) — 磨砂玻璃面板可容纳任意内容。建议为面板内的控件设置 `--lg-surface: transparent`。
 - [`lg-navbar`](https://liquidglass.dev/zh-CN/docs/#navbar) — 导航栏由链接或按钮组成。玻璃指示器跟随指针移动，指针离开后回到当前项（`aria-current="page"`）。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh-CN/docs/#menubar) — 菜单栏中的菜单以磨砂玻璃面板展开，高亮区域在菜单项之间滑动。可用方向键、Enter 和 Esc 操作。

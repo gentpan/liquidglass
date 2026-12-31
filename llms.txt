@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass is a JavaScript library with 11 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
+> Liquid Glass is a JavaScript library with 15 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
 
 Load `components.min.js` once per page with `type="module"`. To refract a photo in Chrome, Edge, Safari and Firefox, set `data-lg-backdrop="img"` on the container that holds both the image and the glass component. An empty `data-lg-backdrop` uses the container’s CSS background.
 
@@ -27,6 +27,10 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 - [Slider `lg-slider`](https://liquidglass.dev/docs/#slider)
 - [Segmented control `lg-segmented`](https://liquidglass.dev/docs/#segmented)
 - [Button `lg-button`](https://liquidglass.dev/docs/#button)
+- [Action button `lg-action-button`](https://liquidglass.dev/docs/#action-button)
+- [Slide to confirm `lg-slide-confirm`](https://liquidglass.dev/docs/#slide-confirm)
+- [Bottom sheet `lg-sheet`](https://liquidglass.dev/docs/#sheet)
+- [Popover `lg-popover`](https://liquidglass.dev/docs/#popover)
 - [Panel `lg-panel`](https://liquidglass.dev/docs/#panel)
 - [Navbar `lg-navbar`](https://liquidglass.dev/docs/#navbar)
 - [Menu bar & Menu `lg-menubar` `lg-menu`](https://liquidglass.dev/docs/#menubar)

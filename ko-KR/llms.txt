@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass는 외부 라이브러리 없이 사용할 수 있는 웹 컴포넌트 11개를 제공하는 JavaScript 라이브러리입니다. SVG 변위 맵으로 빛의 굴절을 구현하며, 동영상과 캔버스 콘텐츠에는 WebGL 렌더러를 선택해 사용할 수 있습니다.
+> Liquid Glass는 외부 라이브러리 없이 사용할 수 있는 웹 컴포넌트 15개를 제공하는 JavaScript 라이브러리입니다. SVG 변위 맵으로 빛의 굴절을 구현하며, 동영상과 캔버스 콘텐츠에는 WebGL 렌더러를 선택해 사용할 수 있습니다.
 
 페이지마다 `type="module"`을 지정해 `components.min.js`를 한 번만 불러오세요. 이미지와 유리 컴포넌트를 함께 감싸는 컨테이너에 `data-lg-backdrop="img"`를 설정하면 Chrome, Edge, Safari, Firefox에서 이미지에 굴절 효과가 적용됩니다. `data-lg-backdrop` 값을 비워 두면 컨테이너의 CSS 배경을 사용합니다.
 
@@ -27,6 +27,10 @@
 - [슬라이더 `lg-slider`](https://liquidglass.dev/ko-KR/docs/#slider)
 - [분할 컨트롤 `lg-segmented`](https://liquidglass.dev/ko-KR/docs/#segmented)
 - [버튼 `lg-button`](https://liquidglass.dev/ko-KR/docs/#button)
+- [작업 버튼 `lg-action-button`](https://liquidglass.dev/ko-KR/docs/#action-button)
+- [밀어서 확인 `lg-slide-confirm`](https://liquidglass.dev/ko-KR/docs/#slide-confirm)
+- [하단 시트 `lg-sheet`](https://liquidglass.dev/ko-KR/docs/#sheet)
+- [팝오버 `lg-popover`](https://liquidglass.dev/ko-KR/docs/#popover)
 - [패널 `lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel)
 - [탐색 막대 `lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar)
 - [메뉴 막대와 메뉴 `lg-menubar` `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar)

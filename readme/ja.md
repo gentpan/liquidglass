@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
+外部ライブラリ不要の 15 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
 
 [ホーム](https://liquidglass.dev/ja-JP/) · [作例](https://liquidglass.dev/ja-JP/#components) · [実験室](https://liquidglass.dev/ja-JP/#playground) · [ドキュメント](https://liquidglass.dev/ja-JP/docs/) · [コア API](https://liquidglass.dev/ja-JP/docs/#api) · [AI エージェントのスキル](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@
 - [`lg-slider`](https://liquidglass.dev/ja-JP/docs/#slider) — 標準の範囲入力を使ったスライダーです。押している間、ガラスのつまみの下でトラックがわずかに屈折します。塗りつぶしの境界で現在の値を確認できます。
 - [`lg-segmented`](https://liquidglass.dev/ja-JP/docs/#segmented) — ラジオグループです。矢印キーで選択すると、ガラスのレンズが速度に応じて伸びながら移動します。
 - [`lg-button`](https://liquidglass.dev/ja-JP/docs/#button) — 押すと縮むガラスのボタンです。`href` を指定するとリンクになります。
+- [`lg-action-button`](https://liquidglass.dev/ja-JP/docs/#action-button) — 押すと矢印がボタンに溶け込みます。保存のデモが終わると元に戻ります。
+- [`lg-slide-confirm`](https://liquidglass.dev/ja-JP/docs/#slide-confirm) — 矢印を端までドラッグして離すと確定します。途中で離すとキャンセルできます。Enter またはスペースキーでも確定できます。
+- [`lg-sheet`](https://liquidglass.dev/ja-JP/docs/#sheet) — ハンドルをドラッグするか上下キーで高さを切り替えます。下へドラッグするか Esc で閉じます。
+- [`lg-popover`](https://liquidglass.dev/ja-JP/docs/#popover) — ボタンから展開し、下に余白がない場合は上に開きます。外側をクリックするか Esc で閉じます。
 - [`lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
 - [`lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar) — リンクやボタンが並ぶナビゲーションバーです。ガラスのインジケーターはポインターを追い、バーから離れると現在の項目（`aria-current="page"`）に戻ります。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar) — メニューバーの各メニューがすりガラスのパネルとして開き、項目の間をハイライトが滑らかに移動します。矢印キー、Enter キー、Esc キーで操作できます。

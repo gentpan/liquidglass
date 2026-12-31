@@ -1,6 +1,6 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
 import './header.js?v=locales-2';
-import { toast, renderLensMap } from '../lib/components.min.js';
+import { toast, renderLensMap } from '../lib/components.min.js?v=controls-1';
 import { notifyCopy } from './toast/notify.js';
 import { t, localLabel } from './i18n.js?v=regions-2';
 
@@ -485,3 +485,65 @@ if (pgLens) {
     if (!frame) drawMap();
   }).observe(map);
 }
+
+// Demo actions stay local. The component owns cancellation and reset timing.
+for (const control of $$('[data-demo-task]')) {
+  control.action = signal => new Promise(resolve => {
+    const id = setTimeout(resolve, 950);
+    signal.addEventListener('abort', () => { clearTimeout(id); resolve(); }, { once: true });
+  });
+}
+
+// Keep WebGL optional. No GPU context or extra module until the demo is requested.
+$('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
+  const stage = start.parentElement;
+  const output = $('canvas', stage);
+  const input = $('input', stage);
+  start.disabled = true;
+  try {
+    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=controls-1');
+    const source = document.createElement('canvas');
+    source.width = 1440;
+    source.height = 576;
+    const paint = source.getContext('2d');
+    paint.fillStyle = '#111';
+    paint.fillRect(0, 0, source.width, source.height);
+    paint.fillStyle = '#075ce5';
+    for (let x = -576; x < 1440; x += 72) {
+      paint.beginPath();
+      paint.moveTo(x, 0);
+      paint.lineTo(x+576, 576);
+      paint.lineTo(x+608, 576);
+      paint.lineTo(x+32, 0);
+      paint.fill();
+    }
+    paint.fillStyle = 'white';
+    paint.font = '800 284px system-ui';
+    paint.textAlign = 'center';
+    paint.fillText('Glass', 720, 388);
+    const renderer = createGlassRenderer(output, source);
+    const draw = () => {
+      const w = output.clientWidth;
+      const h = output.clientHeight;
+      const size = h * 0.72;
+      const gap = w * (0.22 - Number(input.value) * 0.003);
+      renderer.setLenses([-1, 1].map(side => ({
+        x: (w - size + side * (size + gap)) / 2, y: (h-size)/2,
+        width: size, height: size, radius: size/2, squircle: true,
+        refraction: size*0.18, specular: 0.95, bezel: 0.56, chroma: 0.04,
+        blur: size*0.014, blurGradient: 'top',
+      })));
+      renderer.setMergeDistance(size * 0.56);
+      renderer.render();
+    };
+    start.hidden = true;
+    output.hidden = input.parentElement.hidden = false;
+    input.addEventListener('input', draw);
+    new ResizeObserver(draw).observe(output);
+    draw();
+    input.focus({ preventScroll: true });
+  } catch {
+    start.hidden = true;
+    stage.lastElementChild.hidden = false;
+  }
+});

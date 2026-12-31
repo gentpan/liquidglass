@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass es una biblioteca de JavaScript con 11 componentes web sin dependencias externas. Simula la refracción mediante mapas de desplazamiento SVG y ofrece un renderizador WebGL opcional para vídeos y contenido de elementos `canvas`.
+> Liquid Glass es una biblioteca de JavaScript con 15 componentes web sin dependencias externas. Simula la refracción mediante mapas de desplazamiento SVG y ofrece un renderizador WebGL opcional para vídeos y contenido de elementos `canvas`.
 
 Carga `components.min.js` una sola vez por página con `type="module"`. Para aplicar la refracción a una imagen en Chrome, Edge, Safari y Firefox, añade `data-lg-backdrop="img"` al contenedor que engloba la imagen y el componente de cristal. Si dejas vacío el valor de `data-lg-backdrop`, se usa el fondo CSS del contenedor.
 
@@ -27,6 +27,10 @@ Si no especificas un fondo, en Chromium los componentes de cristal como `lg-pane
 - [Deslizador `lg-slider`](https://liquidglass.dev/es-ES/docs/#slider)
 - [Control segmentado `lg-segmented`](https://liquidglass.dev/es-ES/docs/#segmented)
 - [Botón `lg-button`](https://liquidglass.dev/es-ES/docs/#button)
+- [Botón de acción `lg-action-button`](https://liquidglass.dev/es-ES/docs/#action-button)
+- [Confirmación `lg-slide-confirm`](https://liquidglass.dev/es-ES/docs/#slide-confirm)
+- [Panel inferior `lg-sheet`](https://liquidglass.dev/es-ES/docs/#sheet)
+- [Panel emergente `lg-popover`](https://liquidglass.dev/es-ES/docs/#popover)
 - [Panel `lg-panel`](https://liquidglass.dev/es-ES/docs/#panel)
 - [Barra de navegación `lg-navbar`](https://liquidglass.dev/es-ES/docs/#navbar)
 - [Barra de menús y menú `lg-menubar` `lg-menu`](https://liquidglass.dev/es-ES/docs/#menubar)

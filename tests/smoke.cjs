@@ -102,7 +102,9 @@ test('site and docs load without errors', async ({ page, base }) => {
     page.off('request', collect);
     page.removeAllListeners('pageerror');
     assert.deepEqual(errors, [], `${url}: ${errors.join('; ')}`);
-    assert.deepEqual(modules, ['/lib/components.min.js']);
+    const preload = await page.locator('link[rel="modulepreload"]').evaluate(link => link.href);
+    assert.equal(new URL(preload).pathname, '/lib/components.min.js');
+    assert.deepEqual(modules, [preload.slice(base.length)]);
   }
 });
 
@@ -199,7 +201,7 @@ test('glass corners match buttons, tabs and menu highlights with and without nat
     assert.ok(['squircle', 'superellipse(2)'].includes(shape), selector);
   }
   for (const { selector, radius } of samples.fallback) {
-    assert.ok(Math.abs(radius - expected[selector] * .54) < .01, selector);
+    assert.equal(radius, 0, selector);
   }
 });
 
@@ -883,7 +885,7 @@ test('llms.txt preserves API names, localized anchors and links to every languag
     assert.doesNotMatch(guide, /undefined|<code>|&lt;/, code);
     const [intro, links, translations] = guide.trim().split(/^## .+\n/gm);
     summaries.add(intro.match(/^> (.+)$/m)?.[1]);
-    for (const term of ['11', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
+    for (const term of ['15', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
       '`data-lg-backdrop`', 'lg-panel', 'Chromium', 'Safari', 'Firefox', '--lg-fallback']) {
       assert.ok(intro.includes(term), `${code}: ${term}`);
     }
@@ -900,7 +902,8 @@ test('llms.txt preserves API names, localized anchors and links to every languag
         assert.ok(targets.has(url) && (!id || html.includes(`id="${id}"`)), url);
       }
     }
-    for (const element of ['switch', 'slider', 'segmented', 'button', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
+    for (const element of ['switch', 'slider', 'segmented', 'button', 'action-button', 'slide-confirm', 'sheet',
+      'popover', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
       const id = element === 'menu' ? 'menubar' : element;
       assert.ok(targets.get(origin + docs + '#' + id).includes('`lg-' + element + '`'), code + ': ' + element);
     }
@@ -1397,6 +1400,202 @@ test('WebGL reuses static textures and releases pending image handlers', async (
     return { first, cached, updated, loading, replaced, listeners, error: gl.getError() };
   });
   assert.deepEqual(result, { first: 255, cached: 255, updated: 0, loading: 1, replaced: 0, listeners: 0, error: 0 });
+});
+
+async function drag(page, selector, dx, dy = 0, offset = 24) {
+  const box = await page.locator(selector).boundingBox();
+  const x = box.x + offset;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y + dy, { steps: 8 });
+}
+
+test('drag previews preserve the committed segment, cancellation and keyboard selection', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(() => {
+    const seg = document.querySelector('#seg');
+    seg.dataset.changes = '0';
+    seg.addEventListener('change', () => seg.dataset.changes++);
+    document.querySelector('#sw input').focus();
+  });
+  const state = () => page.locator('#seg').evaluate(s => [s.value, s.dataset.changes, s.dragging]);
+  await drag(page, '#seg', -72, 0, 105);
+  assert.deepEqual(await state(), ['week', '0', true]);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['week', '0', false]);
+  await drag(page, '#seg', -72, 0, 105);
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['day', '1', false]);
+  await page.keyboard.press('ArrowRight');
+  assert.deepEqual(await state(), ['week', '2', false]);
+  await page.evaluate(() => {
+    const nav = document.createElement('lg-navbar');
+    nav.innerHTML = '<button aria-current="page">A</button><button>B</button>';
+    document.body.append(nav);
+  });
+  await drag(page, 'lg-navbar', 46);
+  await page.mouse.up();
+  assert.equal(await page.locator('lg-navbar [aria-current]').textContent(), 'B');
+});
+
+test('action buttons reject duplicate runs, retry failures and ignore obsolete completions', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const result = await page.evaluate(async () => {
+    const control = document.createElement('lg-action-button');
+    control.textContent = 'Save';
+    document.body.append(control);
+    const stages = [];
+    let runs = 0;
+    let done;
+    let signal;
+    control.addEventListener('action', (e) => {
+      runs++;
+      signal = e.detail.signal;
+      e.detail.waitUntil(new Promise(resolve => { done = resolve; }));
+    }, { once: true });
+    const pending = control.run();
+    control.button.click();
+    stages.push(control.state, runs);
+    control.reset();
+    done();
+    await pending;
+    stages.push(signal.aborted, control.state);
+    control.action = async () => { throw new Error('offline'); };
+    control.addEventListener('actionerror', (e) => stages.push(e.detail.error.message));
+    await control.run();
+    stages.push(control.state);
+    control.action = () => 42;
+    control.addEventListener('success', (e) => stages.push(e.detail.value));
+    await control.run();
+    stages.push(control.state);
+    control.remove();
+    document.body.append(control);
+    stages.push(control.state, control.querySelectorAll('button').length);
+    control.disabled = true;
+    await control.run();
+    stages.push(control.state, control.button.disabled);
+    return stages;
+  });
+  assert.deepEqual(result, ['pending', 1, true, 'idle', 'offline', 'error', 42, 'success', 'idle', 1, 'idle', true]);
+});
+
+test('slide confirmation requires a full drag and release or an accessible activation', async ({ page, base }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  const slide = page.locator('lg-slide-confirm');
+  await page.evaluate(() => {
+    const control = document.createElement('lg-slide-confirm');
+    control.textContent = 'Publish';
+    document.body.replaceChildren(control);
+    window.count = 0;
+    control.addEventListener('confirm', () => window.count++);
+  });
+  const state = () => slide.evaluate(s => [s.state, window.count, s.progress.value]);
+  await slide.click();
+  await drag(page, 'lg-slide-confirm', 112);
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['idle', 0, 0]);
+  await drag(page, 'lg-slide-confirm', 248);
+  assert.deepEqual(await state(), ['idle', 0, 1]);
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['success', 1, 1]);
+  await slide.evaluate(el => el.reset());
+  await slide.locator('button').press('Space');
+  assert.deepEqual(await state(), ['success', 2, 1]);
+});
+
+test('top-layer controls restore focus, snap and dismiss on a narrow viewport', async ({ page, base }) => {
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(() => {
+    document.body.innerHTML = '<lg-sheet snap-points=".4 .8"><button slot="trigger">Sheet</button><button data-lg-close>Close</button></lg-sheet>' +
+      '<button id="anchor" style="position:fixed;right:0;bottom:0">Popover</button><lg-popover trigger="#anchor"><button data-lg-close>Close</button></lg-popover>';
+  });
+  const panel = page.locator('lg-popover .lg-overlay');
+  await page.locator('#anchor').click();
+  const bounds = await panel.boundingBox();
+  assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 375 && bounds.y + bounds.height < 700);
+  await page.keyboard.press('Escape');
+  assert.ok(await panel.isHidden());
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'anchor');
+  await page.locator('#anchor').click();
+  await page.mouse.click(12, 40);
+  assert.ok(await panel.isHidden());
+  const sheet = page.locator('lg-sheet');
+  await sheet.locator('[slot]').click();
+  await drag(page, '.lg-sheet__handle', 0, -235);
+  await page.mouse.up();
+  assert.equal(await sheet.evaluate(s => s.snapIndex), 1);
+  await page.locator('.lg-sheet__handle').press('ArrowDown');
+  assert.equal(await sheet.evaluate(s => s.snapIndex), 0);
+  await page.keyboard.press('Escape');
+  assert.ok(await sheet.evaluate(s => !s.open && document.activeElement === s.trigger));
+  await sheet.evaluate(s => { s.open = true; });
+  await sheet.locator('[data-lg-close]').click();
+  assert.ok(await sheet.evaluate(s => !s.open && !s.panel.open));
+});
+
+test('image-backed automatic tones follow a change in luminance', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(() => {
+    document.body.innerHTML = '<div data-lg-backdrop=".photo" style="position:relative;width:240px;height:120px">' +
+      '<img class="photo" style="position:absolute;width:100%;height:100%"><lg-panel tone="auto" style="height:100%">Auto</lg-panel></div>';
+    window.paint = (color) => {
+      const c = document.createElement('canvas');
+      const context = c.getContext('2d');
+      context.fillStyle = color;
+      context.fillRect(0,0,c.width,c.height);
+      document.querySelector('.photo').src = c.toDataURL();
+    };
+    window.paint('white');
+  });
+  await page.waitForSelector('lg-panel[data-lg-ink="dark"]');
+  await page.evaluate(() => window.paint('black'));
+  await page.waitForSelector('lg-panel[data-lg-ink="light"]');
+});
+
+test('WebGL frost, blur gradient and merged contours change only the lens region', async ({ page, base }) => {
+  await page.goto(base + '/__fixture.html');
+  const result = await page.evaluate(async () => {
+    const { createGlassRenderer } = await import('/lib/glass-webgl.js');
+    const src = document.createElement('canvas');
+    src.width = 200;
+    src.height = 100;
+    const ctx = src.getContext('2d');
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0,0,200,100);
+    ctx.fillStyle = 'black';
+    for (let x = 0; x < 200; x += 4) ctx.fillRect(x,0,2,100);
+    const out = document.createElement('canvas');
+    out.style.cssText = 'width:200px;height:100px';
+    document.body.append(out);
+    const r = createGlassRenderer(out, src, { pixelRatio: 1 });
+    const gl = out.getContext('webgl2') || out.getContext('webgl');
+    const read = (x,y) => {
+      const p = new Uint8Array(4);
+      gl.readPixels(x, 99-y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p);
+      return p[0];
+    };
+    const lens = { x: 10, y: 10, width: 80, height: 80, radius: 28, refraction: 0, specular: 0 };
+    r.setLenses([lens, { ...lens, x: 110 }]);
+    r.render();
+    const sharp = read(48, 50);
+    r.updateLens(0, { blur: 2, blurGradient: 'top' });
+    r.render();
+    const top = read(48,14), bottom = read(48,86), gap = read(100,50);
+    r.updateLens(0, { blurGradient: undefined });
+    r.setMergeDistance(60);
+    r.render();
+    const bridge = read(100,50), outside = read(0,0);
+    r.destroy();
+    return { sharp, top, bottom, gap, bridge, outside, error: gl.getError() };
+  });
+  assert.deepEqual([result.sharp, result.bottom, result.gap, result.outside, result.error], [0,0,0,0,0]);
+  assert.ok(result.top > 30 && result.bridge > 30, JSON.stringify(result));
 });
 
 (async () => {

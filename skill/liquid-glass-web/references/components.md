@@ -27,12 +27,19 @@ Button, panel, navbar, menu bar, menus, toast and dock refract what is behind th
 
 With a marked backdrop every engine refracts (an aligned copy is bent). With none, Chromium refracts via `backdrop-filter` and WebKit/Gecko fall back to `--lg-fallback` (frosted blur). The copy follows scroll/resize and `transform: translate()`; don't scale glass with `transform: scale()`.
 
+### Interaction and overlays
+
+- Dragging a segmented control or navbar previews a selection. Releasing commits it. Buttons, panels and navbars can set `tone="auto"` over a readable image.
+- Set `lg-action-button.action` or `lg-slide-confirm.action` to a function accepting an AbortSignal and returning the operation's promise. Alternatively listen for `action` or `confirm` and register the promise via `event.detail.waitUntil()`. Use `pending-label`, `success-label`, `error-label` and `reset-after` (milliseconds). Call `reset()` to cancel or retry. The slider accepts Enter and Space.
+- Put a native button with `slot="trigger"` and a close button with `data-lg-close` inside `lg-sheet` or `lg-popover`. Both provide `show()`, `close()` and `open`. Sheet heights are viewport fractions, e.g. `snap-points="0.4 0.8"`. Use `snapTo(1)` to expand.
+- The optional WebGL renderer accepts `quality: 'auto'` and `mergeDistance` for two lenses. Set `blurGradient: 'top'` or `'bottom'` on a lens to taper its blur.
+
 ## Theming
 
 | Property | Default | Used for |
 |---|---|---|
 | `--lg-accent` | #0a84ff | slider fill, selected labels, menu highlight |
-| `--lg-on` | #34c759 | switch track when on |
+| `--lg-on` | #075ce5 | switch track when on |
 | `--lg-surface` | #ffffff | colour behind a control; `transparent` on glass or photos (chroma then turns off) |
 | `--lg-track`, `--lg-track-off` | #e5e7eb, #d1d5db | slider/segmented track, switch off |
 | `--lg-tint` | rgb(255 255 255 / .14) | colour over glass; use a dark tint (e.g. rgb(17 24 39 / .32)) under white text |

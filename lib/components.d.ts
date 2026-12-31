@@ -15,6 +15,30 @@ export interface ToastOptions {
 
 export function toast(message: string, options?: ToastOptions): { close(): void; element: LgToast };
 
+export interface ActionDetail {
+  signal: AbortSignal;
+  /** Call synchronously from an action or confirm listener. */
+  waitUntil(promise: PromiseLike<unknown>): void;
+}
+declare class AsyncControl extends HTMLElement {
+  readonly state: 'idle' | 'pending' | 'success' | 'error';
+  disabled: boolean;
+  action?: (signal: AbortSignal) => unknown | PromiseLike<unknown>;
+  run(): Promise<void>;
+  reset(): void;
+}
+export class LgActionButton extends AsyncControl {}
+export class LgSlideConfirm extends AsyncControl {}
+declare class Overlay extends HTMLElement {
+  open: boolean;
+  show(anchor?: HTMLElement): void;
+  close(): void;
+}
+export class LgPopover extends Overlay {}
+export class LgSheet extends Overlay {
+  readonly snapIndex: number;
+  snapTo(index: number): void;
+}
 export class LgSwitch extends HTMLElement {
   checked: boolean;
 }
@@ -54,6 +78,10 @@ export class Surface {
 
 declare global {
   interface HTMLElementTagNameMap {
+    'lg-action-button': LgActionButton;
+    'lg-slide-confirm': LgSlideConfirm;
+    'lg-sheet': LgSheet;
+    'lg-popover': LgPopover;
     'lg-switch': LgSwitch;
     'lg-slider': LgSlider;
     'lg-segmented': LgSegmented;
@@ -67,6 +95,10 @@ declare global {
     'lg-lens': LgLens;
   }
   interface HTMLElementEventMap {
+    action: CustomEvent<ActionDetail>;
+    confirm: CustomEvent<ActionDetail>;
+    actionerror: CustomEvent<{ error: unknown }>;
+    snapchange: CustomEvent<{ index: number }>;
     select: CustomEvent<{ item: HTMLButtonElement; value: string }>;
   }
 }

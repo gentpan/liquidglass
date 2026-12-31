@@ -74,6 +74,7 @@ function languageMenu(code, docs) {
 // Only translate visible text, accessible names and the two toast messages.
 // Keep identifiers, CSS, form values, shortcuts and JS event names intact.
 const sampleKeys = {
+  'Save changes': 'fx.save', 'Slide to confirm': 'fx.slide', 'Bottom sheet': 'fx.sheetTitle', Popover: 'fx.popTitle',
   Home: 'nav.home', Docs: 'nav.docs', Day: 'demo.Day', Week: 'demo.Week', Month: 'demo.Month',
   Continue: 'demo.Continue', 'Not now': 'demo.Notnow', Details: 'demo.Details',
   Shanghai: 'demo.Shanghai', 'Cloudy · 24°': 'demo.Cloudy24',
@@ -152,6 +153,9 @@ function translate(html, code, messages) {
       if (name === 'label' && attrs['data-trigger']) label = messages[attrs['data-trigger']];
       if (name === 'aria-label' && attrs.id === 'pg-share') label = messages.ui.share;
       if (label) attr(name, label);
+    }
+    for (const [name, key] of Object.entries({ 'pending-label': 'pending', 'success-label': 'done', 'error-label': 'retry', 'handle-label': 'resize' })) {
+      if (attrs[name]) attr(name, messages['fx.' + key]);
     }
     if (attrs.srcset) attr('srcset', attrs.srcset.replaceAll(/(^|,\s*)(?:\.\.\/)?images\//g, '$1/images/'));
     if (attrs.class === 'brand') attr('href', route(code));

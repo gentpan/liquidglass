@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · **Italiano**
 
-Crea menu, interruttori e lenti in vetro con 11 componenti web senza dipendenze. Regola la rifrazione e la sfocatura in tempo reale e copia il codice HTML.
+Crea menu, interruttori e lenti in vetro con 15 componenti web senza dipendenze. Regola la rifrazione e la sfocatura in tempo reale e copia il codice HTML.
 
 [Home](https://liquidglass.dev/it-IT/) · [Esempi](https://liquidglass.dev/it-IT/#components) · [Laboratorio](https://liquidglass.dev/it-IT/#playground) · [Guida](https://liquidglass.dev/it-IT/docs/) · [API principale](https://liquidglass.dev/it-IT/docs/#api) · [Skill per agenti IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@ Aggiungi questo codice sotto il primo esempio e sostituisci `photo.jpg` con l’
 - [`lg-slider`](https://liquidglass.dev/it-IT/docs/#slider) — Il cursore usa un campo nativo di tipo `range`. Quando lo tieni premuto, la lente di vetro deforma appena la traccia, lasciando visibile il limite della parte colorata.
 - [`lg-segmented`](https://liquidglass.dev/it-IT/docs/#segmented) — Gruppo di pulsanti di opzione con lente elastica che si allunga in base alla velocità. Usa le frecce per selezionare.
 - [`lg-button`](https://liquidglass.dev/it-IT/docs/#button) — Pulsante di vetro che si comprime leggermente quando lo premi. Se imposti `href`, viene visualizzato come link.
+- [`lg-action-button`](https://liquidglass.dev/it-IT/docs/#action-button) — Premi per fondere la freccia con il pulsante. La demo simula il salvataggio e si reimposta.
+- [`lg-slide-confirm`](https://liquidglass.dev/it-IT/docs/#slide-confirm) — Trascina la freccia fino in fondo e rilasciala. Rilascia prima per annullare. Puoi confermare anche con Invio o Spazio.
+- [`lg-sheet`](https://liquidglass.dev/it-IT/docs/#sheet) — Trascina la maniglia o usa le frecce per regolare l’altezza. Trascina verso il basso o premi Esc per chiudere.
+- [`lg-popover`](https://liquidglass.dev/it-IT/docs/#popover) — Il pannello si apre dal pulsante, verso l’alto se manca spazio sotto. Fai clic fuori o premi Esc per chiuderlo.
 - [`lg-panel`](https://liquidglass.dev/it-IT/docs/#panel) — Scheda di vetro satinato per qualsiasi contenuto. Usa `--lg-surface: transparent` nei controlli interni.
 - [`lg-navbar`](https://liquidglass.dev/it-IT/docs/#navbar) — Link o pulsanti con un indicatore che segue il puntatore e torna alla voce corrente (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/it-IT/docs/#menubar) — I menu della barra si aprono in pannelli di vetro satinato. L’evidenziazione scorre da una voce all’altra. Usa i tasti freccia, Invio ed Esc per spostarti nei menu.

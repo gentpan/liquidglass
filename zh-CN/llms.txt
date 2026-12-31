@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass 是一个 JavaScript 组件库，提供 11 个零依赖的 Web 组件。它通过 SVG 位移贴图模拟折射，也提供可选的 WebGL 渲染器，用于处理视频和画布内容。
+> Liquid Glass 是一个 JavaScript 组件库，提供 15 个零依赖的 Web 组件。它通过 SVG 位移贴图模拟折射，也提供可选的 WebGL 渲染器，用于处理视频和画布内容。
 
 每页只需用 `type="module"` 引入一次 `components.min.js`。在图片和玻璃组件的共同容器上设置 `data-lg-backdrop="img"`，即可在 Chrome、Edge、Safari 和 Firefox 中看到图片的折射效果。将 `data-lg-backdrop` 的值留空时，组件会使用容器的 CSS 背景。
 
@@ -27,6 +27,10 @@
 - [滑块 `lg-slider`](https://liquidglass.dev/zh-CN/docs/#slider)
 - [分段控件 `lg-segmented`](https://liquidglass.dev/zh-CN/docs/#segmented)
 - [按钮 `lg-button`](https://liquidglass.dev/zh-CN/docs/#button)
+- [操作按钮 `lg-action-button`](https://liquidglass.dev/zh-CN/docs/#action-button)
+- [滑动确认 `lg-slide-confirm`](https://liquidglass.dev/zh-CN/docs/#slide-confirm)
+- [底部面板 `lg-sheet`](https://liquidglass.dev/zh-CN/docs/#sheet)
+- [气泡弹层 `lg-popover`](https://liquidglass.dev/zh-CN/docs/#popover)
 - [面板 `lg-panel`](https://liquidglass.dev/zh-CN/docs/#panel)
 - [导航栏 `lg-navbar`](https://liquidglass.dev/zh-CN/docs/#navbar)
 - [菜单栏与菜单 `lg-menubar` `lg-menu`](https://liquidglass.dev/zh-CN/docs/#menubar)

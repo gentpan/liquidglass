@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass ist eine JavaScript-Bibliothek mit 11 Webkomponenten ohne externe Abhängigkeiten. Sie simuliert Lichtbrechung mit SVG-Verschiebungskarten. Für Videos und Canvas-Inhalte steht ein optionaler WebGL-Renderer bereit.
+> Liquid Glass ist eine JavaScript-Bibliothek mit 15 Webkomponenten ohne externe Abhängigkeiten. Sie simuliert Lichtbrechung mit SVG-Verschiebungskarten. Für Videos und Canvas-Inhalte steht ein optionaler WebGL-Renderer bereit.
 
 Lade `components.min.js` einmal pro Seite mit `type="module"`. Setze `data-lg-backdrop="img"` auf dem gemeinsamen Container von Bild und Glaskomponente, um den Brechungseffekt in Chrome, Edge, Safari und Firefox zu nutzen. Lässt du den Wert von `data-lg-backdrop` leer, verwendet die Komponente den CSS-Hintergrund des Containers.
 
@@ -27,6 +27,10 @@ Ohne festgelegten Hintergrund wenden Glaskomponenten wie `lg-panel` in Chromium 
 - [Schieberegler `lg-slider`](https://liquidglass.dev/de-DE/docs/#slider)
 - [Segmentauswahl `lg-segmented`](https://liquidglass.dev/de-DE/docs/#segmented)
 - [Schaltfläche `lg-button`](https://liquidglass.dev/de-DE/docs/#button)
+- [Aktionsschaltfläche `lg-action-button`](https://liquidglass.dev/de-DE/docs/#action-button)
+- [Bestätigung `lg-slide-confirm`](https://liquidglass.dev/de-DE/docs/#slide-confirm)
+- [Unteres Panel `lg-sheet`](https://liquidglass.dev/de-DE/docs/#sheet)
+- [Popover `lg-popover`](https://liquidglass.dev/de-DE/docs/#popover)
 - [Panel `lg-panel`](https://liquidglass.dev/de-DE/docs/#panel)
 - [Navigationsleiste `lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar)
 - [Menüleiste und Menü `lg-menubar` `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar)

@@ -76,8 +76,8 @@
   --lg-radius-sm: var(--radius-sm);
   --lg-shadow-2: 0 8px 24px rgb(0 0 0 / 23%);
 }
-/* The radius describes the full squircle. A circular arc needs less room. */
-:root .squircle { border-radius: calc(var(--sq-r) * .54); }
+/* Keep edges square on engines without continuous corners. */
+:root .squircle { border-radius: 0; }
 @supports (corner-shape: squircle) {
   :root .squircle { border-radius: var(--sq-r); corner-shape: squircle; }
   code { --inline-radius: var(--radius-sm); corner-shape: squircle; }
@@ -1250,3 +1250,34 @@ code.inline {
 .toast-exiting{transition:transform .75s,opacity .75s;pointer-events:none}
 #live-toasts .message{cursor:pointer}#live-toasts{pointer-events:none}#live-toasts .message{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.pf-messages .message,.pf-messages .icon,.pf-messages .content{transition:none!important}}
+
+/* Interactive actions, top-layer panels and the on-demand WebGL demo */
+.scene-fx, .fx-controls { display: grid; place-items: center; }
+.fx-controls { position: relative; width: 100%; gap: var(--space-6); padding: var(--space-4); }
+.fx-open, .fx-close {
+  --sq-r: var(--radius);
+  position: relative;
+  background: var(--action);
+  color: white;
+  font: 600 var(--text-base)/1.5 var(--font);
+  border: 0;
+  padding: var(--space-3) var(--space-6);
+  cursor: pointer;
+}
+.fx-open:hover, .fx-close:hover { background: #0045b5; }
+.fx-controls .fx-open { background: rgb(0 0 0 / 72%); backdrop-filter: blur(12px); }
+.fx-controls .fx-open:hover { background: var(--action); }
+.fx-controls lg-slide-confirm, .fx-demo lg-slide-confirm { width: min(320px, 100%); }
+:is(.fx-demo, .fx-controls) .lg-overlay__body { display: grid; justify-items: start; gap: var(--space-4); text-align: left; }
+:is(.fx-demo, .fx-controls) .lg-overlay__body p { margin: 0; color: inherit; font: var(--text-base)/1.6 var(--font); }
+:is(.fx-demo, .fx-controls) .lg-overlay__body strong { font-size: var(--text-lg); }
+.fx-fusion { padding: var(--space-4); gap: var(--space-4); }
+.fx-fusion canvas { width: 100%; height: auto; aspect-ratio: 5/2; }
+.fx-fusion label:not([hidden]) { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; justify-content: center; }
+.fx-fusion input { accent-color: var(--action); width: min(240px, 100%); }
+lg-sheet:not(:defined), lg-popover:not(:defined) { visibility: hidden; }
+.fx-settings { display: grid; gap: var(--space-4); width: 100%; }
+.fx-settings lg-switch, .fx-settings lg-slider { width: 100%; }
+:is(.fx-demo,.fx-controls) .lg-overlay__body { grid-template-columns: minmax(0, 1fr); }
+:is(.fx-demo,.fx-controls) lg-popover lg-segmented { display: flex; width: 100%; }
+:is(.fx-demo,.fx-controls) lg-popover .lg-seg__option { min-width: 0; flex: 1; padding-inline: var(--space-1); font-size: var(--text-sm); }

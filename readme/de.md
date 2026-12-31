@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Português](pt.md) · [Italiano](it.md)
 
-Mit den 11 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
+Mit den 15 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
 
 [Startseite](https://liquidglass.dev/de-DE/) · [Beispiele](https://liquidglass.dev/de-DE/#components) · [Labor](https://liquidglass.dev/de-DE/#playground) · [Doku](https://liquidglass.dev/de-DE/docs/) · [Kern-API](https://liquidglass.dev/de-DE/docs/#api) · [Skill für KI-Agenten](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@ Füge diesen Code unter dem ersten Beispiel ein und ersetze `photo.jpg` durch di
 - [`lg-slider`](https://liquidglass.dev/de-DE/docs/#slider) — Der Schieberegler verwendet ein natives Eingabefeld vom Typ `range`. Die Glaslinse verzerrt die Spur nur leicht. So bleibt erkennbar, wie weit der Balken gefüllt ist.
 - [`lg-segmented`](https://liquidglass.dev/de-DE/docs/#segmented) — Gruppe von Optionsfeldern mit einer federnden Linse, die sich bei schnellen Bewegungen stärker dehnt. Auswahl per Pfeiltaste.
 - [`lg-button`](https://liquidglass.dev/de-DE/docs/#button) — Eine kapselförmige Schaltfläche aus Glas, die beim Drücken nachgibt. Mit `href` wird sie zum Link.
+- [`lg-action-button`](https://liquidglass.dev/de-DE/docs/#action-button) — Beim Drücken verschmilzt der Pfeil mit der Taste. Die Demo simuliert das Speichern und setzt sich zurück.
+- [`lg-slide-confirm`](https://liquidglass.dev/de-DE/docs/#slide-confirm) — Pfeil bis zum Ende ziehen und loslassen. Früheres Loslassen bricht ab. Eingabe oder Leertaste bestätigt ebenfalls.
+- [`lg-sheet`](https://liquidglass.dev/de-DE/docs/#sheet) — Griff ziehen oder mit den Pfeiltasten die Höhe ändern. Zum Schließen nach unten ziehen oder Esc drücken.
+- [`lg-popover`](https://liquidglass.dev/de-DE/docs/#popover) — Das Panel öffnet sich an der Taste, bei Platzmangel nach oben. Ein Klick außerhalb oder Esc schließt es.
 - [`lg-panel`](https://liquidglass.dev/de-DE/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
 - [`lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar) — Die Menüs der Leiste öffnen sich als Milchglasflächen. Die Markierung gleitet von Eintrag zu Eintrag. Zur Bedienung kannst du die Pfeiltasten, die Eingabetaste und Esc verwenden.

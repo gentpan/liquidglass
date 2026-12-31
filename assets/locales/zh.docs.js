@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "在 action 或 confirm 事件中调用 detail.waitUntil() 登记异步操作。处理期间会忽略重复提交，失败后可重试。调用 reset() 可发出取消信号并复位。",
   "docs.home": "首页",
   "docs.showcase": "组件展示",
   "docs.docs": "文档",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "无障碍",
   "docs.skill": "AI 编程助手技能",
   "docs.title": "Liquid Glass 组件文档",
-  "docs.lead": "Liquid Glass for the Web 提供 11 个自定义元素，可在 Chrome、Safari 和 Firefox 中实时模拟 Apple 液态玻璃的折射效果。两个核心 ES 模块均无外部依赖。<code>liquid-glass.js</code> 负责折射渲染，<code>components.js</code> 定义各个组件。",
+  "docs.lead": "Liquid Glass for the Web 提供 15 个自定义元素，可在 Chrome、Safari 和 Firefox 中实时模拟 Apple 液态玻璃的折射效果。两个核心 ES 模块均无外部依赖。<code>liquid-glass.js</code> 负责折射渲染，<code>components.js</code> 定义各个组件。",
   "docs.technique": "组件通过 CSS 的 <code>filter</code> 属性应用 SVG 位移贴图，改变元素自身的像素位置。指定背景图片后，组件会对与原图对齐的副本应用滤镜。这种做法不依赖 <code>backdrop-filter: url()</code>，在三种浏览器引擎中都能呈现折射效果。",
   "docs.load": "每页只需引入一次，可选压缩版 <code>components.min.js</code> 或未压缩版 <code>components.js</code>。两者都会自动启用所有 <code>lg-*</code> 元素。",
   "docs.self": "自托管只需下载 <a href=\"../lib/components.min.js\" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> 和 <a href=\"../lib/components.js\" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。",

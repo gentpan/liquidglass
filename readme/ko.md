@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
+외부 라이브러리 없이 웹 컴포넌트 15개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
 
 [홈](https://liquidglass.dev/ko-KR/) · [예제](https://liquidglass.dev/ko-KR/#components) · [실험실](https://liquidglass.dev/ko-KR/#playground) · [문서](https://liquidglass.dev/ko-KR/docs/) · [핵심 API](https://liquidglass.dev/ko-KR/docs/#api) · [AI 에이전트 스킬](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@
 - [`lg-slider`](https://liquidglass.dev/ko-KR/docs/#slider) — 기본 범위 입력 요소를 사용합니다. 현재 값을 쉽게 파악할 수 있도록 유리 손잡이가 트랙의 채워진 부분을 살짝 굴절시킵니다.
 - [`lg-segmented`](https://liquidglass.dev/ko-KR/docs/#segmented) — 방향키로 선택하는 라디오 그룹입니다. 유리 렌즈가 탄력 있게 움직이며 속도에 따라 늘어납니다.
 - [`lg-button`](https://liquidglass.dev/ko-KR/docs/#button) — 유리 버튼을 누르면 모양이 살짝 변합니다. `href`를 지정하면 링크로 표시됩니다.
+- [`lg-action-button`](https://liquidglass.dev/ko-KR/docs/#action-button) — 누르면 화살표가 버튼에 합쳐집니다. 저장 시연이 끝나면 초기화됩니다.
+- [`lg-slide-confirm`](https://liquidglass.dev/ko-KR/docs/#slide-confirm) — 화살표를 끝까지 끌어 놓으면 확인하고 중간에 놓으면 취소합니다. Enter 또는 스페이스 키로도 확인할 수 있습니다.
+- [`lg-sheet`](https://liquidglass.dev/ko-KR/docs/#sheet) — 손잡이를 끌거나 위아래 화살표 키로 높이를 조절합니다. 아래로 끌거나 Esc 키로 닫습니다.
+- [`lg-popover`](https://liquidglass.dev/ko-KR/docs/#popover) — 버튼에서 펼쳐지며 아래 공간이 부족하면 위에 표시됩니다. 바깥을 클릭하거나 Esc 키로 닫습니다.
 - [`lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel) — 콘텐츠를 담는 반투명 유리 카드입니다. 내부 컨트롤에는 `--lg-surface: transparent`를 쓰세요.
 - [`lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar) — 링크나 버튼으로 구성된 탐색 막대입니다. 유리 표시기는 포인터를 따라 움직이다가 포인터가 막대를 벗어나면 현재 항목(`aria-current="page"`)으로 돌아갑니다.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar) — 메뉴 막대에서 메뉴를 열면 반투명 유리 패널이 나타납니다. 강조 표시가 항목 사이를 부드럽게 이동하며 방향키, Enter, Esc로 메뉴를 조작할 수 있습니다.

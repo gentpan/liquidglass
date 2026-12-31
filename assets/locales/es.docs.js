@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "Registra la operación con detail.waitUntil() en el evento action o confirm. Se ignoran los envíos repetidos mientras esté pendiente. Si falla, puedes reintentar. reset() envía una señal de cancelación y restablece el estado.",
   "docs.home": "Inicio",
   "docs.showcase": "Ejemplos",
   "docs.docs": "Guía",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "Accesibilidad",
   "docs.skill": "Habilidad para IA",
   "docs.title": "Documentación de Liquid Glass",
-  "docs.lead": "Liquid Glass for the Web ofrece 11 elementos personalizados que reproducen en tiempo real el efecto de refracción de Liquid Glass de Apple en Chrome, Safari y Firefox. Los dos módulos ES principales no tienen dependencias externas. <code>liquid-glass.js</code> calcula la refracción y <code>components.js</code> define los elementos.",
+  "docs.lead": "Liquid Glass for the Web ofrece 15 elementos personalizados que reproducen en tiempo real el efecto de refracción de Liquid Glass de Apple en Chrome, Safari y Firefox. Los dos módulos ES principales no tienen dependencias externas. <code>liquid-glass.js</code> calcula la refracción y <code>components.js</code> define los elementos.",
   "docs.technique": "La propiedad CSS <code>filter</code> aplica un mapa de desplazamiento SVG a los píxeles del propio elemento. Si indicas una imagen de fondo, el filtro se aplica a una copia alineada con la original. Así se consigue el efecto en los tres motores sin depender de <code>backdrop-filter: url()</code>.",
   "docs.load": "Carga una sola versión por página, la minificada <code>components.min.js</code> o la original <code>components.js</code>. Ambas activan automáticamente todos los elementos <code>lg-*</code>.",
   "docs.self": "Para alojarlo en tu servidor, descarga <a href=\"../lib/components.min.js\" download>components.min.js</a>, que incluye el motor. Si prefieres el código fuente sin minificar, guarda <a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> y <a href=\"../lib/components.js\" download>components.js</a> en la misma carpeta e importa <code>components.js</code>. También puedes importar los archivos alojados con CORS habilitado.",

@@ -1,6 +1,6 @@
 # Liquid Glass for the Web
 
-> Liquid Glass è una libreria JavaScript con 11 componenti web senza dipendenze esterne. Simula la rifrazione tramite mappe di spostamento SVG e offre un renderer WebGL opzionale per i video e il contenuto degli elementi `canvas`.
+> Liquid Glass è una libreria JavaScript con 15 componenti web senza dipendenze esterne. Simula la rifrazione tramite mappe di spostamento SVG e offre un renderer WebGL opzionale per i video e il contenuto degli elementi `canvas`.
 
 Carica `components.min.js` una sola volta per pagina con `type="module"`. Per applicare la rifrazione a un’immagine in Chrome, Edge, Safari e Firefox, aggiungi `data-lg-backdrop="img"` al contenitore che racchiude sia l’immagine sia il componente in vetro. Se lasci vuoto il valore di `data-lg-backdrop`, il componente usa lo sfondo CSS del contenitore.
 
@@ -27,6 +27,10 @@ Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` 
 - [Cursore `lg-slider`](https://liquidglass.dev/it-IT/docs/#slider)
 - [Controllo segmentato `lg-segmented`](https://liquidglass.dev/it-IT/docs/#segmented)
 - [Pulsante `lg-button`](https://liquidglass.dev/it-IT/docs/#button)
+- [Pulsante di azione `lg-action-button`](https://liquidglass.dev/it-IT/docs/#action-button)
+- [Conferma `lg-slide-confirm`](https://liquidglass.dev/it-IT/docs/#slide-confirm)
+- [Pannello inferiore `lg-sheet`](https://liquidglass.dev/it-IT/docs/#sheet)
+- [Popover `lg-popover`](https://liquidglass.dev/it-IT/docs/#popover)
 - [Pannello `lg-panel`](https://liquidglass.dev/it-IT/docs/#panel)
 - [Barra di navigazione `lg-navbar`](https://liquidglass.dev/it-IT/docs/#navbar)
 - [Barra dei menu e menu `lg-menubar` `lg-menu`](https://liquidglass.dev/it-IT/docs/#menubar)

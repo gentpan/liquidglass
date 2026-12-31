@@ -2,7 +2,7 @@ import { languages, route } from './languages.mjs';
 import { readme } from './readme.mjs';
 
 const elements = {
-  switch: 'checkbox', slider: 'range', segmented: 'radios', button: 'press', panel: 'card',
+  switch: 'checkbox', slider: 'range', segmented: 'radios', button: 'press', 'action-button': 'actionHelp', 'slide-confirm': 'slideHelp', sheet: 'sheetHelp', popover: 'popHelp', panel: 'card',
   navbar: 'current', menubar: 'menus', toast: 'notify', dock: 'dock', lens: 'wrap',
 };
 const site = 'https://liquidglass.dev';
@@ -22,7 +22,7 @@ export function guide(code, messages) {
     link(entry.name, id === 'en' ? '../README.md' : id + '.md')).join(' · ');
   const components = Object.entries(elements).map(([tag, key]) => {
     const element = {menubar: '`lg-menubar` + `lg-menu`', toast: '`lg-toast` / `toast()`'}[tag] ?? '`lg-' + tag + '`';
-    return '- ' + link(element, docs + '#' + tag) + ' — ' + (copy.components?.[tag] ?? h(key));
+    return '- ' + link(element, docs + '#' + tag) + ' — ' + (copy.components?.[tag] ?? messages['fx.' + key] ?? h(key));
   });
   return [
     '# Liquid Glass for the Web', picker, copy.intro ?? lang.intro,

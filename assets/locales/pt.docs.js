@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "Registre a operação com detail.waitUntil() no evento action ou confirm. Envios repetidos são ignorados durante o processamento. Se falhar, tente novamente. reset() sinaliza o cancelamento e redefine o estado.",
   "docs.home": "Início",
   "docs.showcase": "Exemplos",
   "docs.docs": "Guia",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "Acessibilidade",
   "docs.skill": "Skill para IA",
   "docs.title": "Documentação do Liquid Glass",
-  "docs.lead": "O Liquid Glass for the Web oferece 11 elementos personalizados que reproduzem em tempo real o efeito de refração do Liquid Glass da Apple no Chrome, Safari e Firefox. Os dois módulos ES principais não têm dependências externas. <code>liquid-glass.js</code> calcula a refração e <code>components.js</code> define os elementos.",
+  "docs.lead": "O Liquid Glass for the Web oferece 15 elementos personalizados que reproduzem em tempo real o efeito de refração do Liquid Glass da Apple no Chrome, Safari e Firefox. Os dois módulos ES principais não têm dependências externas. <code>liquid-glass.js</code> calcula a refração e <code>components.js</code> define os elementos.",
   "docs.technique": "A propriedade CSS <code>filter</code> aplica um mapa de deslocamento SVG aos pixels do próprio elemento. Se você especificar uma imagem de fundo, o filtro será aplicado a uma cópia alinhada à original. A técnica funciona nos três mecanismos de renderização sem depender de <code>backdrop-filter: url()</code>.",
   "docs.load": "Carregue apenas uma versão por página, a minificada <code>components.min.js</code> ou a original <code>components.js</code>. Ambas ativam automaticamente todos os elementos <code>lg-*</code>.",
   "docs.self": "Para hospedar por conta própria, baixe <a href=\"../lib/components.min.js\" download>components.min.js</a>, que já inclui o motor. Para usar o código original, salve <a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> e <a href=\"../lib/components.js\" download>components.js</a> na mesma pasta e importe <code>components.js</code>. Os arquivos hospedados também permitem importação direta via CORS.",

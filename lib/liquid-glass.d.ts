@@ -84,6 +84,6 @@ export function renderLensMap(
 ): LensMap;
 export function createSpring(
   initial: number,
-  onUpdate: (value: number, velocity: number) => void,
+  onUpdate: (value: number, velocity: number, acceleration: number) => void,
   options?: { stiffness?: number; damping?: number; mass?: number },
 ): Spring;

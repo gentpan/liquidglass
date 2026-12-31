@@ -1,4 +1,5 @@
 export default {
+  "docs.operation": "Dans l’événement action ou confirm, passez l’opération à detail.waitUntil(). Les envois répétés sont ignorés pendant le traitement. Vous pouvez réessayer en cas d’échec. reset() signale l’annulation et réinitialise l’état.",
   "docs.home": "Accueil",
   "docs.showcase": "Exemples",
   "docs.docs": "Docs",
@@ -16,7 +17,7 @@ export default {
   "docs.a11y": "Accessibilité",
   "docs.skill": "Compétence pour agent IA",
   "docs.title": "Documentation de Liquid Glass",
-  "docs.lead": "Liquid Glass for the Web propose 11 éléments personnalisés qui reproduisent en temps réel l’effet de réfraction de Liquid Glass d’Apple dans Chrome, Safari et Firefox. Les deux modules ES principaux n’ont aucune dépendance externe. <code>liquid-glass.js</code> gère la réfraction et <code>components.js</code> définit les éléments.",
+  "docs.lead": "Liquid Glass for the Web propose 15 éléments personnalisés qui reproduisent en temps réel l’effet de réfraction de Liquid Glass d’Apple dans Chrome, Safari et Firefox. Les deux modules ES principaux n’ont aucune dépendance externe. <code>liquid-glass.js</code> gère la réfraction et <code>components.js</code> définit les éléments.",
   "docs.technique": "La propriété CSS <code>filter</code> applique une carte de déplacement SVG aux pixels de l’élément. Si vous spécifiez une image de fond, le filtre s’applique à une copie alignée sur l’original. Cette technique fonctionne dans les trois moteurs de navigateur sans recourir à <code>backdrop-filter: url()</code>.",
   "docs.load": "Chargez une seule version par page, le fichier minifié <code>components.min.js</code> ou le fichier source <code>components.js</code>. Les deux activent automatiquement tous les éléments <code>lg-*</code>.",
   "docs.self": "Pour un hébergement local, téléchargez <a href=\"../lib/components.min.js\" download>components.min.js</a>. Il contient le moteur. Pour la version non minifiée, placez <a href=\"../lib/liquid-glass.js\" download>liquid-glass.js</a> et <a href=\"../lib/components.js\" download>components.js</a> dans le même dossier et importez <code>components.js</code>. Les fichiers hébergés sont aussi accessibles via CORS.",

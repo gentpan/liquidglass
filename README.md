@@ -2,7 +2,7 @@
 
 **English** · [简体中文](readme/zh.md) · [繁體中文](readme/zh-TW.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
 
-**Liquid Glass** is a JavaScript library with 11 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
+**Liquid Glass** is a JavaScript library with 15 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
 
 [Live demos](https://liquidglass.dev/#components) · [Tune a lens](https://liquidglass.dev/#playground) · [Installation](https://liquidglass.dev/docs/#install) · [API reference](https://liquidglass.dev/docs/#api) · [Agent skill](skill/liquid-glass-web/SKILL.md)
 
@@ -33,7 +33,7 @@ The [playground](https://liquidglass.dev/#playground) lets you compare refractio
 
 | Goal | Entry point |
 | --- | --- |
-| Add all 11 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
+| Add all 15 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
 | Read or modify the source | Keep [`components.js`](lib/components.js) and [`liquid-glass.js`](lib/liquid-glass.js) together and import `components.js` |
 | Apply a lens to an existing DOM element | Import `createGlass` from [`liquid-glass.js`](lib/liquid-glass.js) |
 | Render glass over video or canvas content | Import `createGlassRenderer` from [`glass-webgl.js`](lib/glass-webgl.js). Keep `liquid-glass.js` in the same directory. |
@@ -69,6 +69,8 @@ Add this example below the first one and replace `photo.jpg` with your image URL
 | Form controls | [`lg-switch`](https://liquidglass.dev/docs/#switch), [`lg-slider`](https://liquidglass.dev/docs/#slider), [`lg-segmented`](https://liquidglass.dev/docs/#segmented) |
 | Actions and surfaces | [`lg-button`](https://liquidglass.dev/docs/#button), [`lg-panel`](https://liquidglass.dev/docs/#panel), [`lg-toast` and `toast()`](https://liquidglass.dev/docs/#toast) |
 | Navigation | [`lg-navbar`](https://liquidglass.dev/docs/#navbar), [`lg-menubar` and `lg-menu`](https://liquidglass.dev/docs/#menubar), [`lg-dock`](https://liquidglass.dev/docs/#dock) |
+| Async actions | [`lg-action-button`](https://liquidglass.dev/docs/#action-button), [`lg-slide-confirm`](https://liquidglass.dev/docs/#slide-confirm) |
+| Overlays | [`lg-sheet`](https://liquidglass.dev/docs/#sheet), [`lg-popover`](https://liquidglass.dev/docs/#popover) |
 | Interactive magnification | [`lg-lens`](https://liquidglass.dev/docs/#lens) |
 
 See [optical parameters](https://liquidglass.dev/docs/#optics), [CSS theme variables](https://liquidglass.dev/docs/#theming) and [accessibility](https://liquidglass.dev/docs/#a11y).
@@ -96,11 +98,44 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
 
 The optional third argument accepts two flags, both `false` by default. `opaque` fills the area outside the lens with opaque neutral grey. `normalizedSpecular` stores a normalized highlight in the blue channel so the renderer can adjust its intensity without rebuilding the map.
 
+## Actions and floating panels
+
+```html
+<lg-action-button id="save" pending-label="Saving…" success-label="Saved"
+  error-label="Retry" reset-after="1800">Save changes</lg-action-button>
+<lg-slide-confirm id="confirm">Slide to confirm</lg-slide-confirm>
+<lg-sheet snap-points="0.4 0.8" label="Settings">
+  <button slot="trigger">Settings</button>
+  <lg-switch checked>Wi-Fi</lg-switch>
+  <button data-lg-close>Close</button>
+</lg-sheet>
+<lg-popover label="More options">
+  <button slot="trigger">More</button>
+  <button data-lg-close>Close</button>
+</lg-popover>
+<script type="module">
+  const simulateSave = () => new Promise(resolve => setTimeout(resolve, 900))
+  document.querySelector('#save').action = simulateSave
+  document.querySelector('#confirm').addEventListener('confirm', event => {
+    event.detail.waitUntil(simulateSave())
+  })
+</script>
+```
+
+- Use the `action(signal)` callback or listen for `action` on the button and `confirm` on the slider. Call `detail.waitUntil(promise)` during the event. Use `preventDefault()` to cancel. With no work registered, the operation succeeds immediately. These controls do not submit a form automatically.
+- Both controls expose `state` (`idle`, `pending`, `success`, `error`), `disabled`, `run()` and `reset()`. Listen for `success` or `actionerror`. A rejection enables retry. Reset or removal aborts the supplied signal and ignores late results. Success persists until reset unless `reset-after` specifies a positive delay in milliseconds. Slide from the arrow and release at the end, or focus the button and press Space or Enter.
+- Overlays accept a native button with `slot="trigger"` or a selector in `trigger`. Call `show(anchor?)`, `close()` or set `open`. A popover needs an anchor. Use `data-lg-close` on a dismissal control. Sheets use a modal dialog. Their sorted `snap-points` are fractions of the viewport height, defaulting to 0.45 and 0.85. Drag the handle, use the arrow keys or call `snapTo(index)`. The `snapchange` event reports `detail.index`. Use `handle-label` to localize the handle.
+- Drag across a segmented control or navbar to preview, then release to commit. For buttons, panels and navbars over an explicit, readable image, `tone="auto"` samples local brightness to adjust text and tint. Unreadable images keep the normal theme.
+
 ## WebGL
 
 Use the [WebGL renderer](https://liquidglass.dev/docs/#webgl) for video and canvas content. Match the output canvas’s aspect ratio to the source to avoid stretching.
 
 Use `renderer.start()` for continuous rendering or `renderer.render()` for a single frame. After redrawing the source canvas, call `renderer.markSourceDirty()` before the next frame. Use `renderer.setSource(next)` to replace the source and `renderer.destroy()` to release resources.
+
+Set `blur` in CSS pixels for uniform frost. Add `blurGradient: 'top'` or `'bottom'` for a stronger blur at that edge. The renderer's `quality` option defaults to `'high'`. Use `'low'` for a smaller sampling kernel and at most 1× pixel density, or `'auto'` for frame-time adaptation during `start()`.
+
+With exactly two lenses, a positive `mergeDistance` in CSS pixels joins their superellipse contours, using the first lens’s optical settings. Call `renderer.setMergeDistance(0)` to return to independent maps. Use `squircle: true` on both independent lenses for consistent corners. The [WebGL demo](https://liquidglass.dev/docs/#webgl) loads only when requested.
 
 ## Does it work in Safari and Firefox?
 

@@ -1,7 +1,7 @@
 {
   "name": "liquidglass-web",
   "version": "1.0.1",
-  "description": "11 dependency-free Liquid Glass Web Components with SVG refraction, an optional WebGL renderer and TypeScript declarations.",
+  "description": "15 dependency-free Liquid Glass Web Components with SVG refraction, an optional WebGL renderer and TypeScript declarations.",
   "type": "module",
   "main": "./lib/components.js",
   "module": "./lib/components.js",

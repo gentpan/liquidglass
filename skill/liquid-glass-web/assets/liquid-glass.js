@@ -662,7 +662,7 @@ export const reducedMotion =
   typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
 /**
- * Critically-damped-ish spring for lens position and squish. `onUpdate(value, velocity)` runs every
+ * Critically-damped-ish spring for lens position and squish. `onUpdate(value, velocity, acceleration)` runs every
  * frame until the spring settles. Honors prefers-reduced-motion by jumping straight to the target.
  */
 export function createSpring(initial, onUpdate, { stiffness = 520, damping = 38, mass = 1 } = {}) {
@@ -676,6 +676,8 @@ export function createSpring(initial, onUpdate, { stiffness = 520, damping = 38,
     // Fixed 1/120 s sub-steps: the animation keeps its duration when frames are slow or throttled,
     // and one long frame (a background tab coming back) cannot blow the integration up.
     let remaining = Math.min(0.1, (now - last) / 1000 || 1 / 60);
+    const elapsed = remaining;
+    const before = velocity;
     last = now;
     while (remaining > 1e-6) {
       const dt = Math.min(1 / 120, remaining);
@@ -688,11 +690,11 @@ export function createSpring(initial, onUpdate, { stiffness = 520, damping = 38,
       value = target;
       velocity = 0;
       frame = 0;
-      onUpdate(value, 0);
+      onUpdate(value, 0, 0);
       return;
     }
-    onUpdate(value, velocity);
     frame = requestAnimationFrame(step);
+    onUpdate(value, velocity, elapsed > 0 ? (velocity - before) / elapsed : 0);
   }
 
   return {
@@ -703,7 +705,7 @@ export function createSpring(initial, onUpdate, { stiffness = 520, damping = 38,
         frame = 0;
         value = next;
         velocity = 0;
-        onUpdate(value, 0);
+        onUpdate(value, 0, 0);
         return;
       }
       if (!frame) {
@@ -720,6 +722,7 @@ export function createSpring(initial, onUpdate, { stiffness = 520, damping = 38,
     stop() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
+      velocity = 0;
     },
   };
 }

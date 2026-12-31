@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
 
-Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
+Crie menus, interruptores e lentes de vidro com 15 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
 
 [Início](https://liquidglass.dev/pt-BR/) · [Exemplos](https://liquidglass.dev/pt-BR/#components) · [Laboratório](https://liquidglass.dev/pt-BR/#playground) · [Guia](https://liquidglass.dev/pt-BR/docs/) · [API principal](https://liquidglass.dev/pt-BR/docs/#api) · [Skill para IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@ Adicione este código abaixo do primeiro exemplo e substitua `photo.jpg` pelo en
 - [`lg-slider`](https://liquidglass.dev/pt-BR/docs/#slider) — O controle usa um campo nativo do tipo range. O botão de vidro distorce levemente a parte preenchida da trilha para manter a posição visível.
 - [`lg-segmented`](https://liquidglass.dev/pt-BR/docs/#segmented) — Grupo de opções com uma lente elástica que se estica conforme a velocidade. Use as setas para selecionar.
 - [`lg-button`](https://liquidglass.dev/pt-BR/docs/#button) — Botão de vidro que se comprime levemente ao ser pressionado. Se você definir `href`, ele será exibido como um link.
+- [`lg-action-button`](https://liquidglass.dev/pt-BR/docs/#action-button) — Pressione para unir a seta ao botão. A demonstração simula o salvamento e reinicia sozinha.
+- [`lg-slide-confirm`](https://liquidglass.dev/pt-BR/docs/#slide-confirm) — Arraste a seta até o fim e solte. Solte antes para cancelar. Também é possível confirmar com Enter ou Espaço.
+- [`lg-sheet`](https://liquidglass.dev/pt-BR/docs/#sheet) — Arraste a alça ou use as setas para ajustar a altura. Arraste para baixo ou pressione Esc para fechar.
+- [`lg-popover`](https://liquidglass.dev/pt-BR/docs/#popover) — O painel se expande a partir do botão e abre acima se faltar espaço abaixo. Clique fora ou pressione Esc para fechar.
 - [`lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
 - [`lg-navbar`](https://liquidglass.dev/pt-BR/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt-BR/docs/#menubar) — Os menus da barra se abrem em painéis de vidro fosco. O destaque desliza de um item para outro. Use as setas, Enter e Esc para navegar.

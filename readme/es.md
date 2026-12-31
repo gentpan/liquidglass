@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · **Español** · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-Crea menús, interruptores y lentes de cristal con 11 componentes web sin dependencias. Ajusta la refracción y el desenfoque en tiempo real y copia el HTML.
+Crea menús, interruptores y lentes de cristal con 15 componentes web sin dependencias. Ajusta la refracción y el desenfoque en tiempo real y copia el HTML.
 
 [Inicio](https://liquidglass.dev/es-ES/) · [Ejemplos](https://liquidglass.dev/es-ES/#components) · [Laboratorio](https://liquidglass.dev/es-ES/#playground) · [Guía](https://liquidglass.dev/es-ES/docs/) · [API principal](https://liquidglass.dev/es-ES/docs/#api) · [Habilidad para IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -67,6 +67,10 @@ Añade este código debajo del primer ejemplo y sustituye `photo.jpg` por la URL
 - [`lg-slider`](https://liquidglass.dev/es-ES/docs/#slider) — El deslizador usa un control de rango nativo. Al mantenerlo pulsado, la pista se refracta ligeramente bajo el botón de cristal y se sigue viendo hasta dónde llega el relleno.
 - [`lg-segmented`](https://liquidglass.dev/es-ES/docs/#segmented) — Grupo de opciones con una lente elástica que se estira según la velocidad. Usa las flechas para cambiar de opción.
 - [`lg-button`](https://liquidglass.dev/es-ES/docs/#button) — Botón de cristal que se comprime ligeramente al pulsarlo. Si le asignas `href`, se muestra como enlace.
+- [`lg-action-button`](https://liquidglass.dev/es-ES/docs/#action-button) — Pulsa para fundir la flecha con el botón. La demo simula el guardado y se reinicia sola.
+- [`lg-slide-confirm`](https://liquidglass.dev/es-ES/docs/#slide-confirm) — Arrastra la flecha hasta el final y suelta. Si sueltas antes, se cancela. También puedes pulsar Intro o Espacio.
+- [`lg-sheet`](https://liquidglass.dev/es-ES/docs/#sheet) — Arrastra el asa o usa las flechas para cambiar la altura. Arrastra hacia abajo o pulsa Esc para cerrar.
+- [`lg-popover`](https://liquidglass.dev/es-ES/docs/#popover) — El panel se abre desde el botón y aparece arriba si falta espacio debajo. Haz clic fuera o pulsa Esc para cerrar.
 - [`lg-panel`](https://liquidglass.dev/es-ES/docs/#panel) — Tarjeta de cristal esmerilado para cualquier contenido. Usa `--lg-surface: transparent` en los controles interiores.
 - [`lg-navbar`](https://liquidglass.dev/es-ES/docs/#navbar) — Enlaces o botones con un indicador que sigue al puntero y vuelve a la opción actual (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/es-ES/docs/#menubar) — Los menús de la barra se abren en paneles de cristal esmerilado. El resaltado se desliza de una opción a otra. Usa las flechas, Intro y Esc para navegar.

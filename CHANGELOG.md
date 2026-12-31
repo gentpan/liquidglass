@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added four zero-dependency elements for async actions, slide confirmation, modal sheets and anchored popovers.
+- Added continuous segment and navbar dragging, acceleration-sensitive deformation, local press highlights and image-based automatic contrast.
+- WebGL now applies blur, supports vertical blur gradients and can blend a pair of superellipses. Optional adaptive quality reduces sustained rendering cost.
+- Added localized examples and TypeScript declarations. Default switch accents are blue. New controls use continuous corners where supported and square edges elsewhere.
+
 ## 1.0.1
 
 ### Fixed
