@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentação do Liquid Glass | Instalação e API JavaScript</title>
+<title>Liquid Glass | Guia de HTML, React, Vue e API JavaScript</title>
 <meta name="description" content="Veja como usar o Liquid Glass com HTML, React ou Vue. Consulte os atributos e eventos dos 11 componentes web e saiba quando usar filtros SVG ou WebGL.">
-<meta name="keywords" content="Liquid Glass, componentes web, elementos personalizados, API JavaScript, tipos do TypeScript, filtros SVG, renderização com WebGL, compatibilidade com navegadores">
+<meta name="keywords" content="Liquid Glass, componentes web, HTML, React, Next.js, Vue, API JavaScript, tipos do TypeScript, filtros SVG, renderização com WebGL">
 <link rel="canonical" href="https://liquidglass.dev/pt-BR/docs/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/docs/">
 <link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/docs/">
@@ -31,18 +31,18 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Documentação do Liquid Glass | Instalação e API JavaScript">
+<meta property="og:title" content="Liquid Glass | Guia de HTML, React, Vue e API JavaScript">
 <meta property="og:description" content="Veja como usar o Liquid Glass com HTML, React ou Vue. Consulte os atributos e eventos dos 11 componentes web e saiba quando usar filtros SVG ou WebGL.">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Documentação do Liquid Glass | Instalação e API JavaScript">
+<meta name="twitter:title" content="Liquid Glass | Guia de HTML, React, Vue e API JavaScript">
 <meta name="twitter:description" content="Veja como usar o Liquid Glass com HTML, React ou Vue. Consulte os atributos e eventos dos 11 componentes web e saiba quando usar filtros SVG ou WebGL.">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/pt-BR/docs/#page","url":"https://liquidglass.dev/pt-BR/docs/","name":"Documentação do Liquid Glass | Instalação e API JavaScript","headline":"Documentação do Liquid Glass | Instalação e API JavaScript","description":"Veja como usar o Liquid Glass com HTML, React ou Vue. Consulte os atributos e eventos dos 11 componentes web e saiba quando usar filtros SVG ou WebGL.","inLanguage":"pt-BR","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, componentes web, elementos personalizados, API JavaScript, tipos do TypeScript, filtros SVG, renderização com WebGL, compatibilidade com navegadores","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/pt-BR/","description":"Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/pt-BR/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/pt-BR/docs/#page","url":"https://liquidglass.dev/pt-BR/docs/","name":"Liquid Glass | Guia de HTML, React, Vue e API JavaScript","headline":"Liquid Glass | Guia de HTML, React, Vue e API JavaScript","description":"Veja como usar o Liquid Glass com HTML, React ou Vue. Consulte os atributos e eventos dos 11 componentes web e saiba quando usar filtros SVG ou WebGL.","inLanguage":"pt-BR","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, componentes web, HTML, React, Next.js, Vue, API JavaScript, tipos do TypeScript, filtros SVG, renderização com WebGL","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/pt-BR/","description":"Crie menus, interruptores e lentes de vidro com 11 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado."},"hasPart":[{"@type":"WebPageElement","name":"Instalação","url":"https://liquidglass.dev/pt-BR/docs/#install"},{"@type":"WebPageElement","name":"Como usar o Liquid Glass com React, Next.js e Vue","url":"https://liquidglass.dev/pt-BR/docs/#frameworks"},{"@type":"WebPageElement","name":"React / Next.js","url":"https://liquidglass.dev/pt-BR/docs/#react"},{"@type":"WebPageElement","name":"Vue (Vite)","url":"https://liquidglass.dev/pt-BR/docs/#vue"},{"@type":"WebPageElement","name":"Vidro sobre imagens","url":"https://liquidglass.dev/pt-BR/docs/#backdrops"},{"@type":"WebPageElement","name":"Temas","url":"https://liquidglass.dev/pt-BR/docs/#theming"},{"@type":"WebPageElement","name":"Interruptor \u003clg-switch>","url":"https://liquidglass.dev/pt-BR/docs/#switch"},{"@type":"WebPageElement","name":"Controle deslizante \u003clg-slider>","url":"https://liquidglass.dev/pt-BR/docs/#slider"},{"@type":"WebPageElement","name":"Controle segmentado \u003clg-segmented>","url":"https://liquidglass.dev/pt-BR/docs/#segmented"},{"@type":"WebPageElement","name":"Botão \u003clg-button>","url":"https://liquidglass.dev/pt-BR/docs/#button"},{"@type":"WebPageElement","name":"Painel \u003clg-panel>","url":"https://liquidglass.dev/pt-BR/docs/#panel"},{"@type":"WebPageElement","name":"Barra de navegação \u003clg-navbar>","url":"https://liquidglass.dev/pt-BR/docs/#navbar"},{"@type":"WebPageElement","name":"Barra de menus e menu \u003clg-menubar> \u003clg-menu>","url":"https://liquidglass.dev/pt-BR/docs/#menubar"},{"@type":"WebPageElement","name":"Aviso toast()","url":"https://liquidglass.dev/pt-BR/docs/#toast"},{"@type":"WebPageElement","name":"Dock \u003clg-dock>","url":"https://liquidglass.dev/pt-BR/docs/#dock"},{"@type":"WebPageElement","name":"Lente \u003clg-lens>","url":"https://liquidglass.dev/pt-BR/docs/#lens"},{"@type":"WebPageElement","name":"Atributos ópticos","url":"https://liquidglass.dev/pt-BR/docs/#optics"},{"@type":"WebPageElement","name":"API principal","url":"https://liquidglass.dev/pt-BR/docs/#api"},{"@type":"WebPageElement","name":"WebGL glass-webgl.js","url":"https://liquidglass.dev/pt-BR/docs/#webgl"},{"@type":"WebPageElement","name":"Compatibilidade","url":"https://liquidglass.dev/pt-BR/docs/#support"},{"@type":"WebPageElement","name":"Acessibilidade","url":"https://liquidglass.dev/pt-BR/docs/#a11y"},{"@type":"WebPageElement","name":"Skill para IA","url":"https://liquidglass.dev/pt-BR/docs/#skill"},{"@type":"WebPageElement","name":"Créditos e licença","url":"https://liquidglass.dev/pt-BR/docs/#credits"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/pt-BR/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
@@ -149,7 +149,7 @@
   <main class="docs__main">
     <!-- ======================================================== intro -->
     <section id="introduction">
-      <h1><span data-i18n="docs.title">Documentação</span></h1>
+      <h1><span data-i18n="docs.title">Documentação do Liquid Glass</span></h1>
       <p class="docs__lede" data-i18n="docs.lead">O Liquid Glass for the Web oferece 11 elementos personalizados que reproduzem em tempo real o efeito de refração do Liquid Glass da Apple no Chrome, Safari e Firefox. Os dois módulos ES principais não têm dependências externas. <code>liquid-glass.js</code> calcula a refração e <code>components.js</code> define os elementos.</p>
       <p data-i18n="docs.technique">A propriedade CSS <code>filter</code> aplica um mapa de deslocamento SVG aos pixels do próprio elemento. Se você especificar uma imagem de fundo, o filtro será aplicado a uma cópia alinhada à original. A técnica funciona nos três mecanismos de renderização sem depender de <code>backdrop-filter: url()</code>.</p>
     </section>
@@ -167,9 +167,9 @@
     </section>
 
     <section id="frameworks">
-      <h2><span data-i18n="docs.framework">Uso com frameworks</span></h2>
+      <h2><span data-i18n="docs.framework">Como usar o Liquid Glass com React, Next.js e Vue</span></h2>
       <p data-i18n="docs.client">Se o framework gera o DOM, importe o módulo uma única vez no cliente para registrar os elementos personalizados. A renderização no servidor por si só não os ativa.</p>
-      <h3>React / Next.js</h3>
+      <h3 id="react">React / Next.js</h3>
       <p data-i18n="docs.react">Com o webpack, <code>webpackIgnore</code> permite que o navegador carregue o módulo diretamente. O exemplo escuta o evento <code>change</code> no próprio interruptor, o que também funciona no React 18.</p>
       <script type="text/plain" data-code="js" data-title="Glass.jsx">
 'use client';
@@ -187,7 +187,7 @@ export default function Settings() {
   return <lg-switch ref={ref} checked>Wi-Fi</lg-switch>;
 }
       </script>
-      <h3>Vue (Vite)</h3>
+      <h3 id="vue">Vue (Vite)</h3>
       <p data-i18n="docs.vue">Configure o compilador de templates do Vue para tratar as tags <code>lg-*</code> como elementos personalizados. Em seguida, importe o módulo em <code>main.js</code>.</p>
       <script type="text/plain" data-code="js" data-title="vite.config.js">
 import { defineConfig } from 'vite';

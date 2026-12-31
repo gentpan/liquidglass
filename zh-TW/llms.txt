@@ -6,22 +6,43 @@
 
 未指定背景時，`lg-panel` 等玻璃元件在 Chromium 中會折射下方的頁面內容。Safari 和 Firefox 則使用 `--lg-fallback`，預設呈現霧面玻璃效果。
 
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<lg-switch checked>Wi-Fi</lg-switch>
+```
+
 ## 文件
 
-- [Liquid Glass 液態玻璃元件庫｜互動示範與參數調整](https://liquidglass.dev/zh-TW/)
-- [Liquid Glass 繁體中文文件｜元件用法與 JavaScript API](https://liquidglass.dev/zh-TW/docs/)
+- [Liquid Glass 液態玻璃 Web 元件庫｜互動示範與 HTML 程式碼](https://liquidglass.dev/zh-TW/)
+- [Liquid Glass 繁體中文文件｜HTML、React、Vue 整合與 JavaScript API](https://liquidglass.dev/zh-TW/docs/)
 - [線上調整透鏡參數](https://liquidglass.dev/zh-TW/#playground)
+- [體驗液態玻璃 UI 元件](https://liquidglass.dev/zh-TW/#components)
+- [液態玻璃和 CSS 毛玻璃有什麼不同？](https://liquidglass.dev/zh-TW/#how)
 - [安裝](https://liquidglass.dev/zh-TW/docs/#install)
+- [React / Next.js](https://liquidglass.dev/zh-TW/docs/#react)
+- [Vue (Vite)](https://liquidglass.dev/zh-TW/docs/#vue)
 - [圖片背景與 CSS 背景](https://liquidglass.dev/zh-TW/docs/#backdrops)
-- [面板 · lg-panel](https://liquidglass.dev/zh-TW/docs/#panel)
+- [佈景主題設定](https://liquidglass.dev/zh-TW/docs/#theming)
+- [開關 `lg-switch`](https://liquidglass.dev/zh-TW/docs/#switch)
+- [滑桿 `lg-slider`](https://liquidglass.dev/zh-TW/docs/#slider)
+- [分段控制元件 `lg-segmented`](https://liquidglass.dev/zh-TW/docs/#segmented)
+- [按鈕 `lg-button`](https://liquidglass.dev/zh-TW/docs/#button)
+- [面板 `lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel)
+- [導覽列 `lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar)
+- [選單列與選單 `lg-menubar` `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar)
+- [提示訊息（Toast） toast() · `lg-toast`](https://liquidglass.dev/zh-TW/docs/#toast)
+- [Dock `lg-dock`](https://liquidglass.dev/zh-TW/docs/#dock)
+- [透鏡 `lg-lens`](https://liquidglass.dev/zh-TW/docs/#lens)
 - [光學屬性](https://liquidglass.dev/zh-TW/docs/#optics)
 - [核心 API · createGlass](https://liquidglass.dev/zh-TW/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/zh-TW/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/zh-TW/docs/#render-lens-map)
 - [WebGL · createGlassRenderer](https://liquidglass.dev/zh-TW/docs/#webgl)
 - [瀏覽器支援](https://liquidglass.dev/zh-TW/docs/#support)
+- [無障礙](https://liquidglass.dev/zh-TW/docs/#a11y)
 - [AI 程式設計助手技能 · liquid-glass-web](https://liquidglass.dev/zh-TW/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 

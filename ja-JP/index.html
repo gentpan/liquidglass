@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass｜11 個の Web コンポーネントとデモ</title>
+<title>Liquid Glass｜Web コンポーネントのデモと HTML コード</title>
 <meta name="description" content="外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。">
-<meta name="keywords" content="Liquid Glass, リキッドグラス, Web コンポーネント, ガラスエフェクト, SVG フィルター, レンズ効果, 屈折">
+<meta name="keywords" content="Liquid Glass, リキッドグラス, Web コンポーネント, グラスモーフィズム, ガラスボタン, ナビゲーションバー, CSS ぼかし, SVG フィルター">
 <link rel="canonical" href="https://liquidglass.dev/ja-JP/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/">
 <link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/">
@@ -31,18 +31,18 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Liquid Glass｜11 個の Web コンポーネントとデモ">
+<meta property="og:title" content="Liquid Glass｜Web コンポーネントのデモと HTML コード">
 <meta property="og:description" content="外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Liquid Glass｜11 個の Web コンポーネントとデモ">
+<meta name="twitter:title" content="Liquid Glass｜Web コンポーネントのデモと HTML コード">
 <meta name="twitter:description" content="外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/ja-JP/#page","url":"https://liquidglass.dev/ja-JP/","name":"Liquid Glass｜11 個の Web コンポーネントとデモ","headline":"Liquid Glass｜11 個の Web コンポーネントとデモ","description":"外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。","inLanguage":"ja-JP","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, リキッドグラス, Web コンポーネント, ガラスエフェクト, SVG フィルター, レンズ効果, 屈折","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja-JP/","description":"外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。"},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/ja-JP/docs/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/ja-JP/#page","url":"https://liquidglass.dev/ja-JP/","name":"Liquid Glass｜Web コンポーネントのデモと HTML コード","headline":"Liquid Glass｜Web コンポーネントのデモと HTML コード","description":"外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。","inLanguage":"ja-JP","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, リキッドグラス, Web コンポーネント, グラスモーフィズム, ガラスボタン, ナビゲーションバー, CSS ぼかし, SVG フィルター","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja-JP/","description":"外部ライブラリ不要の 11 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。"},"hasPart":[{"@type":"WebPageElement","name":"Liquid Glass の UI コンポーネントを試す","url":"https://liquidglass.dev/ja-JP/#components"},{"@type":"WebPageElement","name":"ガラスをデザイン","url":"https://liquidglass.dev/ja-JP/#playground"},{"@type":"WebPageElement","name":"Liquid Glass と CSS のぼかしの違いは？","url":"https://liquidglass.dev/ja-JP/#how"},{"@type":"WebPageElement","name":"3 つのブラウザーエンジンでの屈折効果","url":"https://liquidglass.dev/ja-JP/#support"},{"@type":"WebPageElement","name":"スクリプトは 1 つだけ","url":"https://liquidglass.dev/ja-JP/#start"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/ja-JP/docs/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
@@ -159,7 +159,7 @@
   <section class="section container" id="components" aria-labelledby="components-title">
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="sc.eyebrow">コンポーネント</span></span>
-      <h2 id="components-title" data-i18n="sc.title">コンポーネントを試す</h2>
+      <h2 id="components-title" data-i18n="sc.title">Liquid Glass の UI コンポーネントを試す</h2>
       <p class="section__lede" data-i18n="sc.lede">メニューを開いたり、スライダーを動かしたり、スイッチを長押ししたりして、ガラスの変化を確認できます。</p>
     </header>
 
@@ -356,8 +356,8 @@
   <section class="section container" id="how" aria-labelledby="how-title">
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><span data-i18n="how.eyebrow">仕組み</span></span>
-      <h2 id="how-title" data-i18n="how.title">レンズで屈折を再現する仕組み</h2>
-      <p class="section__lede" data-i18n="how.lede">変位マップに従ってレンズ内のピクセルを移動させます。背景画像を指定すると、元の画像に位置を合わせたコピーに屈折効果を加えます。</p>
+      <h2 id="how-title" data-i18n="how.title">Liquid Glass と CSS のぼかしの違いは？</h2>
+      <p class="section__lede" data-i18n="how.lede">CSS で背景をぼかすと、すりガラスのように見えます。Liquid Glass ではさらに SVG の変位マップでレンズの下の画像を曲げ、光の屈折を再現します。デモでは屈折とぼかしを別々に調整できます。</p>
     </header>
     <div class="bento-grid">
       <div class="bento-cell squircle">
@@ -447,7 +447,7 @@
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="start.eyebrow">はじめる</span></span>
       <h2 id="start-title" data-i18n="start.title">スクリプトは 1 つだけ</h2>
-      <p class="section__lede" data-i18n="start.lede">ビルドやフレームワークは不要です。モジュールを読み込み、普通の HTML として記述します。</p>
+      <p class="section__lede" data-i18n="start.lede">HTML に JavaScript モジュールを 1 つ読み込むだけで使えます。ビルドは不要です。<a href="docs/#react">React と Next.js</a>、<a href="docs/#vue">Vue と Vite</a> の導入例もあります。</p>
     </header>
     <div class="steps">
       <div class="step squircle">

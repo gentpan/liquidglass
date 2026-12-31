@@ -823,7 +823,7 @@ test('themes, flags and keyboard language selection persist across pages', async
   await page.waitForURL(base + '/ja-JP/docs/');
   await page.waitForSelector('html[lang="ja-JP"]');
   assert.equal(await root.getAttribute('data-theme'), 'light');
-  assert.equal(await page.locator('h1').textContent(), 'ドキュメント');
+  assert.equal(await page.locator('h1').textContent(), 'Liquid Glass ドキュメント');
   const options = page.locator('#languages [role="menuitemradio"]');
   assert.equal(await options.count(), 10);
   for (const option of await options.all()) {
@@ -890,13 +890,19 @@ test('llms.txt preserves API names, localized anchors and links to every languag
     const list = section => [...section.matchAll(/^- \[([^\]]+)\]\((https:\/\/[^)]+)\)$/gm)].map(m => m.slice(1));
     assert.deepEqual(list(translations), alternates, code);
     const targets = new Map(list(links).map(([name, url]) => [url, name]));
-    for (const [root, ids] of [[home, ['', 'playground']], [docs, ['', 'install', 'backdrops', 'panel', 'optics',
-      'api', 'map-options', 'render-lens-map', 'webgl', 'support', 'skill']]]) {
+    assert.ok(intro.includes('<lg-switch checked>Wi-Fi</lg-switch>'), code);
+    for (const [root, ids] of [[home, ['', 'playground', 'how', 'components']], [docs, ['', 'install', 'react', 'vue',
+      'backdrops', 'theming', 'switch', 'slider', 'segmented', 'button', 'panel', 'navbar', 'menubar', 'toast', 'dock',
+      'lens', 'optics', 'api', 'map-options', 'render-lens-map', 'webgl', 'support', 'a11y', 'skill']]]) {
       const html = fs.readFileSync(path.join(ROOT, root, 'index.html'), 'utf8');
       for (const id of ids) {
         const url = origin + root + (id ? '#' + id : '');
         assert.ok(targets.has(url) && (!id || html.includes(`id="${id}"`)), url);
       }
+    }
+    for (const element of ['switch', 'slider', 'segmented', 'button', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
+      const id = element === 'menu' ? 'menubar' : element;
+      assert.ok(targets.get(origin + docs + '#' + id).includes('`lg-' + element + '`'), code + ': ' + element);
     }
     assert.match(targets.get(origin + docs + '#webgl'), /createGlassRenderer/);
     assert.match(targets.get(origin + docs + '#render-lens-map'), /renderLensMap\(options, scale, encoding\)/);
@@ -930,6 +936,11 @@ test('each localized route has static content, self-canonical metadata and recip
         };
         if (doc.head.querySelectorAll('title').length !== 1) throw new Error('Missing or duplicate title');
         return {
+          sections: [...doc.querySelectorAll('section[id] h2, section[id] h3[id]')].map(heading => ({
+            id: heading.matches('h3') ? heading.id : heading.closest('section').id,
+            name: heading.textContent.trim().replace(/\s+/g, ' '),
+          })),
+          examples: [...doc.querySelectorAll('#start a[href^="docs/#"]')].map(a => a.getAttribute('href')),
           images: [...doc.querySelectorAll('img[srcset]')].flatMap(image => image.srcset.split(',').map(source => source.trim().split(' ')[0])),
           lensAlts: [...doc.querySelectorAll('lg-lens img')].map(img => img.getAttribute('alt')),
           decorativeAlts: [...doc.querySelectorAll('.demo__img, .scene-desktop > .stage__img, .player__art')].map(img => img.getAttribute('alt')),
@@ -965,6 +976,12 @@ test('each localized route has static content, self-canonical metadata and recip
       assert.equal(info.ogDescription, info.description);
       assert.equal(info.data.name, info.title);
       assert.equal(info.data.headline, info.title);
+      assert.deepEqual(info.data.hasPart, info.sections.map(({ id, name }) => ({
+        '@type': 'WebPageElement', name, url: canonical + '#' + id,
+      })), canonical);
+      if (!docs) {
+        assert.ok(info.examples.includes('docs/#react') && info.examples.includes('docs/#vue'), canonical);
+      }
       assert.equal(info.data.keywords, info.keywords);
       assert.equal(info.data.inLanguage, lang.tag);
       assert.equal(info.data.url, canonical);

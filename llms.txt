@@ -6,22 +6,43 @@ Load `components.min.js` once per page with `type="module"`. To refract a photo 
 
 Without a specified backdrop, surfaces such as `lg-panel` refract the page underneath in Chromium. Safari and Firefox use `--lg-fallback`, which applies a frosted blur by default.
 
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<lg-switch checked>Wi-Fi</lg-switch>
+```
+
 ## Documentation
 
-- [Liquid Glass | 11 Web Components & Live Demos](https://liquidglass.dev/)
-- [Liquid Glass Docs | Web Components & JavaScript API](https://liquidglass.dev/docs/)
+- [Liquid Glass Web Components | Live Demos & HTML Code](https://liquidglass.dev/)
+- [Liquid Glass Docs | HTML, React, Vue & JavaScript API](https://liquidglass.dev/docs/)
 - [Interactive lens editor](https://liquidglass.dev/#playground)
+- [Try the Liquid Glass UI components](https://liquidglass.dev/#components)
+- [How does Liquid Glass differ from CSS blur?](https://liquidglass.dev/#how)
 - [Installation](https://liquidglass.dev/docs/#install)
+- [React / Next.js](https://liquidglass.dev/docs/#react)
+- [Vue (Vite)](https://liquidglass.dev/docs/#vue)
 - [Image and CSS backgrounds](https://liquidglass.dev/docs/#backdrops)
-- [Glass panel · lg-panel](https://liquidglass.dev/docs/#panel)
-- [Optical attributes](https://liquidglass.dev/docs/#optics)
+- [Theming](https://liquidglass.dev/docs/#theming)
+- [Switch `lg-switch`](https://liquidglass.dev/docs/#switch)
+- [Slider `lg-slider`](https://liquidglass.dev/docs/#slider)
+- [Segmented control `lg-segmented`](https://liquidglass.dev/docs/#segmented)
+- [Button `lg-button`](https://liquidglass.dev/docs/#button)
+- [Panel `lg-panel`](https://liquidglass.dev/docs/#panel)
+- [Navbar `lg-navbar`](https://liquidglass.dev/docs/#navbar)
+- [Menu bar & Menu `lg-menubar` `lg-menu`](https://liquidglass.dev/docs/#menubar)
+- [Toast toast() · `lg-toast`](https://liquidglass.dev/docs/#toast)
+- [Dock `lg-dock`](https://liquidglass.dev/docs/#dock)
+- [Lens `lg-lens`](https://liquidglass.dev/docs/#lens)
+- [Optics attributes](https://liquidglass.dev/docs/#optics)
 - [Core API · createGlass](https://liquidglass.dev/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/docs/#render-lens-map)
 - [WebGL · createGlassRenderer](https://liquidglass.dev/docs/#webgl)
 - [Browser support](https://liquidglass.dev/docs/#support)
-- [AI coding assistant skill · liquid-glass-web](https://liquidglass.dev/docs/#skill)
+- [Accessibility](https://liquidglass.dev/docs/#a11y)
+- [AI agent skill · liquid-glass-web](https://liquidglass.dev/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 

@@ -93,31 +93,46 @@ photo.addEventListener('dblclick', () => lens.destroy(), { once: true })
   ].join('\n\n') + '\n';
 }
 
-export function discovery(code, messages, repo) {
+export function discovery(code, homeSections, docSections, repo) {
   const lang = languages[code];
   const copy = lang.llms;
   const home = site + route(code);
   const docs = site + route(code, true);
-  const label = (key, english) => code === 'en' ? english : text(messages, key);
+  const heading = id => docSections.get(id).replace(/<(lg-[a-z-]+)>/g, '`$1`');
+  // Toast is documented under the toast() helper rather than an element tag.
+  const components = [...docSections]
+    .filter(([id, name]) => id === 'toast' || /<lg-[a-z-]+>/.test(name))
+    .map(([id]) => [id, heading(id) + (id === 'toast' ? ' · `lg-toast`' : '')]);
   const sections = [
-    ['install', label('install', 'Installation')],
+    ['install', heading('install')],
+    ['react', heading('react')],
+    ['vue', heading('vue')],
     ['backdrops', copy.backdrops],
-    ['panel', label('panel', 'Glass panel') + ' · lg-panel'],
-    ['optics', label('optics', 'Optical attributes')],
-    ['api', label('api', 'Core API') + ' · createGlass'],
+    ['theming', heading('theming')],
+    ...components,
+    ['optics', heading('optics')],
+    ['api', heading('api') + ' · createGlass'],
     ['map-options', 'createGlass · mapWidth, mapHeight, mapRadius, mapScale'],
     ['render-lens-map', 'renderLensMap(options, scale, encoding)'],
     ['webgl', 'WebGL · createGlassRenderer'],
-    ['support', label('support', 'Browser support')],
-    ['skill', label('skill', 'AI coding assistant skill') + ' · liquid-glass-web'],
+    ['support', heading('support')],
+    ['a11y', heading('a11y')],
+    ['skill', heading('skill') + ' · liquid-glass-web'],
   ];
   return [
     '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
-    copy.usage, '', copy.fallback,
+    copy.usage, '', copy.fallback, '',
+    '```html',
+    `<script type="module" src="${site}/lib/components.min.js"></script>`,
+    '<lg-switch checked>Wi-Fi</lg-switch>',
+    '```',
     '', '## ' + copy.docs, '',
     '- ' + link(lang.home, home), '- ' + link(lang.docs, docs), '- ' + link(copy.playground, home + '#playground'),
+    '- ' + link(homeSections.get('components'), home + '#components'),
+    '- ' + link(homeSections.get('how'), home + '#how'),
     ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
     '- ' + link('components.min.js', site + '/lib/components.min.js'),
+    '- ' + link('TypeScript · components.d.ts', site + '/lib/components.d.ts'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + copy.languages, '',
     ...entries.map(([id, entry]) => '- ' + link(entry.name, site + route(id) + 'llms.txt')), '',

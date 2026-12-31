@@ -9,7 +9,22 @@ const origin = 'https://liquidglass.dev';
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const url = (code, docs) => origin + route(code, docs);
 
-function metadata(code, docs, pkg, repo) {
+// Keep the machine-readable section names in sync with the translated headings.
+function sectionNames(html) {
+  const names = new Map();
+  const content = node => node.value ?? (node.childNodes ?? []).map(content).join('');
+  function visit(node, section) {
+    const id = node.attrs?.find(attr => attr.name === 'id')?.value;
+    if (node.tagName === 'section') section = id;
+    const anchor = node.tagName === 'h2' ? section : node.tagName === 'h3' && id;
+    if (anchor) names.set(anchor, content(node).trim().replace(/\s+/g, ' '));
+    for (const child of node.childNodes ?? []) visit(child, section);
+  }
+  visit(parse(html));
+  return names;
+}
+
+function metadata(code, docs, pkg, repo, sections) {
   const lang = languages[code];
   const title = docs ? lang.docs : lang.home;
   const description = docs ? lang.summary : lang.intro;
@@ -25,6 +40,9 @@ function metadata(code, docs, pkg, repo) {
     '@context': 'https://schema.org', '@type': docs ? 'TechArticle' : 'WebPage',
     '@id': canonical + '#page', url: canonical, name: title, headline: title, description,
     inLanguage: lang.tag, image, keywords, about: project,
+    hasPart: Array.from(sections, ([id, name]) => ({
+      '@type': 'WebPageElement', name, url: canonical + '#' + id,
+    })),
     isPartOf: { '@type': 'WebSite', name: 'Liquid Glass for the Web', url: origin + '/',
       inLanguage: editions.map(([, entry]) => entry.tag) },
     ...(docs ? {isBasedOn: url(code, false)} : {relatedLink: url(code, true)}),
@@ -173,6 +191,7 @@ async function output(path, text) {
 export async function buildPages(pkg, repo) {
   const templates = await Promise.all(['header', 'footer'].map(part => readFile('scripts/partials/' + part + '.html', 'utf8')));
   const urls = [];
+  const homeSections = new Map();
   for (const docs of [false, true]) {
     const source = await readFile(docs ? 'docs/index.html' : 'index.html', 'utf8');
     for (const [code, lang] of editions) {
@@ -180,8 +199,7 @@ export async function buildPages(pkg, repo) {
         ...(await import(`../assets/locales/${code}.js`)).default,
         ...(docs ? (await import(`../assets/locales/${code}.docs.js`)).default : {}),
       };
-      let html = source.replace('<html lang="en">', `<html lang="${lang.tag}">`)
-        .replace(/<title>[\s\S]+?(?=<meta name="theme-color")/, () => metadata(code, docs, pkg, repo) + '\n');
+      let html = source.replace('<html lang="en">', `<html lang="${lang.tag}">`);
       for (const [idx, part] of ['header', 'footer'].entries()) {
         const marker = `<!-- shared ${part} -->`;
         const from = html.indexOf(marker);
@@ -198,10 +216,13 @@ export async function buildPages(pkg, repo) {
         html = html.slice(0, from + marker.length) + '\n' + content + html.slice(to);
       }
       if (code !== 'en') html = translate(html, code, messages);
+      const sections = sectionNames(html);
+      if (!docs) homeSections.set(code, sections);
+      html = html.replace(/<title>[\s\S]+?(?=<meta name="theme-color")/, () => metadata(code, docs, pkg, repo, sections) + '\n');
       await output(route(code, docs).slice(1) + 'index.html', html);
       if (docs) {
         if (code !== 'en') await output('readme/' + code + '.md', guide(code, messages));
-        await output(route(code).slice(1) + 'llms.txt', discovery(code, messages, repo));
+        await output(route(code).slice(1) + 'llms.txt', discovery(code, homeSections.get(code), sections, repo));
       }
       urls.push(`  <url><loc>${url(code, docs)}</loc></url>`);
     }

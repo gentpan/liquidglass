@@ -6,22 +6,43 @@
 
 背景を指定しない場合、Chromium では `lg-panel` などの背後にあるページの内容が屈折して見えます。Safari と Firefox では `--lg-fallback` が使われ、既定ではすりガラスのようなぼかしがかかります。
 
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<lg-switch checked>Wi-Fi</lg-switch>
+```
+
 ## ドキュメント
 
-- [Liquid Glass｜11 個の Web コンポーネントとデモ](https://liquidglass.dev/ja-JP/)
-- [Liquid Glass 日本語ドキュメント｜導入方法と JavaScript API](https://liquidglass.dev/ja-JP/docs/)
+- [Liquid Glass｜Web コンポーネントのデモと HTML コード](https://liquidglass.dev/ja-JP/)
+- [Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API](https://liquidglass.dev/ja-JP/docs/)
 - [レンズのパラメーターを調整](https://liquidglass.dev/ja-JP/#playground)
+- [Liquid Glass の UI コンポーネントを試す](https://liquidglass.dev/ja-JP/#components)
+- [Liquid Glass と CSS のぼかしの違いは？](https://liquidglass.dev/ja-JP/#how)
 - [インストール](https://liquidglass.dev/ja-JP/docs/#install)
+- [React / Next.js](https://liquidglass.dev/ja-JP/docs/#react)
+- [Vue (Vite)](https://liquidglass.dev/ja-JP/docs/#vue)
 - [背景画像と CSS 背景の指定](https://liquidglass.dev/ja-JP/docs/#backdrops)
-- [パネル · lg-panel](https://liquidglass.dev/ja-JP/docs/#panel)
+- [テーマ](https://liquidglass.dev/ja-JP/docs/#theming)
+- [スイッチ `lg-switch`](https://liquidglass.dev/ja-JP/docs/#switch)
+- [スライダー `lg-slider`](https://liquidglass.dev/ja-JP/docs/#slider)
+- [セグメントコントロール `lg-segmented`](https://liquidglass.dev/ja-JP/docs/#segmented)
+- [ボタン `lg-button`](https://liquidglass.dev/ja-JP/docs/#button)
+- [パネル `lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel)
+- [ナビゲーションバー `lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar)
+- [メニューバーとメニュー `lg-menubar` `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar)
+- [トースト toast() · `lg-toast`](https://liquidglass.dev/ja-JP/docs/#toast)
+- [Dock `lg-dock`](https://liquidglass.dev/ja-JP/docs/#dock)
+- [レンズ `lg-lens`](https://liquidglass.dev/ja-JP/docs/#lens)
 - [光学属性](https://liquidglass.dev/ja-JP/docs/#optics)
 - [コア API · createGlass](https://liquidglass.dev/ja-JP/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/ja-JP/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/ja-JP/docs/#render-lens-map)
 - [WebGL · createGlassRenderer](https://liquidglass.dev/ja-JP/docs/#webgl)
 - [ブラウザー対応](https://liquidglass.dev/ja-JP/docs/#support)
+- [アクセシビリティ](https://liquidglass.dev/ja-JP/docs/#a11y)
 - [AI エージェントのスキル · liquid-glass-web](https://liquidglass.dev/ja-JP/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 

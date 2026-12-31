@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Glass | 웹 컴포넌트 11개와 실시간 데모</title>
+<title>Liquid Glass | 웹 컴포넌트 데모와 HTML 코드</title>
 <meta name="description" content="외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.">
-<meta name="keywords" content="Liquid Glass, 리퀴드 글래스, 웹 컴포넌트, 글래스모피즘, 유리 효과, SVG 필터, 빛의 굴절">
+<meta name="keywords" content="Liquid Glass, 리퀴드 글래스, 웹 컴포넌트, 글래스모피즘, 유리 효과 버튼, 내비게이션 바, CSS 블러, SVG 필터">
 <link rel="canonical" href="https://liquidglass.dev/ko-KR/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/">
 <link rel="alternate" hreflang="zh-CN" href="https://liquidglass.dev/zh-CN/">
@@ -31,18 +31,18 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:title" content="Liquid Glass | 웹 컴포넌트 11개와 실시간 데모">
+<meta property="og:title" content="Liquid Glass | 웹 컴포넌트 데모와 HTML 코드">
 <meta property="og:description" content="외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유리 렌즈를 통과한 Glass 글자와 설산 능선이 굴절되는 데모.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Liquid Glass | 웹 컴포넌트 11개와 실시간 데모">
+<meta name="twitter:title" content="Liquid Glass | 웹 컴포넌트 데모와 HTML 코드">
 <meta name="twitter:description" content="외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="유리 렌즈를 통과한 Glass 글자와 설산 능선이 굴절되는 데모.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/ko-KR/#page","url":"https://liquidglass.dev/ko-KR/","name":"Liquid Glass | 웹 컴포넌트 11개와 실시간 데모","headline":"Liquid Glass | 웹 컴포넌트 11개와 실시간 데모","description":"외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.","inLanguage":"ko-KR","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, 리퀴드 글래스, 웹 컴포넌트, 글래스모피즘, 유리 효과, SVG 필터, 빛의 굴절","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ko-KR/","description":"외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다."},"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/ko-KR/docs/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://liquidglass.dev/ko-KR/#page","url":"https://liquidglass.dev/ko-KR/","name":"Liquid Glass | 웹 컴포넌트 데모와 HTML 코드","headline":"Liquid Glass | 웹 컴포넌트 데모와 HTML 코드","description":"외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.","inLanguage":"ko-KR","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, 리퀴드 글래스, 웹 컴포넌트, 글래스모피즘, 유리 효과 버튼, 내비게이션 바, CSS 블러, SVG 필터","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ko-KR/","description":"외부 라이브러리 없이 웹 컴포넌트 11개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다."},"hasPart":[{"@type":"WebPageElement","name":"Liquid Glass UI 컴포넌트 체험하기","url":"https://liquidglass.dev/ko-KR/#components"},{"@type":"WebPageElement","name":"유리 효과 조절하기","url":"https://liquidglass.dev/ko-KR/#playground"},{"@type":"WebPageElement","name":"Liquid Glass는 CSS 블러와 어떻게 다른가요?","url":"https://liquidglass.dev/ko-KR/#how"},{"@type":"WebPageElement","name":"브라우저 엔진별 굴절 효과","url":"https://liquidglass.dev/ko-KR/#support"},{"@type":"WebPageElement","name":"스크립트 태그 하나면 됩니다","url":"https://liquidglass.dev/ko-KR/#start"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"relatedLink":"https://liquidglass.dev/ko-KR/docs/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
@@ -159,7 +159,7 @@
   <section class="section container" id="components" aria-labelledby="components-title">
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="sc.eyebrow">컴포넌트</span></span>
-      <h2 id="components-title" data-i18n="sc.title">컴포넌트 체험하기</h2>
+      <h2 id="components-title" data-i18n="sc.title">Liquid Glass UI 컴포넌트 체험하기</h2>
       <p class="section__lede" data-i18n="sc.lede">메뉴를 열고 슬라이더를 끌거나 스위치를 길게 눌러 유리가 어떻게 변하는지 확인하세요.</p>
     </header>
 
@@ -356,8 +356,8 @@
   <section class="section container" id="how" aria-labelledby="how-title">
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#sparkles"/></svg><span data-i18n="how.eyebrow">작동 원리</span></span>
-      <h2 id="how-title" data-i18n="how.title">렌즈가 굴절 효과를 만드는 원리</h2>
-      <p class="section__lede" data-i18n="how.lede">엔진은 변위 맵을 사용해 렌즈 안의 픽셀을 이동합니다. 배경 이미지를 지정하면 원본과 위치를 맞춘 복사본에 굴절 효과를 적용합니다.</p>
+      <h2 id="how-title" data-i18n="how.title">Liquid Glass는 CSS 블러와 어떻게 다른가요?</h2>
+      <p class="section__lede" data-i18n="how.lede">CSS로 배경을 흐리게 하면 반투명 유리 효과가 납니다. Liquid Glass는 여기에 SVG 변위 맵을 적용해 렌즈 아래 이미지가 굴절되어 보이게 합니다. 데모에서 굴절 강도와 흐림 정도를 따로 조절할 수 있습니다.</p>
     </header>
     <div class="bento-grid">
       <div class="bento-cell squircle">
@@ -447,7 +447,7 @@
     <header class="section__head">
       <span class="section__eyebrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#zap"/></svg><span data-i18n="start.eyebrow">시작하기</span></span>
       <h2 id="start-title" data-i18n="start.title">스크립트 태그 하나면 됩니다</h2>
-      <p class="section__lede" data-i18n="start.lede">빌드나 프레임워크 없이 모듈을 불러오고 일반 HTML처럼 작성하세요.</p>
+      <p class="section__lede" data-i18n="start.lede">HTML에서 JavaScript 모듈 하나만 불러오면 별도의 빌드 없이 사용할 수 있습니다. <a href="docs/#react">React와 Next.js</a> 또는 <a href="docs/#vue">Vue와 Vite</a> 연동 예제도 확인해 보세요.</p>
     </header>
     <div class="steps">
       <div class="step squircle">

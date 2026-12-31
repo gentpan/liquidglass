@@ -6,22 +6,43 @@
 
 배경을 지정하지 않으면 Chromium에서는 `lg-panel` 같은 유리 컴포넌트 뒤의 페이지 내용이 굴절되어 보입니다. Safari와 Firefox에서는 `--lg-fallback`을 사용하며 기본적으로 배경을 반투명 유리처럼 흐리게 처리합니다.
 
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<lg-switch checked>Wi-Fi</lg-switch>
+```
+
 ## 문서
 
-- [Liquid Glass | 웹 컴포넌트 11개와 실시간 데모](https://liquidglass.dev/ko-KR/)
-- [Liquid Glass 한국어 문서 | 설치 방법과 JavaScript API](https://liquidglass.dev/ko-KR/docs/)
+- [Liquid Glass | 웹 컴포넌트 데모와 HTML 코드](https://liquidglass.dev/ko-KR/)
+- [Liquid Glass 한국어 문서 | HTML, React, Vue 연동과 JavaScript API](https://liquidglass.dev/ko-KR/docs/)
 - [렌즈 매개변수 조절](https://liquidglass.dev/ko-KR/#playground)
+- [Liquid Glass UI 컴포넌트 체험하기](https://liquidglass.dev/ko-KR/#components)
+- [Liquid Glass는 CSS 블러와 어떻게 다른가요?](https://liquidglass.dev/ko-KR/#how)
 - [설치](https://liquidglass.dev/ko-KR/docs/#install)
+- [React / Next.js](https://liquidglass.dev/ko-KR/docs/#react)
+- [Vue (Vite)](https://liquidglass.dev/ko-KR/docs/#vue)
 - [이미지 및 CSS 배경 설정](https://liquidglass.dev/ko-KR/docs/#backdrops)
-- [패널 · lg-panel](https://liquidglass.dev/ko-KR/docs/#panel)
+- [테마](https://liquidglass.dev/ko-KR/docs/#theming)
+- [스위치 `lg-switch`](https://liquidglass.dev/ko-KR/docs/#switch)
+- [슬라이더 `lg-slider`](https://liquidglass.dev/ko-KR/docs/#slider)
+- [분할 컨트롤 `lg-segmented`](https://liquidglass.dev/ko-KR/docs/#segmented)
+- [버튼 `lg-button`](https://liquidglass.dev/ko-KR/docs/#button)
+- [패널 `lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel)
+- [탐색 막대 `lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar)
+- [메뉴 막대와 메뉴 `lg-menubar` `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar)
+- [토스트 toast() · `lg-toast`](https://liquidglass.dev/ko-KR/docs/#toast)
+- [Dock `lg-dock`](https://liquidglass.dev/ko-KR/docs/#dock)
+- [렌즈 `lg-lens`](https://liquidglass.dev/ko-KR/docs/#lens)
 - [광학 속성](https://liquidglass.dev/ko-KR/docs/#optics)
 - [핵심 API · createGlass](https://liquidglass.dev/ko-KR/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/ko-KR/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/ko-KR/docs/#render-lens-map)
 - [WebGL · createGlassRenderer](https://liquidglass.dev/ko-KR/docs/#webgl)
 - [브라우저 지원](https://liquidglass.dev/ko-KR/docs/#support)
+- [접근성](https://liquidglass.dev/ko-KR/docs/#a11y)
 - [AI 에이전트 스킬 · liquid-glass-web](https://liquidglass.dev/ko-KR/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 

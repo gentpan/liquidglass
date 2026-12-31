@@ -6,22 +6,43 @@ Carga `components.min.js` una sola vez por página con `type="module"`. Para apl
 
 Si no especificas un fondo, en Chromium los componentes de cristal como `lg-panel` refractan el contenido de la página que tienen detrás. Safari y Firefox usan `--lg-fallback`, que por defecto aplica un efecto de cristal esmerilado.
 
+```html
+<script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+<lg-switch checked>Wi-Fi</lg-switch>
+```
+
 ## Documentación
 
-- [Liquid Glass | 11 componentes web y demos interactivas](https://liquidglass.dev/es-ES/)
-- [Liquid Glass | Guía de instalación y API de JavaScript](https://liquidglass.dev/es-ES/docs/)
+- [Liquid Glass | Componentes web, demos y código HTML](https://liquidglass.dev/es-ES/)
+- [Liquid Glass | Guía de HTML, React, Vue y API de JavaScript](https://liquidglass.dev/es-ES/docs/)
 - [Ajustes interactivos de la lente](https://liquidglass.dev/es-ES/#playground)
+- [Prueba los componentes de Liquid Glass](https://liquidglass.dev/es-ES/#components)
+- [¿En qué se diferencia Liquid Glass del desenfoque CSS?](https://liquidglass.dev/es-ES/#how)
 - [Instalación](https://liquidglass.dev/es-ES/docs/#install)
+- [React / Next.js](https://liquidglass.dev/es-ES/docs/#react)
+- [Vue (Vite)](https://liquidglass.dev/es-ES/docs/#vue)
 - [Imágenes de fondo y fondos CSS](https://liquidglass.dev/es-ES/docs/#backdrops)
-- [Panel · lg-panel](https://liquidglass.dev/es-ES/docs/#panel)
+- [Temas](https://liquidglass.dev/es-ES/docs/#theming)
+- [Interruptor `lg-switch`](https://liquidglass.dev/es-ES/docs/#switch)
+- [Deslizador `lg-slider`](https://liquidglass.dev/es-ES/docs/#slider)
+- [Control segmentado `lg-segmented`](https://liquidglass.dev/es-ES/docs/#segmented)
+- [Botón `lg-button`](https://liquidglass.dev/es-ES/docs/#button)
+- [Panel `lg-panel`](https://liquidglass.dev/es-ES/docs/#panel)
+- [Barra de navegación `lg-navbar`](https://liquidglass.dev/es-ES/docs/#navbar)
+- [Barra de menús y menú `lg-menubar` `lg-menu`](https://liquidglass.dev/es-ES/docs/#menubar)
+- [Aviso toast() · `lg-toast`](https://liquidglass.dev/es-ES/docs/#toast)
+- [Dock `lg-dock`](https://liquidglass.dev/es-ES/docs/#dock)
+- [Lente `lg-lens`](https://liquidglass.dev/es-ES/docs/#lens)
 - [Atributos ópticos](https://liquidglass.dev/es-ES/docs/#optics)
 - [API principal · createGlass](https://liquidglass.dev/es-ES/docs/#api)
 - [createGlass · mapWidth, mapHeight, mapRadius, mapScale](https://liquidglass.dev/es-ES/docs/#map-options)
 - [renderLensMap(options, scale, encoding)](https://liquidglass.dev/es-ES/docs/#render-lens-map)
 - [WebGL · createGlassRenderer](https://liquidglass.dev/es-ES/docs/#webgl)
 - [Compatibilidad](https://liquidglass.dev/es-ES/docs/#support)
+- [Accesibilidad](https://liquidglass.dev/es-ES/docs/#a11y)
 - [Habilidad para IA · liquid-glass-web](https://liquidglass.dev/es-ES/docs/#skill)
 - [components.min.js](https://liquidglass.dev/lib/components.min.js)
+- [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
 
