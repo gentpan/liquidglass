@@ -74,6 +74,11 @@ function languageMenu(code, docs) {
 // Only translate visible text, accessible names and the two toast messages.
 // Keep identifiers, CSS, form values, shortcuts and JS event names intact.
 const sampleKeys = {
+  'Glass tones': 'fx.track', Angle: 'fx.angle', Undo: 'demo.Undo', Studio: 'fx.studio',
+  'Mix ready': 'fx.mixReady', 'New comment': 'fx.comment', 'Take saved': 'fx.take',
+  'The new mix is ready to play. Listen for the softer ending.': 'fx.mixBody',
+  'Mia added a note at 0:12 about the bell melody.': 'fx.commentBody',
+  'Take 03 is now in your library.': 'fx.takeBody',
   'Verification code':'fx.pin-inputTitle', 'More save options':'fx.saveOptions',
   'Save a copy':'fx.saveCopy', 'Export':'fx.exportFile',
   'Image viewer': 'fx.image-viewerTitle', 'Control centre': 'fx.control-centerTitle', 'Transform box': 'fx.transform-boxTitle',
@@ -129,7 +134,7 @@ const exampleLabels = [
   'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label',
   'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label',
   'zoom-in-label', 'zoom-out-label', 'reset-label', 'scale-label', 'rotate-label', 'on-label',
-  'off-label', 'menu-label',
+  'off-label', 'menu-label', 'data-group', 'archive-label', 'undo-label',
 ];
 
 function translateSample(source, kind, messages) {

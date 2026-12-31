@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · **Italiano**
 
-Crea menu, interruttori e lenti in vetro con 65 componenti web senza dipendenze. Regola la rifrazione e la sfocatura in tempo reale e copia il codice HTML.
+Crea menu, interruttori e lenti in vetro con 68 componenti web senza dipendenze. Regola la rifrazione e la sfocatura in tempo reale e copia il codice HTML.
 
 [Home](https://liquidglass.dev/it-IT/) · [Esempi](https://liquidglass.dev/it-IT/#components) · [Laboratorio](https://liquidglass.dev/it-IT/#playground) · [Guida](https://liquidglass.dev/it-IT/docs/) · [API principale](https://liquidglass.dev/it-IT/docs/#api) · [Skill per agenti IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Salva l’esempio in un file HTML e aprilo nel browser. Tieni premuto l’interr
 <html lang="it-IT">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -121,6 +121,9 @@ Aggiungi questo codice sotto il primo esempio e sostituisci `photo.jpg` con l’
 - [`lg-pin-input`](https://liquidglass.dev/it-IT/docs/#pin-input) — Digita o incolla sei cifre. Il vetro segue il cursore e il campo conserva gli zeri iniziali.
 - [`lg-split-button`](https://liquidglass.dev/it-IT/docs/#split-button) — Il pulsante principale salva le modifiche. Premi la freccia o usa Alt e la freccia giù per altre azioni.
 - [`lg-tabs`](https://liquidglass.dev/it-IT/docs/#tabs) — Usa i tasti freccia per cambiare pannello. Ogni pannello mantiene le proprie impostazioni.
+- [`lg-media-controls`](https://liquidglass.dev/it-IT/docs/#media-controls) — Avvia la riproduzione e trascina la barra per vedere il tempo. Regola il volume o la velocità. I controlli funzionano anche con i video.
+- [`lg-notification-stack`](https://liquidglass.dev/it-IT/docs/#notification-stack) — Apri un gruppo e seleziona una notifica per leggerla. Scorri o usa il pulsante per archiviarla. Puoi ripristinare l’ultima notifica.
+- [`lg-dial`](https://liquidglass.dev/it-IT/docs/#dial) — Il volume ha due limiti, mentre l’angolo può superare i 360°. Tieni premuto Maiusc per regolare con precisione o premi Esc per annullare.
 - [`lg-panel`](https://liquidglass.dev/it-IT/docs/#panel) — Scheda di vetro satinato per qualsiasi contenuto. Usa `--lg-surface: transparent` nei controlli interni.
 - [`lg-navbar`](https://liquidglass.dev/it-IT/docs/#navbar) — Link o pulsanti con un indicatore che segue il puntatore e torna alla voce corrente (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/it-IT/docs/#menubar) — I menu della barra si aprono in pannelli di vetro satinato. L’evidenziazione scorre da una voce all’altra. Usa i tasti freccia, Invio ed Esc per spostarti nei menu.
@@ -139,7 +142,7 @@ La proprietà CSS `filter` applica un filtro SVG all’elemento. Al suo interno,
 Inserisci questo codice in un blocco `<script type="module">` dopo l’esempio della foto. La lente si sposta fino a `x = 120`. Fai doppio clic sulla foto per rimuovere la lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

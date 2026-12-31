@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-使用 65 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
+使用 68 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
 
 [首頁](https://liquidglass.dev/zh-TW/) · [元件展示](https://liquidglass.dev/zh-TW/#components) · [調整](https://liquidglass.dev/zh-TW/#playground) · [文件](https://liquidglass.dev/zh-TW/docs/) · [核心 API](https://liquidglass.dev/zh-TW/docs/#api) · [AI 程式設計助手技能](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -121,6 +121,9 @@
 - [`lg-pin-input`](https://liquidglass.dev/zh-TW/docs/#pin-input) — 輸入或貼上六位數字。玻璃焦點會跟著游標移動，單一輸入框會保留開頭的零。
 - [`lg-split-button`](https://liquidglass.dev/zh-TW/docs/#split-button) — 按主按鈕儲存。按箭頭或按 Alt 和向下鍵查看更多操作。
 - [`lg-tabs`](https://liquidglass.dev/zh-TW/docs/#tabs) — 按方向鍵切換面板。切換後再回來，每個面板都會保留原本的設定。
+- [`lg-media-controls`](https://liquidglass.dev/zh-TW/docs/#media-controls) — 播放音訊，拖曳進度列預覽時間，調整音量和播放速度。同一組控制項也能控制影片。
+- [`lg-notification-stack`](https://liquidglass.dev/zh-TW/docs/#notification-stack) — 展開群組，點選通知查看詳情。側滑或按下封存按鈕即可移除通知，復原可取回最近一則。
+- [`lg-dial`](https://liquidglass.dev/zh-TW/docs/#dial) — 音量旋鈕有上下限，角度旋鈕可以連續轉過 360°。按住 Shift 微調，按 Esc 取消這次拖曳。
 - [`lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel) — 磨砂玻璃面板可容納任意內容。建議為面板內的控制元件設定 `--lg-surface: transparent`。
 - [`lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar) — 導覽列由連結或按鈕組成。玻璃指示器會跟著指標移動，指標離開後就會回到目前的項目（`aria-current="page"`）。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar) — 選單列中的選單會以霧面玻璃面板展開，反白區域會在選項間滑動。可用方向鍵、Enter 和 Esc 操作。
@@ -139,7 +142,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

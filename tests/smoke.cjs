@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const REPO_API = 'https://api.github.com/repos/gentpan/liquidglass';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 
 const FIXTURE = `<!doctype html><meta charset="utf-8"><body>
 <lg-switch id="sw" checked>Wi-Fi</lg-switch>
@@ -126,6 +126,14 @@ test('site and docs load without errors', async ({ page, base }) => {
     const preload = await page.locator('link[rel="modulepreload"]').evaluate(link => link.href);
     assert.equal(new URL(preload).pathname, '/lib/components.min.js');
     assert.deepEqual(modules, [preload.slice(base.length)]);
+    const media = page.locator('lg-media-controls');
+    assert.equal(await media.evaluate(el=>el.media === document.querySelector('audio#track')), true);
+    const sample = await page.request.get(await media.evaluate(el=>el.media.src));
+    assert.ok(sample.ok());
+    assert.equal(sample.headers()['content-type'], 'audio/mpeg');
+    assert.equal(await page.locator('lg-notification-stack .lg-notes__row:visible').count(), 1);
+    assert.deepEqual(await page.locator('lg-dial').evaluateAll(nodes=>nodes.map(el=>[el.value,el.wrap])),
+      [[64,false],[42,true]]);
   }
 });
 
@@ -906,7 +914,7 @@ test('llms.txt preserves API names, localized anchors and links to every languag
     assert.doesNotMatch(guide, /undefined|<code>|&lt;/, code);
     const [intro, links, translations] = guide.trim().split(/^## .+\n/gm);
     summaries.add(intro.match(/^> (.+)$/m)?.[1]);
-    for (const term of ['65', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
+    for (const term of ['68', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
       '`data-lg-backdrop`', 'lg-panel', 'Chromium', 'Safari', 'Firefox', '--lg-fallback']) {
       assert.ok(intro.includes(term), `${code}: ${term}`);
     }
@@ -930,7 +938,7 @@ test('llms.txt preserves API names, localized anchors and links to every languag
       'swipe-actions', 'chip', 'textarea', 'picker',
       'page-control', 'edit-menu', 'reorder-list', 'command-palette', 'pull-refresh',
       'text-magnifier', 'morph', 'spotlight', 'large-title', 'token-input', 'calendar', 'submenu', 'selection-list', 'split-view', 'palette', 'nav-stack',
-      'image-viewer', 'control-center', 'transform-box', 'pin-input', 'split-button', 'tabs', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
+      'image-viewer', 'control-center', 'transform-box', 'pin-input', 'split-button', 'tabs', 'media-controls', 'notification-stack', 'dial', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
       const id = element === 'menu' ? 'menubar' : element;
       assert.ok(targets.get(origin + docs + '#' + id).includes('`lg-' + element + '`'), code + ': ' + element);
     }
@@ -1078,6 +1086,10 @@ test('localized examples keep program values and translate controls, accessible 
       assert.doesNotMatch(source, /Saved to Photos|New message|>Continue<|>Day<|>Week<|>New Window<|aria-label="Dark mode"/);
     }
     const source = snippets(docs);
+    assert.ok(source.includes(`for="track" label="${messages['fx.track']}"`),code);
+    assert.ok(source.includes(`data-group="${messages['fx.studio']}" data-title="${messages['fx.mixReady']}"`),code);
+    assert.ok(source.includes(`undo-label="${messages['demo.Undo']}"`),code);
+    assert.ok(source.includes(`name="angle" label="${messages['fx.angle']}"`),code);
     assert.ok(source.includes(`aria-label="${labels['Dark mode']}"`));
     assert.ok(source.includes(`value="new">${messages['demo.NewWindow']}</button>`));
     assert.ok(source.includes(JSON.stringify(messages['example.message'])));

@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass è una libreria JavaScript con 65 componenti web senza dipendenze esterne. Simula la rifrazione tramite mappe di spostamento SVG e offre un renderer WebGL opzionale per i video e il contenuto degli elementi `canvas`.
+> Liquid Glass è una libreria JavaScript con 68 componenti web senza dipendenze esterne. Simula la rifrazione tramite mappe di spostamento SVG e offre un renderer WebGL opzionale per i video e il contenuto degli elementi `canvas`.
 
 Carica `components.min.js` una sola volta per pagina con `type="module"`. Per applicare la rifrazione a un’immagine in Chrome, Edge, Safari e Firefox, aggiungi `data-lg-backdrop="img"` al contenitore che racchiude sia l’immagine sia il componente in vetro. Se lasci vuoto il valore di `data-lg-backdrop`, il componente usa lo sfondo CSS del contenitore.
 
 Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` rifrangono il contenuto della pagina dietro di loro. Safari e Firefox usano `--lg-fallback`, che per impostazione predefinita crea un effetto vetro satinato.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -81,6 +81,9 @@ Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` 
 - [Codice di verifica `lg-pin-input`](https://liquidglass.dev/it-IT/docs/#pin-input)
 - [Pulsante diviso `lg-split-button`](https://liquidglass.dev/it-IT/docs/#split-button)
 - [Schede di contenuto `lg-tabs`](https://liquidglass.dev/it-IT/docs/#tabs)
+- [Controlli multimediali `lg-media-controls`](https://liquidglass.dev/it-IT/docs/#media-controls)
+- [Pila di notifiche `lg-notification-stack`](https://liquidglass.dev/it-IT/docs/#notification-stack)
+- [Manopola di precisione `lg-dial`](https://liquidglass.dev/it-IT/docs/#dial)
 - [Pannello `lg-panel`](https://liquidglass.dev/it-IT/docs/#panel)
 - [Barra di navigazione `lg-navbar`](https://liquidglass.dev/it-IT/docs/#navbar)
 - [Barra dei menu e menu `lg-menubar` `lg-menu`](https://liquidglass.dev/it-IT/docs/#menubar)
@@ -95,7 +98,7 @@ Se non specifichi uno sfondo, in Chromium i componenti in vetro come `lg-panel` 
 - [Browser supportati](https://liquidglass.dev/it-IT/docs/#support)
 - [Accessibilità](https://liquidglass.dev/it-IT/docs/#a11y)
 - [Skill per agenti IA · liquid-glass-web](https://liquidglass.dev/it-IT/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-16)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

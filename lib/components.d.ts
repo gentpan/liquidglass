@@ -475,11 +475,41 @@ export class Surface {
   update(): void;
 }
 
+export class LgMediaControls extends HTMLElement {
+  htmlFor: string;
+  readonly media: HTMLMediaElement | null;
+  /** Resolve the media target and refresh its state. */
+  refresh(): void;
+  /** Reveal idle controls and restart the optional auto-hide timer. */
+  show(): void;
+  addEventListener: ComponentListener<this, {playerror: {error: unknown}}>;
+}
+
+export interface NotificationDetail { item: HTMLElement; group: string; }
+export class LgNotificationStack extends HTMLElement {
+  toggleGroup(name: string, expanded?: boolean): void;
+  toggleItem(item: HTMLElement, expanded?: boolean): void;
+  archive(item: HTMLElement): boolean;
+  undo(): HTMLElement | null;
+  refresh(): void;
+  addEventListener: ComponentListener<this, {archive: NotificationDetail; undo: NotificationDetail}>;
+}
+
+export class LgDial extends HTMLElement {
+  readonly control: HTMLInputElement;
+  value: number;
+  wrap: boolean;
+  disabled: boolean;
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     'lg-pin-input': LgPinInput;
     'lg-split-button': LgSplitButton;
     'lg-tabs': LgTabs;
+    'lg-media-controls': LgMediaControls;
+    'lg-notification-stack': LgNotificationStack;
+    'lg-dial': LgDial;
     'lg-counter': LgCounter;
     'lg-badge': LgBadge;
     'lg-toolbar': LgToolbar;

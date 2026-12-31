@@ -11,6 +11,7 @@ Extras over `python3 -m http.server`:
 """
 import http.server
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -42,6 +43,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             time.sleep(min(_int(query.get('ms', ['1000'])[0], 1000), 20000) / 1000)
             return self._send(GIF, 'image/gif')
         page = url.path + 'index.html' if url.path.endswith('/') else url.path
+        # Chrome needs byte ranges to seek in the site's short audio example.
+        if page.endswith('.mp3'):
+            path = self.translate_path(page)
+            if os.path.isfile(path):
+                return self._audio(path)
         if page.endswith('.html') and 'hold' in query:
             path = os.path.normpath(os.path.join(ROOT, urllib.parse.unquote(page).lstrip('/')))
             if os.path.commonpath([ROOT, path]) != ROOT or not os.path.isfile(path):
@@ -52,6 +58,40 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             body = body.replace(b'</body>', f'<img src="/__delay?ms={ms}" alt="" hidden></body>'.encode(), 1)
             return self._send(body, 'text/html; charset=utf-8')
         return super().do_GET()
+
+    def _audio(self, path):
+        with open(path, 'rb') as audio:
+            size = os.fstat(audio.fileno()).st_size
+            start, stop = 0, size
+            match = re.fullmatch(r'bytes=(\d{0,19})-(\d{0,19})', self.headers.get('Range', ''))
+            partial = match and any(match.groups())
+            if partial:
+                left, right = match.groups()
+                if left:
+                    start = int(left)
+                    if right:
+                        stop = min(size, int(right) + 1)
+                else:
+                    start = max(0, size - int(right))
+                if start >= stop:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return
+            self.send_response(206 if partial else 200)
+            self.send_header('Content-Type', 'audio/mpeg')
+            self.send_header('Accept-Ranges', 'bytes')
+            if partial:
+                self.send_header('Content-Range', f'bytes {start}-{stop - 1}/{size}')
+            self.send_header('Content-Length', str(stop - start))
+            self.end_headers()
+            audio.seek(start)
+            while audio.tell() < stop:
+                chunk = audio.read(min(65536, stop - audio.tell()))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
 
     def _send(self, body, content_type):
         self.send_response(200)

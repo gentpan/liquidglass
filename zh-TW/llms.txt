@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass 是一套 JavaScript 程式庫，提供 65 個無須額外套件的 Web 元件。這些元件透過 SVG 位移貼圖模擬折射。若要處理影片或畫布內容，也可選用 WebGL 算繪器。
+> Liquid Glass 是一套 JavaScript 程式庫，提供 68 個無須額外套件的 Web 元件。這些元件透過 SVG 位移貼圖模擬折射。若要處理影片或畫布內容，也可選用 WebGL 算繪器。
 
 每個頁面只需以 `type="module"` 載入一次 `components.min.js`。在圖片和玻璃元件的共同容器上設定 `data-lg-backdrop="img"`，即可在 Chrome、Edge、Safari 和 Firefox 中看到圖片的折射效果。若將 `data-lg-backdrop` 的值留空，元件會使用容器的 CSS 背景。
 
 未指定背景時，`lg-panel` 等玻璃元件在 Chromium 中會折射下方的頁面內容。Safari 和 Firefox 則使用 `--lg-fallback`，預設呈現霧面玻璃效果。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -81,6 +81,9 @@
 - [驗證碼輸入 `lg-pin-input`](https://liquidglass.dev/zh-TW/docs/#pin-input)
 - [分割按鈕 `lg-split-button`](https://liquidglass.dev/zh-TW/docs/#split-button)
 - [內容分頁 `lg-tabs`](https://liquidglass.dev/zh-TW/docs/#tabs)
+- [媒體控制列 `lg-media-controls`](https://liquidglass.dev/zh-TW/docs/#media-controls)
+- [通知堆疊 `lg-notification-stack`](https://liquidglass.dev/zh-TW/docs/#notification-stack)
+- [精密旋鈕 `lg-dial`](https://liquidglass.dev/zh-TW/docs/#dial)
 - [面板 `lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel)
 - [導覽列 `lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar)
 - [選單列與選單 `lg-menubar` `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar)
@@ -95,7 +98,7 @@
 - [瀏覽器支援](https://liquidglass.dev/zh-TW/docs/#support)
 - [無障礙](https://liquidglass.dev/zh-TW/docs/#a11y)
 - [AI 程式設計助手技能 · liquid-glass-web](https://liquidglass.dev/zh-TW/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-16)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

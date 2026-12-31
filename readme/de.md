@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Português](pt.md) · [Italiano](it.md)
 
-Mit den 65 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
+Mit den 68 Webkomponenten von Liquid Glass erstellst du Menüs, Schalter und Linsen mit Glaseffekt ohne externe Abhängigkeiten. Passe die Lichtbrechung in Chrome, Safari oder Firefox an und kopiere den HTML-Code.
 
 [Startseite](https://liquidglass.dev/de-DE/) · [Beispiele](https://liquidglass.dev/de-DE/#components) · [Labor](https://liquidglass.dev/de-DE/#playground) · [Doku](https://liquidglass.dev/de-DE/docs/) · [Kern-API](https://liquidglass.dev/de-DE/docs/#api) · [Skill für KI-Agenten](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Speichere das Beispiel als HTML-Datei und öffne sie im Browser. Halte den Schal
 <html lang="de-DE">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Lautstärke"></lg-slider>
@@ -121,6 +121,9 @@ Füge diesen Code unter dem ersten Beispiel ein und ersetze `photo.jpg` durch di
 - [`lg-pin-input`](https://liquidglass.dev/de-DE/docs/#pin-input) — Sechs Ziffern eingeben oder einfügen. Das Glas folgt dem Cursor. Führende Nullen bleiben erhalten.
 - [`lg-split-button`](https://liquidglass.dev/de-DE/docs/#split-button) — Die Haupttaste speichert. Der Pfeil oder Alt und die Pfeiltaste nach unten öffnen weitere Aktionen.
 - [`lg-tabs`](https://liquidglass.dev/de-DE/docs/#tabs) — Mit den Pfeiltasten zwischen Bereichen wechseln. Die Einstellungen bleiben in jedem Bereich erhalten.
+- [`lg-media-controls`](https://liquidglass.dev/de-DE/docs/#media-controls) — Starte die Wiedergabe und ziehe den Regler, um die Zeit zu sehen. Passe Lautstärke oder Tempo an. Das funktioniert auch bei Videos.
+- [`lg-notification-stack`](https://liquidglass.dev/de-DE/docs/#notification-stack) — Öffne eine Gruppe und wähle eine Nachricht aus. Archiviere sie per Wischgeste oder Taste. Die letzte Nachricht lässt sich wiederherstellen.
+- [`lg-dial`](https://liquidglass.dev/de-DE/docs/#dial) — Der Lautstärkeregler hat feste Grenzen. Der Winkel lässt sich über 360° hinaus drehen. Halte die Umschalttaste für feine Schritte oder drücke Esc zum Abbrechen.
 - [`lg-panel`](https://liquidglass.dev/de-DE/docs/#panel) — Milchglaskarte für beliebige Inhalte. Verwende innen `--lg-surface: transparent` für Steuerelemente.
 - [`lg-navbar`](https://liquidglass.dev/de-DE/docs/#navbar) — Die Glasmarkierung folgt dem Mauszeiger über die Links oder Schaltflächen und kehrt dann zum aktuellen Eintrag (`aria-current="page"`) zurück.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/de-DE/docs/#menubar) — Die Menüs der Leiste öffnen sich als Milchglasflächen. Die Markierung gleitet von Eintrag zu Eintrag. Zur Bedienung kannst du die Pfeiltasten, die Eingabetaste und Esc verwenden.
@@ -139,7 +142,7 @@ Die CSS-Eigenschaft `filter` wendet einen SVG-Filter auf das Element an. Darin v
 Füge den Code nach dem Fotobeispiel in einen `<script type="module">`-Block ein. Die Linse bewegt sich zu `x = 120`. Mit einem Doppelklick auf das Foto entfernst du sie.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

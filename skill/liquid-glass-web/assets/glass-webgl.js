@@ -14,7 +14,7 @@
  * ratio. A cross-origin <video>/<img> needs crossorigin="anonymous" and CORS headers, or WebGL
  * refuses to read it.
  */
-import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=controls-15';
+import { DEFAULTS, renderLensMap } from './liquid-glass.js?v=controls-16';
 
 const VERT = `
 attribute vec2 aPos;

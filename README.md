@@ -2,7 +2,7 @@
 
 **English** · [简体中文](readme/zh.md) · [繁體中文](readme/zh-TW.md) · [日本語](readme/ja.md) · [한국어](readme/ko.md) · [Español](readme/es.md) · [Français](readme/fr.md) · [Deutsch](readme/de.md) · [Português](readme/pt.md) · [Italiano](readme/it.md)
 
-**Liquid Glass** is a JavaScript library with 65 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
+**Liquid Glass** is a JavaScript library with 68 dependency-free Web Components. Move a lens over text, press a switch or open a menu over a photo to see how the glass refracts the content beneath it.
 
 [Live demos](https://liquidglass.dev/#components) · [Tune a lens](https://liquidglass.dev/#playground) · [Installation](https://liquidglass.dev/docs/#install) · [API reference](https://liquidglass.dev/docs/#api) · [Agent skill](skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-14"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -33,7 +33,7 @@ The [playground](https://liquidglass.dev/#playground) lets you compare refractio
 
 | Goal | Entry point |
 | --- | --- |
-| Add all 65 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
+| Add all 68 components with a single script | [`components.min.js`](lib/components.min.js) includes the refraction engine |
 | Read or modify the source | Keep [`components.js`](lib/components.js) and [`liquid-glass.js`](lib/liquid-glass.js) together and import `components.js` |
 | Apply a lens to an existing DOM element | Import `createGlass` from [`liquid-glass.js`](lib/liquid-glass.js) |
 | Render glass over video or canvas content | Import `createGlassRenderer` from [`glass-webgl.js`](lib/glass-webgl.js). Keep `liquid-glass.js` in the same directory. |
@@ -73,6 +73,7 @@ Add this example below the first one and replace `photo.jpg` with your image URL
 | Numbers, navigation and grouping | [`lg-counter`](https://liquidglass.dev/docs/#counter), [`lg-badge`](https://liquidglass.dev/docs/#badge), [`lg-toolbar`](https://liquidglass.dev/docs/#toolbar), [`lg-sidebar`](https://liquidglass.dev/docs/#sidebar), [`lg-speed-dial`](https://liquidglass.dev/docs/#speed-dial), [`lg-glass-group`](https://liquidglass.dev/docs/#glass-group) |
 | List actions and input | [`lg-swipe-actions`](https://liquidglass.dev/docs/#swipe-actions), [`lg-chip`](https://liquidglass.dev/docs/#chip), [`lg-textarea`](https://liquidglass.dev/docs/#textarea), [`lg-picker`](https://liquidglass.dev/docs/#picker) |
 | Lists, navigation and editing | [`lg-reorder-list`](https://liquidglass.dev/docs/#reorder-list), [`lg-page-control`](https://liquidglass.dev/docs/#page-control), [`lg-command-palette`](https://liquidglass.dev/docs/#command-palette), [`lg-pull-refresh`](https://liquidglass.dev/docs/#pull-refresh), [`lg-edit-menu`](https://liquidglass.dev/docs/#edit-menu) |
+| Playback, notification history and precision input | [`lg-media-controls`](https://liquidglass.dev/docs/#media-controls), [`lg-notification-stack`](https://liquidglass.dev/docs/#notification-stack), [`lg-dial`](https://liquidglass.dev/docs/#dial) |
 | Verification, actions and content tabs | [`lg-pin-input`](https://liquidglass.dev/docs/#pin-input), [`lg-split-button`](https://liquidglass.dev/docs/#split-button), [`lg-tabs`](https://liquidglass.dev/docs/#tabs) |
 | Image and control interactions | [`lg-image-viewer`](https://liquidglass.dev/docs/#image-viewer), [`lg-control-center`](https://liquidglass.dev/docs/#control-center), [`lg-transform-box`](https://liquidglass.dev/docs/#transform-box) |
 | Layout, colours and local navigation | [`lg-split-view`](https://liquidglass.dev/docs/#split-view), [`lg-palette`](https://liquidglass.dev/docs/#palette), [`lg-nav-stack`](https://liquidglass.dev/docs/#nav-stack) |
@@ -94,7 +95,7 @@ The engine computes a displacement map from the lens shape. The SVG `feDisplacem
 Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-14'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -195,6 +196,29 @@ The optional third argument accepts two flags, both `false` by default. `opaque`
 - A centered `lg-dialog` uses a modal native dialog. Listen for `close` and read `returnValue` to identify the submit button of a `method="dialog"` form. Escape and outside clicks dismiss it without submitting.
 - Overlays accept a native button with `slot="trigger"` or a selector in `trigger`. Call `show(anchor?)`, `close()` or set `open`. A popover needs an anchor. Use `data-lg-close` on a dismissal control. Sheets use a modal dialog. Their sorted `snap-points` are fractions of the viewport height, defaulting to 0.45 and 0.85. Drag the handle, use the arrow keys or call `snapTo(index)`. The `snapchange` event reports `detail.index`. Use `handle-label` to localize the handle.
 - Drag across a segmented control or navbar to preview, then release to commit. For buttons, panels and navbars over an explicit, readable image, `tone="auto"` samples local brightness to adjust text and tint. Unreadable images keep the normal theme.
+
+## Media controls, notifications and precision dials
+
+```html
+<audio id="recording" src="take.mp3" preload="metadata"></audio>
+<lg-media-controls for="recording" label="Recording"></lg-media-controls>
+
+<lg-notification-stack label="Updates">
+  <article data-group="Studio" data-title="Mix ready" data-time="09:42">
+    Listen to the new ending.
+  </article>
+  <article data-group="Studio" data-title="Take saved" data-time="09:18">
+    Take 03 is in your library.
+  </article>
+</lg-notification-stack>
+
+<lg-dial name="gain" label="Gain" min="-12" max="12" step="0.5" value="2" suffix=" dB"></lg-dial>
+<lg-dial name="angle" label="Angle" max="360" value="42" suffix="°" wrap></lg-dial>
+```
+
+- Set `for` to the ID of a native audio or video element. The bar reads playback state and buffered ranges without sampling frames. Drag to preview a time and release to seek. Streams with infinite duration show a live label and disable seeking. Use a media server with byte-range support for seeking in audio files. Set `auto-hide="2500"` to hide the bar after 2.5 seconds of playback inactivity. Focus or dragging keeps it visible. Call `show()` to reveal the bar and `refresh()` after moving the target into another container. The `playerror` event exposes a rejected play request in `detail.error`.
+- Add an article for each notification. The first item in each group stays visible when folded. Set `expanded` on the stack to start with all groups visible or `data-open` on an article to show its full contents. Use `toggleGroup(name, expanded?)` and `toggleItem(article, expanded?)` to control disclosure. Swipe, press Delete on a title or activate its archive button. The original article keeps its state and gains `data-archived`. Call `archive(article)` or `undo()` to archive or restore the latest item. Both `archive` and `undo` events include `detail.item` and `detail.group`. Call `preventDefault()` to handle the update in your data store. Localize actions with `archive-label` and `undo-label`.
+- A dial uses a native range input for form submission, reset and accessible values. Defaults are `min="0"`, `max="100"` and `step="1"`. With `wrap`, the maximum maps back to the minimum, so 359° advances to 0°. Drag the rim to rotate, drag vertically near the centre or hold Shift for fine control. Esc cancels the gesture. Arrow keys move one step, Page Up and Page Down move ten, and Home and End jump to the first and last steps. Listen for `input` during preview and `change` on commit. Style with `--lg-dial-size` and `--lg-accent`.
 
 ## Verification codes, split buttons and content tabs
 

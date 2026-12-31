@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass is a JavaScript library with 65 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
+> Liquid Glass is a JavaScript library with 68 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
 
 Load `components.min.js` once per page with `type="module"`. To refract a photo in Chrome, Edge, Safari and Firefox, set `data-lg-backdrop="img"` on the container that holds both the image and the glass component. An empty `data-lg-backdrop` uses the container’s CSS background.
 
 Without a specified backdrop, surfaces such as `lg-panel` refract the page underneath in Chromium. Safari and Firefox use `--lg-fallback`, which applies a frosted blur by default.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -81,6 +81,9 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 - [Verification code `lg-pin-input`](https://liquidglass.dev/docs/#pin-input)
 - [Split button `lg-split-button`](https://liquidglass.dev/docs/#split-button)
 - [Content tabs `lg-tabs`](https://liquidglass.dev/docs/#tabs)
+- [Media controls `lg-media-controls`](https://liquidglass.dev/docs/#media-controls)
+- [Notification stack `lg-notification-stack`](https://liquidglass.dev/docs/#notification-stack)
+- [Precision dial `lg-dial`](https://liquidglass.dev/docs/#dial)
 - [Panel `lg-panel`](https://liquidglass.dev/docs/#panel)
 - [Navbar `lg-navbar`](https://liquidglass.dev/docs/#navbar)
 - [Menu bar & Menu `lg-menubar` `lg-menu`](https://liquidglass.dev/docs/#menubar)
@@ -95,7 +98,7 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 - [Browser support](https://liquidglass.dev/docs/#support)
 - [Accessibility](https://liquidglass.dev/docs/#a11y)
 - [AI agent skill · liquid-glass-web](https://liquidglass.dev/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-15)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-16)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

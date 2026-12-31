@@ -1665,3 +1665,28 @@ lg-sheet:not(:defined), lg-popover:not(:defined) { visibility: hidden; }
 }
 .fx-cutout lg-popover > [slot=trigger]:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .fx-cutout .lg-overlay__body { display: grid; gap: var(--space-5); }
+
+/* Media playback, grouped notifications and rotary controls. */
+:is(lg-media-controls,lg-notification-stack,lg-dial):not(:defined) { visibility: hidden; }
+:is(.scene-media-controls,.demo-media-controls) .fx-pattern {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 5px,rgb(0 0 0 / 40%) 5px 7px),
+    radial-gradient(ellipse 98% 128% at 72% 125%,#050505 23%,#222 40%,var(--action) 49%,#080808 66%),
+    #090909;
+}
+.fx-track {
+  display: grid; position: relative; width: min(520px,100%); grid-template-columns: minmax(0,1fr);
+  justify-items: center; gap: var(--space-4); color: white;
+}
+.fx-track strong { font-size: var(--text-lg); font-weight: 600; text-shadow: 0 1px 4px #000; }
+:is(.scene-notification-stack,.demo-notification-stack) .fx-pattern {
+  background: linear-gradient(140deg,#111 12%,#404040 26%,#111 26% 38%,var(--action) 38% 61%,#080808 61%,#222 86%);
+}
+.fx-collection lg-notification-stack { max-width: 420px; --lg-surface: #111; --lg-text: white; }
+:is(.scene-dial,.demo-dial) .fx-pattern {
+  background: repeating-radial-gradient(ellipse 58% 172% at 100% 114%,#080808 0 16%,#292929 22%,#0b0b0b 33%,#636363 47%,#000 56%);
+}
+.fx-dials {
+  position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,4vw,32px);
+  width: min(100%,352px); justify-items: center; --lg-dial-size: 160px; --lg-accent: var(--action);
+}

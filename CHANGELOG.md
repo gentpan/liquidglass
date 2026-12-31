@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added media playback controls, a grouped notification stack with undo and a precision dial with bounded and cyclic input. The library now registers 68 components with zero runtime dependencies.
+- Added interactive examples in all ten languages and support for seeking through the demo recording on the local preview server.
+
 - Added verification code entry, split buttons and accessible content tabs. The library now registers 65 components with zero runtime dependencies.
 - Fixed scroll cancellation and RTL range input, disabled link activation, wheel events escaping the image viewer and clicks after transform gestures.
 - Added refractive cutouts, temporary glass connections and reversible material transitions. Improved sheet dismissal, tab and segment resistance, navigation history, control summaries, viewer updates and transform snapping.

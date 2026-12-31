@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-외부 라이브러리 없이 웹 컴포넌트 65개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
+외부 라이브러리 없이 웹 컴포넌트 68개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
 
 [홈](https://liquidglass.dev/ko-KR/) · [예제](https://liquidglass.dev/ko-KR/#components) · [실험실](https://liquidglass.dev/ko-KR/#playground) · [문서](https://liquidglass.dev/ko-KR/docs/) · [핵심 API](https://liquidglass.dev/ko-KR/docs/#api) · [AI 에이전트 스킬](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-15"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-16"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -121,6 +121,9 @@
 - [`lg-pin-input`](https://liquidglass.dev/ko-KR/docs/#pin-input) — 여섯 자리 숫자를 입력하거나 붙여 넣으세요. 유리 효과가 커서를 따라 움직이고 첫 자리의 0도 그대로 유지됩니다.
 - [`lg-split-button`](https://liquidglass.dev/ko-KR/docs/#split-button) — 기본 버튼을 눌러 저장하세요. 화살표를 누르거나 Alt와 아래쪽 화살표 키를 누르면 다른 작업이 표시됩니다.
 - [`lg-tabs`](https://liquidglass.dev/ko-KR/docs/#tabs) — 방향키로 패널을 전환하세요. 다른 탭으로 이동해도 각 패널의 설정이 유지됩니다.
+- [`lg-media-controls`](https://liquidglass.dev/ko-KR/docs/#media-controls) — 오디오를 재생하고 막대를 드래그해 재생 위치를 확인하세요. 음량과 속도를 조절할 수 있으며 동영상에도 사용할 수 있습니다.
+- [`lg-notification-stack`](https://liquidglass.dev/ko-KR/docs/#notification-stack) — 그룹을 열고 알림을 선택해 세부 내용을 확인하세요. 옆으로 밀거나 보관 버튼을 누르면 보관됩니다. 마지막 항목은 복원할 수 있습니다.
+- [`lg-dial`](https://liquidglass.dev/ko-KR/docs/#dial) — 음량에는 상한과 하한이 있고 각도는 360°를 넘어 회전합니다. Shift를 누른 채 미세 조정하고 Esc로 드래그를 취소하세요.
 - [`lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel) — 콘텐츠를 담는 반투명 유리 카드입니다. 내부 컨트롤에는 `--lg-surface: transparent`를 쓰세요.
 - [`lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar) — 링크나 버튼으로 구성된 탐색 막대입니다. 유리 표시기는 포인터를 따라 움직이다가 포인터가 막대를 벗어나면 현재 항목(`aria-current="page"`)으로 돌아갑니다.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar) — 메뉴 막대에서 메뉴를 열면 반투명 유리 패널이 나타납니다. 강조 표시가 항목 사이를 부드럽게 이동하며 방향키, Enter, Esc로 메뉴를 조작할 수 있습니다.
@@ -139,7 +142,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-15'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-16'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

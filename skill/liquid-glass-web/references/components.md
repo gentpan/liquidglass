@@ -1,6 +1,6 @@
 # liquidglass.dev web components
 
-`assets/components.js` (also hosted at `https://liquidglass.dev/lib/components.js`) defines 65 light-DOM custom elements on top of the engine. They need `liquid-glass.js` in the same directory. Styles are injected once; theme them with the `--lg-*` custom properties below. Full docs with live demos: https://liquidglass.dev/docs/.
+`assets/components.js` (also hosted at `https://liquidglass.dev/lib/components.js`) defines 68 light-DOM custom elements on top of the engine. They need `liquid-glass.js` in the same directory. Styles are injected once; theme them with the `--lg-*` custom properties below. Full docs with live demos: https://liquidglass.dev/docs/.
 
 Contents: loading · backdrops · theming · each element · optics attributes
 
@@ -47,6 +47,29 @@ With a marked backdrop every engine refracts (an aligned copy is bent). With non
 - `<lg-datepicker name="date" label="Date" value="2028-02-29"></lg-datepicker>` shows localized Gregorian wheels backed by a native date input. Use ISO dates for value, min and max. Listen for input and change.
 - Give `lg-carousel` one child per slide. Use zero-based `index`, `goTo(i)`, `previous()` and `next()`. Provide a label and localized previous-label and next-label. Refraction applies to the stationary viewport.
 - Use direct `details` children with `summary` headings in `lg-accordion`. Add multiple for independent sections. Read openIndices and call open(i), close(i) or toggle(i). A change event reports detail.index and detail.expanded.
+
+### Media controls, notifications and precision dials
+
+```html
+<audio id="recording" src="take.mp3" preload="metadata"></audio>
+<lg-media-controls for="recording" label="Recording"></lg-media-controls>
+
+<lg-notification-stack label="Updates">
+  <article data-group="Studio" data-title="Mix ready" data-time="09:42">
+    Listen to the new ending.
+  </article>
+  <article data-group="Studio" data-title="Take saved" data-time="09:18">
+    Take 03 is in your library.
+  </article>
+</lg-notification-stack>
+
+<lg-dial name="gain" label="Gain" min="-12" max="12" step="0.5" value="2" suffix=" dB"></lg-dial>
+<lg-dial name="angle" label="Angle" max="360" value="42" suffix="°" wrap></lg-dial>
+```
+
+- Set `for` to the ID of a native audio or video element. The bar reads playback state and buffered ranges without sampling frames. Drag to preview a time and release to seek. Streams with infinite duration show a live label and disable seeking. Use a media server with byte-range support for seeking in audio files. Set `auto-hide="2500"` to hide the bar after 2.5 seconds of playback inactivity. Focus or dragging keeps it visible. Call `show()` to reveal the bar and `refresh()` after moving the target into another container. The `playerror` event exposes a rejected play request in `detail.error`.
+- Add an article for each notification. The first item in each group stays visible when folded. Set `expanded` on the stack to start with all groups visible or `data-open` on an article to show its full contents. Use `toggleGroup(name, expanded?)` and `toggleItem(article, expanded?)` to control disclosure. Swipe, press Delete on a title or activate its archive button. The original article keeps its state and gains `data-archived`. Call `archive(article)` or `undo()` to archive or restore the latest item. Both `archive` and `undo` events include `detail.item` and `detail.group`. Call `preventDefault()` to handle the update in your data store. Localize actions with `archive-label` and `undo-label`.
+- A dial uses a native range input for form submission, reset and accessible values. Defaults are `min="0"`, `max="100"` and `step="1"`. With `wrap`, the maximum maps back to the minimum, so 359° advances to 0°. Drag the rim to rotate, drag vertically near the centre or hold Shift for fine control. Esc cancels the gesture. Arrow keys move one step, Page Up and Page Down move ten, and Home and End jump to the first and last steps. Listen for `input` during preview and `change` on commit. Style with `--lg-dial-size` and `--lg-accent`.
 
 ### Verification codes, split buttons and content tabs
 
