@@ -109,6 +109,13 @@ function replaceRanges(source, edits) {
 
 function translate(html, code, messages) {
   const edits = [];
+  const lang = languages[code];
+  const labels = {
+    ...messages.ui.labels,
+    [languages.en.alt]: lang.alt,
+    [languages.en.playgroundAlt]: lang.playgroundAlt,
+    [languages.en.lensAlt]: lang.lensAlt,
+  };
   function visit(node) {
     const attrs = Object.fromEntries((node.attrs ?? []).map(({name, value}) => [name, value]));
     const loc = node.sourceCodeLocation;
@@ -123,7 +130,7 @@ function translate(html, code, messages) {
       edits.push([startOffset, endOffset, `${name}="${escape(value)}"`]);
     }
     for (const name of ['aria-label', 'label', 'alt']) {
-      let label = messages.ui.labels[attrs[name]];
+      let label = labels[attrs[name]];
       if (name === 'label' && attrs['data-trigger']) label = messages[attrs['data-trigger']];
       if (name === 'aria-label' && attrs.id === 'pg-share') label = messages.ui.share;
       if (label) attr(name, label);

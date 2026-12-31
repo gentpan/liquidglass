@@ -18,6 +18,8 @@ export const languages = {
     homeKeywords: 'Web Components, glassmorphism, glass menus, interactive lens, SVG refraction',
     docsKeywords: 'Web Components, JavaScript API, TypeScript definitions, SVG filters, WebGL renderer, browser support',
     alt: 'A glass lens bends the word Glass and a snowy ridgeline in the live demo.',
+    playgroundAlt: 'The snowy ridgeline bends more as refraction increases.',
+    lensAlt: 'As the lens follows the pointer, the snowy ridgeline bends inside it.',
   },
   zh: {
     llms: {
@@ -37,6 +39,8 @@ export const languages = {
     homeKeywords: '液态玻璃, Web 组件, 玻璃拟态, SVG 折射, 交互式透镜, 在线调参',
     docsKeywords: '液态玻璃组件, Web 组件, JavaScript API, TypeScript 类型声明, SVG 滤镜, WebGL 渲染, 浏览器兼容性',
     alt: '演示中的玻璃透镜让 Glass 字样和雪山轮廓看起来发生了弯曲。',
+    playgroundAlt: '折射强度越大，透镜里的雪山轮廓弯曲得越明显。',
+    lensAlt: '透镜跟随指针移动，镜内的雪山轮廓随之弯曲。',
   },
   'zh-TW': {
     llms: {
@@ -56,6 +60,8 @@ export const languages = {
     homeKeywords: '液態玻璃, Web 元件, 玻璃擬態, SVG 折射, 互動式透鏡, 參數調整',
     docsKeywords: '液態玻璃元件, Web 元件, JavaScript API, TypeScript 型別宣告, SVG 濾鏡, WebGL 算繪, 瀏覽器相容性',
     alt: '透過玻璃透鏡觀看時，Glass 字樣與雪山稜線看起來略微彎曲。',
+    playgroundAlt: '折射強度越大，透鏡裡的雪山稜線彎曲得越明顯。',
+    lensAlt: '透鏡隨指標移動，鏡內的雪山稜線也跟著彎曲。',
   },
   ja: {
     llms: {
@@ -75,6 +81,8 @@ export const languages = {
     homeKeywords: 'リキッドグラス, Web コンポーネント, ガラスエフェクト, SVG フィルター, レンズ効果, 屈折',
     docsKeywords: 'Web コンポーネント, カスタム要素, JavaScript API, TypeScript 型定義, SVG フィルター, WebGL 描画, ブラウザー対応',
     alt: 'ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。',
+    playgroundAlt: '屈折を強くするほど、レンズ越しに見える雪山の稜線が大きく曲がります。',
+    lensAlt: 'ポインターに合わせてレンズが動き、レンズの中だけ雪山の稜線が曲がって見えます。',
   },
   ko: {
     llms: {
@@ -94,6 +102,8 @@ export const languages = {
     homeKeywords: '리퀴드 글래스, 웹 컴포넌트, 글래스모피즘, 유리 효과, SVG 필터, 빛의 굴절',
     docsKeywords: '웹 컴포넌트, 사용자 정의 요소, JavaScript API, TypeScript 타입 선언, SVG 필터, WebGL 렌더링, 브라우저 지원',
     alt: '유리 렌즈를 통과한 Glass 글자와 설산 능선이 굴절되는 데모.',
+    playgroundAlt: '굴절이 강해질수록 렌즈 속 설산의 능선이 더 많이 휘어 보입니다.',
+    lensAlt: '렌즈가 포인터를 따라 움직이면 렌즈 안쪽의 설산 능선이 휘어 보입니다.',
   },
   es: {
     llms: {
@@ -113,6 +123,8 @@ export const languages = {
     homeKeywords: 'componentes web, efecto cristal, vidrio líquido, refracción de la luz, filtros SVG, lente interactiva',
     docsKeywords: 'componentes web, elementos personalizados, API de JavaScript, tipos de TypeScript, filtros SVG, renderizado con WebGL, compatibilidad con navegadores',
     alt: 'Una lente de cristal refracta la palabra Glass y la silueta de una montaña nevada.',
+    playgroundAlt: 'Cuanto mayor es la refracción, más se curva la cresta nevada a través de la lente.',
+    lensAlt: 'La lente sigue al puntero y la cresta nevada se curva a su paso.',
   },
   fr: {
     llms: {
@@ -132,6 +144,8 @@ export const languages = {
     homeKeywords: 'composants web, effet de verre, verre liquide, réfraction de la lumière, filtres SVG, lentille interactive',
     docsKeywords: 'composants web, éléments personnalisés, API JavaScript, types TypeScript, filtres SVG, rendu WebGL, compatibilité des navigateurs',
     alt: 'Une lentille en verre déforme le mot Glass et la crête d’une montagne enneigée.',
+    playgroundAlt: 'Plus la réfraction est forte, plus la crête enneigée paraît courbée à travers la lentille.',
+    lensAlt: 'La lentille suit le pointeur et déforme la portion de crête enneigée qu’elle recouvre.',
   },
   de: {
     llms: {
@@ -151,6 +165,8 @@ export const languages = {
     homeKeywords: 'Webkomponenten, Glaseffekt, Glasmenü, Lichtbrechung, SVG-Filter, interaktive Linse',
     docsKeywords: 'Webkomponenten, Custom Elements, JavaScript-API, TypeScript-Typen, SVG-Filter, WebGL-Rendering, Browserunterstützung',
     alt: 'Eine Glaslinse verzerrt das Wort Glass und den Umriss eines verschneiten Berges.',
+    playgroundAlt: 'Mit zunehmender Brechung wirkt der verschneite Bergkamm unter der Linse stärker gekrümmt.',
+    lensAlt: 'Die Linse folgt dem Zeiger und lässt den Bergkamm unter ihr gekrümmt erscheinen.',
   },
   pt: {
     llms: {
@@ -170,6 +186,8 @@ export const languages = {
     homeKeywords: 'componentes web, efeito de vidro, vidro líquido, refração da luz, filtros SVG, lente interativa',
     docsKeywords: 'componentes web, elementos personalizados, API JavaScript, tipos do TypeScript, filtros SVG, renderização com WebGL, compatibilidade com navegadores',
     alt: 'Uma lente de vidro distorce a palavra Glass e o contorno de uma montanha coberta de neve.',
+    playgroundAlt: 'Quanto maior a refração, mais a crista nevada se curva dentro da lente.',
+    lensAlt: 'A lente acompanha o ponteiro e a crista nevada se curva por onde a lente passa.',
   },
   it: {
     llms: {
@@ -189,6 +207,8 @@ export const languages = {
     homeKeywords: 'componenti web, effetto vetro, vetro liquido, rifrazione della luce, filtri SVG, lente interattiva',
     docsKeywords: 'componenti web, elementi personalizzati, API JavaScript, tipi TypeScript, filtri SVG, rendering WebGL, compatibilità con i browser',
     alt: 'Una lente di vetro distorce la parola Glass e il profilo di una montagna innevata.',
+    playgroundAlt: 'Più aumenta la rifrazione, più la cresta innevata appare curva attraverso la lente.',
+    lensAlt: 'La lente segue il puntatore e la cresta innevata si incurva al suo passaggio.',
   },
 };
 

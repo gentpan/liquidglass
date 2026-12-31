@@ -931,6 +931,8 @@ test('each localized route has static content, self-canonical metadata and recip
         if (doc.head.querySelectorAll('title').length !== 1) throw new Error('Missing or duplicate title');
         return {
           images: [...doc.querySelectorAll('img[srcset]')].flatMap(image => image.srcset.split(',').map(source => source.trim().split(' ')[0])),
+          lensAlts: [...doc.querySelectorAll('lg-lens img')].map(img => img.getAttribute('alt')),
+          decorativeAlts: [...doc.querySelectorAll('.demo__img, .scene-desktop > .stage__img, .player__art')].map(img => img.getAttribute('alt')),
           lang: doc.documentElement.lang, title: doc.title, description: content('[name=description]'), keywords: content('[name=keywords]'),
           canonical: doc.querySelector('link[rel=canonical]').href, url: content('[property="og:url"]'),
           twitterTitle: content('[name="twitter:title"]'), twitterDescription: content('[name="twitter:description"]'),
@@ -945,6 +947,9 @@ test('each localized route has static content, self-canonical metadata and recip
         };
       }, await response.text());
       for (const img of info.images) assert.equal(new URL(img, canonical).pathname.startsWith('/images/'), true, img);
+      assert.deepEqual(info.lensAlts, docs ? [lang.lensAlt] : [lang.alt, lang.playgroundAlt], canonical);
+      assert.ok(info.lensAlts.every(alt => alt?.trim()), canonical);
+      assert.ok(info.decorativeAlts.every(alt => alt === ''), canonical);
       assert.equal(info.lang, lang.tag);
       assert.equal(info.canonical, canonical);
       assert.equal(info.url, canonical);
