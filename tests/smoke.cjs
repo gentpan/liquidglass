@@ -842,7 +842,7 @@ test('themes, flags and keyboard language selection persist across pages', async
     const code = await option.getAttribute('data-locale');
     const labels = code === 'en' ? { Volume: 'Volume', Range: 'Range' }
       : (await import(`../assets/locales/${code}.js`)).default.ui.labels;
-    assert.equal(await page.locator('#slider input').getAttribute('aria-label'), labels.Volume);
+    assert.equal(await page.locator('#slider lg-slider:not([range]) input').getAttribute('aria-label'), labels.Volume);
     assert.equal(await page.locator('#segmented [role="radiogroup"]').getAttribute('aria-label'), labels.Range);
     const starLabel = await page.locator('.btn-github').getAttribute('aria-label');
     assert.equal(starLabel.endsWith(' stars'), code === 'en');
@@ -885,7 +885,7 @@ test('llms.txt preserves API names, localized anchors and links to every languag
     assert.doesNotMatch(guide, /undefined|<code>|&lt;/, code);
     const [intro, links, translations] = guide.trim().split(/^## .+\n/gm);
     summaries.add(intro.match(/^> (.+)$/m)?.[1]);
-    for (const term of ['15', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
+    for (const term of ['59', 'SVG', 'WebGL', 'components.min.js', 'type="module"', 'data-lg-backdrop="img"',
       '`data-lg-backdrop`', 'lg-panel', 'Chromium', 'Safari', 'Firefox', '--lg-fallback']) {
       assert.ok(intro.includes(term), `${code}: ${term}`);
     }
@@ -903,7 +903,12 @@ test('llms.txt preserves API names, localized anchors and links to every languag
       }
     }
     for (const element of ['switch', 'slider', 'segmented', 'button', 'action-button', 'slide-confirm', 'sheet',
-      'popover', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
+      'popover', 'search', 'input', 'select', 'dialog', 'tabbar', 'datepicker', 'carousel', 'accordion', 'scroll-area', 'context-menu', 'stepper', 'progress',
+      'checkbox', 'radio-group', 'range-slider', 'timepicker', 'tooltip', 'spinner',
+      'counter', 'badge', 'toolbar', 'sidebar', 'speed-dial', 'glass-group',
+      'swipe-actions', 'chip', 'textarea', 'picker',
+      'page-control', 'edit-menu', 'reorder-list', 'command-palette', 'pull-refresh',
+      'text-magnifier', 'morph', 'spotlight', 'large-title', 'token-input', 'calendar', 'submenu', 'selection-list', 'split-view', 'palette', 'nav-stack', 'panel', 'navbar', 'menubar', 'menu', 'toast', 'dock', 'lens']) {
       const id = element === 'menu' ? 'menubar' : element;
       assert.ok(targets.get(origin + docs + '#' + id).includes('`lg-' + element + '`'), code + ': ' + element);
     }
@@ -1241,7 +1246,7 @@ test('WebGL keeps repeated lens instances independent and reuses fixed-size maps
     renderer.destroy();
     return [textures.size, maps, gl.getError()];
   });
-  assert.deepEqual(result, [2, [72, 72], 0]);
+  assert.deepEqual(result, [1, [72], 0]);
 });
 
 test('glass surfaces measure a shared backdrop once per scroll frame', async ({ page, base }) => {
@@ -1596,6 +1601,1736 @@ test('WebGL frost, blur gradient and merged contours change only the lens region
   });
   assert.deepEqual([result.sharp, result.bottom, result.gap, result.outside, result.error], [0,0,0,0,0]);
   assert.ok(result.top > 30 && result.bridge > 30, JSON.stringify(result));
+});
+
+async function mountFields(page, base, content) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/__fixture.html');
+  await page.evaluate(html => { document.body.innerHTML = html; }, content);
+}
+
+test('clearable input preserves native validation, focus, submission and reset', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-input label="Title" name="title" value="Glass" required></lg-input></form>');
+  const host = page.locator('lg-input');
+  const input = page.getByRole('textbox', { name: 'Title' });
+  await host.evaluate(h => {
+    h.events = [];
+    for (const name of ['input', 'change', 'clear']) h.addEventListener(name, e => h.events.push(e.type));
+  });
+  await page.getByRole('button', { name: 'Clear' }).click();
+  assert.deepEqual(await host.evaluate(h => [h.value, h.control.validity.valueMissing,
+    document.activeElement === h.control, h.events]), ['', true, true, ['input', 'change', 'clear']]);
+  await input.fill('Water');
+  assert.equal(await host.evaluate(h => new FormData(h.control.form).get('title')), 'Water');
+  await host.evaluate(h => h.control.form.reset());
+  assert.equal(await input.inputValue(), 'Glass');
+  await host.evaluate(h => { h.disabled = true; h.clear(); });
+  assert.deepEqual(await host.evaluate(h => [h.value, new FormData(h.control.form).has('title')]), ['Glass', false]);
+  await host.evaluate(h => { h.disabled = false; h.setAttribute('readonly', ''); });
+  assert.equal(await page.getByRole('button', { name: 'Clear' }).isVisible(), false);
+});
+
+test('scoped search filters safely and commits only the chosen enabled result', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-search name="query" label="Find"><option data-scope="A">Sea</option>' +
+    '<option data-scope="B" disabled>Seal</option><option data-scope="B">Seat</option></lg-search></form>');
+  const field = page.getByRole('combobox', { name: 'Find' });
+  await field.fill('se');
+  const host = page.locator('lg-search');
+  await host.evaluate(h => {
+    h.picks = [];
+    h.addEventListener('pick', e => h.picks.push(e.detail.value));
+  });
+  const composing = await field.evaluate(input => ['ArrowDown', 'Enter'].map(key =>
+    input.dispatchEvent(new KeyboardEvent('keydown', { key, isComposing: true, bubbles: true, cancelable: true }))));
+  assert.deepEqual(composing, [true, true]);
+  assert.equal(await field.inputValue(), 'se');
+  await page.locator('lg-search select').selectOption('B');
+  assert.equal(await page.getByRole('option', { name: 'Sea', exact: true }).count(), 0);
+  await field.press('ArrowDown');
+  assert.equal(await field.inputValue(), 'se');
+  await field.press('Enter');
+  assert.deepEqual(await host.evaluate(h => [h.value, h.scope, h.open, h.picks]), ['Seat', 'B', false, ['Seat']]);
+  await field.fill('no matches');
+  assert.equal(await page.getByRole('status').textContent(), 'No results');
+  await field.press('Escape');
+  assert.equal(await field.getAttribute('aria-expanded'), 'false');
+  await host.evaluate(h => h.control.form.reset());
+  assert.deepEqual(await host.evaluate(h => [h.value, h.scope, h.open]), ['', '', false]);
+});
+
+test('select previews, cancels, skips disabled options and submits native values', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-select label="Range" name="range"><option value="1">First</option>' +
+    '<option disabled>Skip</option><option value="3">Third</option></lg-select></form>');
+  const host = page.locator('lg-select');
+  const trigger = page.getByRole('combobox', { name: 'Range' });
+  await host.evaluate(h => { h.count = 0; h.addEventListener('change', () => h.count++); });
+  await trigger.click();
+  await trigger.press('ArrowDown');
+  assert.equal(await page.locator('[data-active]').textContent(), 'Third');
+  assert.equal(await page.locator('lg-select .lg-choices__copy').isVisible(), true);
+  await trigger.press('Escape');
+  assert.deepEqual(await host.evaluate(h => [h.value, h.count, h.open]), ['1', 0, false]);
+  await trigger.press('ArrowDown');
+  await trigger.press('Enter');
+  assert.deepEqual(await host.evaluate(h => [new FormData(h.control.form).get('range'), h.count, h.open]), ['3', 1, false]);
+  await host.evaluate(h => h.control.form.reset());
+  assert.equal(await trigger.textContent(), 'First');
+  await host.evaluate(h => { h.show(); h.disabled = true; });
+  assert.equal(await trigger.isDisabled(), true);
+  assert.equal(await page.locator('[role=listbox]').isVisible(), false);
+});
+
+test('long select lists flip above the trigger and scroll without a full list filter', async ({ page, base }) => {
+  await page.setViewportSize({ width: 340, height: 600 });
+  const options = Array.from({ length: 100 }, (_, i) => '<option>' + i + '</option>').join('');
+  await mountFields(page, base, '<lg-select style="position:fixed;bottom:8px" label="Number">' + options + '</lg-select>');
+  const trigger = page.getByRole('combobox');
+  await trigger.click();
+  await trigger.press('End');
+  const box = await page.locator('[data-active]').boundingBox();
+  assert.ok(box.y > 0 && box.y + box.height < (await trigger.boundingBox()).y);
+  assert.equal(await page.locator('.lg-choices__copy').count(), 0);
+  await trigger.press('Enter');
+  assert.equal(await page.locator('lg-select').evaluate(h => h.value), '99');
+});
+
+test('dialog keeps nested list dismissal local, returns form results and restores focus', async ({ page, base }) => {
+  await page.setViewportSize({ width: 340, height: 580 });
+  await mountFields(page, base, '<lg-dialog><button slot="trigger">Edit</button><form method="dialog">' +
+    '<lg-select label="Color"><option>Blue</option><option>Black</option></lg-select>' +
+    '<button value="saved">Save</button></form></lg-dialog>');
+  const trigger = page.getByRole('button', { name: 'Edit' });
+  await trigger.click();
+  const modal = page.locator('lg-dialog');
+  await page.getByRole('combobox').click();
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await modal.evaluate(d => [d.open, d.querySelector('lg-select').open]), [true, false]);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.waitForFunction(() => !document.querySelector('lg-dialog').open);
+  assert.equal(await modal.evaluate(d => d.returnValue), 'saved');
+  assert.ok(await trigger.evaluate(t => t === document.activeElement));
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await modal.evaluate(d => [d.open, d.returnValue]), [false, '']);
+  await trigger.click();
+  await page.mouse.click(5, 5);
+  assert.equal(await modal.evaluate(d => d.open), false);
+});
+
+test('tab bar supports preview, cancelled drag, commit and keyboard navigation', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-tabbar value="a" fixed><button value="a">Home</button>' +
+    '<button disabled value="b">B</button><button value="c">Sea</button></lg-tabbar>');
+  const bar = page.locator('lg-tabbar');
+  await bar.evaluate(h => { h.count = 0; h.addEventListener('change', () => h.count++); });
+  const state = () => bar.evaluate(h => [h.value, h.count, h.querySelector('[aria-current]').value]);
+  await drag(page, 'lg-tabbar', 330);
+  assert.deepEqual(await state(), ['a', 0, 'a']);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['a', 0, 'a']);
+  await drag(page, 'lg-tabbar', 330);
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['c', 1, 'c']);
+  await page.getByRole('button', { name: 'Sea' }).focus();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await state(), ['a', 2, 'a']);
+});
+
+
+test('calendar wheels honor locale order, leap years, range limits and native form reset', async ({ page, base }) => {
+  await mountFields(page, base, '<form lang="zh-CN"><lg-datepicker label="Date" value="2024-02-29" name="date" ' +
+    'min="2024-01-15" max="2025-03-08"></lg-datepicker></form>');
+  const picker = page.locator('lg-datepicker');
+  assert.deepEqual(await picker.getByRole('spinbutton').evaluateAll(nodes => nodes.map(n => n.dataset.part)),
+    ['year', 'month', 'day']);
+  const day = picker.locator('[data-part=day]');
+  const field = () => picker.evaluate(d => new FormData(d.control.form).get('date'));
+  assert.equal(await field(), '2024-02-29');
+  await picker.locator('[data-part=year]').press('ArrowUp');
+  assert.equal(await field(), '2025-02-28');
+  assert.equal(await day.getAttribute('aria-valuemax'), '28');
+  await picker.locator('[data-part=month]').press('End');
+  assert.equal(await field(), '2025-03-08');
+  await day.press('ArrowUp');
+  assert.equal(await field(), '2025-03-08');
+  await picker.evaluate(d => d.value = '2023-09-01');
+  assert.equal(await field(), '2024-01-15');
+  assert.equal(await day.getAttribute('aria-valuemin'), '15');
+  await picker.evaluate(d => d.control.form.reset());
+  assert.equal(await field(), '2024-02-29');
+  assert.equal(await day.getAttribute('aria-valuenow'), '29');
+  await picker.evaluate(d => { d.disabled = true; });
+  assert.equal(await field(), null);
+  assert.equal(await day.getAttribute('tabindex'), '-1');
+});
+
+test('date picker commits a drag once, restores a cancelled gesture and bounds the number of rows', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-datepicker lang="en-US" value="2026-06-15"></lg-datepicker>');
+  const picker = page.locator('lg-datepicker');
+  const year = 'lg-datepicker [data-part=year]';
+  await picker.evaluate(d => { d.changes = 0; d.addEventListener('change', () => d.changes++); });
+  const state = () => picker.evaluate(d => [d.value, d.changes]);
+  await drag(page, year, 0, -76);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['2026-06-15', 0]);
+  await drag(page, year, 0, -76);
+  assert.deepEqual(await state(), ['2026-06-15', 0]);
+  await page.mouse.up();
+  assert.deepEqual(await state(), ['2028-06-15', 1]);
+  await page.locator(year).dispatchEvent('wheel', { deltaY: 100 });
+  assert.deepEqual(await state(), ['2029-06-15', 2]);
+  await page.locator(year).press('End');
+  assert.deepEqual(await state(), ['9999-06-15', 3]);
+  assert.equal(await page.locator(year + ' .lg-date__strip > span').count(), 7);
+  assert.equal(await picker.locator('[role=spinbutton]').first().getAttribute('data-part'), 'month');
+});
+
+test('carousel preserves links, cancels swipes and limits focus to the current slide', async ({ page, base }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await mountFields(page, base, '<lg-carousel><a href="#one">One</a><a href="#two">Two</a><div>Three</div></lg-carousel>');
+  const bar = page.locator('lg-carousel');
+  await bar.evaluate(c => { c.changes = 0; c.addEventListener('change', () => c.changes++); });
+  const state = () => bar.evaluate(c => [c.index, c.changes, c.querySelectorAll('[inert]').length]);
+  const view = '.lg-carousel__view';
+  await drag(page, view, -155, 0, 245);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await state(), [0, 0, 2]);
+  await drag(page, view, -155, 0, 245);
+  await page.mouse.up();
+  assert.deepEqual(await state(), [1, 1, 2]);
+  assert.equal(new URL(page.url()).hash, '');
+  await page.getByRole('link', { name: 'Two' }).click({ position: { x: 20, y: 30 } });
+  assert.equal(new URL(page.url()).hash, '#two');
+  const next = bar.getByRole('button', { name: 'Next' });
+  await next.click();
+  assert.equal(await next.getAttribute('aria-disabled'), 'true');
+  await next.press('ArrowLeft');
+  assert.deepEqual(await state(), [1, 3, 2]);
+  await bar.evaluate(c => { c.goTo(-1); c.previous(); });
+  assert.deepEqual(await state(), [0, 4, 2]);
+  assert.ok(await page.locator(view).evaluate(v => v.style.filter.includes('url(')));
+});
+
+test('accordion supports exclusive and multiple sections, keyboard navigation and focus return', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-accordion><details open><summary>One</summary><input></details>' +
+    '<details><summary>Two</summary><button>Action</button></details></lg-accordion>');
+  const accordion = page.locator('lg-accordion');
+  const sections = accordion.locator('summary');
+  const state = () => accordion.evaluate(a => a.openIndices);
+  assert.deepEqual(await state(), [0]);
+  await sections.first().press('ArrowDown');
+  assert.ok(await sections.last().evaluate(s => s === document.activeElement));
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await state(), [1]);
+  assert.equal(await accordion.locator('input').isVisible(), false);
+  await accordion.evaluate(a => { a.multiple = true; a.open(0); });
+  assert.deepEqual(await state(), [0, 1]);
+  await accordion.locator('button').focus();
+  await accordion.evaluate(a => a.close(1));
+  assert.ok(await sections.last().evaluate(s => s === document.activeElement));
+  await accordion.evaluate(a => { a.toggle(1); a.multiple = false; });
+  assert.deepEqual(await state(), [0]);
+  assert.equal(await accordion.locator('details[open]').count(), 1);
+});
+
+test('rapid accordion reversals and reattachment settle on the last requested state', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-accordion><details><summary>Open</summary><p>Content</p></details></lg-accordion>');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const accordion = page.locator('lg-accordion');
+  await accordion.evaluate(a => { a.open(0); a.close(0); a.open(0); });
+  await page.waitForFunction(() => {
+    const a = document.querySelector('lg-accordion');
+    return a.querySelector('details').open && a.querySelector('.lg-fold__reveal').style.height === '' &&
+      a.querySelector('.lg-fold__panel').offsetHeight > 0;
+  });
+  await accordion.evaluate(a => { a.close(0); a.remove(); document.body.append(a); });
+  assert.deepEqual(await accordion.evaluate(a => a.openIndices), []);
+  await accordion.locator('summary').click();
+  assert.deepEqual(await accordion.evaluate(a => a.openIndices), [0]);
+});
+
+
+test('stepper respects decimal limits, repeated holds, form reset and cancellation', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-stepper name="qty" label="Quantity" min="0" max="2" step="0.25" value="0.5"></lg-stepper></form>');
+  const host = page.locator('lg-stepper');
+  const more = host.locator('button').last();
+  await more.click();
+  assert.equal(await host.evaluate(h => new FormData(h.closest('form')).get('qty')), '0.75');
+  await more.hover();
+  await page.mouse.down();
+  await page.waitForFunction(() => document.querySelector('lg-stepper').value >= 1.25);
+  await page.mouse.move(500, 300);
+  const value = await host.evaluate(h => h.value);
+  await page.waitForTimeout(180);
+  await page.mouse.up();
+  assert.equal(await host.evaluate(h => h.value), value);
+  await host.evaluate(h => h.value = 2);
+  assert.ok(await more.isDisabled());
+  await host.evaluate(h => h.closest('form').reset());
+  assert.equal(await host.evaluate(h => h.value), .5);
+  assert.ok(await more.isEnabled());
+  await host.evaluate(h => h.disabled = true);
+  assert.equal(await host.evaluate(h => new FormData(h.closest('form')).has('qty')), false);
+});
+
+test('progress retains native semantics and a static indeterminate state under reduced motion', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-progress max="100" label="Loading"></lg-progress>');
+  const bar = page.locator('lg-progress');
+  assert.equal(await bar.evaluate(b => b.control.position), -1);
+  assert.equal(await bar.evaluate(b => b.getAnimations({ subtree: true }).length), 0);
+  assert.deepEqual(await bar.evaluate(b => {
+    b.value = 50;
+    const half = b.control.position;
+    const width = b.fill.getBoundingClientRect().width / b.track.clientWidth;
+    b.value = 150;
+    const max = b.value;
+    b.value = null;
+    return [half, width, max, b.control.position];
+  }), [.5, .5, 100, -1]);
+});
+
+test('scroll edges disappear at their bounds and expose focused rows', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-scroll-area label="Rows" style="height:120px">' +
+    Array.from({ length: 10 }, (_, i) => '<button style="display:block;height:36px">' + i + '</button>').join('') + '</lg-scroll-area>');
+  const area = page.locator('lg-scroll-area');
+  assert.deepEqual(await area.evaluate(a => {
+    const edges = () => ['--lg-top','--lg-bottom'].map(k => parseFloat(a.style.getPropertyValue(k)) > 0);
+    const initial = edges();
+    a.scrollTop = 110;
+    a.refresh();
+    const middle = edges();
+    a.children[4].focus();
+    const visible = a.children[4].getBoundingClientRect().bottom <= a.getBoundingClientRect().bottom - 27;
+    a.scrollTop = a.scrollHeight;
+    a.refresh();
+    return [initial, middle, visible, edges()];
+  }), [[false,true], [true,true], true, [true,false]]);
+});
+
+test('context menu fits the viewport, skips disabled items and returns keyboard focus', async ({ page, base }) => {
+  await page.setViewportSize({ width: 320, height: 460 });
+  await mountFields(page, base, '<lg-context-menu><button slot="trigger" style="position:fixed;bottom:0;right:0">File</button>' +
+    '<button disabled>One</button><button value="2">Two</button><button value="3">Three</button></lg-context-menu>');
+  const menu = page.locator('lg-context-menu');
+  const trigger = menu.locator('[slot=trigger]');
+  await menu.evaluate(m => m.addEventListener('select', e => m.dataset.value = e.detail.value));
+  await trigger.click({ button: 'right' });
+  const rect = await menu.locator('[role=menu]').boundingBox();
+  assert.ok(rect.x >= 0 && rect.x + rect.width <= 320 && rect.y + rect.height <= 460);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Two');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  assert.equal(await menu.getAttribute('data-value'), '3');
+  await trigger.press('Shift+F10');
+  assert.equal(await menu.evaluate(m => m.open), true);
+  await page.keyboard.press('Escape');
+  assert.ok(await trigger.evaluate(t => t === document.activeElement));
+  await trigger.dispatchEvent('pointerdown', { pointerType: 'touch', isPrimary: true, button: 0 });
+  await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+  await page.waitForTimeout(550);
+  assert.equal(await menu.evaluate(m => m.open), false);
+  await trigger.dispatchEvent('pointerdown', { pointerType: 'touch', isPrimary: true, button: 0 });
+  await menu.locator('[role=menu]').waitFor({ state: 'visible' });
+});
+
+test('dynamic choices preserve selection and abort stale searches', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-search></lg-search><lg-select multiple searchable name="days"><option value="a" selected>A</option></lg-select></form>');
+  const select = page.locator('lg-select');
+  await select.evaluate(s => {
+    s.setOptions([{ label: 'Alpha', value: 'a' }]);
+    s.append(new Option('Beta', 'b'));
+    s.show();
+  });
+  await select.locator('input').fill('be');
+  await select.locator('[role=option]').click();
+  assert.deepEqual(await select.evaluate(s => new FormData(s.closest('form')).getAll('days')), ['a','b']);
+  await page.keyboard.press('Escape');
+  assert.equal(await select.locator('input').inputValue(), '');
+  const search = page.locator('lg-search');
+  assert.deepEqual(await search.evaluate(async s => {
+    s.append(new Option('Late'));
+    s.show();
+    const late = s.list.panel.textContent;
+    let pending, old;
+    s.provider = (query, { signal }) => query === 'a' ? new Promise(resolve => {
+      pending = resolve;
+      old = signal;
+    }) : ['fresh'];
+    s.control.value = 'a';
+    s.show();
+    await Promise.resolve();
+    s.control.value = 'ab';
+    s.show();
+    pending(['stale']);
+    await new Promise(requestAnimationFrame);
+    return [late, old.aborted, s.list.panel.textContent];
+  }), ['Late', true, 'fresh']);
+});
+
+test('range handles clamp independently and date wheels accept numeric entry', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-slider range show-value name="price" value="10" end="75" step="5" start-label="From" end-label="To"></lg-slider>' +
+    '<lg-datepicker mode="month" value="2025-06" name="month" time="12:30" time-name="clock"></lg-datepicker></form>');
+  const start = page.getByRole('slider', { name: 'From' });
+  const end = page.getByRole('slider', { name: 'To' });
+  const slider = page.locator('lg-slider');
+  assert.deepEqual(await slider.evaluate(s => {
+    s.values = [0, 5];
+    const pair = s.values;
+    s.values = [10, 75];
+    return pair;
+  }), [0, 5]);
+  await start.press('End');
+  assert.equal(await start.inputValue(), '75');
+  await start.press('ArrowLeft');
+  await end.press('Home');
+  assert.equal(await end.inputValue(), '70');
+  await end.press('ArrowRight');
+  await page.locator('[data-part=minute]').pressSequentially('45');
+  await page.locator('[data-part=month]').pressSequentially('11');
+  const data = () => page.evaluate(() => [...new FormData(document.querySelector('form')).values()]);
+  assert.deepEqual(await data(), ['70', '75', '12:45', '2025-11']);
+  await page.evaluate(() => document.querySelector('form').reset());
+  assert.deepEqual(await data(), ['10', '75', '12:30', '2025-06']);
+});
+
+test('toast backlog waits for a slot, expands and supports Undo and Escape', async ({ page, base }) => {
+  await mountFields(page, base, '');
+  await page.evaluate(() => {
+    window.undo = 0;
+    window.notes = Array.from({ length: 6 }, (_, i) => window.lg.toast('Note ' + i, {
+      duration: 0, action: { label: 'Undo', onClick: () => window.undo++ },
+    }));
+  });
+  const notes = page.locator('lg-toast:visible');
+  assert.equal(await notes.count(), 3);
+  await page.getByText('+3', { exact: true }).click();
+  assert.equal(await notes.count(), 6);
+  await page.getByRole('button', { name: 'Undo' }).first().click();
+  assert.equal(await page.evaluate(() => window.undo), 1);
+  await notes.first().press('Escape');
+  assert.equal(await notes.count(), 4);
+  await page.locator('.lg-toast-region > button').click();
+  assert.equal(await notes.count(), 3);
+  await page.evaluate(() => window.notes.forEach(n => n.close()));
+  assert.equal(await notes.count(), 0);
+});
+
+test('horizontal wheel gestures wrap a looping carousel and vertical scroll compacts the tab bar', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-carousel loop><div>1</div><div>2</div></lg-carousel>' +
+    '<lg-scroll-area id="rows" style="height:100px"><div style="height:600px"></div></lg-scroll-area>' +
+    '<lg-tabbar collapse-on-scroll="#rows"><button>A</button><button>B</button></lg-tabbar>');
+  const el = page.locator('lg-carousel');
+  await el.locator('.lg-carousel__view').dispatchEvent('wheel', { deltaX: -50, deltaY: 1 });
+  assert.equal(await el.evaluate(c => c.index), 1);
+  await el.locator('.lg-carousel__view').dispatchEvent('wheel', { deltaX: 2, deltaY: 60 });
+  assert.equal(await el.evaluate(c => c.index), 1);
+  await page.locator('#rows').evaluate(a => a.scrollTop = 48);
+  await page.waitForSelector('lg-tabbar[data-compact]');
+  await page.locator('#rows').evaluate(a => a.scrollTop = 25);
+  await page.waitForSelector('lg-tabbar[data-compact]', { state: 'detached' });
+});
+
+
+test('WebGL shares optics, idles, restores alpha and smooths fine stripes after context loss', async ({ page, base }) => {
+  await mountFields(page, base, '<canvas width="128" height="64"></canvas>');
+  const result = await page.evaluate(async () => {
+    const { createGlassRenderer } = await import('/lib/glass-webgl.js');
+    const canvas = document.querySelector('canvas');
+    const src = canvas.cloneNode();
+    const ctx = src.getContext('2d');
+    const r = createGlassRenderer(canvas, src, { pixelRatio: 1, quality: 'low' });
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    let draws = 0, maps = 0;
+    const upload = gl.texImage2D.bind(gl), draw = gl.drawArrays.bind(gl);
+    gl.texImage2D = (...args) => {
+      if (args.length === 6 && args[5] !== src) maps++;
+      return upload(...args);
+    };
+    gl.drawArrays = (...args) => { draws++; return draw(...args); };
+    const lens = { x: 0, y: 0, width: 64, height: 64, radius: 10, blur: 12, refraction: 0 };
+    r.setLenses([lens, { ...lens, x: 64 }]);
+    const pixels = new Uint8Array(32 * 4);
+    const sample = () => {
+      r.render();
+      gl.readPixels(16, 32, 32, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels[3];
+    };
+    const empty = sample();
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    ctx.fillRect(0, 0, 128, 64);
+    r.markSourceDirty();
+    const half = sample();
+    r.updateLens(0, { opaque: true });
+    const opaque = sample();
+    r.updateLens(0, { opaque: false });
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 128, 64);
+    ctx.fillStyle = 'black';
+    for (let x = 0; x < 128; x += 4) ctx.fillRect(x, 0, 2, 64);
+    r.markSourceDirty();
+    r.updateLens(0, { specular: .3 });
+    sample();
+    const stripe = pixels.filter((_, i) => i % 4 === 0);
+    const shared = maps;
+    const frames = async () => { for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame); };
+    r.start();
+    await frames();
+    const count = draws;
+    await frames();
+    const idle = draws - count;
+    r.updateLens(1, { x: 60 });
+    await frames();
+    const wake = draws > count;
+    const cycles = gl.getExtension('WEBGL_lose_context') ? 2 : 0;
+    const restoredFrames = [];
+    canvas.style.backgroundSize = 'cover';
+    for (let i = 0; i < cycles; i++) {
+      const ext = gl.getExtension('WEBGL_lose_context');
+      const event = name => new Promise(resolve => canvas.addEventListener(name, resolve, { once: true }));
+      const lost = event('webglcontextlost');
+      ext.loseContext();
+      await lost;
+      const restored = event('webglcontextrestored');
+      if (i === 0) {
+        const deadline = performance.now() + 1500;
+        while (!canvas.style.backgroundImage && performance.now() < deadline) await new Promise(requestAnimationFrame);
+        if (!canvas.style.backgroundImage.includes('blob:')) throw new Error('Missing source preview');
+      } else await new Promise(resolve => setTimeout(resolve, 100));
+      ext.restoreContext();
+      await restored;
+      restoredFrames.push(sample() === 255 && !canvas.style.backgroundImage && canvas.style.backgroundSize === 'cover');
+    }
+    const after = sample(), error = gl.getError();
+    const matches = stripe.every((v, i) => pixels[i * 4] === v);
+    r.destroy();
+    return { empty, half, opaque, restored: restoredFrames.every(Boolean), shared, idle, wake, after, matches, error, range: Math.max(...stripe) - Math.min(...stripe) };
+  });
+  assert.ok(result.range < 12, JSON.stringify(result));
+  assert.deepEqual({ ...result, range: 0 }, { empty: 0, half: 128, opaque: 255, restored: true, shared: 1, idle: 0, wake: true, after: 255, matches: true, error: 0, range: 0 });
+});
+
+test('responsive image and CSS backdrop styles update without remounting controls', async ({ page, base }) => {
+  await mountFields(page, base, '<style>#photo{object-position:left}#art{background-size:50% auto}' +
+    '@media(max-width:500px){#photo{object-position:right}#art{background-size:75% auto}}</style>' +
+    '<img id="photo" src="/images/city-1200.jpg" width="80" height="80"><div id="art"></div>' +
+    '<lg-button backdrop="#photo">A</lg-button><lg-button backdrop="#art">B</lg-button>');
+  const positions = () => page.evaluate(() => [...document.querySelectorAll('lg-button .lg-surface__copy')].map(
+    n => n.style.objectPosition || n.style.backgroundSize));
+  await page.waitForFunction(() => document.querySelectorAll('lg-button .lg-surface__copy').length === 2);
+  assert.deepEqual(await positions(), ['0% 50%', '50% auto']);
+  await page.setViewportSize({ width: 380, height: 720 });
+  await page.waitForFunction(() => document.querySelector('lg-button .lg-surface__copy').style.objectPosition === '100% 50%');
+  assert.deepEqual(await positions(), ['100% 50%', '75% auto']);
+});
+
+
+test('reopening a returning popover preserves the glass and drops it after the last close', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-popover><button slot="trigger">Show</button><p>Info</p></lg-popover>');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const pop = page.locator('lg-popover');
+  const status = await pop.evaluate(async p => {
+    p.show();
+    const animation = p.animation;
+    await animation.finished;
+    p.close();
+    await new Promise(requestAnimationFrame);
+    p.show();
+    const resumed = p.animation === animation;
+    await p.animation.finished;
+    const visible = !p.panel.hidden && !!p.surface.mode && !p.panel.inert;
+    p.close();
+    await p.animation.finished;
+    await new Promise(requestAnimationFrame);
+    return [resumed, visible, p.panel.hidden, p.surface.mode, p.open];
+  });
+  assert.deepEqual(status, [true, true, true, null, false]);
+});
+
+test('toast focus pauses its timer and horizontal swipes dismiss without firing an action', async ({ page, base }) => {
+  await mountFields(page, base, '');
+  await page.evaluate(() => {
+    window.lg.toast('Pause', { duration: 180 }).element.focus();
+  });
+  await page.waitForTimeout(260);
+  const note = page.locator('lg-toast');
+  assert.equal(await note.count(), 1);
+  await note.evaluate(t => t.blur());
+  await note.waitFor({ state: 'detached' });
+  await page.evaluate(() => {
+    window.actions = 0;
+    window.lg.toast('Undo last edit', { duration: 0, progress: .5, action: { label: 'Undo', onClick: () => window.actions++ } });
+  });
+  assert.equal(await note.locator('lg-progress').evaluate(b => b.control.position), .5);
+  await drag(page, 'lg-toast', 125);
+  await page.mouse.up();
+  assert.equal(await note.count(), 0);
+  assert.equal(await page.evaluate(() => window.actions), 0);
+});
+
+
+test('checkbox handles mixed state, select all, disabled rows, reset and native validation', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-checkbox select-all="files">All</lg-checkbox>' +
+    '<lg-checkbox name="files" value="one" checked>One</lg-checkbox>' +
+    '<lg-checkbox name="files" value="two" required>Two</lg-checkbox>' +
+    '<lg-checkbox name="files" value="three" disabled>Three</lg-checkbox></form>');
+  const all = page.getByRole('checkbox', { name: 'All' });
+  const state = () => page.evaluate(() => {
+    const form = document.querySelector('form');
+    const master = form.querySelector('lg-checkbox');
+    return [master.checked, master.indeterminate, new FormData(form).getAll('files'), form.checkValidity()];
+  });
+  assert.deepEqual(await state(), [false,true,['one'],false]);
+  await all.press('Space');
+  assert.deepEqual(await state(), [true,false,['one','two'],true]);
+  await page.getByText('All', { exact: true }).click();
+  assert.deepEqual(await state(), [false,false,[],false]);
+  await page.locator('lg-checkbox[value=two]').evaluate(c => c.checked = true);
+  assert.deepEqual(await state(), [false,true,['two'],true]);
+  await page.locator('form').evaluate(f => f.reset());
+  assert.deepEqual(await state(), [false,true,['one'],false]);
+  await page.locator('lg-checkbox[value=two]').evaluate(c => c.remove());
+  assert.deepEqual(await state(), [true,false,['one'],true]);
+  await page.locator('lg-checkbox[value=one]').evaluate(c => c.indeterminate = true);
+  assert.equal(await page.getByRole('checkbox', { name: 'One' }).evaluate(i => i.indeterminate), true);
+});
+
+test('radio group skips disabled options and aligns the lens with wrapped rows', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-radio-group style="width:180px" label="Delivery" required name="choice" value="a">' +
+    '<option value="a">First</option><option value="b" disabled>Disabled</option>' +
+    '<option value="c">A longer description that wraps across multiple lines</option></lg-radio-group></form>');
+  const group = page.getByRole('radiogroup', { name: 'Delivery' });
+  await group.evaluate(g => { g.changes = 0; g.addEventListener('change', () => g.changes++); g.focus(); });
+  await page.keyboard.press('ArrowDown');
+  assert.deepEqual(await group.evaluate(g => {
+    const row = g.inputs[2].parentNode.getBoundingClientRect();
+    const lens = g.band.getBoundingClientRect();
+    return [g.value, new FormData(g.closest('form')).get('choice'), g.changes, Math.abs(lens.top - row.top) < 1,
+      Math.abs(lens.height - row.height) < 1, row.height > 44];
+  }), ['c','c',1,true,true,true]);
+  await group.evaluate(g => { g.value = null; });
+  assert.equal(await group.evaluate(g => g.closest('form').checkValidity()), false);
+  await group.evaluate(g => g.closest('form').reset());
+  assert.equal(await group.evaluate(g => g.value), 'a');
+  await group.evaluate(g => g.disabled = true);
+  assert.equal(await group.evaluate(g => new FormData(g.closest('form')).has('choice')), false);
+});
+
+test('range slider merges visual lenses without merging native controls or form values', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-range-slider name="price" min="0" max="100" value="25" end="75" step="5" start-label="From" end-label="To" show-value></lg-range-slider></form>');
+  const range = page.locator('lg-range-slider');
+  const start = page.getByRole('slider', { name: 'From' });
+  const end = page.getByRole('slider', { name: 'To' });
+  assert.equal(await range.evaluate(r => r.hasAttribute('data-joined')), false);
+  await start.press('End');
+  assert.deepEqual(await range.evaluate(r => [r.values, r.hasAttribute('data-joined'), r.highCorner.style.opacity]), [[75,75],true,'0']);
+  await end.press('ArrowRight');
+  await start.press('ArrowLeft');
+  assert.deepEqual(await range.evaluate(r => new FormData(r.closest('form')).getAll('price')), ['70','80']);
+  await range.evaluate(r => r.closest('form').reset());
+  assert.deepEqual(await range.evaluate(r => r.values), [25,75]);
+  const rect = await range.boundingBox();
+  await drag(page, 'lg-range-slider', 32, 0, 18 + (rect.width-36)*.25);
+  await page.mouse.up();
+  const [a,b] = await range.evaluate(r => r.values);
+  assert.ok(a > 25 && a < b && b === 75);
+});
+
+test('time picker clamps each wheel, accepts numeric entry and restores form values', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-timepicker lang="zh-CN" name="meeting" min="08:30" max="18:15" value="12:20" label="Time"></lg-timepicker></form>');
+  const time = page.locator('lg-timepicker');
+  const hour = time.locator('[data-part=hour]'), minute = time.locator('[data-part=minute]');
+  assert.equal(await time.locator('[role=spinbutton]').count(), 2);
+  await hour.press('Home');
+  assert.equal(await time.evaluate(t => t.value), '08:30');
+  await hour.press('End');
+  assert.equal(await minute.getAttribute('aria-valuemax'), '15');
+  assert.equal(await time.evaluate(t => t.value), '18:15');
+  await hour.pressSequentially('09');
+  await minute.pressSequentially('45');
+  assert.equal(await time.evaluate(t => new FormData(t.closest('form')).get('meeting')), '09:45');
+  await drag(page, 'lg-timepicker [data-part=minute]', 0, -52);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.equal(await time.evaluate(t => t.value), '09:45');
+  await time.evaluate(t => t.closest('form').reset());
+  assert.equal(await time.evaluate(t => t.value), '12:20');
+  await time.evaluate(t => { t.disabled = true; });
+  assert.equal(await time.evaluate(t => new FormData(t.closest('form')).has('meeting')), false);
+});
+
+test('tooltip tracks the pointer, describes keyboard focus and cleans up on removal', async ({ page, base }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await mountFields(page, base, '<button id="target" aria-describedby="description" style="width:295px">Target</button>' +
+    '<lg-tooltip trigger="#target" delay="0">More details</lg-tooltip>');
+  const anchor = page.locator('#target');
+  const tip = page.getByRole('tooltip');
+  await anchor.hover({ position: { x: 14, y: 8 } });
+  await tip.waitFor();
+  const first = await tip.boundingBox();
+  await anchor.hover({ position: { x: 283, y: 8 } });
+  await page.waitForFunction(() => document.querySelector('[role=tooltip]').getBoundingClientRect().left > 100);
+  const next = await tip.boundingBox();
+  assert.ok(first.x >= 0 && next.x + next.width <= 320 && next.y >= 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await tip.count(), 0);
+  await page.mouse.move(1, 350);
+  await page.keyboard.press('Tab');
+  await tip.waitFor();
+  assert.equal(await anchor.evaluate(a => a === document.activeElement), true);
+  assert.match(await anchor.getAttribute('aria-describedby'), /^description lg-tip-/);
+  await page.locator('lg-tooltip').evaluate(t => t.remove());
+  assert.equal(await anchor.getAttribute('aria-describedby'), 'description');
+});
+
+test('tooltip cancels a moving touch, opens on hold and hides on release', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-tooltip><button slot="trigger">Details</button>Hint</lg-tooltip>');
+  const anchor = page.locator('button');
+  const down = { pointerType: 'touch', isPrimary: true, button: 0, clientX: 35, clientY: 22 };
+  await anchor.dispatchEvent('pointerdown', down);
+  await anchor.dispatchEvent('pointermove', { ...down, clientY: 60 });
+  await page.waitForTimeout(550);
+  const tip = page.getByRole('tooltip');
+  assert.equal(await tip.count(), 0);
+  await anchor.dispatchEvent('pointerup', down);
+  await anchor.dispatchEvent('pointerdown', down);
+  await tip.waitFor();
+  await anchor.dispatchEvent('pointerup', down);
+  assert.equal(await tip.count(), 0);
+});
+
+test('spinner respects reduced motion, label changes, custom sizing and remount', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-spinner label="Saving" size="56"></lg-spinner>');
+  const spinner = page.getByRole('status');
+  assert.equal(await spinner.textContent(), 'Saving');
+  assert.equal((await spinner.boundingBox()).width, 56);
+  assert.equal(await spinner.evaluate(s => s.getAnimations({ subtree: true }).length), 0);
+  await spinner.evaluate(s => { s.setAttribute('label', 'Loading'); s.remove(); document.body.append(s); });
+  assert.equal(await spinner.textContent(), 'Loading');
+  assert.equal(await spinner.locator('.lg-surface').count(), 1);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.equal(await spinner.evaluate(s => s.getAnimations({ subtree: true }).length), 1);
+});
+
+
+test('counter rolls through a carry, cancels stale glyphs and honors reduced motion', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-counter value="999" label="Total" lang="en-US"></lg-counter>');
+  const counter = page.locator('lg-counter');
+  assert.equal(await counter.evaluate(c => c.increment()), 1000);
+  assert.equal(await counter.getByRole('status').textContent(), 'Total 1,000');
+  assert.equal(await counter.locator('.lg-roll').textContent(), '1,000');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.ok(await counter.evaluate(c => {
+    c.increment(-1);
+    c.value = -12;
+    return c.querySelectorAll('.lg-roll__old').length;
+  }));
+  await counter.locator('.lg-roll__old').first().waitFor({ state: 'detached' });
+  assert.equal(await counter.locator('.lg-roll').textContent(), '-12');
+  await counter.evaluate(c => { c.setAttribute('digits', 2); c.value = 1.25; c.remove(); document.body.append(c); });
+  assert.equal(await counter.locator('.lg-roll').textContent(), '1.25');
+  assert.equal(await counter.locator('.lg-surface').count(), 1);
+});
+
+test('badge caps only the visible count and supports dots, labels and hide-zero', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-badge value="103" max="99" label="Unread" hide-zero></lg-badge><lg-badge>New</lg-badge>');
+  const badge = page.locator('lg-badge').first();
+  assert.equal(await badge.locator('.lg-roll').textContent(), '99+');
+  assert.equal(await badge.getByRole('status').textContent(), 'Unread 103');
+  assert.equal(await page.locator('lg-badge').last().getByRole('status').textContent(), 'New');
+  await badge.evaluate(b => { b.value = 0; });
+  assert.equal(await badge.isVisible(), false);
+  await badge.evaluate(b => { b.value = 1; b.dot = true; });
+  assert.equal(await badge.getByRole('status').textContent(), 'Unread');
+  assert.equal(await badge.locator('.lg-roll').textContent(), '');
+  assert.equal((await badge.boundingBox()).width, 10);
+});
+
+test('toolbar roves past disabled buttons, expands extra actions and restores focus', async ({ page, base }) => {
+  await mountFields(page, base, '<form><lg-toolbar label="Tools"><button>Start</button><button disabled>Skip</button>' +
+    '<button data-extra value="save">Save</button></lg-toolbar></form>');
+  const tools = page.getByRole('toolbar');
+  const more = tools.getByRole('button', { name: 'More actions' });
+  await tools.evaluate(t => t.addEventListener('select', e => { t.selected = e.detail.value; }));
+  assert.equal(await tools.locator('[data-extra]').isVisible(), false);
+  await tools.getByText('Start').press('ArrowRight');
+  assert.ok(await more.evaluate(b => b.matches(':focus')));
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  assert.equal(await tools.evaluate(t => t.selected), 'save');
+  await page.keyboard.press('Escape');
+  assert.equal(await more.getAttribute('aria-expanded'), 'false');
+  assert.ok(await more.evaluate(b => b.matches(':focus')));
+  await tools.evaluate(t => t.querySelector('[data-extra]').remove());
+  await more.waitFor({ state: 'hidden' });
+  assert.equal(await tools.locator('button[tabindex="0"]:visible').count(), 1);
+});
+
+test('sidebar retains accessible names when collapsed and follows navigation and scroll', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-sidebar label="Workspace" style="--lg-sidebar-height:160px">' +
+    '<button aria-current="page">Home</button><button disabled>Skip</button><button value="docs">Docs</button></lg-sidebar>');
+  const side = page.getByRole('navigation', { name: 'Workspace' });
+  assert.equal(await side.evaluate(s => s.value), 'Home');
+  await side.evaluate(s => s.addEventListener('change', () => s.count = (s.count || 0) + 1));
+  const handle = side.getByRole('button', { name: 'Toggle sidebar' });
+  await handle.click();
+  assert.equal(await handle.getAttribute('aria-expanded'), 'false');
+  assert.equal((await side.boundingBox()).width, 64);
+  await side.getByRole('button', { name: 'Home' }).press('ArrowDown');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await side.evaluate(s => [s.value, s.count]), ['docs', 1]);
+  assert.equal(await side.getByRole('button', { name: 'Docs' }).getAttribute('aria-current'), 'page');
+  await page.waitForFunction(() => parseFloat(document.querySelector('lg-scroll-area').style.getPropertyValue('--lg-top')) > 0);
+  await handle.click();
+  assert.equal(await side.locator('.lg-side__title').textContent(), 'Workspace');
+});
+
+test('speed dial flips near the viewport edge, restores focus and tears down on detach', async ({ page, base }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await mountFields(page, base, '<button id="outside">Outside</button><lg-speed-dial fixed label="Actions">' +
+    '<button disabled>Skip</button><button value="edit">Edit</button><button value="copy">Copy</button></lg-speed-dial>');
+  const dial = page.locator('lg-speed-dial');
+  const trigger = dial.getByRole('button');
+  await dial.evaluate(d => d.addEventListener('select', e => d.selected = e.detail.value));
+  await trigger.press('ArrowUp');
+  const menu = dial.getByRole('menu');
+  const box = await menu.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 320 && box.y + box.height < (await trigger.boundingBox()).y);
+  assert.equal(await page.evaluate(() => document.activeElement.value), 'edit');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  assert.equal(await dial.evaluate(d => d.selected), 'copy');
+  assert.ok(await trigger.evaluate(b => b.matches(':focus')));
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  assert.ok(await trigger.evaluate(b => b.matches(':focus')));
+  await trigger.click();
+  await page.locator('#outside').click();
+  assert.equal(await menu.isVisible(), false);
+  await dial.evaluate(d => { d.show(); d.remove(); document.body.append(d); d.disabled = true; d.show(); });
+  assert.ok(await trigger.isDisabled());
+  assert.equal(await dial.evaluate(d => d.open), false);
+});
+
+test('glass group joins nearby contours, preserves transparent gaps and recomputes on resize', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-glass-group gap="8" merge-distance="16"><button>A</button><button>B</button></lg-glass-group>');
+  const group = page.locator('lg-glass-group');
+  const pixels = await page.evaluate(() => {
+    const read = mergeDistance => {
+      const contours = [0, 56].map(x => ({ x, y: 0, width: 48, height: 48, radius: 20 }));
+      const { canvas } = window.lg.renderLensMap({ width: 104, height: 48, contours, mergeDistance });
+      const context = canvas.getContext('2d');
+      return [context.getImageData(52, 24, 1, 1).data[3], context.getImageData(2, 24, 1, 1).data[0]];
+    };
+    return [read(0), read(16)];
+  });
+  assert.equal(pixels[0][0], 0);
+  assert.equal(pixels[1][0], 255);
+  assert.notEqual(pixels[1][1], 128);
+  const mask = async () => await group.evaluate(g => g.querySelector('.lg-surface').style.maskImage);
+  await page.waitForFunction(() => document.querySelector('lg-glass-group > .lg-surface').style.maskImage);
+  const joined = await mask();
+  await group.evaluate(g => { g.mergeDistance = 0; });
+  await page.waitForFunction(prev => document.querySelector('lg-glass-group > .lg-surface').style.maskImage !== prev, joined);
+  const separate = await mask();
+  await group.evaluate(g => { g.querySelector('button').style.width = '120px'; });
+  await page.waitForFunction(prev => document.querySelector('lg-glass-group > .lg-surface').style.maskImage !== prev, separate);
+  await group.evaluate(g => { g.querySelectorAll('button').forEach(b => b.remove()); });
+  await group.locator('.lg-surface').waitFor({ state: 'hidden' });
+  await group.evaluate(g => { g.remove(); g.append(document.createElement('button')); document.body.append(g); });
+  assert.equal(await group.locator(':scope > .lg-surface:visible').count(), 1);
+});
+
+test('glass buttons share the group surface and regain their own lens when moved out', async ({ page, base }) => {
+  await mountFields(page, base, '<lg-glass-group><lg-button>One</lg-button><lg-button>Two</lg-button></lg-glass-group>');
+  const group = page.locator('lg-glass-group');
+  const first = page.getByRole('button', { name: 'One' });
+  assert.equal(await group.locator('.lg-surface:visible').count(), 1);
+  await first.evaluate(b => b.addEventListener('click', () => { b.clicked = true; }));
+  await first.click();
+  assert.ok(await first.evaluate(b => b.clicked));
+  await first.evaluate(b => document.body.append(b.closest('lg-button')));
+  assert.equal(await first.locator('.lg-surface:visible').count(), 1);
+  await first.evaluate(b => document.querySelector('lg-glass-group').append(b.closest('lg-button')));
+  assert.equal(await group.locator('.lg-surface:visible').count(), 1);
+});
+
+test('localized demos change counts and update shared glass spacing on a narrow screen', async ({ page, base }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '/zh-CN/docs/');
+  await page.locator('.demo-counter button').last().click();
+  assert.equal(await page.locator('lg-counter').evaluate(c => c.value), 1281);
+  const add = page.locator('.demo-badge button').last();
+  await add.click();
+  await add.click();
+  assert.equal(await page.locator('.demo-badge .lg-roll').textContent(), '99+');
+  const demo = page.locator('.demo-glass-group');
+  await demo.getByRole('slider', { name: '间距' }).press('End');
+  assert.equal(await demo.locator('lg-glass-group').getAttribute('gap'), '28');
+  assert.ok(await demo.locator('.lg-slider__bubble').evaluate(b => b.offsetHeight > 0 && b.offsetHeight < 30));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+
+
+test('contour maps and WebGL agree on two and three lenses, overlap and separation', async ({ page, base }) => {
+  await mountFields(page, base, '<canvas style="width:216px;height:64px"></canvas>');
+  const data = await page.evaluate(async () => {
+    const { createGlassRenderer } = await import('/lib/glass-webgl.js');
+    const canvas = document.querySelector('canvas');
+    const src = document.createElement('canvas');
+    src.getContext('2d').clearRect(0, 0, 216, 64);
+    const engine = createGlassRenderer(canvas, src, { pixelRatio: 1, mergeDistance: 16 });
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    const results = [];
+    for (const [n, gap, x] of [[2,12,66],[3,4,62],[2,20,70],[2,-48,8],[3,-48,8]]) {
+      const contours = Array.from({length:n}, (_,i) => ({ x:12+i*(48+gap), y:8, width:48, height:48, radius:20 }));
+      const { canvas:map } = lg.renderLensMap({width:216, height:64, contours, mergeDistance:16});
+      const cpu = map.getContext('2d').getImageData(x,32,1,1).data[3];
+      engine.setLenses(contours.map(c => ({...c, opaque:true, refraction:0, blur:0, specular:0})));
+      engine.render();
+      const pixel = new Uint8Array(4);
+      gl.readPixels(x,31,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+      results.push([cpu, pixel[3]]);
+    }
+    engine.destroy();
+    return results;
+  });
+  assert.deepEqual(data, [[255,255],[255,255],[0,0],[0,0],[0,0]]);
+});
+
+test('segments skip disabled choices and move monotonically across unequal widths', async ({page,base}) => {
+  await mountFields(page, base, '<lg-segmented><button>A</button><button disabled>B</button><button>C</button></lg-segmented>');
+  const host = page.locator('lg-segmented');
+  await host.locator('button').first().press('ArrowRight');
+  assert.deepEqual(await host.evaluate(h => [h.value, document.activeElement.textContent]), ['C','C']);
+  await page.evaluate(() => { document.body.innerHTML = '<style>.lg-seg__option:first-child{width:64px}.lg-seg__option:nth-child(2){width:176px}</style><lg-segmented><button>A</button><button>Long</button></lg-segmented>'; });
+  const a = await host.locator('button').first().boundingBox();
+  await page.mouse.move(a.x+32,a.y+15);
+  await page.mouse.down();
+  const centers = [];
+  for (const x of [93,95]) {
+    await page.mouse.move(a.x+x,a.y+15);
+    const r = await host.locator('.lg-lens-shadow').boundingBox();
+    centers.push(r.x+r.width/2-a.x);
+  }
+  await page.mouse.up();
+  assert.ok(Math.abs(centers[0]-93)<1 && Math.abs(centers[1]-95)<1, centers.join(','));
+});
+
+test('background crop updates without a window resize and changes auto ink', async ({page,base}) => {
+  await mountFields(page, base, '<div data-lg-backdrop="img" style="position:relative;width:140px;height:100px"><img style="width:140px;height:100px;object-fit:cover;object-position:0% 50%"><lg-panel tone="auto" style="position:absolute;inset:5px">Text</lg-panel></div>');
+  await page.evaluate(() => {
+    const c=document.createElement('canvas');
+    c.width=280; c.height=100;
+    const ctx=c.getContext('2d');
+    ctx.fillRect(0,0,140,100);
+    ctx.fillStyle='white'; ctx.fillRect(140,0,140,100);
+    document.querySelector('img').src=c.toDataURL();
+  });
+  await page.waitForSelector('lg-panel[data-lg-ink=light]');
+  await page.locator('div > img').first().evaluate(img => img.style.objectPosition='100% 50%');
+  await page.waitForSelector('lg-panel[data-lg-ink=dark]');
+  assert.equal(await page.locator('.lg-surface__copy').evaluate(el=>el.style.objectPosition), '100% 50%');
+});
+
+test('chips submit, reset, allow cancelled removal and transfer focus', async ({page,base}) => {
+  await mountFields(page, base, '<form><lg-chip removable name="tag" value="a" selected>One</lg-chip><lg-chip name="tag" value="b">Two</lg-chip></form>');
+  const chip = page.locator('lg-chip').first();
+  const values = () => page.evaluate(()=>new FormData(document.querySelector('form')).getAll('tag'));
+  assert.deepEqual(await values(), ['a']);
+  await chip.getByText('One').click();
+  assert.deepEqual(await values(), []);
+  await page.evaluate(()=>document.querySelector('form').reset());
+  assert.deepEqual(await values(), ['a']);
+  await chip.evaluate(h=>h.addEventListener('remove',e=>e.preventDefault(),{once:true}));
+  await chip.getByRole('button').click();
+  assert.equal(await page.locator('lg-chip').count(),2);
+  await chip.getByRole('checkbox').press('Delete');
+  assert.equal(await page.locator('lg-chip').count(),1);
+  assert.ok(await chip.getByRole('checkbox').evaluate(e=>e.matches(':focus')));
+});
+
+test('multiline field grows to its limit and keeps native validation, counter and reset', async ({page,base}) => {
+  await mountFields(page, base, '<form><lg-textarea label="Note" rows="2" max-rows="4" name="note" required maxlength="80" show-count>Hi</lg-textarea></form>');
+  const input = page.getByRole('textbox',{name:'Note'});
+  assert.equal(await input.inputValue(),'Hi');
+  assert.equal((await input.boundingBox()).height,48);
+  await input.fill('a\nb\nc\nd\ne');
+  assert.equal((await input.boundingBox()).height,96);
+  assert.equal(await page.locator('.lg-area__count').textContent(),'9 / 80');
+  assert.equal(await page.evaluate(()=>new FormData(document.querySelector('form')).get('note')),'a\nb\nc\nd\ne');
+  await input.fill('');
+  assert.ok(await input.evaluate(el=>el.validity.valueMissing));
+  await input.evaluate(el=>el.form.reset());
+  assert.equal(await input.inputValue(),'Hi');
+  assert.equal((await input.boundingBox()).height,48);
+});
+
+test('picker reuses the wheel and submits only enabled options', async ({page,base}) => {
+  await mountFields(page, base, '<form><lg-picker name="unit" label="Unit" value="m"><option value="s">Seconds</option><option disabled>Skip</option><option value="m">Minutes</option></lg-picker></form>');
+  const wheel = page.getByRole('spinbutton',{name:'Unit'});
+  assert.equal(await wheel.getAttribute('aria-valuetext'),'Minutes');
+  await wheel.press('Home');
+  const value = () => page.evaluate(()=>new FormData(document.querySelector('form')).get('unit'));
+  assert.equal(await value(),'s');
+  await wheel.press('ArrowUp');
+  assert.equal(await value(),'m');
+  await wheel.press('Home');
+  await page.locator('form').evaluate(f=>f.reset());
+  assert.equal(await value(),'m');
+  await page.locator('lg-picker').evaluate(h=>h.append(new Option('Hours','h')));
+  await wheel.press('End');
+  assert.equal(await value(),'h');
+  await page.locator('lg-picker').evaluate(h=>h.disabled=true);
+  assert.equal(await value(),null);
+});
+
+test('swipe actions support two rails, exclusivity, keyboard dismissal and opt-in full swipe', async ({page,base}) => {
+  const row = '<lg-swipe-actions><button slot="start" value="save">Save</button>Mail<button slot="end" value="archive">Archive</button></lg-swipe-actions>';
+  await mountFields(page,base,'<div>'+row+row+'</div>');
+  const first = page.locator('lg-swipe-actions').first();
+  const second = page.locator('lg-swipe-actions').last();
+  await first.evaluate(h=>{h.log=[];h.addEventListener('select',e=>h.log.push([e.detail.value,e.detail.fullSwipe]));});
+  await drag(page,'lg-swipe-actions:first-child',-280,0,300);
+  await page.mouse.up();
+  assert.equal(await first.evaluate(h=>h.side),'end');
+  await second.evaluate(h=>h.show('start'));
+  assert.equal(await first.evaluate(h=>h.side),null);
+  await page.keyboard.press('Escape');
+  assert.equal(await second.evaluate(h=>h.side),null);
+  await first.locator('.lg-swipe__toggle').press('ArrowRight');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await first.evaluate(h=>h.log),[['save',false]]);
+  await first.evaluate(h=>h.setAttribute('full-swipe',''));
+  await drag(page,'lg-swipe-actions:first-child',-280,0,300);
+  await page.mouse.up();
+  assert.deepEqual(await first.evaluate(h=>h.log),[['save',false],['archive',true]]);
+});
+
+test('group wakes for animation seeks and does not encode new masks while offscreen', async ({page,base}) => {
+  await mountFields(page,base,'<lg-glass-group gap="32"><button>A</button><button>B</button></lg-glass-group>');
+  const result = await page.evaluate(async () => {
+    const group = document.querySelector('lg-glass-group');
+    const root = group.querySelector('.lg-surface');
+    const frame = () => new Promise(requestAnimationFrame);
+    const wait = async condition => {
+      for (let i=0; i<60 && !condition(); ++i) await frame();
+      if (!condition()) throw Error('Group did not synchronize');
+    };
+    await wait(()=>root.style.maskImage);
+    const old = root.style.maskImage;
+    const a = group.lastElementChild.animate([{transform:'none'},{transform:'translateX(-48px)'}],{duration:1000,fill:'both'});
+    a.pause();
+    a.currentTime = 500;
+    await wait(()=>root.style.maskImage !== old);
+    a.cancel();
+    await wait(()=>root.style.maskImage === old);
+    group.style.cssText='position:absolute;top:5000px';
+    await wait(()=>group.surface.offscreen);
+    const encode = HTMLCanvasElement.prototype.toDataURL;
+    let count = 0;
+    HTMLCanvasElement.prototype.toDataURL = function(...args) { count++; return encode.apply(this,args); };
+    for (let i=0;i<6;i++) { group.setAttribute('gap',i+3); await frame(); await frame(); }
+    HTMLCanvasElement.prototype.toDataURL = encode;
+    group.style.top='10px';
+    await wait(()=>root.style.maskImage !== old);
+    return count;
+  });
+  assert.equal(result,0);
+});
+
+test('live sidebar and speed dial additions, removals and same-item label edits stay operable', async ({page,base}) => {
+  await mountFields(page,base,'<lg-sidebar><button value="a">A</button></lg-sidebar><lg-speed-dial><button>A</button></lg-speed-dial>');
+  await page.evaluate(()=>{
+    for(const host of document.querySelectorAll('lg-sidebar,lg-speed-dial')) {
+      const item=document.createElement('button'); item.textContent='B'; item.value='b'; host.append(item);
+    }
+  });
+  await page.locator('lg-sidebar [value=b]').click();
+  assert.equal(await page.locator('lg-sidebar').evaluate(h=>h.value),'b');
+  const dial = page.locator('lg-speed-dial');
+  await dial.locator('.lg-dial__trigger').click();
+  assert.equal(await dial.getByRole('menuitem').count(),2);
+  await dial.locator('[value=b]').evaluate(b=>b.textContent='Updated');
+  await dial.getByRole('menuitem',{name:'Updated'}).focus();
+  await dial.locator('[value=b]').evaluate(b=>b.remove());
+  assert.ok(await dial.locator('[role=menuitem]').evaluate(b=>b.matches(':focus')));
+  await page.keyboard.press('Escape');
+});
+
+test('layered background copies, adaptive frost and dynamic light update independently', async ({page,base}) => {
+  await mountFields(page,base,'<div style="width:120px;height:120px;position:relative"><img id="wall" style="width:120px;height:120px"><div id="layer" style="position:absolute;inset:0;background:linear-gradient(black,transparent)"></div><lg-panel lighting="dynamic" tone="auto" backdrop-layers="#wall,#layer" style="position:absolute;inset:0">Test</lg-panel></div>');
+  const panel = page.locator('lg-panel');
+  const update = async stripes => page.evaluate(stripes=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=120;
+    const ctx=canvas.getContext('2d');
+    for (let i=0;i<12;i++) {
+      ctx.fillStyle=stripes ? (i%2?'white':'black') : '#808080';
+      ctx.fillRect(i*10,0,10,120);
+    }
+    document.querySelector('#wall').src=canvas.toDataURL();
+  },stripes);
+  await update(false);
+  await page.waitForSelector('[data-lg-ink]');
+  assert.equal(await panel.locator('.lg-surface__copy').count(),2);
+  const blur=await panel.evaluate(h=>h.surface.glass.params.blur);
+  await update(true);
+  await page.waitForFunction(n=>document.querySelector('lg-panel').surface.glass.params.blur>n,blur);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await panel.hover();
+  await page.waitForFunction(()=>document.querySelector('.lg-light').style.getPropertyValue('--lg-light-x'));
+  await page.locator('#layer').evaluate(l=>l.style.background='black');
+  await page.waitForFunction(()=>document.querySelectorAll('.lg-surface__copy')[1].style.backgroundColor==='rgb(0, 0, 0)');
+});
+
+test('drag-select toolbar previews without committing until release', async ({page,base})=>{
+  await mountFields(page,base,'<lg-toolbar drag-select><button>A</button><button>B</button></lg-toolbar>');
+  const toolbar = page.locator('lg-toolbar');
+  await toolbar.evaluate(h=>{ h.log=[]; h.addEventListener('select',e=>h.log.push(e.detail.value)); });
+  await drag(page,'lg-toolbar',48);
+  assert.equal(await toolbar.locator('[data-lg-preview]').textContent(),'B');
+  assert.deepEqual(await toolbar.evaluate(h=>h.log),[]);
+  await page.mouse.up();
+  assert.deepEqual(await toolbar.evaluate(h=>h.log),['B']);
+});
+
+test('automatic quality restores full resolution after sustained slow updates', async ({page,base}) => {
+  await mountFields(page,base,'<div id="target" style="width:200px;height:128px"></div>');
+  const result = await page.evaluate(async () => {
+    const target = document.querySelector('#target');
+    const lens = lg.createGlass(target, {fit:true,quality:'auto',sync:true,maskTarget:target});
+    const readWidth = async () => {
+      const img = new Image();
+      img.src = target.style.maskImage.slice(5,-2);
+      await img.decode();
+      return img.width;
+    };
+    const wait = async condition => {
+      for (let i=0;i<80 && !condition();i++) await new Promise(requestAnimationFrame);
+      if (!condition()) throw Error('Map did not settle');
+    };
+    await wait(()=>target.style.maskImage);
+    const initial = target.style.maskImage;
+    const full = await readWidth();
+    let now = 1000;
+    try {
+      performance.now = () => now;
+      for (let i=0;i<7;i++) {
+        now += 35;
+        lens.update({refraction:i+2});
+      }
+    } finally { delete performance.now; }
+    await wait(()=>target.style.maskImage!==initial);
+    const low = await readWidth();
+    await wait(()=>target.style.maskImage===initial);
+    const restored = await readWidth();
+    lens.destroy();
+    return [full,low,restored];
+  });
+  assert.deepEqual(result,[200,150,200]);
+});
+
+test('dragging scrolled sheet content spends its scroll offset before pulling the sheet', async ({page,base}) => {
+  await page.setViewportSize({width:390,height:780});
+  await mountFields(page,base,'<lg-sheet snap-points=".4 .8"><div style="height:1200px">Rows</div></lg-sheet>');
+  const sheet = page.locator('lg-sheet');
+  const body = sheet.locator('.lg-overlay__body');
+  await sheet.evaluate(h => { h.show(); h.snapTo(1,true); h.body.scrollTop=60; });
+  const r = await body.boundingBox();
+  await page.mouse.move(r.x+45,r.y+48);
+  await page.mouse.down();
+  await page.mouse.move(r.x+45,r.y+88,{steps:4});
+  assert.deepEqual(await sheet.evaluate(h=>[h.body.scrollTop,h.motion.value]),[20,624]);
+  await page.mouse.move(r.x+45,r.y+358,{steps:6});
+  await page.mouse.up();
+  assert.deepEqual(await sheet.evaluate(h=>[h.body.scrollTop,h.snapIndex]),[0,0]);
+});
+
+test('page control follows a carousel and restores its slide on cancelled preview', async ({page,base}) => {
+  await mountFields(page,base,'<lg-carousel id="pics"><div>A</div><div>B</div><div>C</div></lg-carousel><lg-page-control for="pics"></lg-page-control>');
+  const h = page.locator('lg-page-control');
+  await h.evaluate(h => {
+    h.log = [];
+    h.addEventListener('change',e => h.log.push(e.detail.index));
+  });
+  await h.press('End');
+  assert.equal(await page.locator('#pics').evaluate(c => c.index),2);
+  await page.locator('#pics').evaluate(c => c.goTo(0));
+  assert.equal(await h.getAttribute('aria-valuenow'),'1');
+  const box = await h.locator('.lg-pages__dots').boundingBox();
+  await page.mouse.move(box.x+12,box.y+20);
+  await page.mouse.down();
+  await page.mouse.move(box.x+68,box.y+20,{steps:6});
+  assert.equal(await h.getAttribute('aria-valuenow'),'3');
+  assert.equal(await page.locator('#pics').evaluate(c => c.index),0);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.equal(await h.getAttribute('aria-valuenow'),'1');
+  await drag(page,'lg-page-control .lg-pages__dots',55,0,12);
+  await page.mouse.up();
+  assert.deepEqual(await h.evaluate(h => [h.count,h.index,h.log,document.getElementById('pics').index]),[3,2,[2,2],2]);
+});
+
+test('page control keeps a bounded window for many pages and supports RTL and disabled states', async ({page,base}) => {
+  await mountFields(page,base,'<lg-page-control dir="rtl" count="300" index="140"></lg-page-control>');
+  const h = page.locator('lg-page-control');
+  assert.equal(await h.locator('.lg-pages__dots > span').count(),7);
+  assert.equal(await h.locator('[data-small]').count(),2);
+  const dots = h.locator('.lg-pages__dots');
+  const r = await dots.boundingBox();
+  await page.mouse.move(r.x + r.width/2, r.y+12);
+  await page.mouse.down();
+  await page.mouse.move(r.x+10, r.y+12,{steps:6});
+  assert.ok(await dots.locator('span').last().evaluate(dot=>dot.hasAttribute('data-active')));
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await h.press('ArrowLeft');
+  assert.equal(await h.getAttribute('aria-valuetext'),'142 / 300');
+  await h.evaluate(h => { h.count = 8; h.disabled = true; });
+  await h.locator('.lg-pages__dots > span').first().click({force:true});
+  assert.equal(await h.evaluate(h => h.index),7);
+  await h.evaluate(h => { h.disabled = false; h.count = 0; });
+  assert.equal(await h.getAttribute('aria-disabled'),'true');
+  assert.equal(await h.getAttribute('aria-valuetext'),'0 / 0');
+  await h.evaluate(h => { h.remove(); h.index = 7; h.count = 9; document.body.append(h); });
+  assert.equal(await h.getAttribute('aria-valuetext'),'8 / 9');
+});
+
+test('edit menu follows scoped selections and gives custom actions a range without replacing the native menu', async ({page,base}) => {
+  await page.setViewportSize({width:320,height:480});
+  await mountFields(page,base,'<p id="text" tabindex="0">Select this</p><p id="other">Outside</p><lg-edit-menu for="text"><button value="copy">Copy</button><button data-extra value="all">Select all</button></lg-edit-menu>');
+  const h = page.locator('lg-edit-menu');
+  const bar = h.locator('lg-toolbar');
+  await h.evaluate(h => {
+    h.addEventListener('select',e => h.action=[e.detail.value,e.detail.text,e.detail.range.toString()]);
+    window.pick = id => {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById(id));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    window.pick('other');
+    h.show();
+  });
+  assert.equal(await h.evaluate(h => h.open),false);
+  await page.evaluate(() => window.pick('text'));
+  await bar.waitFor({state:'visible'});
+  assert.equal(await page.locator('#text').evaluate(t => t.dispatchEvent(new MouseEvent('contextmenu',{cancelable:true,bubbles:true}))),true);
+  await bar.locator('.lg-tools__more').click();
+  await bar.locator('[data-extra]').waitFor({state:'visible'});
+  const rect = await bar.boundingBox();
+  assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x+rect.width <= 320);
+  await bar.locator('[data-extra]').click();
+  assert.deepEqual(await h.evaluate(h => [h.open,...h.action]),[false,'all','Select this','Select this']);
+});
+
+test('edit menu handles keyboard access, Escape, disabling, detach and ignores password fields', async ({page,base}) => {
+  await mountFields(page,base,'<lg-edit-menu><p slot="target" tabindex="0">Text</p><button>Copy</button></lg-edit-menu><input type="password" value="ignore" id="field">');
+  const h = page.locator('lg-edit-menu');
+  await h.evaluate(h => { h.target.focus(); getSelection().selectAllChildren(h.target); h.show(); });
+  await page.keyboard.press('Alt+F10');
+  assert.equal(await h.evaluate(h=>h.contains(document.activeElement) && document.activeElement.localName === 'button'),true);
+  await page.keyboard.press('Escape');
+  assert.equal(await h.evaluate(h=>h.open),false);
+  await h.evaluate(h => { getSelection().selectAllChildren(h.target); h.show(); h.disabled = true; });
+  assert.equal(await h.evaluate(h=>h.open),false);
+  await h.evaluate(h => {
+    h.disabled = false;
+    h.setAttribute('for','field');
+    const field = h.target;
+    field.focus();
+    field.select();
+    h.show();
+  });
+  assert.equal(await h.evaluate(h=>h.open),false);
+  assert.equal(await h.evaluate(h=>{h.remove(); return h.listeners.signal.aborted;}),true);
+});
+
+test('edit menu closes as a nested scroll container clips the selection', async ({page,base}) => {
+  await mountFields(page,base,'<div id="clip" style="margin-top:190px;height:54px;overflow:auto">' +
+    '<p id="text">Selected</p><div style="height:500px"></div></div><lg-edit-menu for="text"><button>Edit</button></lg-edit-menu>');
+  const bar = page.locator('lg-edit-menu lg-toolbar');
+  await page.evaluate(()=>getSelection().selectAllChildren(document.getElementById('text')));
+  await bar.waitFor();
+  await page.locator('#clip').evaluate(n=>n.scrollTop = 150);
+  await bar.waitFor({state:'hidden'});
+});
+
+test('reorder list supports keyboard moves, fixed rows and cancellation without hijacking content', async ({page,base}) => {
+  await mountFields(page,base,'<lg-reorder-list handle-label="Move"><div data-value="a">A</div>' +
+    '<div data-value="b"><button type="button">B</button></div><div data-fixed data-value="c">C</div>' +
+    '<div data-value="d">D</div></lg-reorder-list>');
+  const host = page.locator('lg-reorder-list');
+  const values = () => host.evaluate(h=>h.values);
+  const handle = host.getByRole('button',{name:'Move A',exact:true});
+  await host.evaluate(h=>{
+    h.log=[];
+    h.addEventListener('reorder',e=>h.log.push([e.detail.from,e.detail.to,e.detail.item.dataset.value]));
+  });
+  await host.getByRole('button',{name:'B',exact:true}).click();
+  assert.deepEqual(await values(),['a','b','c','d']);
+  await handle.press('ArrowDown');
+  assert.deepEqual(await values(),['b','a','c','d']);
+  assert.ok(await handle.evaluate(b=>b.matches(':focus')));
+  await handle.press('End');
+  assert.deepEqual(await values(),['b','a','c','d']);
+  await handle.press('Space');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await host.evaluate(h=>h.log),[[0,1,'a']]);
+  assert.equal(await handle.getAttribute('aria-pressed'),'false');
+  await host.evaluate(h=>{h.disabled=true;});
+  assert.ok(await handle.isDisabled());
+  assert.equal(await host.evaluate(h=>h.move(0,1)),false);
+  await host.evaluate(h=>{h.disabled=false; h.remove(); document.body.append(h);});
+  assert.equal(await host.locator('.lg-reorder__handle').count(),4);
+  assert.equal(await host.locator('.lg-surface').count(),4);
+  await handle.click();
+  await host.getByRole('button',{name:'Move B'}).click();
+  assert.deepEqual(await values(),['a','b','c','d']);
+});
+
+test('reorder drag defers commits, cancels on escape and autoscrolls a constrained list', async ({page,base}) => {
+  await mountFields(page,base,'<lg-reorder-list style="max-height:180px;overflow:auto">' +
+    Array.from({length:8},(_,i)=>'<div data-value="'+i+'">Row '+i+'</div>').join('')+'</lg-reorder-list>');
+  const host = page.locator('lg-reorder-list');
+  const first = 'lg-reorder-list [data-value="0"] .lg-reorder__handle';
+  await drag(page,first,0,72);
+  assert.equal(await host.evaluate(h=>h.values[0]),'0');
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.equal(await host.evaluate(h=>h.values[0]),'0');
+  await drag(page,first,0,146);
+  await page.waitForFunction(()=>document.querySelector('lg-reorder-list').scrollTop>90);
+  await page.mouse.up();
+  assert.ok(await host.evaluate(h=>h.values.indexOf('0')>=4));
+  assert.equal(await host.locator('[data-lg-lift]').count(),0);
+});
+
+test('holding a handle lifts a row before movement and releasing in place leaves it at rest', async ({page,base}) => {
+  await mountFields(page,base,'<lg-reorder-list><div>A</div><div>B</div></lg-reorder-list>');
+  const h = page.locator('lg-reorder-list');
+  await h.locator('.lg-reorder__handle').first().hover();
+  await page.mouse.down();
+  await h.locator('[data-lg-lift]').waitFor();
+  await page.mouse.up();
+  assert.equal(await h.locator('[data-lg-lift]').count(),0);
+  assert.deepEqual(await h.evaluate(h=>h.values),['A','B']);
+});
+
+test('command palette filters groups and keywords, skips disabled commands and restores focus', async ({ page, base }) => {
+  await page.setViewportSize({ width: 320, height: 460 });
+  await mountFields(page, base, '<lg-command-palette placeholder="Find" empty-label="Nothing found">' +
+    '<button slot="trigger">Commands</button><section aria-label="File"><button value="save" data-keywords="store">Save</button>' +
+    '<button disabled>Archive</button><button value="print">Print</button></section>' +
+    '<section aria-label="Edit"><a href="#copy" aria-disabled="true">Copy</a></section></lg-command-palette>');
+  const host = page.locator('lg-command-palette');
+  const trigger = page.getByRole('button', { name: 'Commands' });
+  await host.evaluate(h => {
+    h.events = [];
+    h.addEventListener('select', e => h.events.push([e.detail.value, e.detail.item.textContent]));
+  });
+  await trigger.click();
+  const query = page.getByRole('combobox', { name: 'Find' });
+  assert.ok(await query.evaluate(q => q === document.activeElement));
+  assert.ok(await host.evaluate(h => h.panel.getBoundingClientRect().right <= innerWidth));
+  await query.fill('file STORE');
+  assert.deepEqual(await page.getByRole('option').allTextContents(), ['Save']);
+  assert.equal(await page.getByRole('group').count(), 1);
+  await query.fill('absent');
+  await query.press('Enter');
+  assert.equal(await page.getByRole('status').textContent(), 'Nothing found');
+  assert.equal(await query.getAttribute('aria-activedescendant'), null);
+  await query.fill('');
+  await query.press('ArrowDown');
+  assert.equal(await page.getByRole('option', { selected: true }).textContent(), 'Print');
+  await query.press('Enter');
+  assert.deepEqual(await host.evaluate(h => [h.open, h.events]), [false, [['print','Print']]]);
+  assert.ok(await trigger.evaluate(t => t === document.activeElement));
+  await trigger.click();
+  await page.getByRole('option', { name: 'Save' }).click();
+  assert.deepEqual(await host.evaluate(h => h.events.at(-1)), ['save','Save']);
+  await host.evaluate(h => { h.disabled = true; h.show(); });
+  assert.equal(await trigger.isDisabled(), true);
+  assert.equal(await host.evaluate(h => h.open), false);
+});
+
+test('command shortcut is opt-in, preserves editors and defers to IME composition', async ({ page, base }) => {
+  await mountFields(page, base, '<input><button id="origin">Origin</button><lg-command-palette>' +
+    '<button slot="trigger">Open</button><button>Run</button></lg-command-palette>');
+  const host = page.locator('lg-command-palette');
+  const origin = page.locator('#origin');
+  await origin.press('Control+k');
+  assert.equal(await host.evaluate(h => h.open), false);
+  await host.evaluate(h => h.setAttribute('shortcut',''));
+  await page.getByRole('textbox').press('Control+k');
+  assert.equal(await host.evaluate(h => h.open), false);
+  await origin.press('Control+k');
+  const query = page.getByRole('combobox');
+  await query.dispatchEvent('compositionstart');
+  await query.press('Enter');
+  await query.press('Escape');
+  assert.equal(await host.evaluate(h => h.open), true);
+  await query.dispatchEvent('compositionend');
+  await query.press('Escape');
+  assert.ok(await origin.evaluate(t => t === document.activeElement));
+  await host.evaluate(h => h.remove());
+  await origin.press('Control+k');
+  assert.equal(await page.getByRole('dialog').count(), 0);
+});
+
+test('hidden palettes leave shortcuts alone and hidden commands never receive keyboard selection', async ({page,base}) => {
+  await mountFields(page,base,'<div style="display:none"><lg-command-palette shortcut><button slot="trigger">Open</button>' +
+    '<button style="display:none">Skip</button><button>Use</button></lg-command-palette></div>');
+  const h = page.locator('lg-command-palette');
+  const shortcut = () => page.evaluate(() => document.body.dispatchEvent(
+    new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true,cancelable:true})));
+  assert.equal(await shortcut(),true);
+  assert.equal(await page.locator('dialog:modal').count(),0);
+  assert.ok(await h.evaluate(h => {
+    h.parentElement.style.display = '';
+    h.trigger.disabled = true;
+    h.refresh();
+    return h.trigger.disabled;
+  }));
+  await h.evaluate(h => h.trigger.disabled = false);
+  assert.equal(await shortcut(),false);
+  assert.equal(await h.locator('[aria-selected=true]').innerText(),'Use');
+  await h.evaluate(h => h.hidden = true);
+  assert.equal(await page.locator('dialog:modal').count(),0);
+  assert.ok(await h.locator('button[slot=trigger]').isHidden());
+});
+
+test('pull refresh starts only at the top, honors direction, threshold and cancellation', async ({page,base}) => {
+  await mountFields(page,base,'<lg-pull-refresh threshold="60">' +
+    '<button>Open</button><div style="height:600px">Rows</div></lg-pull-refresh>');
+  const host = page.locator('lg-pull-refresh');
+  await host.evaluate(h => {
+    h.events = 0;
+    h.addEventListener('refresh', e => {
+      h.events++;
+      e.detail.waitUntil(new Promise(resolve => { h.done = resolve; }));
+    });
+    h.scroller.scrollTop = 45;
+  });
+  await drag(page,'.lg-pull__list',0,85);
+  await page.mouse.up();
+  await host.evaluate(h => { h.scroller.scrollTop = 0; });
+  await drag(page,'.lg-pull__list button',0,85);
+  await page.mouse.up();
+  await drag(page,'.lg-pull__list',120,70);
+  await page.mouse.up();
+  // Horizontal text selection can scroll the Firefox scrollport near an edge.
+  await host.evaluate(h => { h.scroller.scrollTop = 0; });
+  await drag(page,'.lg-pull__list',0,42);
+  assert.equal(await host.getAttribute('data-state'),'pulling');
+  await page.mouse.up();
+  await drag(page,'.lg-pull__list',0,65);
+  assert.equal(await host.getAttribute('data-state'),'armed');
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await host.evaluate(h => [h.events,h.state]),[0,'idle']);
+  await drag(page,'.lg-pull__list',0,65);
+  await page.mouse.up();
+  assert.ok(await host.getByRole('button',{name:'Refreshing'}).isVisible());
+  await host.evaluate(h => { void h.refresh(); });
+  assert.deepEqual(await host.evaluate(h => [h.events,h.state]),[1,'pending']);
+  await host.evaluate(h => h.done());
+  assert.equal(await host.getAttribute('data-state'),'idle');
+});
+
+test('pull refresh supports keyboard retry and aborts on detach', async ({page,base}) => {
+  await mountFields(page,base,'<lg-pull-refresh label="Sync" pending-label="Syncing" error-label="Try again"></lg-pull-refresh>');
+  const host = page.locator('lg-pull-refresh');
+  await host.evaluate(h => {
+    h.calls = 0;
+    h.action = async signal => {
+      if (++h.calls === 1) throw new Error('offline');
+      if (h.calls === 3) {
+        h.signal = signal;
+        await new Promise(resolve => { h.done = resolve; });
+      }
+    };
+  });
+  await host.getByRole('button',{name:'Sync'}).press('Enter');
+  await host.getByRole('button',{name:'Try again'}).press('Space');
+  assert.deepEqual(await host.evaluate(h => [h.calls,h.state]),[2,'idle']);
+  await host.getByRole('button',{name:'Sync'}).click();
+  assert.ok(await host.getByRole('button',{name:'Syncing'}).isVisible());
+  assert.ok(await host.evaluate(h => {
+    h.remove();
+    document.body.append(h);
+    h.done();
+    return h.signal.aborted;
+  }));
+  await host.evaluate(h => { h.disabled = true; return h.refresh(); });
+  assert.deepEqual(await host.evaluate(h => [h.calls,h.state]),[3,'idle']);
+});
+
+test('text magnifier follows both ends of a selected line without changing native selection', async ({page,base}) => {
+  await page.setViewportSize({width:320,height:420});
+  await mountFields(page,base,'<lg-text-magnifier zoom="2"><p>Glass bends light.</p></lg-text-magnifier>');
+  const host = page.locator('lg-text-magnifier');
+  const lens = page.locator('.lg-mag__lens');
+  await host.evaluate(h => {
+    const node = h.querySelector('p').firstChild;
+    getSelection().setBaseAndExtent(node,0,node,5);
+  });
+  await lens.waitFor();
+  assert.equal(await lens.locator('.lg-mag__selection').textContent(),'Glass');
+  assert.ok(await lens.evaluate(l => l.inert && l.getAttribute('aria-hidden') === 'true' && getComputedStyle(l).pointerEvents === 'none'));
+  assert.equal(await page.evaluate(()=>getSelection().toString()),'Glass');
+  const rect = await lens.boundingBox();
+  assert.ok(rect.x>=0 && rect.y>=0 && rect.x+rect.width<=320 && rect.y+rect.height<=420);
+  await host.evaluate(h => {
+    const node = h.querySelector('p').firstChild;
+    getSelection().setBaseAndExtent(node,11,node,6);
+    h.zoom = 4;
+  });
+  await lens.locator('[data-back]').waitFor();
+  assert.equal(await lens.locator('.lg-mag__selection').innerText(),'bends');
+  assert.equal(await host.evaluate(h=>h.zoom),3);
+  await page.keyboard.press('Escape');
+  assert.equal(await lens.count(),0);
+  assert.equal(await page.evaluate(()=>getSelection().toString()),'bends');
+});
+
+test('text magnifier ignores controls, outside ranges and hidden text and cleans up on removal', async ({page,base}) => {
+  await mountFields(page,base,'<p id="outside">Outside</p><div id="sample"><input type="password" value="private">' +
+    '<textarea>ignore</textarea><span hidden>Hidden</span><p>Visible</p></div><lg-text-magnifier for="sample"></lg-text-magnifier>');
+  const host = page.locator('lg-text-magnifier');
+  assert.deepEqual(await host.evaluate(h => {
+    const results = [];
+    for (const tag of ['input','textarea','span','#outside']) {
+      const node = document.querySelector(tag);
+      if (node.select) { node.focus(); node.select(); }
+      else { document.activeElement.blur(); getSelection().selectAllChildren(node); }
+      h.show();
+      results.push(h.open);
+    }
+    getSelection().selectAllChildren(h.target.querySelector('p'));
+    h.show();
+    results.push(h.open,h.strip.textContent);
+    h.disabled = true;
+    results.push(h.open);
+    h.disabled = false;
+    h.show();
+    h.remove();
+    results.push(h.open,h.strip.textContent);
+    return results;
+  }),[false,false,false,false,true,'Visible',false,false,'']);
+  assert.equal(await page.locator('.lg-mag__lens').count(),0);
+});
+
+test('text magnifier follows a pointer drag and hides when its line scrolls out of view',async ({page,base}) => {
+  await mountFields(page,base,'<div id="clip" style="height:90px;overflow:auto;margin-top:170px">' +
+    '<lg-text-magnifier><p>Drag across this line of text.</p></lg-text-magnifier><div style="height:600px"></div></div>');
+  await drag(page,'lg-text-magnifier p',86,0,1);
+  await page.mouse.up();
+  const lens = page.locator('.lg-mag__lens');
+  await lens.waitFor();
+  assert.ok((await lens.locator('.lg-mag__selection').innerText()).startsWith('Drag'));
+  await page.locator('#clip').evaluate(n=>n.scrollTop = 152);
+  await lens.waitFor({state:'detached'});
+});
+
+test('morph shares one glass surface and hands keyboard focus back without submitting a form', async ({page,base}) => {
+  await mountFields(page,base,'<form><lg-morph label="Tools"><button slot="trigger">Open</button>' +
+    '<button disabled>Skip</button><button data-lg-close>Save</button><button data-lg-close>Cancel</button></lg-morph></form>');
+  const h = page.locator('lg-morph');
+  const trigger = h.locator('button[slot=trigger]');
+  await h.evaluate(h => {
+    h.log = [];
+    for (const type of ['open','close','submit']) h.parentElement.addEventListener(type,e => {
+      e.preventDefault();
+      h.log.push(e.type);
+    });
+  });
+  await trigger.press('Enter');
+  const group = h.getByRole('group',{name:'Tools'});
+  assert.ok(await group.isVisible());
+  assert.equal(await trigger.getAttribute('aria-controls'),await group.getAttribute('id'));
+  assert.equal(await trigger.getAttribute('aria-expanded'),'true');
+  assert.deepEqual(await h.evaluate(h => [h.open,document.activeElement.textContent,h.getAnimations({subtree:true}).length]),[true,'Save',0]);
+  await page.keyboard.press('Escape');
+  assert.ok(await trigger.evaluate(t => t === document.activeElement));
+  assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+  await trigger.click();
+  await group.getByRole('button',{name:'Save'}).click();
+  assert.deepEqual(await h.evaluate(h => h.log),['open','close','open','close']);
+  await h.evaluate(h => { h.disabled = true; h.show(); });
+  assert.ok(await trigger.isDisabled());
+  assert.ok(await group.isHidden());
+  await h.evaluate(h => { h.disabled = false; h.toggle(); h.disabled = true; });
+  assert.equal(await h.evaluate(h => h.open),false);
+  assert.equal(await h.locator('.lg-surface').count(),1);
+});
+
+test('morph reverses from its visible bounds and cleans up animations on detach', async ({page,base}) => {
+  await mountFields(page,base,'<div style="display:grid;place-items:center"><lg-morph>' +
+    '<button slot="trigger">+</button><input value="Draft"><button data-lg-close>Close</button></lg-morph></div>');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const h = page.locator('lg-morph');
+  const result = await h.evaluate(h => {
+    const frame = h.querySelector('.lg-morph__frame');
+    const initial = frame.getBoundingClientRect();
+    h.show();
+    const animation = frame.getAnimations()[0];
+    animation.pause();
+    animation.currentTime = 80;
+    const during = frame.getBoundingClientRect();
+    h.close();
+    const reversed = frame.getBoundingClientRect();
+    h.show();
+    const parent = h.parentElement;
+    h.remove();
+    const count = h.getAnimations({subtree:true}).length;
+    parent.append(h);
+    return [during.width > initial.width, Math.abs(during.left-reversed.left) < 1,
+      Math.abs(during.width-reversed.width) < 1,count,h.open,h.querySelector('input').value];
+  });
+  assert.deepEqual(result,[true,true,true,0,true,'Draft']);
+  assert.equal(await h.locator('.lg-surface').count(),1);
+  await h.evaluate(h=>h.close());
+  await h.evaluate(h=>Promise.all(h.getAnimations({subtree:true}).map(a=>a.finished)));
+  assert.equal(await h.evaluate(h=>h.open),false);
+});
+
+test('spotlight separates its clear opening from pointer and keyboard permissions', async ({page,base}) => {
+  await mountFields(page,base,'<button id="item">Target</button><lg-spotlight for="item" label="Guide" close-label="Exit">' +
+    '<button slot="trigger">Start</button>Choose this.</lg-spotlight>');
+  const h = page.locator('lg-spotlight');
+  const item = page.locator('#item');
+  await item.evaluate(n => {n.hits = 0; n.onclick = () => n.hits++;});
+  const trigger = h.locator('[slot=trigger]');
+  await trigger.click();
+  const exit = h.getByRole('button',{name:'Exit'});
+  assert.ok(await exit.evaluate(n=>n === document.activeElement));
+  await page.keyboard.press('Tab');
+  assert.ok(await exit.evaluate(n=>n === document.activeElement));
+  const box = await item.boundingBox();
+  await page.mouse.click(box.x+5,box.y+5);
+  assert.equal(await item.evaluate(n=>n.hits),0);
+  assert.ok(await trigger.evaluate(n=>n === document.activeElement));
+  await h.evaluate(h=>h.setAttribute('allow-interaction',''));
+  await trigger.click();
+  await page.keyboard.press('Tab');
+  assert.ok(await item.evaluate(n=>n === document.activeElement));
+  await item.click();
+  assert.equal(await item.evaluate(n=>n.hits),1);
+  await page.keyboard.press('Escape');
+  assert.equal(await h.evaluate(h=>h.open),false);
+  assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+});
+
+test('spotlight tracks moving targets, fits narrow screens and cleans up missing targets', async ({page,base}) => {
+  await page.setViewportSize({width:320,height:460});
+  await mountFields(page,base,'<div id="first">First</div><button id="last" style="position:absolute;bottom:8px;right:8px">Last</button>' +
+    '<lg-spotlight for="first" open padding="4">Read this note.</lg-spotlight>');
+  const h = page.locator('lg-spotlight');
+  const ring = h.locator('.lg-spot__ring');
+  await h.evaluate(h=>h.show('last'));
+  const last = page.locator('#last');
+  const rect = await last.boundingBox();
+  assert.ok(Math.abs((await ring.boundingBox()).x-rect.x+4)<1);
+  const panel = await h.getByRole('dialog').boundingBox();
+  assert.ok(panel.x >= 0 && panel.x+panel.width <= 320 && panel.y+panel.height < rect.y);
+  await last.evaluate(n=>n.style.transform='translate(-50px,-55px)');
+  await page.waitForFunction(x=>Math.abs(document.querySelector('.lg-spot__ring').getBoundingClientRect().left-x)<1,rect.x-54);
+  await last.evaluate(n=>n.remove());
+  await h.locator('[role=dialog]').waitFor({state:'hidden'});
+  assert.equal(await h.evaluate(h=>h.open),false);
+  await h.evaluate(h=>{h.show('first'); h.remove(); document.body.append(h);});
+  assert.equal(await h.evaluate(h=>h.open),false);
+  await h.evaluate(h=>{h.disabled=true; h.show();});
+  assert.equal(await h.evaluate(h=>h.open),false);
+});
+
+test('spotlight follows nested scrolling, dismisses clipped or hidden targets and restores its trigger', async ({page,base}) => {
+  await mountFields(page,base,'<div id="clip" style="margin-top:110px;height:90px;overflow:auto">' +
+    '<div style="height:30px"></div><div id="row" style="height:40px">Row</div><div style="height:200px"></div></div>' +
+    '<lg-spotlight for="row" padding="0"><button slot="trigger">Start</button>Guide</lg-spotlight>');
+  const h = page.locator('lg-spotlight');
+  const trigger = h.locator('[slot=trigger]');
+  await trigger.click();
+  const clip = page.locator('#clip');
+  await clip.evaluate(n=>n.scrollTop=40);
+  await page.waitForFunction(()=>document.querySelector('.lg-spot__ring').offsetHeight===30);
+  await clip.evaluate(n=>n.scrollTop=90);
+  await h.getByRole('dialog').waitFor({state:'hidden'});
+  assert.ok(await trigger.evaluate(n=>document.activeElement===n));
+  await clip.evaluate(n=>n.scrollTop=0);
+  await trigger.click();
+  await h.evaluate(h=>h.setAttribute('for','missing'));
+  assert.equal(await h.evaluate(h=>h.open),false);
+  await h.evaluate(h=>{h.show('row'); h.target.style.visibility='hidden';});
+  await h.getByRole('dialog').waitFor({state:'hidden'});
+  assert.ok(await trigger.evaluate(n=>document.activeElement===n));
+});
+
+test('large title pins within a local scrollport and keeps one heading and native actions', async ({page,base}) => {
+  await mountFields(page,base,'<form><div id="port" style="width:300px;height:200px;overflow:auto">' +
+    '<div style="height:28px"></div><lg-large-title label="Photos">' +
+    '<button slot="start">Back</button><h3>Albums</h3><button slot="end">Edit</button>' +
+    '</lg-large-title><div style="height:600px"></div></div></form>');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const title = page.locator('lg-large-title');
+  const port = page.locator('#port');
+  assert.equal(await title.getByRole('heading',{name:'Albums'}).count(),1);
+  assert.equal(await title.getAttribute('aria-label'),'Photos');
+  assert.equal(await title.locator('button').first().getAttribute('type'),'button');
+  await port.evaluate(el => el.scrollTop = 56);
+  await page.waitForFunction(()=>document.querySelector('lg-large-title').progress === .5);
+  const middle = await title.locator('h3').evaluate(h => parseFloat(getComputedStyle(h).fontSize));
+  assert.ok(middle > 18 && middle < 32);
+  await port.evaluate(el => el.scrollTop = 160);
+  await page.waitForFunction(()=>document.querySelector('lg-large-title').collapsed);
+  const rect = await title.locator('h3').boundingBox();
+  const box = await port.boundingBox();
+  assert.ok(Math.abs(rect.x + rect.width/2 - box.x - box.width/2) < 2);
+  assert.ok(Math.abs(rect.y + rect.height/2 - box.y - 26) < 2);
+  const edit = title.getByRole('button',{name:'Edit'});
+  await edit.evaluate(b => b.addEventListener('click',()=>b.previousElementSibling.textContent = 'Details'));
+  await edit.press('Enter');
+  assert.equal(await title.getByRole('heading',{name:'Details'}).count(),1);
+  await port.evaluate(el => el.scrollTop = 0);
+  await page.waitForFunction(()=>document.querySelector('lg-large-title').progress === 0);
+  assert.equal(await title.locator('h3').evaluate(h=>getComputedStyle(h).fontSize),'32px');
+});
+
+test('large title follows document scroll, an inset, long RTL labels and reduced motion on reconnect', async ({page,base}) => {
+  await page.setViewportSize({width:320,height:480});
+  await mountFields(page,base,'<div style="height:90px"></div><lg-large-title dir="rtl" style="--lg-title-top:12px">' +
+    '<a href="#back" slot="start">A long back link</a><h2>A very long title that cannot fit in a small space</h2>' +
+    '<button slot="end">Next</button></lg-large-title><div style="height:900px"></div>');
+  const title = page.locator('lg-large-title');
+  await page.evaluate(()=>window.scrollTo(0,100));
+  await page.waitForFunction(()=>document.querySelector('lg-large-title').collapsed);
+  assert.ok(await title.evaluate(h => {
+    const r = selector => h.querySelector(selector).getBoundingClientRect();
+    return r('h2').right <= r('a').left && r('h2').left >= r('button').right &&
+      Math.abs(r('.lg-title__bar').top-12)<1 && document.documentElement.scrollWidth <= innerWidth;
+  }));
+  await title.evaluate(h => {
+    const port = document.createElement('div');
+    port.style.cssText = 'overflow:auto;height:168px;width:230px';
+    const rows = document.createElement('div');
+    rows.style.height = '500px';
+    h.before(port);
+    h.style.removeProperty('--lg-title-top');
+    port.append(h,rows);
+  });
+  assert.equal(await title.evaluate(h=>h.progress),0);
+  assert.equal(await title.locator('.lg-surface').count(),1);
+  await title.evaluate(h=>h.parentElement.scrollTop=68);
+  await page.waitForFunction(()=>document.querySelector('lg-large-title').collapsed);
+  assert.ok(await title.evaluate(h=>h.parentElement.scrollWidth <= h.parentElement.clientWidth));
 });
 
 (async () => {

@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-외부 라이브러리 없이 웹 컴포넌트 15개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
+외부 라이브러리 없이 웹 컴포넌트 59개로 메뉴, 스위치, 렌즈에 리퀴드 글래스 효과를 적용하세요. 굴절과 흐림을 실시간으로 조절하고 생성된 HTML을 복사할 수 있습니다.
 
 [홈](https://liquidglass.dev/ko-KR/) · [예제](https://liquidglass.dev/ko-KR/#components) · [실험실](https://liquidglass.dev/ko-KR/#playground) · [문서](https://liquidglass.dev/ko-KR/docs/) · [핵심 API](https://liquidglass.dev/ko-KR/docs/#api) · [AI 에이전트 스킬](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -71,6 +71,50 @@
 - [`lg-slide-confirm`](https://liquidglass.dev/ko-KR/docs/#slide-confirm) — 화살표를 끝까지 끌어 놓으면 확인하고 중간에 놓으면 취소합니다. Enter 또는 스페이스 키로도 확인할 수 있습니다.
 - [`lg-sheet`](https://liquidglass.dev/ko-KR/docs/#sheet) — 손잡이를 끌거나 위아래 화살표 키로 높이를 조절합니다. 아래로 끌거나 Esc 키로 닫습니다.
 - [`lg-popover`](https://liquidglass.dev/ko-KR/docs/#popover) — 버튼에서 펼쳐지며 아래 공간이 부족하면 위에 표시됩니다. 바깥을 클릭하거나 Esc 키로 닫습니다.
+- [`lg-input`](https://liquidglass.dev/ko-KR/docs/#input) — 입력하면 오른쪽에 지우기 버튼이 분리됩니다. 지운 뒤에도 커서는 입력란에 남습니다.
+- [`lg-search`](https://liquidglass.dev/ko-KR/docs/#search) — 범위를 선택하고 입력해 결과를 좁히세요. 방향키로 이동하고 Enter로 선택하세요.
+- [`lg-select`](https://liquidglass.dev/ko-KR/docs/#select) — 방향키로 항목을 살펴보고 Enter로 선택하거나 Esc로 취소하세요.
+- [`lg-dialog`](https://liquidglass.dev/ko-KR/docs/#dialog) — 대화 상자에서 이름을 편집하세요. 배경이 흐려지고 닫으면 버튼으로 포커스가 돌아갑니다.
+- [`lg-tabbar`](https://liquidglass.dev/ko-KR/docs/#tabbar) — 하단 바의 렌즈를 드래그하고 놓아 화면을 전환하세요.
+- [`lg-datepicker`](https://liquidglass.dev/ko-KR/docs/#datepicker) — 열을 드래그하거나 방향키를 사용하세요. 휠은 관성으로 움직이며 월별 일수에 맞춰 날짜를 조정합니다.
+- [`lg-carousel`](https://liquidglass.dev/ko-KR/docs/#carousel) — 좌우로 밀거나 화살표를 눌러 사진을 바꾸세요. 유리 가장자리에서 이미지가 굴절됩니다.
+- [`lg-accordion`](https://liquidglass.dev/ko-KR/docs/#accordion) — 제목을 누르면 별도의 유리 패널이 열립니다. multiple 속성을 추가하면 여러 항목을 함께 열 수 있습니다.
+- [`lg-scroll-area`](https://liquidglass.dev/ko-KR/docs/#scroll-area) — 목록을 스크롤하면 내용이 더 있는 쪽의 가장자리만 흐려집니다.
+- [`lg-context-menu`](https://liquidglass.dev/ko-KR/docs/#context-menu) — 마우스 오른쪽 버튼을 클릭하거나 길게 누르거나 Shift+F10을 누르세요. Escape를 누르면 포커스가 돌아갑니다.
+- [`lg-stepper`](https://liquidglass.dev/ko-KR/docs/#stepper) — 버튼을 길게 누르거나 숫자를 직접 입력하세요.
+- [`lg-progress`](https://liquidglass.dev/ko-KR/docs/#progress) — 버튼으로 진행률을 조절하세요. value를 생략하면 대기 애니메이션이 표시됩니다.
+- [`lg-checkbox`](https://liquidglass.dev/ko-KR/docs/#checkbox) — 모두 선택하거나 개별 항목을 선택하세요. 일부만 선택하면 가로선이 표시됩니다.
+- [`lg-radio-group`](https://liquidglass.dev/ko-KR/docs/#radio-group) — 클릭하거나 방향키를 누르면 선택한 항목으로 렌즈가 이동합니다.
+- [`lg-range-slider`](https://liquidglass.dev/ko-KR/docs/#range-slider) — 양쪽 손잡이를 드래그하세요. 두 렌즈가 가까워지면 합쳐지고 멀어지면 분리됩니다.
+- [`lg-timepicker`](https://liquidglass.dev/ko-KR/docs/#timepicker) — 시와 분을 스크롤하거나 방향키와 숫자 키로 시간을 설정하세요.
+- [`lg-tooltip`](https://liquidglass.dev/ko-KR/docs/#tooltip) — 버튼에 마우스를 올리거나 키보드로 포커스하거나 길게 누르세요. Escape로 닫을 수 있습니다.
+- [`lg-spinner`](https://liquidglass.dev/ko-KR/docs/#spinner) — 빛이 움직여 작업 중임을 나타냅니다. 동작 줄이기를 켜면 정지 상태로 표시됩니다.
+- [`lg-counter`](https://liquidglass.dev/ko-KR/docs/#counter) — 값을 바꾸면 렌즈 뒤의 숫자가 위아래로 움직입니다.
+- [`lg-badge`](https://liquidglass.dev/ko-KR/docs/#badge) — 99를 넘으면 99+로 표시하고 화면 읽기 프로그램은 실제 값을 읽습니다.
+- [`lg-toolbar`](https://liquidglass.dev/ko-KR/docs/#toolbar) — 도구를 펼치고 방향키로 이동하세요.
+- [`lg-sidebar`](https://liquidglass.dev/ko-KR/docs/#sidebar) — 아이콘만 남기고 접을 수 있습니다. 스크롤하면 가장자리가 흐려집니다.
+- [`lg-speed-dial`](https://liquidglass.dev/ko-KR/docs/#speed-dial) — 작업을 펼치고 Esc 키로 기본 버튼에 초점을 되돌리세요.
+- [`lg-glass-group`](https://liquidglass.dev/ko-KR/docs/#glass-group) — 간격을 조절하여 세 유리 표면을 합치거나 분리하세요.
+- [`lg-swipe-actions`](https://liquidglass.dev/ko-KR/docs/#swipe-actions) — 좌우로 밀거나 메뉴 버튼과 방향키로 작업을 표시하세요.
+- [`lg-chip`](https://liquidglass.dev/ko-KR/docs/#chip) — 필터를 여러 개 선택하고 ×로 삭제하세요. 초기화하면 목록이 복원됩니다.
+- [`lg-textarea`](https://liquidglass.dev/ko-KR/docs/#textarea) — 메모를 입력하면 다섯 줄까지 늘어나며 글자 수가 표시됩니다.
+- [`lg-picker`](https://liquidglass.dev/ko-KR/docs/#picker) — 드래그, 스크롤 또는 방향키로 시간 단위를 선택하세요.
+- [`lg-reorder-list`](https://liquidglass.dev/ko-KR/docs/#reorder-list) — 핸들을 끌거나 핸들에 초점을 맞추고 ↑ 또는 ↓ 키로 이동하세요. Esc로 드래그를 취소합니다.
+- [`lg-page-control`](https://liquidglass.dev/ko-KR/docs/#page-control) — 표시점을 따라 밀어 미리 보고 손을 놓아 이동하세요. 방향키도 사용할 수 있습니다.
+- [`lg-command-palette`](https://liquidglass.dev/ko-KR/docs/#command-palette) — 구성 요소를 검색하고 Enter를 눌러 문서를 여세요. 입력란 밖에서는 ⌘K 또는 Ctrl+K로 열 수 있습니다.
+- [`lg-pull-refresh`](https://liquidglass.dev/ko-KR/docs/#pull-refresh) — 목록 맨 위에서 아래로 당겨 버튼이 파란색으로 바뀌면 놓거나 새로고침 버튼을 누르세요.
+- [`lg-edit-menu`](https://liquidglass.dev/ko-KR/docs/#edit-menu) — 텍스트를 선택해 복사하거나 강조하세요. Alt+F10으로 메뉴에 초점을 맞춥니다.
+- [`lg-morph`](https://liquidglass.dev/ko-KR/docs/#morph) — 글자 크기를 누르면 버튼이 도구 모음으로 바뀝니다. 크기를 조절한 후 닫기 또는 Esc를 누르세요.
+- [`lg-spotlight`](https://liquidglass.dev/ko-KR/docs/#spotlight) — 안내를 시작하면 풍경이 하나씩 강조됩니다. 강조된 풍경을 선택하거나 다음으로 이동하세요.
+- [`lg-large-title`](https://liquidglass.dev/ko-KR/docs/#large-title) — 목록을 스크롤하면 큰 제목이 작아지면서 유리 탐색 막대 안으로 들어갑니다. 화살표로 처음과 끝으로 이동하세요.
+- [`lg-text-magnifier`](https://liquidglass.dev/ko-KR/docs/#text-magnifier) — 글자를 드래그해 선택하면 돋보기가 선택 영역의 끝을 따라갑니다. Esc로 숨길 수 있습니다.
+- [`lg-token-input`](https://liquidglass.dev/ko-KR/docs/#token-input) — 목록에서 선택하거나 태그를 입력하고 Enter를 누르세요. 쉼표로 구분한 목록을 붙여넣으면 한 번에 추가됩니다.
+- [`lg-calendar`](https://liquidglass.dev/ko-KR/docs/#calendar) — 두 날짜를 선택해 기간을 지정하세요. Page Up과 Page Down으로 달을 바꿀 수 있습니다.
+- [`lg-submenu`](https://liquidglass.dev/ko-KR/docs/#submenu) — 파일 메뉴에서 이동할 위치를 선택하세요. 화살표 키로 탐색하고 Esc로 한 단계 돌아갑니다.
+- [`lg-selection-list`](https://liquidglass.dev/ko-KR/docs/#selection-list) — 체크박스를 따라 드래그하거나 Shift를 눌러 범위를 선택하세요. 위에 선택한 개수가 표시됩니다.
+- [`lg-split-view`](https://liquidglass.dev/ko-KR/docs/#split-view) — 구분선을 드래그하거나 방향키로 폭을 조절하세요. 좁은 화면에서는 앨범과 미리 보기 사이를 전환합니다.
+- [`lg-palette`](https://liquidglass.dev/ko-KR/docs/#palette) — 색상 견본을 누르거나 방향키로 선택하세요. 체크 표시와 색상 이름으로 선택을 확인할 수 있습니다.
+- [`lg-nav-stack`](https://liquidglass.dev/ko-KR/docs/#nav-stack) — 설정 화면을 열고 왼쪽 가장자리에서 쓸어 넘기거나 Esc를 눌러 돌아가세요. 페이지별 스크롤 위치가 유지됩니다.
 - [`lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel) — 콘텐츠를 담는 반투명 유리 카드입니다. 내부 컨트롤에는 `--lg-surface: transparent`를 쓰세요.
 - [`lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar) — 링크나 버튼으로 구성된 탐색 막대입니다. 유리 표시기는 포인터를 따라 움직이다가 포인터가 막대를 벗어나면 현재 항목(`aria-current="page"`)으로 돌아갑니다.
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar) — 메뉴 막대에서 메뉴를 열면 반투명 유리 패널이 나타납니다. 강조 표시가 항목 사이를 부드럽게 이동하며 방향키, Enter, Esc로 메뉴를 조작할 수 있습니다.
@@ -89,7 +133,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

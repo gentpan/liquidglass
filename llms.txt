@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass is a JavaScript library with 15 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
+> Liquid Glass is a JavaScript library with 59 dependency-free Web Components. It uses SVG displacement maps to simulate refraction and offers an optional WebGL renderer for video and canvas content.
 
 Load `components.min.js` once per page with `type="module"`. To refract a photo in Chrome, Edge, Safari and Firefox, set `data-lg-backdrop="img"` on the container that holds both the image and the glass component. An empty `data-lg-backdrop` uses the container’s CSS background.
 
 Without a specified backdrop, surfaces such as `lg-panel` refract the page underneath in Chromium. Safari and Firefox use `--lg-fallback`, which applies a frosted blur by default.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -31,6 +31,50 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 - [Slide to confirm `lg-slide-confirm`](https://liquidglass.dev/docs/#slide-confirm)
 - [Bottom sheet `lg-sheet`](https://liquidglass.dev/docs/#sheet)
 - [Popover `lg-popover`](https://liquidglass.dev/docs/#popover)
+- [Search `lg-search`](https://liquidglass.dev/docs/#search)
+- [Text input `lg-input`](https://liquidglass.dev/docs/#input)
+- [Select `lg-select`](https://liquidglass.dev/docs/#select)
+- [Dialog `lg-dialog`](https://liquidglass.dev/docs/#dialog)
+- [Tab bar `lg-tabbar`](https://liquidglass.dev/docs/#tabbar)
+- [Date picker `lg-datepicker`](https://liquidglass.dev/docs/#datepicker)
+- [Carousel `lg-carousel`](https://liquidglass.dev/docs/#carousel)
+- [Accordion `lg-accordion`](https://liquidglass.dev/docs/#accordion)
+- [Scroll area `lg-scroll-area`](https://liquidglass.dev/docs/#scroll-area)
+- [Context menu `lg-context-menu`](https://liquidglass.dev/docs/#context-menu)
+- [Stepper `lg-stepper`](https://liquidglass.dev/docs/#stepper)
+- [Progress `lg-progress`](https://liquidglass.dev/docs/#progress)
+- [Checkbox `lg-checkbox`](https://liquidglass.dev/docs/#checkbox)
+- [Radio group `lg-radio-group`](https://liquidglass.dev/docs/#radio-group)
+- [Range slider `lg-range-slider`](https://liquidglass.dev/docs/#range-slider)
+- [Time picker `lg-timepicker`](https://liquidglass.dev/docs/#timepicker)
+- [Tooltip `lg-tooltip`](https://liquidglass.dev/docs/#tooltip)
+- [Spinner `lg-spinner`](https://liquidglass.dev/docs/#spinner)
+- [Counter `lg-counter`](https://liquidglass.dev/docs/#counter)
+- [Badge `lg-badge`](https://liquidglass.dev/docs/#badge)
+- [Toolbar `lg-toolbar`](https://liquidglass.dev/docs/#toolbar)
+- [Sidebar `lg-sidebar`](https://liquidglass.dev/docs/#sidebar)
+- [Speed dial `lg-speed-dial`](https://liquidglass.dev/docs/#speed-dial)
+- [Glass group `lg-glass-group`](https://liquidglass.dev/docs/#glass-group)
+- [Swipe actions `lg-swipe-actions`](https://liquidglass.dev/docs/#swipe-actions)
+- [Chip `lg-chip`](https://liquidglass.dev/docs/#chip)
+- [Text area `lg-textarea`](https://liquidglass.dev/docs/#textarea)
+- [Wheel picker `lg-picker`](https://liquidglass.dev/docs/#picker)
+- [Reorder list `lg-reorder-list`](https://liquidglass.dev/docs/#reorder-list)
+- [Page control `lg-page-control`](https://liquidglass.dev/docs/#page-control)
+- [Command palette `lg-command-palette`](https://liquidglass.dev/docs/#command-palette)
+- [Pull to refresh `lg-pull-refresh`](https://liquidglass.dev/docs/#pull-refresh)
+- [Edit menu `lg-edit-menu`](https://liquidglass.dev/docs/#edit-menu)
+- [Shared element transition `lg-morph`](https://liquidglass.dev/docs/#morph)
+- [Spotlight `lg-spotlight`](https://liquidglass.dev/docs/#spotlight)
+- [Large title `lg-large-title`](https://liquidglass.dev/docs/#large-title)
+- [Text magnifier `lg-text-magnifier`](https://liquidglass.dev/docs/#text-magnifier)
+- [Token input `lg-token-input`](https://liquidglass.dev/docs/#token-input)
+- [Submenu `lg-submenu`](https://liquidglass.dev/docs/#submenu)
+- [Calendar `lg-calendar`](https://liquidglass.dev/docs/#calendar)
+- [Selection list `lg-selection-list`](https://liquidglass.dev/docs/#selection-list)
+- [Split view `lg-split-view`](https://liquidglass.dev/docs/#split-view)
+- [Colour palette `lg-palette`](https://liquidglass.dev/docs/#palette)
+- [Navigation stack `lg-nav-stack`](https://liquidglass.dev/docs/#nav-stack)
 - [Panel `lg-panel`](https://liquidglass.dev/docs/#panel)
 - [Navbar `lg-navbar`](https://liquidglass.dev/docs/#navbar)
 - [Menu bar & Menu `lg-menubar` `lg-menu`](https://liquidglass.dev/docs/#menubar)
@@ -45,7 +89,7 @@ Without a specified backdrop, surfaces such as `lg-panel` refract the page under
 - [Browser support](https://liquidglass.dev/docs/#support)
 - [Accessibility](https://liquidglass.dev/docs/#a11y)
 - [AI agent skill · liquid-glass-web](https://liquidglass.dev/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-1)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

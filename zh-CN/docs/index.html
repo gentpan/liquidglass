@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API</title>
-<meta name="description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 15 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
+<meta name="description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 59 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
 <meta name="keywords" content="Liquid Glass, 液态玻璃组件, HTML, React, Next.js, Vue, JavaScript API, TypeScript 类型声明, SVG 滤镜, WebGL 渲染">
 <link rel="canonical" href="https://liquidglass.dev/zh-CN/docs/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/docs/">
@@ -32,24 +32,24 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:title" content="Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API">
-<meta property="og:description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 15 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
+<meta property="og:description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 59 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="演示中的玻璃透镜让 Glass 字样和雪山轮廓看起来发生了弯曲。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API">
-<meta name="twitter:description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 15 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
+<meta name="twitter:description" content="查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 59 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="演示中的玻璃透镜让 Glass 字样和雪山轮廓看起来发生了弯曲。">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/zh-CN/docs/#page","url":"https://liquidglass.dev/zh-CN/docs/","name":"Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API","headline":"Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API","description":"查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 15 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。","inLanguage":"zh-CN","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, 液态玻璃组件, HTML, React, Next.js, Vue, JavaScript API, TypeScript 类型声明, SVG 滤镜, WebGL 渲染","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/zh-CN/","description":"用 15 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在线调整折射、模糊和高光，实时预览效果，复制生成的 HTML 或分享设置链接。"},"hasPart":[{"@type":"WebPageElement","name":"安装","url":"https://liquidglass.dev/zh-CN/docs/#install"},{"@type":"WebPageElement","name":"在 React、Next.js 和 Vue 中使用液态玻璃组件","url":"https://liquidglass.dev/zh-CN/docs/#frameworks"},{"@type":"WebPageElement","name":"React / Next.js","url":"https://liquidglass.dev/zh-CN/docs/#react"},{"@type":"WebPageElement","name":"Vue (Vite)","url":"https://liquidglass.dev/zh-CN/docs/#vue"},{"@type":"WebPageElement","name":"在图片上叠加玻璃效果","url":"https://liquidglass.dev/zh-CN/docs/#backdrops"},{"@type":"WebPageElement","name":"主题设置","url":"https://liquidglass.dev/zh-CN/docs/#theming"},{"@type":"WebPageElement","name":"开关 \u003clg-switch>","url":"https://liquidglass.dev/zh-CN/docs/#switch"},{"@type":"WebPageElement","name":"滑块 \u003clg-slider>","url":"https://liquidglass.dev/zh-CN/docs/#slider"},{"@type":"WebPageElement","name":"分段控件 \u003clg-segmented>","url":"https://liquidglass.dev/zh-CN/docs/#segmented"},{"@type":"WebPageElement","name":"按钮 \u003clg-button>","url":"https://liquidglass.dev/zh-CN/docs/#button"},{"@type":"WebPageElement","name":"操作按钮 \u003clg-action-button>","url":"https://liquidglass.dev/zh-CN/docs/#action-button"},{"@type":"WebPageElement","name":"滑动确认 \u003clg-slide-confirm>","url":"https://liquidglass.dev/zh-CN/docs/#slide-confirm"},{"@type":"WebPageElement","name":"底部面板 \u003clg-sheet>","url":"https://liquidglass.dev/zh-CN/docs/#sheet"},{"@type":"WebPageElement","name":"气泡弹层 \u003clg-popover>","url":"https://liquidglass.dev/zh-CN/docs/#popover"},{"@type":"WebPageElement","name":"面板 \u003clg-panel>","url":"https://liquidglass.dev/zh-CN/docs/#panel"},{"@type":"WebPageElement","name":"导航栏 \u003clg-navbar>","url":"https://liquidglass.dev/zh-CN/docs/#navbar"},{"@type":"WebPageElement","name":"菜单栏与菜单 \u003clg-menubar> \u003clg-menu>","url":"https://liquidglass.dev/zh-CN/docs/#menubar"},{"@type":"WebPageElement","name":"轻提示（Toast） toast()","url":"https://liquidglass.dev/zh-CN/docs/#toast"},{"@type":"WebPageElement","name":"Dock \u003clg-dock>","url":"https://liquidglass.dev/zh-CN/docs/#dock"},{"@type":"WebPageElement","name":"透镜 \u003clg-lens>","url":"https://liquidglass.dev/zh-CN/docs/#lens"},{"@type":"WebPageElement","name":"光学属性","url":"https://liquidglass.dev/zh-CN/docs/#optics"},{"@type":"WebPageElement","name":"核心 API","url":"https://liquidglass.dev/zh-CN/docs/#api"},{"@type":"WebPageElement","name":"WebGL glass-webgl.js","url":"https://liquidglass.dev/zh-CN/docs/#webgl"},{"@type":"WebPageElement","name":"浏览器支持","url":"https://liquidglass.dev/zh-CN/docs/#support"},{"@type":"WebPageElement","name":"无障碍","url":"https://liquidglass.dev/zh-CN/docs/#a11y"},{"@type":"WebPageElement","name":"AI 编程助手技能","url":"https://liquidglass.dev/zh-CN/docs/#skill"},{"@type":"WebPageElement","name":"致谢与许可证","url":"https://liquidglass.dev/zh-CN/docs/#credits"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/zh-CN/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/zh-CN/docs/#page","url":"https://liquidglass.dev/zh-CN/docs/","name":"Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API","headline":"Liquid Glass 中文文档｜HTML、React、Vue 接入与 JavaScript API","description":"查看 Liquid Glass 在 HTML、React 和 Vue 中的用法，查阅 59 个 Web 组件的属性与事件。了解 SVG 滤镜如何模拟折射，以及何时使用 WebGL。","inLanguage":"zh-CN","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, 液态玻璃组件, HTML, React, Next.js, Vue, JavaScript API, TypeScript 类型声明, SVG 滤镜, WebGL 渲染","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/zh-CN/","description":"用 59 个零依赖的 Web 组件为网页添加液态玻璃菜单、开关和透镜。在线调整折射、模糊和高光，实时预览效果，复制生成的 HTML 或分享设置链接。"},"hasPart":[{"@type":"WebPageElement","name":"安装","url":"https://liquidglass.dev/zh-CN/docs/#install"},{"@type":"WebPageElement","name":"在 React、Next.js 和 Vue 中使用液态玻璃组件","url":"https://liquidglass.dev/zh-CN/docs/#frameworks"},{"@type":"WebPageElement","name":"React / Next.js","url":"https://liquidglass.dev/zh-CN/docs/#react"},{"@type":"WebPageElement","name":"Vue (Vite)","url":"https://liquidglass.dev/zh-CN/docs/#vue"},{"@type":"WebPageElement","name":"在图片上叠加玻璃效果","url":"https://liquidglass.dev/zh-CN/docs/#backdrops"},{"@type":"WebPageElement","name":"主题设置","url":"https://liquidglass.dev/zh-CN/docs/#theming"},{"@type":"WebPageElement","name":"开关 \u003clg-switch>","url":"https://liquidglass.dev/zh-CN/docs/#switch"},{"@type":"WebPageElement","name":"滑块 \u003clg-slider>","url":"https://liquidglass.dev/zh-CN/docs/#slider"},{"@type":"WebPageElement","name":"分段控件 \u003clg-segmented>","url":"https://liquidglass.dev/zh-CN/docs/#segmented"},{"@type":"WebPageElement","name":"按钮 \u003clg-button>","url":"https://liquidglass.dev/zh-CN/docs/#button"},{"@type":"WebPageElement","name":"操作按钮 \u003clg-action-button>","url":"https://liquidglass.dev/zh-CN/docs/#action-button"},{"@type":"WebPageElement","name":"滑动确认 \u003clg-slide-confirm>","url":"https://liquidglass.dev/zh-CN/docs/#slide-confirm"},{"@type":"WebPageElement","name":"底部面板 \u003clg-sheet>","url":"https://liquidglass.dev/zh-CN/docs/#sheet"},{"@type":"WebPageElement","name":"气泡弹层 \u003clg-popover>","url":"https://liquidglass.dev/zh-CN/docs/#popover"},{"@type":"WebPageElement","name":"搜索框 \u003clg-search>","url":"https://liquidglass.dev/zh-CN/docs/#search"},{"@type":"WebPageElement","name":"输入框 \u003clg-input>","url":"https://liquidglass.dev/zh-CN/docs/#input"},{"@type":"WebPageElement","name":"下拉选择器 \u003clg-select>","url":"https://liquidglass.dev/zh-CN/docs/#select"},{"@type":"WebPageElement","name":"对话框 \u003clg-dialog>","url":"https://liquidglass.dev/zh-CN/docs/#dialog"},{"@type":"WebPageElement","name":"底部导航栏 \u003clg-tabbar>","url":"https://liquidglass.dev/zh-CN/docs/#tabbar"},{"@type":"WebPageElement","name":"日期选择器 \u003clg-datepicker>","url":"https://liquidglass.dev/zh-CN/docs/#datepicker"},{"@type":"WebPageElement","name":"轮播图 \u003clg-carousel>","url":"https://liquidglass.dev/zh-CN/docs/#carousel"},{"@type":"WebPageElement","name":"折叠面板 \u003clg-accordion>","url":"https://liquidglass.dev/zh-CN/docs/#accordion"},{"@type":"WebPageElement","name":"滚动区域 \u003clg-scroll-area>","url":"https://liquidglass.dev/zh-CN/docs/#scroll-area"},{"@type":"WebPageElement","name":"上下文菜单 \u003clg-context-menu>","url":"https://liquidglass.dev/zh-CN/docs/#context-menu"},{"@type":"WebPageElement","name":"数字步进器 \u003clg-stepper>","url":"https://liquidglass.dev/zh-CN/docs/#stepper"},{"@type":"WebPageElement","name":"进度条 \u003clg-progress>","url":"https://liquidglass.dev/zh-CN/docs/#progress"},{"@type":"WebPageElement","name":"复选框 \u003clg-checkbox>","url":"https://liquidglass.dev/zh-CN/docs/#checkbox"},{"@type":"WebPageElement","name":"单选组 \u003clg-radio-group>","url":"https://liquidglass.dev/zh-CN/docs/#radio-group"},{"@type":"WebPageElement","name":"范围滑块 \u003clg-range-slider>","url":"https://liquidglass.dev/zh-CN/docs/#range-slider"},{"@type":"WebPageElement","name":"时间选择器 \u003clg-timepicker>","url":"https://liquidglass.dev/zh-CN/docs/#timepicker"},{"@type":"WebPageElement","name":"提示气泡 \u003clg-tooltip>","url":"https://liquidglass.dev/zh-CN/docs/#tooltip"},{"@type":"WebPageElement","name":"加载指示器 \u003clg-spinner>","url":"https://liquidglass.dev/zh-CN/docs/#spinner"},{"@type":"WebPageElement","name":"数字计数器 \u003clg-counter>","url":"https://liquidglass.dev/zh-CN/docs/#counter"},{"@type":"WebPageElement","name":"玻璃徽标 \u003clg-badge>","url":"https://liquidglass.dev/zh-CN/docs/#badge"},{"@type":"WebPageElement","name":"浮动工具栏 \u003clg-toolbar>","url":"https://liquidglass.dev/zh-CN/docs/#toolbar"},{"@type":"WebPageElement","name":"玻璃侧边栏 \u003clg-sidebar>","url":"https://liquidglass.dev/zh-CN/docs/#sidebar"},{"@type":"WebPageElement","name":"浮动操作菜单 \u003clg-speed-dial>","url":"https://liquidglass.dev/zh-CN/docs/#speed-dial"},{"@type":"WebPageElement","name":"玻璃融合容器 \u003clg-glass-group>","url":"https://liquidglass.dev/zh-CN/docs/#glass-group"},{"@type":"WebPageElement","name":"侧滑操作 \u003clg-swipe-actions>","url":"https://liquidglass.dev/zh-CN/docs/#swipe-actions"},{"@type":"WebPageElement","name":"玻璃标签 \u003clg-chip>","url":"https://liquidglass.dev/zh-CN/docs/#chip"},{"@type":"WebPageElement","name":"多行输入框 \u003clg-textarea>","url":"https://liquidglass.dev/zh-CN/docs/#textarea"},{"@type":"WebPageElement","name":"通用滚轮选择器 \u003clg-picker>","url":"https://liquidglass.dev/zh-CN/docs/#picker"},{"@type":"WebPageElement","name":"拖动排序 \u003clg-reorder-list>","url":"https://liquidglass.dev/zh-CN/docs/#reorder-list"},{"@type":"WebPageElement","name":"分页控制 \u003clg-page-control>","url":"https://liquidglass.dev/zh-CN/docs/#page-control"},{"@type":"WebPageElement","name":"命令面板 \u003clg-command-palette>","url":"https://liquidglass.dev/zh-CN/docs/#command-palette"},{"@type":"WebPageElement","name":"下拉刷新 \u003clg-pull-refresh>","url":"https://liquidglass.dev/zh-CN/docs/#pull-refresh"},{"@type":"WebPageElement","name":"选区编辑菜单 \u003clg-edit-menu>","url":"https://liquidglass.dev/zh-CN/docs/#edit-menu"},{"@type":"WebPageElement","name":"共享元素过渡 \u003clg-morph>","url":"https://liquidglass.dev/zh-CN/docs/#morph"},{"@type":"WebPageElement","name":"聚焦引导 \u003clg-spotlight>","url":"https://liquidglass.dev/zh-CN/docs/#spotlight"},{"@type":"WebPageElement","name":"大标题导航 \u003clg-large-title>","url":"https://liquidglass.dev/zh-CN/docs/#large-title"},{"@type":"WebPageElement","name":"文本放大镜 \u003clg-text-magnifier>","url":"https://liquidglass.dev/zh-CN/docs/#text-magnifier"},{"@type":"WebPageElement","name":"多标签输入框 \u003clg-token-input>","url":"https://liquidglass.dev/zh-CN/docs/#token-input"},{"@type":"WebPageElement","name":"级联菜单 \u003clg-submenu>","url":"https://liquidglass.dev/zh-CN/docs/#submenu"},{"@type":"WebPageElement","name":"日历与日期范围 \u003clg-calendar>","url":"https://liquidglass.dev/zh-CN/docs/#calendar"},{"@type":"WebPageElement","name":"批量选择列表 \u003clg-selection-list>","url":"https://liquidglass.dev/zh-CN/docs/#selection-list"},{"@type":"WebPageElement","name":"可调分栏 \u003clg-split-view>","url":"https://liquidglass.dev/zh-CN/docs/#split-view"},{"@type":"WebPageElement","name":"色板选择器 \u003clg-palette>","url":"https://liquidglass.dev/zh-CN/docs/#palette"},{"@type":"WebPageElement","name":"局部导航栈 \u003clg-nav-stack>","url":"https://liquidglass.dev/zh-CN/docs/#nav-stack"},{"@type":"WebPageElement","name":"面板 \u003clg-panel>","url":"https://liquidglass.dev/zh-CN/docs/#panel"},{"@type":"WebPageElement","name":"导航栏 \u003clg-navbar>","url":"https://liquidglass.dev/zh-CN/docs/#navbar"},{"@type":"WebPageElement","name":"菜单栏与菜单 \u003clg-menubar> \u003clg-menu>","url":"https://liquidglass.dev/zh-CN/docs/#menubar"},{"@type":"WebPageElement","name":"轻提示（Toast） toast()","url":"https://liquidglass.dev/zh-CN/docs/#toast"},{"@type":"WebPageElement","name":"Dock \u003clg-dock>","url":"https://liquidglass.dev/zh-CN/docs/#dock"},{"@type":"WebPageElement","name":"透镜 \u003clg-lens>","url":"https://liquidglass.dev/zh-CN/docs/#lens"},{"@type":"WebPageElement","name":"光学属性","url":"https://liquidglass.dev/zh-CN/docs/#optics"},{"@type":"WebPageElement","name":"核心 API","url":"https://liquidglass.dev/zh-CN/docs/#api"},{"@type":"WebPageElement","name":"WebGL glass-webgl.js","url":"https://liquidglass.dev/zh-CN/docs/#webgl"},{"@type":"WebPageElement","name":"浏览器支持","url":"https://liquidglass.dev/zh-CN/docs/#support"},{"@type":"WebPageElement","name":"无障碍","url":"https://liquidglass.dev/zh-CN/docs/#a11y"},{"@type":"WebPageElement","name":"AI 编程助手技能","url":"https://liquidglass.dev/zh-CN/docs/#skill"},{"@type":"WebPageElement","name":"致谢与许可证","url":"https://liquidglass.dev/zh-CN/docs/#credits"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/zh-CN/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=controls-1">
-<link rel="modulepreload" href="/lib/components.min.js?v=controls-1">
-<script type="module" src="/assets/site.js?v=controls-2"></script>
+<link rel="stylesheet" href="/assets/site.css?v=controls-12">
+<link rel="modulepreload" href="/lib/components.min.js?v=controls-12">
+<script type="module" src="/assets/site.js?v=controls-12"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -135,6 +135,50 @@
     <a href="#slide-confirm" class="squircle" data-i18n="fx.slideTitle">滑动确认</a>
     <a href="#sheet" class="squircle" data-i18n="fx.sheetTitle">底部面板</a>
     <a href="#popover" class="squircle" data-i18n="fx.popTitle">气泡弹层</a>
+    <a href="#search" class="squircle" data-i18n="fx.searchTitle">搜索框</a>
+    <a href="#input" class="squircle" data-i18n="fx.inputTitle">输入框</a>
+    <a href="#select" class="squircle" data-i18n="fx.selectTitle">下拉选择器</a>
+    <a href="#dialog" class="squircle" data-i18n="fx.dialogTitle">对话框</a>
+    <a href="#tabbar" class="squircle" data-i18n="fx.tabbarTitle">底部导航栏</a>
+    <a href="#datepicker" class="squircle" data-i18n="fx.datepickerTitle">日期选择器</a>
+    <a href="#carousel" class="squircle" data-i18n="fx.carouselTitle">轮播图</a>
+    <a href="#accordion" class="squircle" data-i18n="fx.accordionTitle">折叠面板</a>
+    <a href="#scroll-area" class="squircle" data-i18n="fx.scroll-areaTitle">滚动区域</a>
+    <a href="#context-menu" class="squircle" data-i18n="fx.context-menuTitle">上下文菜单</a>
+    <a href="#stepper" class="squircle" data-i18n="fx.stepperTitle">数字步进器</a>
+    <a href="#progress" class="squircle" data-i18n="fx.progressTitle">进度条</a>
+    <a href="#checkbox" class="squircle" data-i18n="fx.checkboxTitle">复选框</a>
+    <a href="#radio-group" class="squircle" data-i18n="fx.radio-groupTitle">单选组</a>
+    <a href="#range-slider" class="squircle" data-i18n="fx.range-sliderTitle">范围滑块</a>
+    <a href="#timepicker" class="squircle" data-i18n="fx.timepickerTitle">时间选择器</a>
+    <a href="#tooltip" class="squircle" data-i18n="fx.tooltipTitle">提示气泡</a>
+    <a href="#spinner" class="squircle" data-i18n="fx.spinnerTitle">加载指示器</a>
+    <a href="#counter" class="squircle" data-i18n="fx.counterTitle">数字计数器</a>
+    <a href="#badge" class="squircle" data-i18n="fx.badgeTitle">玻璃徽标</a>
+    <a href="#toolbar" class="squircle" data-i18n="fx.toolbarTitle">浮动工具栏</a>
+    <a href="#sidebar" class="squircle" data-i18n="fx.sidebarTitle">玻璃侧边栏</a>
+    <a href="#speed-dial" class="squircle" data-i18n="fx.speed-dialTitle">浮动操作菜单</a>
+    <a href="#glass-group" class="squircle" data-i18n="fx.glass-groupTitle">玻璃融合容器</a>
+    <a href="#swipe-actions" class="squircle" data-i18n="fx.swipe-actionsTitle">侧滑操作</a>
+    <a href="#chip" class="squircle" data-i18n="fx.chipTitle">玻璃标签</a>
+    <a href="#textarea" class="squircle" data-i18n="fx.textareaTitle">多行输入框</a>
+    <a href="#picker" class="squircle" data-i18n="fx.pickerTitle">通用滚轮选择器</a>
+    <a href="#reorder-list" class="squircle" data-i18n="fx.reorder-listTitle">拖动排序</a>
+    <a href="#page-control" class="squircle" data-i18n="fx.page-controlTitle">分页控制</a>
+    <a href="#command-palette" class="squircle" data-i18n="fx.command-paletteTitle">命令面板</a>
+    <a href="#pull-refresh" class="squircle" data-i18n="fx.pull-refreshTitle">下拉刷新</a>
+    <a href="#edit-menu" class="squircle" data-i18n="fx.edit-menuTitle">选区编辑菜单</a>
+    <a href="#morph" class="squircle" data-i18n="fx.morphTitle">共享元素过渡</a>
+    <a href="#spotlight" class="squircle" data-i18n="fx.spotlightTitle">聚焦引导</a>
+    <a href="#large-title" class="squircle" data-i18n="fx.large-titleTitle">大标题导航</a>
+    <a href="#text-magnifier" class="squircle" data-i18n="fx.text-magnifierTitle">文本放大镜</a>
+    <a href="#token-input" class="squircle" data-i18n="fx.token-inputTitle">多标签输入框</a>
+    <a href="#submenu" class="squircle" data-i18n="fx.submenuTitle">级联菜单</a>
+    <a href="#calendar" class="squircle" data-i18n="fx.calendarTitle">日历与日期范围</a>
+    <a href="#selection-list" class="squircle" data-i18n="fx.selection-listTitle">批量选择列表</a>
+    <a href="#split-view" class="squircle" data-i18n="fx.split-viewTitle">可调分栏</a>
+    <a href="#palette" class="squircle" data-i18n="fx.paletteTitle">色板选择器</a>
+    <a href="#nav-stack" class="squircle" data-i18n="fx.nav-stackTitle">局部导航栈</a>
     <a href="#panel" class="squircle" data-i18n="docs.panel">面板</a>
     <a href="#navbar" class="squircle" data-i18n="docs.navbar">导航栏</a>
     <a href="#menubar" class="squircle" data-i18n="docs.menu">菜单栏与菜单</a>
@@ -154,7 +198,7 @@
     <!-- ======================================================== intro -->
     <section id="introduction">
       <h1><span data-i18n="docs.title">Liquid Glass 组件文档</span></h1>
-      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web 提供 15 个自定义元素，可在 Chrome、Safari 和 Firefox 中实时模拟 Apple 液态玻璃的折射效果。两个核心 ES 模块均无外部依赖。<code>liquid-glass.js</code> 负责折射渲染，<code>components.js</code> 定义各个组件。</p>
+      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web 提供 59 个自定义元素，可在 Chrome、Safari 和 Firefox 中实时模拟 Apple 液态玻璃的折射效果。两个核心 ES 模块均无外部依赖。<code>liquid-glass.js</code> 负责折射渲染，<code>components.js</code> 定义各个组件。</p>
       <p data-i18n="docs.technique">组件通过 CSS 的 <code>filter</code> 属性应用 SVG 位移贴图，改变元素自身的像素位置。指定背景图片后，组件会对与原图对齐的副本应用滤镜。这种做法不依赖 <code>backdrop-filter: url()</code>，在三种浏览器引擎中都能呈现折射效果。</p>
     </section>
 
@@ -163,9 +207,9 @@
       <h2><span data-i18n="docs.install">安装</span></h2>
       <p data-i18n="docs.load">每页只需引入一次，可选压缩版 <code>components.min.js</code> 或未压缩版 <code>components.js</code>。两者都会自动启用所有 <code>lg-*</code> 元素。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"><\/script>
       </script>
-      <p data-i18n="docs.self">自托管只需下载 <a href="/lib/components.min.js?v=controls-1" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href="/lib/liquid-glass.js?v=controls-1" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=controls-1" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。</p>
+      <p data-i18n="docs.self">自托管只需下载 <a href="/lib/components.min.js?v=controls-12" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href="/lib/liquid-glass.js?v=controls-12" download>liquid-glass.js</a> 和 <a href="/lib/components.js?v=controls-12" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。</p>
       <p data-i18n="docs.engine">如果只需要折射引擎，可从 <code>liquid-glass.js</code> 导入 <code>createGlass</code>。用法见<a href="#api">核心 API</a>。</p>
       <p data-i18n="docs.types">查看 TypeScript 类型声明：<a href="/lib/components.d.ts">组件</a>、<a href="/lib/liquid-glass.d.ts">核心 API</a> 和 <a href="/lib/glass-webgl.d.ts">WebGL 渲染器</a>。</p>
     </section>
@@ -182,7 +226,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -207,7 +251,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -288,10 +332,12 @@ createApp(App).mount('#app');
       <h2><span data-i18n="docs.slider">滑块</span> <code>&lt;lg-slider&gt;</code></h2>
       <p data-i18n="docs.range">滑块基于原生范围输入控件实现。玻璃滑钮只对轨道的填充部分产生轻微折射，方便判断当前值。</p>
       <div class="demo squircle">
-        <lg-slider value="40" label="音量" class="squircle"></lg-slider>
+        <lg-slider value="40" label="音量" class="squircle" show-value></lg-slider>
+        <lg-slider range show-value label="时间范围" value="20" end="80" step="5"></lg-slider>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slider min="0" max="100" step="1" value="40" label="音量"></lg-slider>
+<lg-slider min="0" max="100" step="1" value="40" label="音量" show-value></lg-slider>
+<lg-slider range show-value label="时间范围" value="20" end="80" step="5"></lg-slider>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">说明</span></th></tr></thead>
@@ -302,6 +348,7 @@ createApp(App).mount('#app');
           <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">来自原生输入的事件，会冒泡。</span></td></tr>
         </tbody>
       </table></div>
+      <div class="tag-row"><code>range</code><code>end</code><code>show-value</code><code>start-label</code><code>end-label</code><code>values</code></div>
     </section>
 
     <!-- ======================================================== segmented -->
@@ -376,10 +423,10 @@ createApp(App).mount('#app');
       <p data-i18n="fx.actionHelp">点击后，箭头会融入按钮。示例模拟保存过程，完成后自动复位。</p>
       <p data-i18n="docs.operation">在 action 或 confirm 事件中调用 detail.waitUntil() 登记异步操作。处理期间会忽略重复提交，失败后可重试。调用 reset() 可发出取消信号并复位。</p>
       <div class="demo fx-demo squircle">
-        <lg-action-button data-demo-task reset-after="2000" pending-label="处理中…" success-label="已完成" error-label="重试"><span data-i18n="fx.save">保存更改</span></lg-action-button>
+        <lg-action-button sweep data-demo-task reset-after="2000" pending-label="处理中…" success-label="已完成" error-label="重试"><span data-i18n="fx.save">保存更改</span></lg-action-button>
       </div>
       <script type="text/plain" data-code="html">
-<lg-action-button reset-after="2000">保存更改</lg-action-button>
+<lg-action-button sweep reset-after="2000">保存更改</lg-action-button>
 <script type="module">
   const control = document.querySelector('lg-action-button')
   control.addEventListener('action', event => {
@@ -393,11 +440,12 @@ createApp(App).mount('#app');
     <section id="slide-confirm">
       <h2><span data-i18n="fx.slideTitle">滑动确认</span> <code>&lt;lg-slide-confirm&gt;</code></h2>
       <p data-i18n="fx.slideHelp">从箭头拖至末端并松手确认，中途松手取消。也可用回车键或空格键确认。</p>
+      <p data-i18n="fx.sweepHelp">添加 sweep 可在操作成功后显示一次扫光。滑动确认加上 strict 后，在轨道外松手会取消操作。</p>
       <div class="demo fx-demo squircle">
-        <lg-slide-confirm data-demo-task reset-after="2000" pending-label="处理中…" success-label="已完成" error-label="重试"><span data-i18n="fx.slide">滑动确认</span></lg-slide-confirm>
+        <lg-slide-confirm sweep data-demo-task reset-after="2000" pending-label="处理中…" success-label="已完成" error-label="重试"><span data-i18n="fx.slide">滑动确认</span></lg-slide-confirm>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slide-confirm reset-after="2000">滑动确认</lg-slide-confirm>
+<lg-slide-confirm sweep reset-after="2000">滑动确认</lg-slide-confirm>
 <script type="module">
   const control = document.querySelector('lg-slide-confirm')
   control.addEventListener('confirm', event => {
@@ -460,6 +508,1051 @@ createApp(App).mount('#app');
     </section>
 
     <!-- ======================================================== panel -->
+    <section id="search">
+      <h2><span data-i18n="fx.searchTitle">搜索框</span> <code>&lt;lg-search&gt;</code></h2>
+      <p data-i18n="fx.searchHelp">选择搜索范围，输入关键词筛选结果。用方向键移动，按回车选中。</p>
+      <div class="demo fx-demo squircle">
+        <lg-search name="q" label="搜索框" placeholder="搜索组件" clear-label="清除" scope-label="搜索范围" all-label="全部" empty-label="没有匹配的结果">
+          <option data-scope="表单" data-i18n="fx.inputTitle">输入框</option>
+          <option data-scope="表单" data-i18n="fx.selectTitle">下拉选择器</option>
+          <option data-scope="浮层" data-i18n="fx.dialogTitle">对话框</option>
+          <option data-scope="浮层" data-i18n="fx.sheetTitle">底部面板</option>
+          <option data-scope="浮层" data-i18n="fx.popTitle">气泡弹层</option>
+        </lg-search>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-search name="q" label="搜索框" placeholder="搜索组件" clear-label="清除" scope-label="搜索范围" all-label="全部" empty-label="没有匹配的结果">
+  <option data-scope="表单">输入框</option>
+  <option data-scope="表单">下拉选择器</option>
+  <option data-scope="浮层">对话框</option>
+  <option data-scope="浮层">底部面板</option>
+  <option data-scope="浮层">气泡弹层</option>
+</lg-search>
+      </script>
+      <div class="tag-row"><code>setOptions(items)</code><code>provider(query,options)</code><code>loaderror</code><code>value</code><code>scope</code><code>data-scope</code><code>scopechange</code><code>pick</code><code>input</code><code>clear()</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="input">
+      <h2><span data-i18n="fx.inputTitle">输入框</span> <code>&lt;lg-input&gt;</code></h2>
+      <p data-i18n="fx.inputHelp">输入内容后，清除按钮会从右侧分离。清空后光标仍在输入框内。</p>
+      <div class="demo fx-demo squircle">
+        <lg-input name="project" label="项目名称" placeholder="项目名称" value="Liquid Glass" clear-label="清除"></lg-input>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-input name="project" label="项目名称" placeholder="项目名称" value="Liquid Glass" clear-label="清除"></lg-input>
+      </script>
+      <div class="tag-row"><code>value</code><code>name</code><code>type</code><code>disabled</code><code>readonly</code><code>required</code><code>clear()</code><code>input</code><code>change</code><code>clear</code></div>
+    </section>
+
+    <section id="select">
+      <h2><span data-i18n="fx.selectTitle">下拉选择器</span> <code>&lt;lg-select&gt;</code></h2>
+      <p data-i18n="fx.selectHelp">用方向键预览选项，按回车确定，按 Esc 取消。</p>
+      <div class="demo fx-demo squircle">
+        <lg-select multiple searchable name="range" label="时间范围" placeholder="下拉选择器">
+          <option value="day" data-i18n="demo.Day">日</option>
+          <option value="week" selected data-i18n="demo.Week">周</option>
+          <option value="month" data-i18n="demo.Month">月</option>
+        </lg-select>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-select multiple searchable name="range" label="时间范围" placeholder="下拉选择器">
+  <option value="day">日</option>
+  <option value="week" selected>周</option>
+  <option value="month">月</option>
+</lg-select>
+      </script>
+      <div class="tag-row"><code>multiple</code><code>searchable</code><code>values</code><code>setOptions(items)</code><code>value</code><code>name</code><code>disabled</code><code>required</code><code>selected</code><code>input</code><code>change</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="dialog">
+      <h2><span data-i18n="fx.dialogTitle">对话框</span> <code>&lt;lg-dialog&gt;</code></h2>
+      <p data-i18n="fx.dialogHelp">打开对话框编辑名称，背景会渐变模糊。关闭后焦点回到触发按钮。</p>
+      <div class="demo fx-demo squircle">
+        <output class="fx-project">Liquid Glass</output>
+        <lg-dialog label="重命名" backdrop="none" data-rename>
+          <button slot="trigger" class="fx-open squircle" data-i18n="fx.rename">重命名</button>
+          <form method="dialog" class="fx-settings">
+            <strong data-i18n="fx.project">项目名称</strong>
+            <lg-input label="项目名称" required value="Liquid Glass" clear-label="清除" backdrop="none"></lg-input>
+            <div class="fx-buttons">
+              <button type="button" data-lg-close class="fx-cancel squircle" data-i18n="demo.Close">关闭</button>
+              <button value="save" class="fx-close squircle" data-i18n="fx.save">保存更改</button>
+            </div>
+          </form>
+        </lg-dialog>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-dialog label="重命名">
+  <button slot="trigger">重命名</button>
+  <form method="dialog">
+    <lg-input label="项目名称" value="Liquid Glass" required></lg-input>
+    <button type="button" data-lg-close>关闭</button>
+    <button value="save">保存更改</button>
+  </form>
+</lg-dialog>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>open</code><code>show()</code><code>close()</code><code>returnValue</code><code>data-lg-close</code></div>
+    </section>
+
+    <section id="tabbar">
+      <h2><span data-i18n="fx.tabbarTitle">底部导航栏</span> <code>&lt;lg-tabbar&gt;</code></h2>
+      <p data-i18n="fx.tabbarHelp">沿底栏拖动玻璃透镜，松手切换画面。</p>
+      <div class="demo fx-demo squircle fx-views" data-lg-backdrop=".stage__img">
+        <img class="stage__img" src="/images/alpine.webp" alt="" loading="lazy">
+        <lg-tabbar aria-label="底部导航栏" data-views>
+          <button value="mountain" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="fx.mountain">山景</span></button>
+          <button value="city"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="fx.city">城市</span></button>
+          <button value="sea"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#droplet"/></svg><span data-i18n="fx.sea">海浪</span></button>
+        </lg-tabbar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-tabbar aria-label="底部导航栏">
+  <button value="mountain" aria-current="page">山景</button>
+  <button value="city">城市</button>
+  <button value="sea">海浪</button>
+</lg-tabbar>
+      </script>
+      <div class="tag-row"><code>collapse-on-scroll</code><code>fixed</code><code>value</code><code>change</code><code>aria-current</code><code>setCurrent(index)</code><code>refresh()</code></div>
+    </section>
+
+    <section id="datepicker">
+      <h2><span data-i18n="fx.datepickerTitle">日期选择器</span> <code>&lt;lg-datepicker&gt;</code></h2>
+      <p data-i18n="fx.datepickerHelp">拖动年月日或使用方向键。滚轮会惯性滑动并吸附，遇到短月份自动调整日期。</p>
+      <div class="demo fx-demo demo-datepicker squircle">
+        <lg-datepicker time="09:30" time-name="time" name="date" label="日期选择器" value="2028-02-29" min="2020-01-01" max="2040-12-31"></lg-datepicker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-datepicker time="09:30" time-name="time" name="date" label="日期选择器" value="2028-02-29" min="2020-01-01" max="2040-12-31"></lg-datepicker>
+      </script>
+      <div class="tag-row"><code>mode="month"</code><code>time</code><code>time-name</code><code>value</code><code>min</code><code>max</code><code>name</code><code>disabled</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="carousel">
+      <h2><span data-i18n="fx.carouselTitle">轮播图</span> <code>&lt;lg-carousel&gt;</code></h2>
+      <p data-i18n="fx.carouselHelp">左右滑动或点击箭头切换照片，观察画面经过玻璃边缘时的折射。</p>
+      <div class="demo fx-demo demo-carousel squircle">
+        <lg-carousel loop label="轮播图" previous-label="上一张" next-label="下一张">
+          <figure><img src="/images/alpine.webp" alt="" loading="lazy"><figcaption data-i18n="fx.mountain">山景</figcaption></figure>
+          <figure><img src="/images/city-1200.jpg" alt="" loading="lazy"><figcaption data-i18n="fx.city">城市</figcaption></figure>
+          <figure><img src="/images/beach-1200.jpg" alt="" loading="lazy"><figcaption data-i18n="fx.sea">海浪</figcaption></figure>
+        </lg-carousel>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-carousel loop label="轮播图" previous-label="上一张" next-label="下一张">
+  <img src="mountain.jpg" alt="山景">
+  <img src="city.jpg" alt="城市">
+  <img src="sea.jpg" alt="海浪">
+</lg-carousel>
+      </script>
+      <div class="tag-row"><code>loop</code><code>index</code><code>goTo(index)</code><code>next()</code><code>previous()</code><code>change</code><code>previous-label</code><code>next-label</code></div>
+    </section>
+
+    <section id="accordion">
+      <h2><span data-i18n="fx.accordionTitle">折叠面板</span> <code>&lt;lg-accordion&gt;</code></h2>
+      <p data-i18n="fx.accordionHelp">点击标题，内容会从下方弹出形成独立的玻璃面板。添加 multiple 属性可同时展开多项。</p>
+      <div class="demo fx-demo demo-accordion squircle">
+        <lg-accordion>
+          <details open>
+            <summary data-i18n="fx.datepickerTitle">日期选择器</summary>
+            <p data-i18n="fx.datepickerHelp">拖动年月日或使用方向键。滚轮会惯性滑动并吸附，遇到短月份自动调整日期。</p>
+          </details>
+          <details>
+            <summary data-i18n="fx.carouselTitle">轮播图</summary>
+            <p data-i18n="fx.carouselHelp">左右滑动或点击箭头切换照片，观察画面经过玻璃边缘时的折射。</p>
+          </details>
+          <details>
+            <summary data-i18n="fx.tabbarTitle">底部导航栏</summary>
+            <p data-i18n="fx.tabbarHelp">沿底栏拖动玻璃透镜，松手切换画面。</p>
+          </details>
+        </lg-accordion>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-accordion>
+  <details open>
+    <summary>日期选择器</summary>
+    <lg-datepicker label="日期选择器" value="2028-02-29"></lg-datepicker>
+  </details>
+  <details>
+    <summary>时间范围</summary>
+    <lg-select label="时间范围">
+      <option value="day">日</option>
+      <option value="month">月</option>
+    </lg-select>
+  </details>
+</lg-accordion>
+      </script>
+      <div class="tag-row"><code>multiple</code><code>open(index)</code><code>close(index)</code><code>toggle(index)</code><code>openIndices</code><code>change</code></div>
+    </section>
+
+    <section id="scroll-area">
+      <h2><span data-i18n="fx.scroll-areaTitle">滚动区域</span> <code>&lt;lg-scroll-area&gt;</code></h2>
+      <p data-i18n="fx.scroll-areaHelp">滚动列表时，边缘渐隐表示该方向还有内容。到达顶部或底部时，对应的渐隐效果会消失。</p>
+      <div class="demo fx-demo demo-scroll-area squircle">
+        <lg-scroll-area edge-blur label="滚动区域">
+          <div data-i18n="fx.datepickerTitle">日期选择器</div>
+          <div data-i18n="fx.carouselTitle">轮播图</div>
+          <div data-i18n="fx.accordionTitle">折叠面板</div>
+          <div data-i18n="fx.searchTitle">搜索框</div>
+          <div data-i18n="fx.selectTitle">下拉选择器</div>
+          <div data-i18n="fx.stepperTitle">数字步进器</div>
+          <div data-i18n="fx.progressTitle">进度条</div>
+        </lg-scroll-area>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-scroll-area edge-blur label="滚动区域">
+  <div>日期选择器</div>
+  <div>轮播图</div>
+  <div>折叠面板</div>
+  <div>搜索框</div>
+  <div>下拉选择器</div>
+  <div>数字步进器</div>
+  <div>进度条</div>
+</lg-scroll-area>
+      </script>
+      <div class="tag-row"><code>--lg-scroll-height</code><code>--lg-fade-top</code><code>--lg-fade-bottom</code><code>refresh()</code></div>
+    </section>
+
+    <section id="context-menu">
+      <h2><span data-i18n="fx.context-menuTitle">上下文菜单</span> <code>&lt;lg-context-menu&gt;</code></h2>
+      <p data-i18n="fx.context-menuHelp">右键、长按或按 Shift+F10 打开菜单，按 Escape 将焦点移回触发器。</p>
+      <div class="demo fx-demo demo-context-menu squircle">
+        <lg-context-menu label="上下文菜单">
+          <button slot="trigger" class="squircle" data-i18n="demo.File">文件</button>
+          <button value="open" data-i18n="demo.Open">打开…</button>
+          <button value="rename" data-i18n="fx.rename">重命名</button>
+          <hr>
+          <button value="close" data-i18n="demo.Close">关闭</button>
+        </lg-context-menu>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-context-menu label="上下文菜单">
+  <button slot="trigger">文件</button>
+  <button value="open">打开…</button>
+  <button value="rename">重命名</button>
+  <hr>
+  <button value="close">关闭</button>
+</lg-context-menu>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>showAt(x,y)</code><code>close()</code><code>select</code><code>detail.value</code></div>
+    </section>
+
+    <section id="stepper">
+      <h2><span data-i18n="fx.stepperTitle">数字步进器</span> <code>&lt;lg-stepper&gt;</code></h2>
+      <p data-i18n="fx.stepperHelp">长按加减键连续调整，也可以直接输入数值。</p>
+      <div class="demo fx-demo demo-stepper squircle">
+        <lg-stepper label="数字步进器" name="quantity" min="0" max="10" step="0.5" value="2" increase-label="增加" decrease-label="减少"></lg-stepper>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-stepper label="数字步进器" name="quantity" min="0" max="10" step="0.5" value="2" increase-label="增加" decrease-label="减少"></lg-stepper>
+      </script>
+      <div class="tag-row"><code>min</code><code>max</code><code>step</code><code>value</code><code>name</code><code>disabled</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="progress">
+      <h2><span data-i18n="fx.progressTitle">进度条</span> <code>&lt;lg-progress&gt;</code></h2>
+      <p data-i18n="fx.progressHelp">用步进器调整进度。省略 value 时显示等待动画。</p>
+      <div class="demo fx-demo demo-progress squircle">
+        <div class="fx-progress">
+          <lg-progress label="进度条" max="100" value="60"></lg-progress>
+          <lg-stepper label="数字步进器" min="0" max="100" step="5" value="60" increase-label="增加" decrease-label="减少"></lg-stepper>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-progress label="进度条" max="100" value="60"></lg-progress>
+<lg-progress label="进度条"></lg-progress>
+      </script>
+      <div class="tag-row"><code>value</code><code>max</code><code>control.position</code></div>
+    </section>
+
+    <section id="checkbox">
+      <h2><span data-i18n="fx.checkboxTitle">复选框</span> <code>&lt;lg-checkbox&gt;</code></h2>
+      <p data-i18n="fx.checkboxHelp">可以全选，也可以逐项勾选。横线表示只选中了部分选项。</p>
+      <div class="demo fx-demo demo-checkbox squircle">
+        <form class="fx-checks squircle">
+          <lg-checkbox select-all="places"><span data-i18n="fx.all">全部</span></lg-checkbox>
+          <lg-checkbox name="places" value="mountain" checked><span data-i18n="fx.mountain">山景</span></lg-checkbox>
+          <lg-checkbox name="places" value="city"><span data-i18n="fx.city">城市</span></lg-checkbox>
+          <lg-checkbox name="places" value="sea" checked><span data-i18n="fx.sea">海浪</span></lg-checkbox>
+        </form>
+      </div>
+      <script type="text/plain" data-code="html">
+<form>
+  <lg-checkbox select-all="places">全部</lg-checkbox>
+  <lg-checkbox name="places" value="mountain" checked>山景</lg-checkbox>
+  <lg-checkbox name="places" value="city">城市</lg-checkbox>
+  <lg-checkbox name="places" value="sea" checked>海浪</lg-checkbox>
+</form>
+      </script>
+      <div class="tag-row"><code>checked</code><code>indeterminate</code><code>select-all</code><code>name</code><code>value</code><code>disabled</code><code>required</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="radio-group">
+      <h2><span data-i18n="fx.radio-groupTitle">单选组</span> <code>&lt;lg-radio-group&gt;</code></h2>
+      <p data-i18n="fx.radio-groupHelp">点击选项或使用方向键切换，玻璃透镜会跟随选中项移动。</p>
+      <div class="demo fx-demo demo-radio-group squircle">
+        <lg-radio-group name="period" label="时间范围" value="week">
+          <option value="day" data-i18n="demo.Day">日</option>
+          <option value="week" data-i18n="demo.Week">周</option>
+          <option value="month" data-i18n="demo.Month">月</option>
+        </lg-radio-group>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-radio-group name="period" label="时间范围" value="week">
+  <option value="day">日</option>
+  <option value="week">周</option>
+  <option value="month">月</option>
+</lg-radio-group>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>disabled</code><code>required</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="range-slider">
+      <h2><span data-i18n="fx.range-sliderTitle">范围滑块</span> <code>&lt;lg-range-slider&gt;</code></h2>
+      <p data-i18n="fx.range-sliderHelp">拖动两端调整范围。透镜靠近时融合，拉开时分离。</p>
+      <div class="demo fx-demo demo-range-slider squircle">
+        <lg-range-slider name="price" min="0" max="100" step="5" value="20" end="75"
+          start-label="最小值" end-label="最大值" show-value></lg-range-slider>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-range-slider name="price" min="0" max="100" step="5" value="20" end="75"
+  start-label="最小值" end-label="最大值" show-value></lg-range-slider>
+      </script>
+      <div class="tag-row"><code>min</code><code>max</code><code>step</code><code>value</code><code>end</code><code>values</code><code>show-value</code><code>start-label</code><code>end-label</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="timepicker">
+      <h2><span data-i18n="fx.timepickerTitle">时间选择器</span> <code>&lt;lg-timepicker&gt;</code></h2>
+      <p data-i18n="fx.timepickerHelp">滑动时、分滚轮，或用方向键和数字键设置时间。</p>
+      <div class="demo fx-demo demo-timepicker squircle">
+        <lg-timepicker name="meeting" label="时间选择器" value="09:30" min="08:00" max="18:00"></lg-timepicker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-timepicker name="meeting" label="时间选择器" value="09:30" min="08:00" max="18:00"></lg-timepicker>
+      </script>
+      <div class="tag-row"><code>value</code><code>min</code><code>max</code><code>name</code><code>disabled</code><code>hour-label</code><code>minute-label</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="tooltip">
+      <h2><span data-i18n="fx.tooltipTitle">提示气泡</span> <code>&lt;lg-tooltip&gt;</code></h2>
+      <p data-i18n="fx.tooltipHelp">悬停、键盘聚焦或在触屏上长按按钮即可查看提示，按 Escape 关闭。</p>
+      <div class="demo fx-demo demo-tooltip squircle">
+        <lg-tooltip>
+          <button slot="trigger" class="squircle" data-i18n="demo.Details">详情</button>
+          <span data-i18n="fx.viewDetails">文件大小和修改日期</span>
+        </lg-tooltip>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-tooltip>
+  <button slot="trigger">详情</button>
+  文件大小和修改日期
+</lg-tooltip>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>delay</code><code>open</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="spinner">
+      <h2><span data-i18n="fx.spinnerTitle">加载指示器</span> <code>&lt;lg-spinner&gt;</code></h2>
+      <p data-i18n="fx.spinnerHelp">流动的高光表示任务正在进行。启用减少动态效果后，指示器保持静止。</p>
+      <div class="demo fx-demo demo-spinner squircle">
+        <lg-spinner label="加载中" size="64"></lg-spinner>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-spinner label="加载中" size="64"></lg-spinner>
+      </script>
+      <div class="tag-row"><code>label</code><code>size</code><code>--lg-spinner-size</code></div>
+    </section>
+
+    <section id="counter">
+      <h2><span data-i18n="fx.counterTitle">数字计数器</span> <code>&lt;lg-counter&gt;</code></h2>
+      <p data-i18n="fx.counterHelp">点击加减按钮，观察镜片后的数字逐位向上或向下滚动。</p>
+      <div class="demo fx-demo demo-counter squircle">
+        <div class="fx-count">
+          <button type="button" class="squircle" aria-label="减少">−</button>
+          <lg-counter value="1280" label="数字计数器"></lg-counter>
+          <button type="button" class="squircle" aria-label="增加">+</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-counter value="1280" label="数字计数器"></lg-counter>
+      </script>
+      <div class="tag-row"><code>value</code><code>digits</code><code>lang</code><code>label</code><code>increment()</code></div>
+    </section>
+
+    <section id="badge">
+      <h2><span data-i18n="fx.badgeTitle">玻璃徽标</span> <code>&lt;lg-badge&gt;</code></h2>
+      <p data-i18n="fx.badgeHelp">将计数加到 100，徽标会显示 99+，读屏软件仍能读出完整数字。</p>
+      <div class="demo fx-demo demo-badge squircle">
+        <div class="fx-count">
+          <button type="button" class="squircle" aria-label="减少">−</button>
+          <lg-badge value="98" max="99" label="玻璃徽标"></lg-badge>
+          <button type="button" class="squircle" aria-label="增加">+</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-badge value="98" max="99" label="玻璃徽标"></lg-badge>
+      </script>
+      <div class="tag-row"><code>value</code><code>max</code><code>dot</code><code>hide-zero</code><code>label</code></div>
+    </section>
+
+    <section id="toolbar">
+      <h2><span data-i18n="fx.toolbarTitle">浮动工具栏</span> <code>&lt;lg-toolbar&gt;</code></h2>
+      <p data-i18n="fx.toolbarHelp">展开更多工具，用左右方向键在工具之间切换。</p>
+      <div class="demo fx-demo demo-toolbar squircle">
+        <lg-toolbar drag-select lighting="dynamic" label="浮动工具栏" expand-label="更多操作">
+          <button value="file" data-i18n="demo.File">文件</button>
+          <button value="edit" data-i18n="demo.Edit">编辑</button>
+          <button value="save" data-extra data-i18n="fx.save">保存更改</button>
+        </lg-toolbar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-toolbar drag-select lighting="dynamic" label="浮动工具栏" expand-label="更多操作">
+  <button value="file">文件</button>
+  <button value="edit">编辑</button>
+  <button value="save" data-extra>保存更改</button>
+</lg-toolbar>
+      </script>
+      <div class="tag-row"><code>label</code><code>expand-label</code><code>data-extra</code><code>expanded</code><code>fixed</code><code>toggle()</code><code>select</code></div>
+    </section>
+
+    <section id="sidebar">
+      <h2><span data-i18n="fx.sidebarTitle">玻璃侧边栏</span> <code>&lt;lg-sidebar&gt;</code></h2>
+      <p data-i18n="fx.sidebarHelp">收起侧边栏只保留图标，滚动时可以看到边缘渐隐。</p>
+      <div class="demo fx-demo demo-sidebar squircle">
+        <lg-sidebar lighting="ambient" value="home" label="玻璃侧边栏" collapse-label="切换侧边栏">
+          <button value="home"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#house"/></svg> <span data-i18n="nav.home">首页</span></button>
+          <button value="overview"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg> <span data-i18n="demo.Overview">概览</span></button>
+          <button value="docs"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#book"/></svg> <span data-i18n="nav.docs">文档</span></button>
+          <button value="specs"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg> <span data-i18n="demo.Specs">规格</span></button>
+          <button value="file"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#note"/></svg> <span data-i18n="demo.File">文件</span></button>
+          <button value="edit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg> <span data-i18n="demo.Edit">编辑</span></button>
+        </lg-sidebar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-sidebar lighting="ambient" value="home" label="玻璃侧边栏" collapse-label="切换侧边栏">
+  <button value="home">首页</button>
+  <button value="overview">概览</button>
+  <button value="docs">文档</button>
+  <button value="specs">规格</button>
+  <button value="file">文件</button>
+  <button value="edit">编辑</button>
+</lg-sidebar>
+      </script>
+      <div class="tag-row"><code>label</code><code>collapse-label</code><code>value</code><code>collapsed</code><code>toggle()</code><code>change</code></div>
+    </section>
+
+    <section id="speed-dial">
+      <h2><span data-i18n="fx.speed-dialTitle">浮动操作菜单</span> <code>&lt;lg-speed-dial&gt;</code></h2>
+      <p data-i18n="fx.speed-dialHelp">点击主按钮展开独立操作，按 Esc 收起并将焦点移回主按钮。</p>
+      <div class="demo fx-demo demo-speed-dial squircle">
+        <lg-speed-dial label="浮动操作菜单">
+          <button value="open" data-i18n="demo.Open">打开…</button>
+          <button value="edit" data-i18n="demo.Edit">编辑</button>
+          <button value="save" data-i18n="fx.save">保存更改</button>
+        </lg-speed-dial>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-speed-dial label="浮动操作菜单">
+  <button value="open">打开…</button>
+  <button value="edit">编辑</button>
+  <button value="save">保存更改</button>
+</lg-speed-dial>
+      </script>
+      <div class="tag-row"><code>label</code><code>slot="trigger"</code><code>open</code><code>disabled</code><code>fixed</code><code>show()</code><code>close()</code><code>toggle()</code><code>select</code></div>
+    </section>
+
+    <section id="glass-group">
+      <h2><span data-i18n="fx.glass-groupTitle">玻璃融合容器</span> <code>&lt;lg-glass-group&gt;</code></h2>
+      <p data-i18n="fx.glass-groupHelp">拖动间距滑块，观察三块玻璃靠近时融合、拉远时分开。</p>
+      <div class="demo fx-demo demo-glass-group squircle">
+        <div class="fx-group-demo">
+          <lg-glass-group quality="auto" gap="12" merge-distance="16">
+            <button aria-pressed="false" data-i18n="demo.Day">日</button>
+            <button aria-pressed="true" data-i18n="demo.Week">周</button>
+            <button aria-pressed="false" data-i18n="demo.Month">月</button>
+          </lg-glass-group>
+          <span class="fx-spacing" data-i18n="fx.spacing">间距</span>
+          <lg-slider label="间距" min="0" max="28" value="12" show-value></lg-slider>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-glass-group quality="auto" gap="12" merge-distance="16">
+  <button aria-pressed="false">日</button>
+  <button aria-pressed="true">周</button>
+  <button aria-pressed="false">月</button>
+</lg-glass-group>
+      </script>
+      <div class="tag-row"><code>gap</code><code>radius</code><code>merge-distance</code><code>mergeDistance</code><code>refresh()</code></div>
+    </section>
+
+    <section id="swipe-actions">
+      <h2><span data-i18n="fx.swipe-actionsTitle">侧滑操作</span> <code>&lt;lg-swipe-actions&gt;</code></h2>
+      <p data-i18n="fx.swipe-actionsHelp">向左或向右滑动查看操作，也可点击更多按钮或使用方向键。</p>
+      <div class="demo fx-demo demo-swipe-actions squircle">
+        <lg-swipe-actions label="更多操作" lighting="dynamic">
+          <button slot="start" value="edit" data-i18n="demo.Edit">编辑</button>
+          <span data-i18n="example.message">新消息</span>
+          <button slot="end" value="archive" data-i18n="fx.archive">归档</button>
+        </lg-swipe-actions>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-swipe-actions label="更多操作" lighting="dynamic">
+  <button slot="start" value="edit">编辑</button>
+  新消息
+  <button slot="end" value="archive">归档</button>
+</lg-swipe-actions>
+      </script>
+      <div class="tag-row"><code>slot="start"</code><code>slot="end"</code><code>disabled</code><code>full-swipe</code><code>side</code><code>show()</code><code>close()</code><code>select</code></div>
+    </section>
+
+    <section id="chip">
+      <h2><span data-i18n="fx.chipTitle">玻璃标签</span> <code>&lt;lg-chip&gt;</code></h2>
+      <p data-i18n="fx.chipHelp">可同时选择多个筛选条件，点击 × 移除标签，点击重置恢复列表。</p>
+      <div class="demo fx-demo demo-chip squircle">
+        <div class="fx-chip-set">
+          <lg-chip name="scene" value="mountain" selected data-i18n="fx.mountain">山景</lg-chip>
+          <lg-chip name="scene" value="city" data-i18n="fx.city">城市</lg-chip>
+          <lg-chip name="scene" value="sea" removable remove-label="移除" data-i18n="fx.sea">海浪</lg-chip>
+          <button type="button" class="squircle" data-i18n="fx.reset">重置</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-chip name="scene" value="mountain" selected>山景</lg-chip>
+<lg-chip name="scene" value="city">城市</lg-chip>
+<lg-chip name="scene" value="sea" removable remove-label="移除">海浪</lg-chip>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>selected</code><code>removable</code><code>remove-label</code><code>disabled</code><code>input</code><code>change</code><code>remove</code></div>
+    </section>
+
+    <section id="textarea">
+      <h2><span data-i18n="fx.textareaTitle">多行输入框</span> <code>&lt;lg-textarea&gt;</code></h2>
+      <p data-i18n="fx.textareaHelp">输入便签内容，输入框会自动增高至五行并显示实时字数。</p>
+      <div class="demo fx-demo demo-textarea squircle">
+        <lg-textarea label="多行输入框" placeholder="写下便签" name="note" rows="3" max-rows="5" maxlength="240" show-count lighting="dynamic"></lg-textarea>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-textarea label="多行输入框" placeholder="写下便签" name="note" rows="3" max-rows="5" maxlength="240" show-count lighting="dynamic"></lg-textarea>
+      </script>
+      <div class="tag-row"><code>rows</code><code>max-rows</code><code>show-count</code><code>maxlength</code><code>required</code><code>readonly</code><code>value</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="picker">
+      <h2><span data-i18n="fx.pickerTitle">通用滚轮选择器</span> <code>&lt;lg-picker&gt;</code></h2>
+      <p data-i18n="fx.pickerHelp">拖动、滚动或使用方向键选择时间单位。</p>
+      <div class="demo fx-demo demo-picker squircle">
+        <lg-picker label="时间单位" name="unit" value="m">
+          <option value="s" data-i18n="fx.seconds">秒</option>
+          <option value="m" data-i18n="fx.minutes">分钟</option>
+          <option value="h" data-i18n="fx.hours">小时</option>
+        </lg-picker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-picker label="时间单位" name="unit" value="m">
+  <option value="s">秒</option>
+  <option value="m">分钟</option>
+  <option value="h">小时</option>
+</lg-picker>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>label</code><code>required</code><code>disabled</code><code>refresh()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="reorder-list">
+      <h2><span data-i18n="fx.reorder-listTitle">拖动排序</span> <code>&lt;lg-reorder-list&gt;</code></h2>
+      <p data-i18n="fx.reorder-listHelp">拖动手柄调整顺序，或聚焦手柄后按 ↑ ↓ 移动。按 Esc 取消拖动。</p>
+      <div class="demo fx-demo demo-reorder-list squircle">
+        <lg-reorder-list label="拖动排序" handle-label="移动" lighting="dynamic">
+          <div data-value="mountain" data-i18n="fx.mountain">山景</div>
+          <div data-value="city" data-i18n="fx.city">城市</div>
+          <div data-value="sea" data-i18n="fx.sea">海浪</div>
+        </lg-reorder-list>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-reorder-list label="拖动排序" handle-label="移动" lighting="dynamic">
+  <div data-value="mountain">山景</div>
+  <div data-value="city">城市</div>
+  <div data-value="sea">海浪</div>
+</lg-reorder-list>
+      </script>
+      <div class="tag-row"><code>handle-label</code><code>data-fixed</code><code>disabled</code><code>move(from,to)</code><code>values</code><code>reorder</code><code>cancel()</code><code>refresh()</code></div>
+    </section>
+
+    <section id="page-control">
+      <h2><span data-i18n="fx.page-controlTitle">分页控制</span> <code>&lt;lg-page-control&gt;</code></h2>
+      <p data-i18n="fx.page-controlHelp">滑过标记预览页面，松手切换。也可以用方向键翻页。</p>
+      <div class="demo fx-demo demo-page-control squircle">
+        <lg-page-control label="分页控制" count="12" index="3" lighting="dynamic"></lg-page-control>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-page-control label="分页控制" count="12" index="3" lighting="dynamic"></lg-page-control>
+      </script>
+      <script type="text/plain" data-code="html">
+<lg-carousel id="photos" label="轮播图">
+  <div>山景</div>
+  <div>城市</div>
+  <div>海浪</div>
+</lg-carousel>
+<lg-page-control for="photos" label="分页控制"></lg-page-control>
+      </script>
+      <div class="tag-row"><code>count</code><code>index</code><code>max-visible</code><code>for</code><code>disabled</code><code>input</code><code>change</code><code>refresh()</code></div>
+    </section>
+
+    <section id="command-palette">
+      <h2><span data-i18n="fx.command-paletteTitle">命令面板</span> <code>&lt;lg-command-palette&gt;</code></h2>
+      <p data-i18n="fx.command-paletteHelp">搜索组件，按回车打开对应文档。在输入框外按 ⌘K 或 Ctrl+K 也能打开面板。</p>
+      <div class="demo fx-demo demo-command-palette squircle">
+        <lg-command-palette shortcut label="命令面板" placeholder="搜索命令" empty-label="没有匹配的结果" close-label="关闭" backdrop="none">
+          <button type="button" slot="trigger" class="fx-open squircle" data-i18n="fx.command-paletteTitle">命令面板</button>
+          <section aria-label="表单">
+            <a href="#input" data-i18n="fx.inputTitle">输入框</a>
+            <a href="#textarea" data-i18n="fx.textareaTitle">多行输入框</a>
+          </section>
+          <section aria-label="浮层">
+            <a href="#dialog" data-i18n="fx.dialogTitle">对话框</a>
+            <a href="#popover" data-i18n="fx.popTitle">气泡弹层</a>
+          </section>
+        </lg-command-palette>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-command-palette shortcut label="命令面板" placeholder="搜索命令" empty-label="没有匹配的结果" close-label="关闭" backdrop="none">
+  <button type="button" slot="trigger">命令面板</button>
+  <section aria-label="表单">
+    <a href="#input">输入框</a>
+    <a href="#textarea">多行输入框</a>
+  </section>
+  <section aria-label="浮层">
+    <a href="#dialog">对话框</a>
+    <a href="#popover">气泡弹层</a>
+  </section>
+</lg-command-palette>
+      </script>
+      <div class="tag-row"><code>shortcut</code><code>trigger</code><code>data-keywords</code><code>open</code><code>show()</code><code>close()</code><code>refresh()</code><code>select</code></div>
+    </section>
+
+    <section id="pull-refresh">
+      <h2><span data-i18n="fx.pull-refreshTitle">下拉刷新</span> <code>&lt;lg-pull-refresh&gt;</code></h2>
+      <p data-i18n="fx.pull-refreshHelp">在列表顶部下拉，等按钮变蓝后松手，或直接点刷新。</p>
+      <div class="demo fx-demo demo-pull-refresh squircle">
+        <lg-pull-refresh sweep data-demo-task label="刷新" pending-label="正在刷新" error-label="重试" threshold="72">
+          <div data-i18n="fx.counterTitle">数字计数器</div>
+          <div data-i18n="fx.badgeTitle">玻璃徽标</div>
+          <div data-i18n="fx.toolbarTitle">浮动工具栏</div>
+          <div data-i18n="fx.sidebarTitle">玻璃侧边栏</div>
+          <div data-i18n="fx.glass-groupTitle">玻璃融合容器</div>
+        </lg-pull-refresh>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-pull-refresh sweep label="刷新" pending-label="正在刷新" error-label="重试" threshold="72">
+  <div>数字计数器</div>
+  <div>玻璃徽标</div>
+  <div>浮动工具栏</div>
+  <div>玻璃侧边栏</div>
+  <div>玻璃融合容器</div>
+</lg-pull-refresh>
+      </script>
+      <script type="text/plain" data-code="js">
+const feed = document.querySelector('lg-pull-refresh')
+feed.action = async signal => {
+  await new Promise(resolve => setTimeout(resolve, 950))
+  if (signal.aborted) return
+  const list = feed.scroller
+  list.prepend(list.lastElementChild)
+  list.scrollTop = 0
+}
+      </script>
+      <div class="tag-row"><code>threshold</code><code>disabled</code><code>action(signal)</code><code>refresh</code><code>waitUntil()</code><code>state</code><code>reset()</code><code>--lg-pull-height</code></div>
+    </section>
+
+    <section id="edit-menu">
+      <h2><span data-i18n="fx.edit-menuTitle">选区编辑菜单</span> <code>&lt;lg-edit-menu&gt;</code></h2>
+      <p data-i18n="fx.edit-menuHelp">选中文字后可以复制或高亮。按 Alt+F10 将焦点移到菜单。</p>
+      <div class="demo fx-demo demo-edit-menu squircle">
+        <div class="fx-selection squircle">
+          <lg-edit-menu label="选区编辑菜单" expand-label="更多操作">
+            <p slot="target" tabindex="0" data-i18n="fx.editText">光线穿过玻璃边缘时会发生折射。</p>
+            <button value="copy" data-i18n="fx.copy">复制</button>
+            <button value="highlight" data-i18n="fx.highlight">高亮</button>
+            <button value="all" data-extra data-i18n="fx.selectAll">全选</button>
+          </lg-edit-menu>
+          <button type="button" class="squircle" data-i18n="fx.selectAll">全选</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-edit-menu label="选区编辑菜单" expand-label="更多操作">
+  <p slot="target" tabindex="0">光线穿过玻璃边缘时会发生折射。</p>
+  <button value="copy">复制</button>
+  <button value="highlight">高亮</button>
+  <button value="all" data-extra>全选</button>
+</lg-edit-menu>
+      </script>
+      <script type="text/plain" data-code="js">
+const menu = document.querySelector('lg-edit-menu')
+menu.addEventListener('select', async ({ detail }) => {
+  const { value, text, range } = detail
+  if (value === 'copy') {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+    }
+  } else if (value === 'highlight') {
+    const mark = document.createElement('mark')
+    mark.append(range.extractContents())
+    range.insertNode(mark)
+    getSelection().removeAllRanges()
+  } else if (value === 'all') {
+    getSelection().selectAllChildren(menu.target)
+    menu.show()
+  }
+})
+      </script>
+      <div class="tag-row"><code>slot="target"</code><code>for</code><code>data-extra</code><code>disabled</code><code>select</code><code>text</code><code>range</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="morph">
+      <h2><span data-i18n="fx.morphTitle">共享元素过渡</span> <code>&lt;lg-morph&gt;</code></h2>
+      <p data-i18n="fx.morphHelp">点开“字号”，按钮会展开成工具栏。调节示例文字大小后，点关闭或按 Esc 收起。</p>
+      <div class="demo fx-demo demo-morph squircle">
+        <div class="fx-type">
+          <strong>Glass</strong>
+          <lg-morph label="字号" lighting="dynamic">
+            <button slot="trigger" data-i18n="fx.textSize">字号</button>
+            <button value="-2" aria-label="减少">−</button>
+            <output>20</output>
+            <button value="2" aria-label="增加">+</button>
+            <button data-lg-close data-i18n="demo.Close">关闭</button>
+          </lg-morph>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div>
+  <strong>Glass</strong>
+  <lg-morph label="字号" lighting="dynamic">
+    <button slot="trigger">字号</button>
+    <button value="-2" aria-label="减少">−</button>
+    <output>20</output>
+    <button value="2" aria-label="增加">+</button>
+    <button data-lg-close>关闭</button>
+  </lg-morph>
+</div>
+      </script>
+      <script type="text/plain" data-code="js">
+const tools = document.querySelector('lg-morph')
+const sample = tools.previousElementSibling
+const size = tools.querySelector('output')
+const [smaller, larger] = tools.querySelectorAll('button[value]')
+for (const button of [smaller, larger]) {
+  button.onclick = () => {
+    const next = Number(size.value) + Number(button.value)
+    size.value = String(next)
+    sample.style.fontSize = next + 'px'
+    smaller.disabled = next <= 14
+    larger.disabled = next >= 32
+  }
+}
+      </script>
+      <div class="tag-row"><code>slot="trigger"</code><code>data-lg-close</code><code>open</code><code>disabled</code><code>show()</code><code>close()</code><code>toggle()</code></div>
+    </section>
+
+    <section id="spotlight">
+      <h2><span data-i18n="fx.spotlightTitle">聚焦引导</span> <code>&lt;lg-spotlight&gt;</code></h2>
+      <p data-i18n="fx.spotlightHelp">开始引导后，每次高亮一个景色。可以直接选择当前景色，也可以切换到下一个。</p>
+      <div class="demo fx-demo demo-spotlight squircle">
+        <div class="fx-guide">
+          <div class="fx-guide-views">
+            <button type="button" class="squircle" id="view-mountain" aria-pressed="true" data-i18n="fx.mountain">山景</button>
+            <button type="button" class="squircle" id="view-sea" aria-pressed="false" data-i18n="fx.sea">海浪</button>
+          </div>
+          <lg-spotlight for="view-mountain" label="聚焦引导" close-label="关闭" allow-interaction backdrop="none">
+            <button type="button" class="fx-open squircle" slot="trigger" data-i18n="fx.startGuide">开始引导</button>
+            <span data-i18n="fx.tour">选择这个景色，或切换到下一个。</span>
+            <button type="button" class="squircle" value="next" data-i18n="fx.next">下一张</button>
+          </lg-spotlight>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div>
+  <div>
+    <button type="button" id="view-mountain" aria-pressed="true">山景</button>
+    <button type="button" id="view-sea" aria-pressed="false">海浪</button>
+  </div>
+  <lg-spotlight for="view-mountain" label="聚焦引导" close-label="关闭" allow-interaction backdrop="none">
+    <button type="button" slot="trigger">开始引导</button>
+    <span>选择这个景色，或切换到下一个。</span>
+    <button type="button" value="next">下一张</button>
+  </lg-spotlight>
+</div>
+      </script>
+      <script type="text/plain" data-code="js">
+const guide = document.querySelector('lg-spotlight')
+const views = [...guide.previousElementSibling.querySelectorAll('button')]
+guide.querySelector('[value="next"]').onclick = () => {
+  guide.show(views.find(item => item !== guide.target).id)
+}
+for (const view of views) {
+  view.onclick = () => {
+    for (const item of views) item.setAttribute('aria-pressed', String(item === view))
+    guide.close()
+    guide.setAttribute('for', view.id)
+  }
+}
+      </script>
+      <div class="tag-row"><code>for</code><code>padding</code><code>allow-interaction</code><code>close-label</code><code>open</code><code>disabled</code><code>show(id)</code><code>close()</code><code>refresh()</code></div>
+    </section>
+
+    <section id="large-title">
+      <h2><span data-i18n="fx.large-titleTitle">大标题导航</span> <code>&lt;lg-large-title&gt;</code></h2>
+      <p data-i18n="fx.large-titleHelp">滚动列表，大标题会逐渐缩小并融入玻璃导航栏。点箭头可跳到列表顶部或底部。</p>
+      <div class="demo fx-demo demo-large-title squircle">
+        <div class="fx-title-scroll squircle" tabindex="0">
+          <lg-large-title label="组件库" backdrop="none">
+            <button slot="start" aria-label="滚动到底部">↓</button>
+            <h3 data-i18n="fx.library">组件库</h3>
+            <button slot="end" aria-label="滚动到顶部">↑</button>
+          </lg-large-title>
+          <a href="#toolbar" data-i18n="fx.toolbarTitle">浮动工具栏</a>
+          <a href="#badge" data-i18n="fx.badgeTitle">玻璃徽标</a>
+          <a href="#picker" data-i18n="fx.pickerTitle">通用滚轮选择器</a>
+          <a href="#reorder-list" data-i18n="fx.reorder-listTitle">拖动排序</a>
+          <a href="#page-control" data-i18n="fx.page-controlTitle">分页控制</a>
+          <a href="#dialog" data-i18n="fx.dialogTitle">对话框</a>
+          <a href="#textarea" data-i18n="fx.textareaTitle">多行输入框</a>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div class="scrollport" tabindex="0">
+  <lg-large-title label="组件库" backdrop="none">
+    <button slot="start" aria-label="滚动到底部">↓</button>
+    <h3>组件库</h3>
+    <button slot="end" aria-label="滚动到顶部">↑</button>
+  </lg-large-title>
+  <a href="#toolbar">浮动工具栏</a>
+  <a href="#badge">玻璃徽标</a>
+  <a href="#picker">通用滚轮选择器</a>
+  <a href="#reorder-list">拖动排序</a>
+  <a href="#page-control">分页控制</a>
+  <a href="#dialog">对话框</a>
+  <a href="#textarea">多行输入框</a>
+</div>
+      </script>
+      <script type="text/plain" data-code="css">
+.scrollport { height: 232px; overflow: auto; scroll-padding-top: 52px; }
+.scrollport > a { display: block; padding: 14px; }
+      </script>
+      <script type="text/plain" data-code="js">
+const port = document.querySelector('.scrollport')
+port.querySelector('[slot=start]').onclick = () => { port.scrollTop = port.scrollHeight }
+port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
+      </script>
+      <div class="tag-row"><code>slot="start"</code><code>slot="end"</code><code>progress</code><code>collapsed</code><code>refresh()</code><code>--lg-title-top</code></div>
+    </section>
+
+    <section id="text-magnifier">
+      <h2><span data-i18n="fx.text-magnifierTitle">文本放大镜</span> <code>&lt;lg-text-magnifier&gt;</code></h2>
+      <p data-i18n="fx.text-magnifierHelp">在文字上拖动选择，放大镜会跟随选区末端移动。按 Esc 隐藏。</p>
+      <div class="demo fx-demo demo-text-magnifier squircle">
+        <div class="fx-selection fx-zoom squircle">
+          <lg-text-magnifier zoom="2">
+            <p tabindex="0" data-i18n="fx.zoomText">湖面映出远处的山峰和飘过的云。</p>
+          </lg-text-magnifier>
+          <button type="button" class="squircle" data-i18n="fx.tryZoom">选中一个词</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-text-magnifier zoom="2">
+  <p tabindex="0">湖面映出远处的山峰和飘过的云。</p>
+</lg-text-magnifier>
+      </script>
+      <div class="tag-row"><code>for</code><code>zoom</code><code>disabled</code><code>open</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="token-input">
+      <h2><span data-i18n="fx.token-inputTitle">多标签输入框</span> <code>&lt;lg-token-input&gt;</code></h2>
+      <p data-i18n="fx.token-inputHelp">从候选列表选择，或输入标签后按回车。粘贴用逗号隔开的内容可一次添加多个标签。</p>
+      <div class="demo fx-demo fx-collection demo-token-input squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-token-input name="tags" placeholder="添加标签" remove-label="移除" lighting="dynamic" depth=".4">
+          <option selected value="mountain" data-i18n="fx.mountain">山景</option>
+          <option selected value="city" data-i18n="fx.city">城市</option>
+          <option value="sea" data-i18n="fx.sea">海浪</option>
+        </lg-token-input>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-token-input name="tags" placeholder="添加标签" remove-label="移除" lighting="dynamic" depth=".4">
+  <option selected value="mountain">山景</option>
+  <option selected value="city">城市</option>
+  <option value="sea">海浪</option>
+</lg-token-input>
+      </script>
+      <div class="tag-row"><code>values</code><code>list-only</code><code>required</code><code>disabled</code><code>setOptions()</code><code>pick</code><code>remove</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="submenu">
+      <h2><span data-i18n="fx.submenuTitle">级联菜单</span> <code>&lt;lg-submenu&gt;</code></h2>
+      <p data-i18n="fx.submenuHelp">打开文件菜单，选择移动目标。用方向键切换条目，按 Esc 返回上一级。</p>
+      <div class="demo fx-demo fx-collection demo-submenu squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <div class="fx-folder">
+          <lg-menu label="文件" class="squircle">
+            <lg-submenu label="移动到">
+              <button value="mountain" data-i18n="fx.mountain">山景</button>
+              <button value="city" data-i18n="fx.city">城市</button>
+              <button value="sea" data-i18n="fx.sea">海浪</button>
+            </lg-submenu>
+            <button value="archive" data-i18n="fx.archive">归档</button>
+          </lg-menu>
+          <output data-i18n="fx.library">组件库</output>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-menu label="文件" class="squircle">
+  <lg-submenu label="移动到">
+    <button value="mountain">山景</button>
+    <button value="city">城市</button>
+    <button value="sea">海浪</button>
+  </lg-submenu>
+  <button value="archive">归档</button>
+</lg-menu>
+      </script>
+      <div class="tag-row"><code>label</code><code>disabled</code><code>open</code><code>show()</code><code>close()</code><code>select</code></div>
+    </section>
+
+    <section id="calendar">
+      <h2><span data-i18n="fx.calendarTitle">日历与日期范围</span> <code>&lt;lg-calendar&gt;</code></h2>
+      <p data-i18n="fx.calendarHelp">先后选择两个日期即可设置范围，支持跨月选择。按 Page Up 或 Page Down 切换月份。</p>
+      <div class="demo fx-demo fx-collection demo-calendar squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-calendar range first-day="1" name="from" end-name="to" value="2027-01-12" end="2027-01-16"
+          label="日历" lighting="dynamic" depth=".5" dispersion=".12"></lg-calendar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-calendar range first-day="1" name="from" end-name="to" value="2027-01-12" end="2027-01-16"
+  label="日历与日期范围" lighting="dynamic" depth=".5" dispersion=".12"></lg-calendar>
+      </script>
+      <div class="tag-row"><code>value</code><code>end</code><code>name</code><code>end-name</code><code>range</code><code>min</code><code>max</code><code>first-day</code><code>disabled-dates</code><code>setRange()</code><code>moveMonth()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="selection-list">
+      <h2><span data-i18n="fx.selection-listTitle">批量选择列表</span> <code>&lt;lg-selection-list&gt;</code></h2>
+      <p data-i18n="fx.selection-listHelp">沿复选框上下拖动或按住 Shift 连选。顶部显示已选数量。</p>
+      <div class="demo fx-demo fx-collection demo-selection-list squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-selection-list name="places" all-label="全选" label="批量选择列表" lighting="dynamic">
+          <div data-value="mountain" selected data-i18n="fx.mountain">山景</div>
+          <div data-value="city" data-i18n="fx.city">城市</div>
+          <div data-value="sea" data-i18n="fx.sea">海浪</div>
+        </lg-selection-list>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-selection-list name="places" all-label="全选" label="批量选择列表" lighting="dynamic">
+  <div data-value="mountain" selected>山景</div>
+  <div data-value="city">城市</div>
+  <div data-value="sea">海浪</div>
+</lg-selection-list>
+      </script>
+      <div class="tag-row"><code>data-value</code><code>values</code><code>editable</code><code>editing</code><code>selected</code><code>disabled</code><code>selectAll()</code><code>clear()</code><code>refresh()</code><code>change</code></div>
+    </section>
+
+    <section id="split-view">
+      <h2><span data-i18n="fx.split-viewTitle">可调分栏</span> <code>&lt;lg-split-view&gt;</code></h2>
+      <p data-i18n="fx.split-viewHelp">拖动分隔线或按方向键调整栏宽。窄屏下可以在相册和预览之间切换。</p>
+      <div class="demo fx-demo fx-collection demo-split-view squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-split-view size="190" min="120" min-end="170" breakpoint="400" label="调整栏宽" start-label="相册" end-label="预览" lighting="dynamic">
+          <div slot="start" class="fx-albums">
+            <strong data-i18n="fx.albums">相册</strong>
+            <button type="button" class="squircle" data-photo="mountain" aria-pressed="true" data-i18n="fx.mountain">山景</button>
+            <button type="button" class="squircle" data-photo="city" aria-pressed="false" data-i18n="fx.city">城市</button>
+            <button type="button" class="squircle" data-photo="sea" aria-pressed="false" data-i18n="fx.sea">海浪</button>
+          </div>
+          <div slot="end" class="fx-print squircle" data-photo="mountain">
+            <output data-i18n="fx.mountain">山景</output>
+          </div>
+        </lg-split-view>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-split-view size="190" min="120" min-end="170" breakpoint="400"
+  label="调整栏宽" start-label="相册" end-label="预览">
+  <div slot="start">相册</div>
+  <div slot="end">预览</div>
+</lg-split-view>
+      </script>
+      <div class="tag-row"><code>size</code><code>min</code><code>min-end</code><code>breakpoint</code><code>collapsed</code><code>active</code><code>compact</code><code>disabled</code><code>toggle()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="palette">
+      <h2><span data-i18n="fx.paletteTitle">色板选择器</span> <code>&lt;lg-palette&gt;</code></h2>
+      <p data-i18n="fx.paletteHelp">点击色块或用方向键选色。勾选标记和颜色名称会随选择更新。</p>
+      <div class="demo fx-demo fx-collection demo-palette squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-palette name="color" columns="4" value="#065fe5" label="强调色" lighting="dynamic">
+          <option value="#000000" data-i18n="fx.black">黑色</option>
+          <option value="#393939" data-i18n="fx.graphite">石墨灰</option>
+          <option value="#b7b7b7" data-i18n="fx.silver">银灰</option>
+          <option value="#ffffff" data-i18n="fx.white">白色</option>
+          <option value="#001c50" data-i18n="fx.midnight">午夜蓝</option>
+          <option value="#002c99" data-i18n="fx.indigo">靛蓝</option>
+          <option value="#0047bf" data-i18n="fx.cobalt">钴蓝</option>
+          <option value="#065fe5" data-i18n="fx.blue">蓝色</option>
+        </lg-palette>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-palette name="color" columns="4" value="#065fe5" label="强调色" lighting="dynamic">
+  <option value="#000000">黑色</option>
+  <option value="#393939">石墨灰</option>
+  <option value="#b7b7b7">银灰</option>
+  <option value="#ffffff">白色</option>
+  <option value="#001c50">午夜蓝</option>
+  <option value="#002c99">靛蓝</option>
+  <option value="#0047bf">钴蓝</option>
+  <option value="#065fe5">蓝色</option>
+</lg-palette>
+      </script>
+      <div class="tag-row"><code>value</code><code>selectedLabel</code><code>columns</code><code>name</code><code>form</code><code>required</code><code>disabled</code><code>setOptions()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="nav-stack">
+      <h2><span data-i18n="fx.nav-stackTitle">局部导航栈</span> <code>&lt;lg-nav-stack&gt;</code></h2>
+      <p data-i18n="fx.nav-stackHelp">打开设置子页，从左边缘向内滑动或按 Esc 返回。每一页都会保留滚动位置。</p>
+      <div class="demo fx-demo fx-collection demo-nav-stack squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-nav-stack label="设置" back-label="返回" lighting="dynamic">
+          <div data-page="home" data-title="设置">
+            <button type="button" data-push="appearance" data-i18n="fx.appearance">外观</button>
+            <button type="button" data-push="accent" data-i18n="fx.accentColour">强调色</button>
+            <button type="button" data-push="alerts" data-i18n="fx.notifications">通知</button>
+          </div>
+          <div data-page="appearance" data-title="外观">
+            <button type="button" data-push="accent" data-i18n="fx.accentColour">强调色</button>
+            <lg-slider min="12" max="22" value="16" show-value label="字号"></lg-slider>
+          </div>
+          <div data-page="accent" data-title="强调色">
+            <lg-palette value="#065fe5" label="强调色">
+              <option value="#000000" data-i18n="fx.black">黑色</option>
+              <option value="#393939" data-i18n="fx.graphite">石墨灰</option>
+              <option value="#0047bf" data-i18n="fx.cobalt">钴蓝</option>
+              <option value="#065fe5" data-i18n="fx.blue">蓝色</option>
+            </lg-palette>
+          </div>
+          <div data-page="alerts" data-title="通知">
+            <lg-switch checked><span data-i18n="fx.sounds">声音</span></lg-switch>
+            <lg-switch><span data-i18n="fx.reminders">提醒</span></lg-switch>
+          </div>
+        </lg-nav-stack>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-nav-stack label="设置" back-label="返回">
+  <div data-page="home" data-title="设置">
+    <button type="button" data-push="alerts">通知</button>
+  </div>
+  <div data-page="alerts" data-title="通知">
+    <lg-switch checked>声音</lg-switch>
+    <lg-switch>提醒</lg-switch>
+  </div>
+</lg-nav-stack>
+      </script>
+      <div class="tag-row"><code>data-page</code><code>data-title</code><code>data-push</code><code>data-pop</code><code>back-label</code><code>disabled</code><code>current</code><code>depth</code><code>path</code><code>push()</code><code>pop()</code><code>popToRoot()</code><code>refresh()</code><code>beforechange</code><code>change</code></div>
+    </section>
+
     <section id="panel">
       <h2><span data-i18n="docs.panel">面板</span> <code>&lt;lg-panel&gt;</code></h2>
       <p data-i18n="docs.card">磨砂玻璃面板可容纳任意内容。建议为面板内的控件设置 <code>--lg-surface: transparent</code>。</p>
@@ -576,7 +1669,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-1';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-12';
 
 toast("已保存到「照片」", { icon: 'check' });
 
@@ -657,6 +1750,7 @@ if (stage) toast("新消息", { icon: 'bell', container: stage });
           <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">弯曲边缘的宽度与透镜短边长度一半的比值。设为 1 时，曲面延伸到透镜中心。</span></td></tr>
           <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>2–6</span></td><td><span data-i18n="docs.profile">边缘轮廓：2 为圆弧，数值越大顶部越平、边缘越陡。</span></td></tr>
           <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">折射率，决定弯折向内衰减的快慢。</span></td></tr>
+          <tr><td><code>depth</code>, <code>dispersion</code>, <code>specular-secondary</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>0–1</span></td><td><span data-i18n="fx.rimHelp">深度控制边缘的弯折程度，色散让边缘的色彩分离，副高光调节背光侧的亮度。</span></td></tr>
           <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">透镜边缘的色散强度。</span></td></tr>
           <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">磨砂程度，单位 px。</span></td></tr>
           <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">建议范围</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">边缘高光的强度和宽度（px）。</span></td></tr>
@@ -671,7 +1765,7 @@ if (stage) toast("新消息", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> 为指定元素添加透镜，通过移动元素自身的像素模拟折射。移动透镜时会复用位移贴图。更改透镜形状或光学参数时可能需要生成新贴图。</p>
       <p data-i18n="docs.spring">示例通过弹簧动画改变 <code>.card</code> 上透镜的宽度。移除卡片时，请依次调用 <code>press.stop()</code> 和 <code>glass.destroy()</code>。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -703,9 +1797,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">要对正在播放的 <code>&lt;video&gt;</code> 或画布内容应用折射效果，请使用 <a href="/lib/glass-webgl.js?v=controls-1">glass-webgl.js</a>。它使用与 SVG 渲染器相同的位移贴图，通过 WebGL 绘制透镜。请让输出画布与源画面的宽高比保持一致，避免画面拉伸。</p>
+      <p data-i18n="docs.webgl">要对正在播放的 <code>&lt;video&gt;</code> 或画布内容应用折射效果，请使用 <a href="/lib/glass-webgl.js?v=controls-12">glass-webgl.js</a>。它使用与 SVG 渲染器相同的位移贴图，通过 WebGL 绘制透镜。请让输出画布与源画面的宽高比保持一致，避免画面拉伸。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-1';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-12';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -719,11 +1813,13 @@ renderer.start();
         <label hidden><span data-i18n="fx.fusion">透镜融合</span><input type="range" min="0" max="100" value="55"></label>
         <span hidden data-i18n="fx.unavailable">当前环境不支持 WebGL</span>
       </div>
+      <p data-i18n="fx.reflectionHelp">WebGL 从边缘附近采样环境光。反射强度 reflection 为 0 到 1，低画质下自动关闭。</p>
       <p data-i18n="fx.unavailableHelp">拖动滑块让两块透镜融合。合并后的光学效果由第一块透镜控制。</p>
       <script type="text/plain" data-code="js">
 renderer.setLenses([
   { x: 20, y: 20, width: 104, height: 90, radius: 40,
-    squircle: true, blur: 3, blurGradient: 'top' },
+    squircle: true, blur: 3, blurGradient: 'top',
+    depth: .4, dispersion: .18, specularSecondary: .6, reflection: .7 },
   { x: 136, y: 20, width: 104, height: 90, radius: 40, squircle: true }
 ])
 renderer.setMergeDistance(38)
@@ -786,8 +1882,8 @@ done
       <a href="./" data-i18n="nav.docs">文档</a>
       <a href="../#playground" data-i18n="nav.playground">调参</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=controls-1">components.js</a>
-      <a href="/lib/liquid-glass.js?v=controls-1">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-12">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-12">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

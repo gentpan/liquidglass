@@ -201,8 +201,9 @@ renderer.setLenses([
   { x: cx - 32, y: cy - 32, width: 64, height: 64, radius: 32, refraction: 14, bezel: 0.8, curvature: 3, chroma: 0.25, specular: 0.8, specularWidth: 1.5 },
   { x: 24, y: h - 28, width: w - 48, height: 12, radius: 6, refraction: 8, bezel: 1 },   // scrubber
 ]);
-renderer.start();              // redraw every frame; renderer.render() for one frame
-// relayout: setLenses again; move one lens: renderer.updateLens(i, { x })
+renderer.start();              // redraw on changes, including video frames
+// Call renderer.markSourceDirty() after drawing into a source canvas.
+// Move a lens with renderer.updateLens(i, { x }).
 ```
 
 - Put real `<button>`s over the lenses (transparent background, white icons) for clicks, focus and screen readers; WebGL only paints.

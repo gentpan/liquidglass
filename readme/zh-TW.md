@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-使用 15 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
+使用 59 個無須額外套件的 Web 元件，為網頁加入液態玻璃選單、開關與透鏡。線上調整折射、模糊與反光，即時預覽效果，再複製產生的 HTML 或分享設定連結。
 
 [首頁](https://liquidglass.dev/zh-TW/) · [元件展示](https://liquidglass.dev/zh-TW/#components) · [調整](https://liquidglass.dev/zh-TW/#playground) · [文件](https://liquidglass.dev/zh-TW/docs/) · [核心 API](https://liquidglass.dev/zh-TW/docs/#api) · [AI 程式設計助手技能](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -71,6 +71,50 @@
 - [`lg-slide-confirm`](https://liquidglass.dev/zh-TW/docs/#slide-confirm) — 從箭頭拖到末端後放開即可確認，途中放開則取消。也可按 Enter 或空白鍵確認。
 - [`lg-sheet`](https://liquidglass.dev/zh-TW/docs/#sheet) — 拖曳頂端橫條或按上下方向鍵切換高度。向下拖曳或按 Esc 關閉。
 - [`lg-popover`](https://liquidglass.dev/zh-TW/docs/#popover) — 視窗從按鈕展開，下方空間不足時會往上展開。按一下外部或按 Esc 關閉。
+- [`lg-input`](https://liquidglass.dev/zh-TW/docs/#input) — 輸入內容後，清除按鈕會從右側分離。清空後游標仍在輸入框內。
+- [`lg-search`](https://liquidglass.dev/zh-TW/docs/#search) — 選擇搜尋範圍，輸入關鍵字篩選結果。使用方向鍵移動，按 Enter 選取。
+- [`lg-select`](https://liquidglass.dev/zh-TW/docs/#select) — 使用方向鍵預覽選項，按 Enter 確認或 Esc 取消。
+- [`lg-dialog`](https://liquidglass.dev/zh-TW/docs/#dialog) — 開啟對話框編輯名稱，背景會漸層模糊。關閉後焦點會回到觸發按鈕。
+- [`lg-tabbar`](https://liquidglass.dev/zh-TW/docs/#tabbar) — 沿底部導覽列拖曳玻璃透鏡，放開即可切換畫面。
+- [`lg-datepicker`](https://liquidglass.dev/zh-TW/docs/#datepicker) — 拖曳年月日或使用方向鍵。滾輪會慣性滑動並吸附，遇到較短的月份會自動調整日期。
+- [`lg-carousel`](https://liquidglass.dev/zh-TW/docs/#carousel) — 左右滑動或點選箭頭切換相片，觀察畫面經過玻璃邊緣時的折射。
+- [`lg-accordion`](https://liquidglass.dev/zh-TW/docs/#accordion) — 點選標題，下方會展開獨立的玻璃面板。加上 multiple 屬性即可同時展開多個項目。
+- [`lg-scroll-area`](https://liquidglass.dev/zh-TW/docs/#scroll-area) — 捲動清單時，邊緣淡出表示該方向還有內容。到達頂端或底部時，對應的淡出效果會消失。
+- [`lg-context-menu`](https://liquidglass.dev/zh-TW/docs/#context-menu) — 按右鍵、長按或按 Shift+F10 開啟功能表。按 Escape 將焦點移回觸發按鈕。
+- [`lg-stepper`](https://liquidglass.dev/zh-TW/docs/#stepper) — 長按加減鍵連續調整，也可以直接輸入數值。
+- [`lg-progress`](https://liquidglass.dev/zh-TW/docs/#progress) — 用步進器調整進度。省略 value 時顯示等待動畫。
+- [`lg-checkbox`](https://liquidglass.dev/zh-TW/docs/#checkbox) — 可全選或逐一勾選。橫線表示只選取了部分項目。
+- [`lg-radio-group`](https://liquidglass.dev/zh-TW/docs/#radio-group) — 點選選項或用方向鍵切換，玻璃透鏡會跟著選取的項目移動。
+- [`lg-range-slider`](https://liquidglass.dev/zh-TW/docs/#range-slider) — 拖曳兩端調整範圍。透鏡靠近時融合，拉開時分離。
+- [`lg-timepicker`](https://liquidglass.dev/zh-TW/docs/#timepicker) — 滑動時、分滾輪，或使用方向鍵和數字鍵設定時間。
+- [`lg-tooltip`](https://liquidglass.dev/zh-TW/docs/#tooltip) — 將游標停在按鈕上、用鍵盤聚焦或在觸控螢幕上長按即可查看提示。按 Escape 關閉。
+- [`lg-spinner`](https://liquidglass.dev/zh-TW/docs/#spinner) — 流動的高光表示工作正在進行。啟用減少動態效果後，指示器會保持靜止。
+- [`lg-counter`](https://liquidglass.dev/zh-TW/docs/#counter) — 點選加減按鈕，觀察鏡片後的數字逐位向上或向下捲動。
+- [`lg-badge`](https://liquidglass.dev/zh-TW/docs/#badge) — 將計數加到 100，徽章會顯示 99+，螢幕閱讀器仍可讀出完整數字。
+- [`lg-toolbar`](https://liquidglass.dev/zh-TW/docs/#toolbar) — 展開更多工具，使用左右方向鍵切換工具。
+- [`lg-sidebar`](https://liquidglass.dev/zh-TW/docs/#sidebar) — 收合側邊欄只保留圖示，捲動時可看到邊緣淡出。
+- [`lg-speed-dial`](https://liquidglass.dev/zh-TW/docs/#speed-dial) — 點選主按鈕展開各項操作，按 Esc 收合並將焦點移回主按鈕。
+- [`lg-glass-group`](https://liquidglass.dev/zh-TW/docs/#glass-group) — 拖曳間距滑桿，觀察三塊玻璃靠近時融合、拉遠時分開。
+- [`lg-swipe-actions`](https://liquidglass.dev/zh-TW/docs/#swipe-actions) — 向左或向右滑動查看操作，也可點選更多按鈕或使用方向鍵。
+- [`lg-chip`](https://liquidglass.dev/zh-TW/docs/#chip) — 可選取多個篩選條件，點選 × 移除標籤，點選重設還原清單。
+- [`lg-textarea`](https://liquidglass.dev/zh-TW/docs/#textarea) — 輸入便箋內容，輸入框會自動增高至五行並顯示字數。
+- [`lg-picker`](https://liquidglass.dev/zh-TW/docs/#picker) — 拖曳、捲動或使用方向鍵選取時間單位。
+- [`lg-reorder-list`](https://liquidglass.dev/zh-TW/docs/#reorder-list) — 拖曳把手調整順序，或聚焦把手後按 ↑ ↓ 移動。按 Esc 取消拖曳。
+- [`lg-page-control`](https://liquidglass.dev/zh-TW/docs/#page-control) — 滑過標記預覽頁面，放開即可切換。也可以用方向鍵翻頁。
+- [`lg-command-palette`](https://liquidglass.dev/zh-TW/docs/#command-palette) — 搜尋元件，按 Enter 開啟對應的文件。在輸入欄位外按 ⌘K 或 Ctrl+K 也能開啟面板。
+- [`lg-pull-refresh`](https://liquidglass.dev/zh-TW/docs/#pull-refresh) — 從清單頂端往下拉，等按鈕變藍後放開，或直接按更新。
+- [`lg-edit-menu`](https://liquidglass.dev/zh-TW/docs/#edit-menu) — 選取文字後可以複製或標示。按 Alt+F10 將焦點移到選單。
+- [`lg-morph`](https://liquidglass.dev/zh-TW/docs/#morph) — 點選「字級」，按鈕會展開為工具列。調整範例文字大小後，點選關閉或按 Esc 收合。
+- [`lg-spotlight`](https://liquidglass.dev/zh-TW/docs/#spotlight) — 開始導覽後，每次會標示一個景色。可以選擇目前的景色，或切換到下一個。
+- [`lg-large-title`](https://liquidglass.dev/zh-TW/docs/#large-title) — 捲動清單，大標題會逐漸縮小並融入玻璃導覽列。點選箭頭可跳到清單頂端或底端。
+- [`lg-text-magnifier`](https://liquidglass.dev/zh-TW/docs/#text-magnifier) — 拖曳選取文字，放大鏡會跟著選取範圍的末端移動。按 Esc 隱藏。
+- [`lg-token-input`](https://liquidglass.dev/zh-TW/docs/#token-input) — 選取建議項目或輸入標籤後按 Enter。貼上以逗號分隔的文字可一次新增多個標籤。
+- [`lg-calendar`](https://liquidglass.dev/zh-TW/docs/#calendar) — 依序選取兩個日期即可設定範圍，可跨月選取。按 Page Up 或 Page Down 切換月份。
+- [`lg-submenu`](https://liquidglass.dev/zh-TW/docs/#submenu) — 開啟檔案選單並選取移動目的地。使用方向鍵切換項目，按 Esc 返回上一層。
+- [`lg-selection-list`](https://liquidglass.dev/zh-TW/docs/#selection-list) — 沿著核取方塊上下拖曳或按住 Shift 連續選取。上方會顯示選取數量。
+- [`lg-split-view`](https://liquidglass.dev/zh-TW/docs/#split-view) — 拖曳分隔線或按方向鍵調整欄寬。窄螢幕可在相簿與預覽之間切換。
+- [`lg-palette`](https://liquidglass.dev/zh-TW/docs/#palette) — 點選色塊或用方向鍵選色。勾選標記與顏色名稱會隨選取更新。
+- [`lg-nav-stack`](https://liquidglass.dev/zh-TW/docs/#nav-stack) — 開啟設定子頁，從左側邊緣向內滑動或按 Esc 返回。每一頁都會保留捲動位置。
 - [`lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel) — 磨砂玻璃面板可容納任意內容。建議為面板內的控制元件設定 `--lg-surface: transparent`。
 - [`lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar) — 導覽列由連結或按鈕組成。玻璃指示器會跟著指標移動，指標離開後就會回到目前的項目（`aria-current="page"`）。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar) — 選單列中的選單會以霧面玻璃面板展開，反白區域會在選項間滑動。可用方向鍵、Enter 和 Esc 操作。
@@ -89,7 +133,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

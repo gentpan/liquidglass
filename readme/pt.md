@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Português** · [Italiano](it.md)
 
-Crie menus, interruptores e lentes de vidro com 15 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
+Crie menus, interruptores e lentes de vidro com 59 componentes web sem dependências. Ajuste a refração e o desfoque em tempo real e copie o HTML gerado.
 
 [Início](https://liquidglass.dev/pt-BR/) · [Exemplos](https://liquidglass.dev/pt-BR/#components) · [Laboratório](https://liquidglass.dev/pt-BR/#playground) · [Guia](https://liquidglass.dev/pt-BR/docs/) · [API principal](https://liquidglass.dev/pt-BR/docs/#api) · [Skill para IA](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@ Salve o exemplo em um arquivo HTML e abra-o no navegador. Mantenha o interruptor
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -71,6 +71,50 @@ Adicione este código abaixo do primeiro exemplo e substitua `photo.jpg` pelo en
 - [`lg-slide-confirm`](https://liquidglass.dev/pt-BR/docs/#slide-confirm) — Arraste a seta até o fim e solte. Solte antes para cancelar. Também é possível confirmar com Enter ou Espaço.
 - [`lg-sheet`](https://liquidglass.dev/pt-BR/docs/#sheet) — Arraste a alça ou use as setas para ajustar a altura. Arraste para baixo ou pressione Esc para fechar.
 - [`lg-popover`](https://liquidglass.dev/pt-BR/docs/#popover) — O painel se expande a partir do botão e abre acima se faltar espaço abaixo. Clique fora ou pressione Esc para fechar.
+- [`lg-input`](https://liquidglass.dev/pt-BR/docs/#input) — Ao digitar, um botão se destaca à direita. Depois de limpar, o cursor continua no campo.
+- [`lg-search`](https://liquidglass.dev/pt-BR/docs/#search) — Escolha um escopo e digite para filtrar. Use as setas e pressione Enter para escolher um resultado.
+- [`lg-select`](https://liquidglass.dev/pt-BR/docs/#select) — Percorra as opções com as setas. Pressione Enter para escolher ou Esc para cancelar.
+- [`lg-dialog`](https://liquidglass.dev/pt-BR/docs/#dialog) — Abra a caixa de diálogo para editar o nome. O fundo fica desfocado e o foco volta ao botão ao fechar.
+- [`lg-tabbar`](https://liquidglass.dev/pt-BR/docs/#tabbar) — Arraste a lente pela barra inferior e solte para mudar de visualização.
+- [`lg-datepicker`](https://liquidglass.dev/pt-BR/docs/#datepicker) — Arraste uma coluna ou use as setas. As rodas desaceleram e ajustam o dia nos meses mais curtos.
+- [`lg-carousel`](https://liquidglass.dev/pt-BR/docs/#carousel) — Deslize ou use as setas para trocar de foto. Observe a refração nas bordas do vidro.
+- [`lg-accordion`](https://liquidglass.dev/pt-BR/docs/#accordion) — Abra uma seção para revelar um painel de vidro separado. Adicione multiple para manter várias seções abertas.
+- [`lg-scroll-area`](https://liquidglass.dev/pt-BR/docs/#scroll-area) — Ao rolar a lista, apenas as bordas que ocultam conteúdo ficam esmaecidas.
+- [`lg-context-menu`](https://liquidglass.dev/pt-BR/docs/#context-menu) — Clique com o botão direito, pressione e segure ou use Shift+F10. Escape devolve o foco ao botão.
+- [`lg-stepper`](https://liquidglass.dev/pt-BR/docs/#stepper) — Mantenha um botão pressionado ou digite um número.
+- [`lg-progress`](https://liquidglass.dev/pt-BR/docs/#progress) — Ajuste o progresso com os botões. Omita value para mostrar uma animação de espera.
+- [`lg-checkbox`](https://liquidglass.dev/pt-BR/docs/#checkbox) — Selecione todos os itens ou apenas alguns. Um traço indica uma seleção parcial.
+- [`lg-radio-group`](https://liquidglass.dev/pt-BR/docs/#radio-group) — Escolha uma opção com um clique ou com as setas. A lente acompanha a seleção.
+- [`lg-range-slider`](https://liquidglass.dev/pt-BR/docs/#range-slider) — Arraste as extremidades. As lentes se unem ao se aproximar e se separam ao se afastar.
+- [`lg-timepicker`](https://liquidglass.dev/pt-BR/docs/#timepicker) — Ajuste as horas e os minutos com as rodas, as setas ou as teclas numéricas.
+- [`lg-tooltip`](https://liquidglass.dev/pt-BR/docs/#tooltip) — Passe o ponteiro sobre o botão, use o foco do teclado ou mantenha o botão pressionado. Escape fecha a dica.
+- [`lg-spinner`](https://liquidglass.dev/pt-BR/docs/#spinner) — O brilho em movimento indica uma tarefa em andamento. Com movimento reduzido, o indicador fica parado.
+- [`lg-counter`](https://liquidglass.dev/pt-BR/docs/#counter) — Altere o valor para rolar os dígitos atrás da lente.
+- [`lg-badge`](https://liquidglass.dev/pt-BR/docs/#badge) — Acima de 99, o emblema mostra 99+. O leitor de tela anuncia o número exato.
+- [`lg-toolbar`](https://liquidglass.dev/pt-BR/docs/#toolbar) — Expanda as ferramentas e use as setas para navegar entre elas.
+- [`lg-sidebar`](https://liquidglass.dev/pt-BR/docs/#sidebar) — Recolha a barra para exibir apenas ícones. As bordas suavizam ao rolar.
+- [`lg-speed-dial`](https://liquidglass.dev/pt-BR/docs/#speed-dial) — Abra as ações. Esc devolve o foco ao botão principal.
+- [`lg-glass-group`](https://liquidglass.dev/pt-BR/docs/#glass-group) — Ajuste o espaçamento para unir ou separar as três superfícies de vidro.
+- [`lg-swipe-actions`](https://liquidglass.dev/pt-BR/docs/#swipe-actions) — Deslize para a esquerda ou direita ou use o menu e as setas para ver as ações.
+- [`lg-chip`](https://liquidglass.dev/pt-BR/docs/#chip) — Selecione vários filtros ou remova-os com ×. Redefina para restaurar a lista.
+- [`lg-textarea`](https://liquidglass.dev/pt-BR/docs/#textarea) — Escreva uma nota. O campo cresce até cinco linhas e conta os caracteres.
+- [`lg-picker`](https://liquidglass.dev/pt-BR/docs/#picker) — Arraste, role ou use as setas para escolher a unidade de tempo.
+- [`lg-reorder-list`](https://liquidglass.dev/pt-BR/docs/#reorder-list) — Arraste a alça ou coloque o foco nela e pressione ↑ ou ↓. Esc cancela o movimento.
+- [`lg-page-control`](https://liquidglass.dev/pt-BR/docs/#page-control) — Deslize sobre os marcadores para visualizar. Solte para mudar de página ou use as setas.
+- [`lg-command-palette`](https://liquidglass.dev/pt-BR/docs/#command-palette) — Busque um componente e pressione Enter para abrir a documentação. Fora de um campo de texto, use ⌘K ou Ctrl+K.
+- [`lg-pull-refresh`](https://liquidglass.dev/pt-BR/docs/#pull-refresh) — Puxe para baixo no início da lista e solte quando o botão ficar azul ou toque em Atualizar.
+- [`lg-edit-menu`](https://liquidglass.dev/pt-BR/docs/#edit-menu) — Selecione um texto para copiar ou destacar. Alt+F10 leva o foco ao menu.
+- [`lg-morph`](https://liquidglass.dev/pt-BR/docs/#morph) — Abra Tamanho do texto para transformar o botão em uma barra de ferramentas. Ajuste o tamanho e pressione Fechar ou Esc.
+- [`lg-spotlight`](https://liquidglass.dev/pt-BR/docs/#spotlight) — Inicie o guia para destacar uma vista por vez. Escolha a vista em destaque ou avance para a próxima.
+- [`lg-large-title`](https://liquidglass.dev/pt-BR/docs/#large-title) — Role a lista para reduzir o título na barra de vidro. As setas levam ao início ou ao fim.
+- [`lg-text-magnifier`](https://liquidglass.dev/pt-BR/docs/#text-magnifier) — Arraste sobre uma linha para selecionar o texto. A lupa acompanha a ponta da seleção. Pressione Esc para ocultá-la.
+- [`lg-token-input`](https://liquidglass.dev/pt-BR/docs/#token-input) — Escolha uma sugestão ou escreva uma etiqueta e pressione Enter. Cole uma lista separada por vírgulas para adicionar várias.
+- [`lg-calendar`](https://liquidglass.dev/pt-BR/docs/#calendar) — Selecione duas datas para definir um período, mesmo entre meses. Page Up e Page Down mudam o mês.
+- [`lg-submenu`](https://liquidglass.dev/pt-BR/docs/#submenu) — Abra o menu de arquivos e escolha um destino. Use as setas para navegar e Esc para voltar um nível.
+- [`lg-selection-list`](https://liquidglass.dev/pt-BR/docs/#selection-list) — Arraste sobre as caixas ou mantenha Shift pressionado para selecionar um intervalo. O total aparece no topo.
+- [`lg-split-view`](https://liquidglass.dev/pt-BR/docs/#split-view) — Arraste a divisória ou use as setas para ajustar a largura. Em telas estreitas, alterne entre os álbuns e a prévia.
+- [`lg-palette`](https://liquidglass.dev/pt-BR/docs/#palette) — Clique em uma amostra ou use as setas. A marca de seleção e o nome indicam a cor escolhida.
+- [`lg-nav-stack`](https://liquidglass.dev/pt-BR/docs/#nav-stack) — Abra uma página de ajustes e deslize a partir da borda esquerda ou pressione Esc para voltar. Cada página mantém sua posição de rolagem.
 - [`lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel) — Cartão de vidro fosco para qualquer conteúdo. Use `--lg-surface: transparent` nos controles internos.
 - [`lg-navbar`](https://liquidglass.dev/pt-BR/docs/#navbar) — Links ou botões com indicador que acompanha o ponteiro e retorna ao item atual (`aria-current="page"`).
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/pt-BR/docs/#menubar) — Os menus da barra se abrem em painéis de vidro fosco. O destaque desliza de um item para outro. Use as setas, Enter e Esc para navegar.
@@ -89,7 +133,7 @@ A propriedade CSS `filter` aplica um filtro SVG ao elemento. Dentro do filtro, `
 Coloque este código em um bloco `<script type="module">` depois do exemplo da foto. A lente se desloca até `x = 120`. Clique duas vezes na foto para remover a lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

@@ -74,6 +74,41 @@ function languageMenu(code, docs) {
 // Only translate visible text, accessible names and the two toast messages.
 // Keep identifiers, CSS, form values, shortcuts and JS event names intact.
 const sampleKeys = {
+  'Split view': 'fx.split-viewTitle', 'Colour palette': 'fx.paletteTitle', 'Navigation stack': 'fx.nav-stackTitle',
+  'Albums': 'fx.albums', 'Preview': 'fx.preview', 'Accent colour': 'fx.accentColour',
+  'Black': 'fx.black', 'Graphite': 'fx.graphite', 'Silver': 'fx.silver',
+  'White': 'fx.white', 'Midnight blue': 'fx.midnight', 'Indigo blue': 'fx.indigo',
+  'Cobalt': 'fx.cobalt', 'Blue': 'fx.blue', 'Settings': 'fx.settings',
+  'Appearance': 'fx.appearance', 'Notifications': 'fx.notifications', 'Sounds': 'fx.sounds',
+  'Reminders': 'fx.reminders', 'Back': 'fx.back', 'Resize panes': 'fx.resizePanes',
+  'Add a tag': 'fx.addTag', 'Move to': 'fx.moveTo', 'Selection list': 'fx.selection-listTitle', Calendar: 'fx.calendarTitle',
+  'Text size': 'fx.textSize', Spotlight: 'fx.spotlightTitle', 'Start guide': 'fx.startGuide',
+  'Choose this view or jump to the next one.': 'fx.tour', Library: 'fx.library',
+  'Scroll to the top': 'fx.top', 'Scroll to the end': 'fx.bottom',
+  'The lake reflects every peak and cloud.': 'fx.zoomText', 'Select a word': 'fx.tryZoom',
+  'Reorder list': 'fx.reorder-listTitle', Move: 'fx.move', 'Page control': 'fx.page-controlTitle',
+  'Command palette': 'fx.command-paletteTitle', 'Search commands': 'fx.commands',
+  'Pull to refresh': 'fx.pull-refreshTitle', Refresh: 'fx.refresh', Refreshing: 'fx.refreshing', Retry: 'fx.retry',
+  'Edit menu': 'fx.edit-menuTitle', Copy: 'fx.copy', 'Select all': 'fx.selectAll', Highlight: 'fx.highlight',
+  'Glass bends the light at its edges.': 'fx.editText',
+  'Swipe actions': 'fx.swipe-actionsTitle', Chip: 'fx.chipTitle', 'Text area': 'fx.textareaTitle',
+  'Wheel picker': 'fx.pickerTitle', Archive: 'fx.archive', Remove: 'fx.remove', Reset: 'fx.reset',
+  'Write a note': 'fx.note', 'Time unit': 'fx.unit', Seconds: 'fx.seconds', Minutes: 'fx.minutes', Hours: 'fx.hours',
+  Counter: 'fx.counterTitle', Badge: 'fx.badgeTitle', Toolbar: 'fx.toolbarTitle', Sidebar: 'fx.sidebarTitle',
+  'Speed dial': 'fx.speed-dialTitle', 'Glass group': 'fx.glass-groupTitle', 'More actions': 'fx.moreActions',
+  'Toggle sidebar': 'fx.toggleSidebar', Spacing: 'fx.spacing',
+  Checkbox: 'fx.checkboxTitle', 'Radio group': 'fx.radio-groupTitle', 'Range slider': 'fx.range-sliderTitle',
+  'Time picker': 'fx.timepickerTitle', Tooltip: 'fx.tooltipTitle', Spinner: 'fx.spinnerTitle',
+  Minimum: 'fx.minimum', Maximum: 'fx.maximum', Loading: 'fx.loading', 'File size and modification date': 'fx.viewDetails',
+  'Scroll area': 'fx.scroll-areaTitle', 'Context menu': 'fx.context-menuTitle', Stepper: 'fx.stepperTitle', Progress: 'fx.progressTitle',
+  Increase: 'fx.increase', Decrease: 'fx.decrease',
+  'Date picker': 'fx.datepickerTitle', Carousel: 'fx.carouselTitle', Accordion: 'fx.accordionTitle',
+  Previous: 'fx.prev', Next: 'fx.next',
+  'Search': 'fx.searchTitle', 'Text input': 'fx.inputTitle', 'Select': 'fx.selectTitle', 'Dialog': 'fx.dialogTitle',
+  'Tab bar': 'fx.tabbarTitle', 'Search components': 'fx.query', 'Clear': 'fx.clear', 'All': 'fx.all',
+  'Scope': 'fx.scope', 'No results': 'fx.empty', 'Fields': 'fx.fields', 'Overlays': 'fx.overlays',
+  'Project name': 'fx.project', 'Rename': 'fx.rename', 'Mountain': 'fx.mountain', 'City': 'fx.city',
+  'Sea': 'fx.sea', 'Action button': 'fx.actionTitle', 'Sheet': 'fx.sheetTitle', 'Save': 'fx.save',
   'Save changes': 'fx.save', 'Slide to confirm': 'fx.slide', 'Bottom sheet': 'fx.sheetTitle', Popover: 'fx.popTitle',
   Home: 'nav.home', Docs: 'nav.docs', Day: 'demo.Day', Week: 'demo.Week', Month: 'demo.Month',
   Continue: 'demo.Continue', 'Not now': 'demo.Notnow', Details: 'demo.Details',
@@ -101,13 +136,14 @@ function translateSample(source, kind, messages) {
     if (node.tagName === 'script' || node.tagName === 'style') return;
     const loc = node.sourceCodeLocation;
     for (const { name, value } of node.attrs ?? []) {
-      if (name !== 'label' && name !== 'aria-label') continue;
+      if (name === 'alt' && !sampleKeys[value]) continue;
+      if (!['alt', 'label', 'aria-label', 'placeholder', 'data-title', 'back-label', 'data-scope', 'scope-label', 'empty-label', 'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label', 'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label', 'handle-label', 'pending-label', 'error-label'].includes(name)) continue;
       const attr = loc.attrs[name];
       edits.push([attr.startOffset, attr.endOffset, `${name}="${escape(lookup(value))}"`]);
     }
     if (node.nodeName === '#text') {
       const value = node.value.trim();
-      if (value && !['Liquid Glass', 'Glass', 'Wi-Fi', '…'].includes(value)) {
+      if (value && !['Liquid Glass', 'Glass', 'Wi-Fi', '…', '↑', '↓', '−', '+', '20'].includes(value)) {
         const text = node.value.replace(value, () => escape(lookup(value)));
         edits.push([loc.startOffset, loc.endOffset, text]);
       }
@@ -149,13 +185,17 @@ function translate(html, code, messages) {
       edits.push([startOffset, endOffset, `${name}="${escape(value)}"`]);
     }
     for (const name of ['aria-label', 'label', 'alt']) {
-      let label = labels[attrs[name]];
+      let label = labels[attrs[name] === 'Time range' ? 'Range' : attrs[name]] ?? messages[sampleKeys[attrs[name]]];
       if (name === 'label' && attrs['data-trigger']) label = messages[attrs['data-trigger']];
       if (name === 'aria-label' && attrs.id === 'pg-share') label = messages.ui.share;
       if (label) attr(name, label);
     }
     for (const [name, key] of Object.entries({ 'pending-label': 'pending', 'success-label': 'done', 'error-label': 'retry', 'handle-label': 'resize' })) {
-      if (attrs[name]) attr(name, messages['fx.' + key]);
+      if (attrs[name]) attr(name, messages[sampleKeys[attrs[name]]] ?? messages['fx.' + key]);
+    }
+    for (const name of ['placeholder', 'data-title', 'back-label', 'data-scope', 'scope-label', 'empty-label', 'all-label', 'clear-label', 'previous-label', 'next-label', 'increase-label', 'decrease-label', 'start-label', 'end-label', 'expand-label', 'collapse-label', 'remove-label', 'close-label']) {
+      const translated = messages[sampleKeys[attrs[name]]];
+      if (translated) attr(name, translated);
     }
     if (attrs.srcset) attr('srcset', attrs.srcset.replaceAll(/(^|,\s*)(?:\.\.\/)?images\//g, '$1/images/'));
     if (attrs.class === 'brand') attr('href', route(code));

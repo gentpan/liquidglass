@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass は、外部ライブラリに依存しない 15 個の Web コンポーネントを提供する JavaScript ライブラリです。SVG の変位マップで光の屈折を再現します。動画やキャンバスの描画内容には、オプションの WebGL レンダラーも利用できます。
+> Liquid Glass は、外部ライブラリに依存しない 59 個の Web コンポーネントを提供する JavaScript ライブラリです。SVG の変位マップで光の屈折を再現します。動画やキャンバスの描画内容には、オプションの WebGL レンダラーも利用できます。
 
 `components.min.js` は `type="module"` を指定してページごとに一度だけ読み込みます。画像とガラスコンポーネントを囲む共通のコンテナーに `data-lg-backdrop="img"` を指定すると、Chrome、Edge、Safari、Firefox で画像が屈折して見えます。`data-lg-backdrop` の値を空にすると、コンテナーの CSS 背景が使われます。
 
 背景を指定しない場合、Chromium では `lg-panel` などの背後にあるページの内容が屈折して見えます。Safari と Firefox では `--lg-fallback` が使われ、既定ではすりガラスのようなぼかしがかかります。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -31,6 +31,50 @@
 - [スライドで確定 `lg-slide-confirm`](https://liquidglass.dev/ja-JP/docs/#slide-confirm)
 - [ボトムシート `lg-sheet`](https://liquidglass.dev/ja-JP/docs/#sheet)
 - [ポップオーバー `lg-popover`](https://liquidglass.dev/ja-JP/docs/#popover)
+- [検索 `lg-search`](https://liquidglass.dev/ja-JP/docs/#search)
+- [入力欄 `lg-input`](https://liquidglass.dev/ja-JP/docs/#input)
+- [選択リスト `lg-select`](https://liquidglass.dev/ja-JP/docs/#select)
+- [ダイアログ `lg-dialog`](https://liquidglass.dev/ja-JP/docs/#dialog)
+- [タブバー `lg-tabbar`](https://liquidglass.dev/ja-JP/docs/#tabbar)
+- [日付ピッカー `lg-datepicker`](https://liquidglass.dev/ja-JP/docs/#datepicker)
+- [カルーセル `lg-carousel`](https://liquidglass.dev/ja-JP/docs/#carousel)
+- [アコーディオン `lg-accordion`](https://liquidglass.dev/ja-JP/docs/#accordion)
+- [スクロール領域 `lg-scroll-area`](https://liquidglass.dev/ja-JP/docs/#scroll-area)
+- [コンテキストメニュー `lg-context-menu`](https://liquidglass.dev/ja-JP/docs/#context-menu)
+- [ステッパー `lg-stepper`](https://liquidglass.dev/ja-JP/docs/#stepper)
+- [進捗バー `lg-progress`](https://liquidglass.dev/ja-JP/docs/#progress)
+- [チェックボックス `lg-checkbox`](https://liquidglass.dev/ja-JP/docs/#checkbox)
+- [ラジオボタングループ `lg-radio-group`](https://liquidglass.dev/ja-JP/docs/#radio-group)
+- [範囲スライダー `lg-range-slider`](https://liquidglass.dev/ja-JP/docs/#range-slider)
+- [時刻選択 `lg-timepicker`](https://liquidglass.dev/ja-JP/docs/#timepicker)
+- [ツールチップ `lg-tooltip`](https://liquidglass.dev/ja-JP/docs/#tooltip)
+- [読み込みインジケーター `lg-spinner`](https://liquidglass.dev/ja-JP/docs/#spinner)
+- [カウンター `lg-counter`](https://liquidglass.dev/ja-JP/docs/#counter)
+- [バッジ `lg-badge`](https://liquidglass.dev/ja-JP/docs/#badge)
+- [ツールバー `lg-toolbar`](https://liquidglass.dev/ja-JP/docs/#toolbar)
+- [サイドバー `lg-sidebar`](https://liquidglass.dev/ja-JP/docs/#sidebar)
+- [スピードダイヤル `lg-speed-dial`](https://liquidglass.dev/ja-JP/docs/#speed-dial)
+- [ガラスグループ `lg-glass-group`](https://liquidglass.dev/ja-JP/docs/#glass-group)
+- [スワイプ操作 `lg-swipe-actions`](https://liquidglass.dev/ja-JP/docs/#swipe-actions)
+- [チップ `lg-chip`](https://liquidglass.dev/ja-JP/docs/#chip)
+- [複数行入力 `lg-textarea`](https://liquidglass.dev/ja-JP/docs/#textarea)
+- [ホイール選択 `lg-picker`](https://liquidglass.dev/ja-JP/docs/#picker)
+- [並べ替えリスト `lg-reorder-list`](https://liquidglass.dev/ja-JP/docs/#reorder-list)
+- [ページコントロール `lg-page-control`](https://liquidglass.dev/ja-JP/docs/#page-control)
+- [コマンドパレット `lg-command-palette`](https://liquidglass.dev/ja-JP/docs/#command-palette)
+- [引っ張って更新 `lg-pull-refresh`](https://liquidglass.dev/ja-JP/docs/#pull-refresh)
+- [編集メニュー `lg-edit-menu`](https://liquidglass.dev/ja-JP/docs/#edit-menu)
+- [共有要素のトランジション `lg-morph`](https://liquidglass.dev/ja-JP/docs/#morph)
+- [スポットライト `lg-spotlight`](https://liquidglass.dev/ja-JP/docs/#spotlight)
+- [大きなタイトル `lg-large-title`](https://liquidglass.dev/ja-JP/docs/#large-title)
+- [テキスト拡大鏡 `lg-text-magnifier`](https://liquidglass.dev/ja-JP/docs/#text-magnifier)
+- [タグ入力 `lg-token-input`](https://liquidglass.dev/ja-JP/docs/#token-input)
+- [サブメニュー `lg-submenu`](https://liquidglass.dev/ja-JP/docs/#submenu)
+- [カレンダー `lg-calendar`](https://liquidglass.dev/ja-JP/docs/#calendar)
+- [複数選択リスト `lg-selection-list`](https://liquidglass.dev/ja-JP/docs/#selection-list)
+- [分割ビュー `lg-split-view`](https://liquidglass.dev/ja-JP/docs/#split-view)
+- [カラーパレット `lg-palette`](https://liquidglass.dev/ja-JP/docs/#palette)
+- [ナビゲーションスタック `lg-nav-stack`](https://liquidglass.dev/ja-JP/docs/#nav-stack)
 - [パネル `lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel)
 - [ナビゲーションバー `lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar)
 - [メニューバーとメニュー `lg-menubar` `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar)
@@ -45,7 +89,7 @@
 - [ブラウザー対応](https://liquidglass.dev/ja-JP/docs/#support)
 - [アクセシビリティ](https://liquidglass.dev/ja-JP/docs/#a11y)
 - [AI エージェントのスキル · liquid-glass-web](https://liquidglass.dev/ja-JP/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-1)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass é uma biblioteca JavaScript com 15 componentes web sem dependências externas. Ela simula a refração com mapas de deslocamento SVG e oferece um renderizador WebGL opcional para vídeos e conteúdo de elementos `canvas`.
+> Liquid Glass é uma biblioteca JavaScript com 59 componentes web sem dependências externas. Ela simula a refração com mapas de deslocamento SVG e oferece um renderizador WebGL opcional para vídeos e conteúdo de elementos `canvas`.
 
 Carregue `components.min.js` uma única vez por página com `type="module"`. Para aplicar o efeito de refração a uma imagem no Chrome, Edge, Safari e Firefox, adicione `data-lg-backdrop="img"` ao contêiner que envolve a imagem e o componente de vidro. Se o valor de `data-lg-backdrop` ficar vazio, o componente usará o fundo CSS do contêiner.
 
 No Chromium, quando nenhum fundo é especificado, os componentes de vidro como `lg-panel` aplicam o efeito de refração ao conteúdo da página atrás deles. O Safari e o Firefox usam `--lg-fallback`, que por padrão aplica um efeito de vidro fosco.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -31,6 +31,50 @@ No Chromium, quando nenhum fundo é especificado, os componentes de vidro como `
 - [Confirmação `lg-slide-confirm`](https://liquidglass.dev/pt-BR/docs/#slide-confirm)
 - [Painel inferior `lg-sheet`](https://liquidglass.dev/pt-BR/docs/#sheet)
 - [Painel flutuante `lg-popover`](https://liquidglass.dev/pt-BR/docs/#popover)
+- [Busca `lg-search`](https://liquidglass.dev/pt-BR/docs/#search)
+- [Campo de texto `lg-input`](https://liquidglass.dev/pt-BR/docs/#input)
+- [Seletor `lg-select`](https://liquidglass.dev/pt-BR/docs/#select)
+- [Caixa de diálogo `lg-dialog`](https://liquidglass.dev/pt-BR/docs/#dialog)
+- [Barra de abas `lg-tabbar`](https://liquidglass.dev/pt-BR/docs/#tabbar)
+- [Seletor de data `lg-datepicker`](https://liquidglass.dev/pt-BR/docs/#datepicker)
+- [Carrossel `lg-carousel`](https://liquidglass.dev/pt-BR/docs/#carousel)
+- [Acordeão `lg-accordion`](https://liquidglass.dev/pt-BR/docs/#accordion)
+- [Área de rolagem `lg-scroll-area`](https://liquidglass.dev/pt-BR/docs/#scroll-area)
+- [Menu contextual `lg-context-menu`](https://liquidglass.dev/pt-BR/docs/#context-menu)
+- [Seletor numérico `lg-stepper`](https://liquidglass.dev/pt-BR/docs/#stepper)
+- [Progresso `lg-progress`](https://liquidglass.dev/pt-BR/docs/#progress)
+- [Caixa de seleção `lg-checkbox`](https://liquidglass.dev/pt-BR/docs/#checkbox)
+- [Grupo de opções `lg-radio-group`](https://liquidglass.dev/pt-BR/docs/#radio-group)
+- [Controle de intervalo `lg-range-slider`](https://liquidglass.dev/pt-BR/docs/#range-slider)
+- [Seletor de hora `lg-timepicker`](https://liquidglass.dev/pt-BR/docs/#timepicker)
+- [Dica `lg-tooltip`](https://liquidglass.dev/pt-BR/docs/#tooltip)
+- [Indicador de carregamento `lg-spinner`](https://liquidglass.dev/pt-BR/docs/#spinner)
+- [Contador `lg-counter`](https://liquidglass.dev/pt-BR/docs/#counter)
+- [Emblema `lg-badge`](https://liquidglass.dev/pt-BR/docs/#badge)
+- [Barra de ferramentas `lg-toolbar`](https://liquidglass.dev/pt-BR/docs/#toolbar)
+- [Barra lateral `lg-sidebar`](https://liquidglass.dev/pt-BR/docs/#sidebar)
+- [Ações rápidas `lg-speed-dial`](https://liquidglass.dev/pt-BR/docs/#speed-dial)
+- [Grupo de vidro `lg-glass-group`](https://liquidglass.dev/pt-BR/docs/#glass-group)
+- [Ações ao deslizar `lg-swipe-actions`](https://liquidglass.dev/pt-BR/docs/#swipe-actions)
+- [Etiqueta `lg-chip`](https://liquidglass.dev/pt-BR/docs/#chip)
+- [Área de texto `lg-textarea`](https://liquidglass.dev/pt-BR/docs/#textarea)
+- [Seletor de roda `lg-picker`](https://liquidglass.dev/pt-BR/docs/#picker)
+- [Reordenar lista `lg-reorder-list`](https://liquidglass.dev/pt-BR/docs/#reorder-list)
+- [Controle de páginas `lg-page-control`](https://liquidglass.dev/pt-BR/docs/#page-control)
+- [Paleta de comandos `lg-command-palette`](https://liquidglass.dev/pt-BR/docs/#command-palette)
+- [Puxar para atualizar `lg-pull-refresh`](https://liquidglass.dev/pt-BR/docs/#pull-refresh)
+- [Menu de edição `lg-edit-menu`](https://liquidglass.dev/pt-BR/docs/#edit-menu)
+- [Transição de elemento compartilhado `lg-morph`](https://liquidglass.dev/pt-BR/docs/#morph)
+- [Guia em destaque `lg-spotlight`](https://liquidglass.dev/pt-BR/docs/#spotlight)
+- [Título grande `lg-large-title`](https://liquidglass.dev/pt-BR/docs/#large-title)
+- [Lupa de texto `lg-text-magnifier`](https://liquidglass.dev/pt-BR/docs/#text-magnifier)
+- [Entrada de etiquetas `lg-token-input`](https://liquidglass.dev/pt-BR/docs/#token-input)
+- [Submenu `lg-submenu`](https://liquidglass.dev/pt-BR/docs/#submenu)
+- [Calendário `lg-calendar`](https://liquidglass.dev/pt-BR/docs/#calendar)
+- [Seleção múltipla `lg-selection-list`](https://liquidglass.dev/pt-BR/docs/#selection-list)
+- [Visualização dividida `lg-split-view`](https://liquidglass.dev/pt-BR/docs/#split-view)
+- [Paleta de cores `lg-palette`](https://liquidglass.dev/pt-BR/docs/#palette)
+- [Pilha de navegação `lg-nav-stack`](https://liquidglass.dev/pt-BR/docs/#nav-stack)
 - [Painel `lg-panel`](https://liquidglass.dev/pt-BR/docs/#panel)
 - [Barra de navegação `lg-navbar`](https://liquidglass.dev/pt-BR/docs/#navbar)
 - [Barra de menus e menu `lg-menubar` `lg-menu`](https://liquidglass.dev/pt-BR/docs/#menubar)
@@ -45,7 +89,7 @@ No Chromium, quando nenhum fundo é especificado, os componentes de vidro como `
 - [Compatibilidade](https://liquidglass.dev/pt-BR/docs/#support)
 - [Acessibilidade](https://liquidglass.dev/pt-BR/docs/#a11y)
 - [Skill para IA · liquid-glass-web](https://liquidglass.dev/pt-BR/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-1)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API</title>
-<meta name="description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。15 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
+<meta name="description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。59 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
 <meta name="keywords" content="Liquid Glass, Web コンポーネント, HTML, React, Next.js, Vue, JavaScript API, TypeScript 型定義, SVG フィルター, WebGL 描画">
 <link rel="canonical" href="https://liquidglass.dev/ja-JP/docs/">
 <link rel="alternate" hreflang="en" href="https://liquidglass.dev/docs/">
@@ -32,24 +32,24 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:title" content="Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API">
-<meta property="og:description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。15 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
+<meta property="og:description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。59 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
 <meta property="og:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API">
-<meta name="twitter:description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。15 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
+<meta name="twitter:description" content="HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。59 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。">
 <meta name="twitter:image" content="https://liquidglass.dev/images/alpine-social.jpg">
 <meta name="twitter:image:alt" content="ガラスのレンズを通して Glass の文字と雪山の稜線が曲がって見えるデモ。">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/ja-JP/docs/#page","url":"https://liquidglass.dev/ja-JP/docs/","name":"Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API","headline":"Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API","description":"HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。15 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。","inLanguage":"ja-JP","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web コンポーネント, HTML, React, Next.js, Vue, JavaScript API, TypeScript 型定義, SVG フィルター, WebGL 描画","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja-JP/","description":"外部ライブラリ不要の 15 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。"},"hasPart":[{"@type":"WebPageElement","name":"インストール","url":"https://liquidglass.dev/ja-JP/docs/#install"},{"@type":"WebPageElement","name":"React、Next.js、Vue で Liquid Glass を使う","url":"https://liquidglass.dev/ja-JP/docs/#frameworks"},{"@type":"WebPageElement","name":"React / Next.js","url":"https://liquidglass.dev/ja-JP/docs/#react"},{"@type":"WebPageElement","name":"Vue (Vite)","url":"https://liquidglass.dev/ja-JP/docs/#vue"},{"@type":"WebPageElement","name":"画像上のガラス","url":"https://liquidglass.dev/ja-JP/docs/#backdrops"},{"@type":"WebPageElement","name":"テーマ","url":"https://liquidglass.dev/ja-JP/docs/#theming"},{"@type":"WebPageElement","name":"スイッチ \u003clg-switch>","url":"https://liquidglass.dev/ja-JP/docs/#switch"},{"@type":"WebPageElement","name":"スライダー \u003clg-slider>","url":"https://liquidglass.dev/ja-JP/docs/#slider"},{"@type":"WebPageElement","name":"セグメントコントロール \u003clg-segmented>","url":"https://liquidglass.dev/ja-JP/docs/#segmented"},{"@type":"WebPageElement","name":"ボタン \u003clg-button>","url":"https://liquidglass.dev/ja-JP/docs/#button"},{"@type":"WebPageElement","name":"アクションボタン \u003clg-action-button>","url":"https://liquidglass.dev/ja-JP/docs/#action-button"},{"@type":"WebPageElement","name":"スライドで確定 \u003clg-slide-confirm>","url":"https://liquidglass.dev/ja-JP/docs/#slide-confirm"},{"@type":"WebPageElement","name":"ボトムシート \u003clg-sheet>","url":"https://liquidglass.dev/ja-JP/docs/#sheet"},{"@type":"WebPageElement","name":"ポップオーバー \u003clg-popover>","url":"https://liquidglass.dev/ja-JP/docs/#popover"},{"@type":"WebPageElement","name":"パネル \u003clg-panel>","url":"https://liquidglass.dev/ja-JP/docs/#panel"},{"@type":"WebPageElement","name":"ナビゲーションバー \u003clg-navbar>","url":"https://liquidglass.dev/ja-JP/docs/#navbar"},{"@type":"WebPageElement","name":"メニューバーとメニュー \u003clg-menubar> \u003clg-menu>","url":"https://liquidglass.dev/ja-JP/docs/#menubar"},{"@type":"WebPageElement","name":"トースト toast()","url":"https://liquidglass.dev/ja-JP/docs/#toast"},{"@type":"WebPageElement","name":"Dock \u003clg-dock>","url":"https://liquidglass.dev/ja-JP/docs/#dock"},{"@type":"WebPageElement","name":"レンズ \u003clg-lens>","url":"https://liquidglass.dev/ja-JP/docs/#lens"},{"@type":"WebPageElement","name":"光学属性","url":"https://liquidglass.dev/ja-JP/docs/#optics"},{"@type":"WebPageElement","name":"コア API","url":"https://liquidglass.dev/ja-JP/docs/#api"},{"@type":"WebPageElement","name":"WebGL glass-webgl.js","url":"https://liquidglass.dev/ja-JP/docs/#webgl"},{"@type":"WebPageElement","name":"ブラウザー対応","url":"https://liquidglass.dev/ja-JP/docs/#support"},{"@type":"WebPageElement","name":"アクセシビリティ","url":"https://liquidglass.dev/ja-JP/docs/#a11y"},{"@type":"WebPageElement","name":"AI エージェントのスキル","url":"https://liquidglass.dev/ja-JP/docs/#skill"},{"@type":"WebPageElement","name":"謝辞とライセンス","url":"https://liquidglass.dev/ja-JP/docs/#credits"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/ja-JP/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://liquidglass.dev/ja-JP/docs/#page","url":"https://liquidglass.dev/ja-JP/docs/","name":"Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API","headline":"Liquid Glass 日本語ガイド｜HTML・React・Vue と JavaScript API","description":"HTML、React、Vue で Liquid Glass を使う方法をコード例で紹介します。59 個の Web コンポーネントの属性とイベント、SVG フィルターと WebGL の使い分けも解説します。","inLanguage":"ja-JP","image":"https://liquidglass.dev/images/alpine-social.jpg","keywords":"Liquid Glass, Web コンポーネント, HTML, React, Next.js, Vue, JavaScript API, TypeScript 型定義, SVG フィルター, WebGL 描画","about":{"@type":"SoftwareSourceCode","@id":"https://liquidglass.dev/#source","name":"Liquid Glass for the Web","codeRepository":"https://github.com/gentpan/liquidglass","programmingLanguage":"JavaScript","version":"1.0.1","license":"https://github.com/gentpan/liquidglass/blob/main/LICENSE","url":"https://liquidglass.dev/ja-JP/","description":"外部ライブラリ不要の 59 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。"},"hasPart":[{"@type":"WebPageElement","name":"インストール","url":"https://liquidglass.dev/ja-JP/docs/#install"},{"@type":"WebPageElement","name":"React、Next.js、Vue で Liquid Glass を使う","url":"https://liquidglass.dev/ja-JP/docs/#frameworks"},{"@type":"WebPageElement","name":"React / Next.js","url":"https://liquidglass.dev/ja-JP/docs/#react"},{"@type":"WebPageElement","name":"Vue (Vite)","url":"https://liquidglass.dev/ja-JP/docs/#vue"},{"@type":"WebPageElement","name":"画像上のガラス","url":"https://liquidglass.dev/ja-JP/docs/#backdrops"},{"@type":"WebPageElement","name":"テーマ","url":"https://liquidglass.dev/ja-JP/docs/#theming"},{"@type":"WebPageElement","name":"スイッチ \u003clg-switch>","url":"https://liquidglass.dev/ja-JP/docs/#switch"},{"@type":"WebPageElement","name":"スライダー \u003clg-slider>","url":"https://liquidglass.dev/ja-JP/docs/#slider"},{"@type":"WebPageElement","name":"セグメントコントロール \u003clg-segmented>","url":"https://liquidglass.dev/ja-JP/docs/#segmented"},{"@type":"WebPageElement","name":"ボタン \u003clg-button>","url":"https://liquidglass.dev/ja-JP/docs/#button"},{"@type":"WebPageElement","name":"アクションボタン \u003clg-action-button>","url":"https://liquidglass.dev/ja-JP/docs/#action-button"},{"@type":"WebPageElement","name":"スライドで確定 \u003clg-slide-confirm>","url":"https://liquidglass.dev/ja-JP/docs/#slide-confirm"},{"@type":"WebPageElement","name":"ボトムシート \u003clg-sheet>","url":"https://liquidglass.dev/ja-JP/docs/#sheet"},{"@type":"WebPageElement","name":"ポップオーバー \u003clg-popover>","url":"https://liquidglass.dev/ja-JP/docs/#popover"},{"@type":"WebPageElement","name":"検索 \u003clg-search>","url":"https://liquidglass.dev/ja-JP/docs/#search"},{"@type":"WebPageElement","name":"入力欄 \u003clg-input>","url":"https://liquidglass.dev/ja-JP/docs/#input"},{"@type":"WebPageElement","name":"選択リスト \u003clg-select>","url":"https://liquidglass.dev/ja-JP/docs/#select"},{"@type":"WebPageElement","name":"ダイアログ \u003clg-dialog>","url":"https://liquidglass.dev/ja-JP/docs/#dialog"},{"@type":"WebPageElement","name":"タブバー \u003clg-tabbar>","url":"https://liquidglass.dev/ja-JP/docs/#tabbar"},{"@type":"WebPageElement","name":"日付ピッカー \u003clg-datepicker>","url":"https://liquidglass.dev/ja-JP/docs/#datepicker"},{"@type":"WebPageElement","name":"カルーセル \u003clg-carousel>","url":"https://liquidglass.dev/ja-JP/docs/#carousel"},{"@type":"WebPageElement","name":"アコーディオン \u003clg-accordion>","url":"https://liquidglass.dev/ja-JP/docs/#accordion"},{"@type":"WebPageElement","name":"スクロール領域 \u003clg-scroll-area>","url":"https://liquidglass.dev/ja-JP/docs/#scroll-area"},{"@type":"WebPageElement","name":"コンテキストメニュー \u003clg-context-menu>","url":"https://liquidglass.dev/ja-JP/docs/#context-menu"},{"@type":"WebPageElement","name":"ステッパー \u003clg-stepper>","url":"https://liquidglass.dev/ja-JP/docs/#stepper"},{"@type":"WebPageElement","name":"進捗バー \u003clg-progress>","url":"https://liquidglass.dev/ja-JP/docs/#progress"},{"@type":"WebPageElement","name":"チェックボックス \u003clg-checkbox>","url":"https://liquidglass.dev/ja-JP/docs/#checkbox"},{"@type":"WebPageElement","name":"ラジオボタングループ \u003clg-radio-group>","url":"https://liquidglass.dev/ja-JP/docs/#radio-group"},{"@type":"WebPageElement","name":"範囲スライダー \u003clg-range-slider>","url":"https://liquidglass.dev/ja-JP/docs/#range-slider"},{"@type":"WebPageElement","name":"時刻選択 \u003clg-timepicker>","url":"https://liquidglass.dev/ja-JP/docs/#timepicker"},{"@type":"WebPageElement","name":"ツールチップ \u003clg-tooltip>","url":"https://liquidglass.dev/ja-JP/docs/#tooltip"},{"@type":"WebPageElement","name":"読み込みインジケーター \u003clg-spinner>","url":"https://liquidglass.dev/ja-JP/docs/#spinner"},{"@type":"WebPageElement","name":"カウンター \u003clg-counter>","url":"https://liquidglass.dev/ja-JP/docs/#counter"},{"@type":"WebPageElement","name":"バッジ \u003clg-badge>","url":"https://liquidglass.dev/ja-JP/docs/#badge"},{"@type":"WebPageElement","name":"ツールバー \u003clg-toolbar>","url":"https://liquidglass.dev/ja-JP/docs/#toolbar"},{"@type":"WebPageElement","name":"サイドバー \u003clg-sidebar>","url":"https://liquidglass.dev/ja-JP/docs/#sidebar"},{"@type":"WebPageElement","name":"スピードダイヤル \u003clg-speed-dial>","url":"https://liquidglass.dev/ja-JP/docs/#speed-dial"},{"@type":"WebPageElement","name":"ガラスグループ \u003clg-glass-group>","url":"https://liquidglass.dev/ja-JP/docs/#glass-group"},{"@type":"WebPageElement","name":"スワイプ操作 \u003clg-swipe-actions>","url":"https://liquidglass.dev/ja-JP/docs/#swipe-actions"},{"@type":"WebPageElement","name":"チップ \u003clg-chip>","url":"https://liquidglass.dev/ja-JP/docs/#chip"},{"@type":"WebPageElement","name":"複数行入力 \u003clg-textarea>","url":"https://liquidglass.dev/ja-JP/docs/#textarea"},{"@type":"WebPageElement","name":"ホイール選択 \u003clg-picker>","url":"https://liquidglass.dev/ja-JP/docs/#picker"},{"@type":"WebPageElement","name":"並べ替えリスト \u003clg-reorder-list>","url":"https://liquidglass.dev/ja-JP/docs/#reorder-list"},{"@type":"WebPageElement","name":"ページコントロール \u003clg-page-control>","url":"https://liquidglass.dev/ja-JP/docs/#page-control"},{"@type":"WebPageElement","name":"コマンドパレット \u003clg-command-palette>","url":"https://liquidglass.dev/ja-JP/docs/#command-palette"},{"@type":"WebPageElement","name":"引っ張って更新 \u003clg-pull-refresh>","url":"https://liquidglass.dev/ja-JP/docs/#pull-refresh"},{"@type":"WebPageElement","name":"編集メニュー \u003clg-edit-menu>","url":"https://liquidglass.dev/ja-JP/docs/#edit-menu"},{"@type":"WebPageElement","name":"共有要素のトランジション \u003clg-morph>","url":"https://liquidglass.dev/ja-JP/docs/#morph"},{"@type":"WebPageElement","name":"スポットライト \u003clg-spotlight>","url":"https://liquidglass.dev/ja-JP/docs/#spotlight"},{"@type":"WebPageElement","name":"大きなタイトル \u003clg-large-title>","url":"https://liquidglass.dev/ja-JP/docs/#large-title"},{"@type":"WebPageElement","name":"テキスト拡大鏡 \u003clg-text-magnifier>","url":"https://liquidglass.dev/ja-JP/docs/#text-magnifier"},{"@type":"WebPageElement","name":"タグ入力 \u003clg-token-input>","url":"https://liquidglass.dev/ja-JP/docs/#token-input"},{"@type":"WebPageElement","name":"サブメニュー \u003clg-submenu>","url":"https://liquidglass.dev/ja-JP/docs/#submenu"},{"@type":"WebPageElement","name":"カレンダー \u003clg-calendar>","url":"https://liquidglass.dev/ja-JP/docs/#calendar"},{"@type":"WebPageElement","name":"複数選択リスト \u003clg-selection-list>","url":"https://liquidglass.dev/ja-JP/docs/#selection-list"},{"@type":"WebPageElement","name":"分割ビュー \u003clg-split-view>","url":"https://liquidglass.dev/ja-JP/docs/#split-view"},{"@type":"WebPageElement","name":"カラーパレット \u003clg-palette>","url":"https://liquidglass.dev/ja-JP/docs/#palette"},{"@type":"WebPageElement","name":"ナビゲーションスタック \u003clg-nav-stack>","url":"https://liquidglass.dev/ja-JP/docs/#nav-stack"},{"@type":"WebPageElement","name":"パネル \u003clg-panel>","url":"https://liquidglass.dev/ja-JP/docs/#panel"},{"@type":"WebPageElement","name":"ナビゲーションバー \u003clg-navbar>","url":"https://liquidglass.dev/ja-JP/docs/#navbar"},{"@type":"WebPageElement","name":"メニューバーとメニュー \u003clg-menubar> \u003clg-menu>","url":"https://liquidglass.dev/ja-JP/docs/#menubar"},{"@type":"WebPageElement","name":"トースト toast()","url":"https://liquidglass.dev/ja-JP/docs/#toast"},{"@type":"WebPageElement","name":"Dock \u003clg-dock>","url":"https://liquidglass.dev/ja-JP/docs/#dock"},{"@type":"WebPageElement","name":"レンズ \u003clg-lens>","url":"https://liquidglass.dev/ja-JP/docs/#lens"},{"@type":"WebPageElement","name":"光学属性","url":"https://liquidglass.dev/ja-JP/docs/#optics"},{"@type":"WebPageElement","name":"コア API","url":"https://liquidglass.dev/ja-JP/docs/#api"},{"@type":"WebPageElement","name":"WebGL glass-webgl.js","url":"https://liquidglass.dev/ja-JP/docs/#webgl"},{"@type":"WebPageElement","name":"ブラウザー対応","url":"https://liquidglass.dev/ja-JP/docs/#support"},{"@type":"WebPageElement","name":"アクセシビリティ","url":"https://liquidglass.dev/ja-JP/docs/#a11y"},{"@type":"WebPageElement","name":"AI エージェントのスキル","url":"https://liquidglass.dev/ja-JP/docs/#skill"},{"@type":"WebPageElement","name":"謝辞とライセンス","url":"https://liquidglass.dev/ja-JP/docs/#credits"}],"isPartOf":{"@type":"WebSite","name":"Liquid Glass for the Web","url":"https://liquidglass.dev/","inLanguage":["en","zh-CN","zh-TW","ja-JP","ko-KR","es-ES","fr-FR","de-DE","pt-BR","it-IT"]},"isBasedOn":"https://liquidglass.dev/ja-JP/"}</script>
 <meta name="theme-color" content="#0a0a0a">
 <script src="/assets/theme.js?v=alpine-1"></script>
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
-<link rel="stylesheet" href="/assets/site.css?v=controls-1">
-<link rel="modulepreload" href="/lib/components.min.js?v=controls-1">
-<script type="module" src="/assets/site.js?v=controls-2"></script>
+<link rel="stylesheet" href="/assets/site.css?v=controls-12">
+<link rel="modulepreload" href="/lib/components.min.js?v=controls-12">
+<script type="module" src="/assets/site.js?v=controls-12"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -135,6 +135,50 @@
     <a href="#slide-confirm" class="squircle" data-i18n="fx.slideTitle">スライドで確定</a>
     <a href="#sheet" class="squircle" data-i18n="fx.sheetTitle">ボトムシート</a>
     <a href="#popover" class="squircle" data-i18n="fx.popTitle">ポップオーバー</a>
+    <a href="#search" class="squircle" data-i18n="fx.searchTitle">検索</a>
+    <a href="#input" class="squircle" data-i18n="fx.inputTitle">入力欄</a>
+    <a href="#select" class="squircle" data-i18n="fx.selectTitle">選択リスト</a>
+    <a href="#dialog" class="squircle" data-i18n="fx.dialogTitle">ダイアログ</a>
+    <a href="#tabbar" class="squircle" data-i18n="fx.tabbarTitle">タブバー</a>
+    <a href="#datepicker" class="squircle" data-i18n="fx.datepickerTitle">日付ピッカー</a>
+    <a href="#carousel" class="squircle" data-i18n="fx.carouselTitle">カルーセル</a>
+    <a href="#accordion" class="squircle" data-i18n="fx.accordionTitle">アコーディオン</a>
+    <a href="#scroll-area" class="squircle" data-i18n="fx.scroll-areaTitle">スクロール領域</a>
+    <a href="#context-menu" class="squircle" data-i18n="fx.context-menuTitle">コンテキストメニュー</a>
+    <a href="#stepper" class="squircle" data-i18n="fx.stepperTitle">ステッパー</a>
+    <a href="#progress" class="squircle" data-i18n="fx.progressTitle">進捗バー</a>
+    <a href="#checkbox" class="squircle" data-i18n="fx.checkboxTitle">チェックボックス</a>
+    <a href="#radio-group" class="squircle" data-i18n="fx.radio-groupTitle">ラジオボタングループ</a>
+    <a href="#range-slider" class="squircle" data-i18n="fx.range-sliderTitle">範囲スライダー</a>
+    <a href="#timepicker" class="squircle" data-i18n="fx.timepickerTitle">時刻選択</a>
+    <a href="#tooltip" class="squircle" data-i18n="fx.tooltipTitle">ツールチップ</a>
+    <a href="#spinner" class="squircle" data-i18n="fx.spinnerTitle">読み込みインジケーター</a>
+    <a href="#counter" class="squircle" data-i18n="fx.counterTitle">カウンター</a>
+    <a href="#badge" class="squircle" data-i18n="fx.badgeTitle">バッジ</a>
+    <a href="#toolbar" class="squircle" data-i18n="fx.toolbarTitle">ツールバー</a>
+    <a href="#sidebar" class="squircle" data-i18n="fx.sidebarTitle">サイドバー</a>
+    <a href="#speed-dial" class="squircle" data-i18n="fx.speed-dialTitle">スピードダイヤル</a>
+    <a href="#glass-group" class="squircle" data-i18n="fx.glass-groupTitle">ガラスグループ</a>
+    <a href="#swipe-actions" class="squircle" data-i18n="fx.swipe-actionsTitle">スワイプ操作</a>
+    <a href="#chip" class="squircle" data-i18n="fx.chipTitle">チップ</a>
+    <a href="#textarea" class="squircle" data-i18n="fx.textareaTitle">複数行入力</a>
+    <a href="#picker" class="squircle" data-i18n="fx.pickerTitle">ホイール選択</a>
+    <a href="#reorder-list" class="squircle" data-i18n="fx.reorder-listTitle">並べ替えリスト</a>
+    <a href="#page-control" class="squircle" data-i18n="fx.page-controlTitle">ページコントロール</a>
+    <a href="#command-palette" class="squircle" data-i18n="fx.command-paletteTitle">コマンドパレット</a>
+    <a href="#pull-refresh" class="squircle" data-i18n="fx.pull-refreshTitle">引っ張って更新</a>
+    <a href="#edit-menu" class="squircle" data-i18n="fx.edit-menuTitle">編集メニュー</a>
+    <a href="#morph" class="squircle" data-i18n="fx.morphTitle">共有要素のトランジション</a>
+    <a href="#spotlight" class="squircle" data-i18n="fx.spotlightTitle">スポットライト</a>
+    <a href="#large-title" class="squircle" data-i18n="fx.large-titleTitle">大きなタイトル</a>
+    <a href="#text-magnifier" class="squircle" data-i18n="fx.text-magnifierTitle">テキスト拡大鏡</a>
+    <a href="#token-input" class="squircle" data-i18n="fx.token-inputTitle">タグ入力</a>
+    <a href="#submenu" class="squircle" data-i18n="fx.submenuTitle">サブメニュー</a>
+    <a href="#calendar" class="squircle" data-i18n="fx.calendarTitle">カレンダー</a>
+    <a href="#selection-list" class="squircle" data-i18n="fx.selection-listTitle">複数選択リスト</a>
+    <a href="#split-view" class="squircle" data-i18n="fx.split-viewTitle">分割ビュー</a>
+    <a href="#palette" class="squircle" data-i18n="fx.paletteTitle">カラーパレット</a>
+    <a href="#nav-stack" class="squircle" data-i18n="fx.nav-stackTitle">ナビゲーションスタック</a>
     <a href="#panel" class="squircle" data-i18n="docs.panel">パネル</a>
     <a href="#navbar" class="squircle" data-i18n="docs.navbar">ナビゲーションバー</a>
     <a href="#menubar" class="squircle" data-i18n="docs.menu">メニューバーとメニュー</a>
@@ -154,7 +198,7 @@
     <!-- ======================================================== intro -->
     <section id="introduction">
       <h1><span data-i18n="docs.title">Liquid Glass ドキュメント</span></h1>
-      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web は、Apple の Liquid Glass の屈折効果を Chrome、Safari、Firefox でリアルタイムに再現する 15 個のカスタム要素を提供します。外部ライブラリは不要です。中核となる ES モジュールのうち、<code>liquid-glass.js</code> は屈折処理を担い、<code>components.js</code> は各要素を定義します。</p>
+      <p class="docs__lede" data-i18n="docs.lead">Liquid Glass for the Web は、Apple の Liquid Glass の屈折効果を Chrome、Safari、Firefox でリアルタイムに再現する 59 個のカスタム要素を提供します。外部ライブラリは不要です。中核となる ES モジュールのうち、<code>liquid-glass.js</code> は屈折処理を担い、<code>components.js</code> は各要素を定義します。</p>
       <p data-i18n="docs.technique">CSS の <code>filter</code> プロパティで SVG 変位マップを適用し、要素自体のピクセルを移動させます。背景画像を指定すると、元の画像に位置を合わせたコピーにフィルターがかかります。<code>backdrop-filter: url()</code> に依存しないため、3 つのブラウザーエンジンで動作します。</p>
     </section>
 
@@ -163,9 +207,9 @@
       <h2><span data-i18n="docs.install">インストール</span></h2>
       <p data-i18n="docs.load">圧縮版の <code>components.min.js</code> または非圧縮版の <code>components.js</code> のどちらか一方をページで一度読み込むと、すべての <code>lg-*</code> 要素が自動で有効になります。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"><\/script>
       </script>
-      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=controls-1" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=controls-1" download>liquid-glass.js</a> と <a href="/lib/components.js?v=controls-1" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
+      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=controls-12" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=controls-12" download>liquid-glass.js</a> と <a href="/lib/components.js?v=controls-12" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
       <p data-i18n="docs.engine">エンジンだけ使う場合は <code>liquid-glass.js</code> から <code>createGlass</code> を読み込み、<a href="#api">コア API</a> を参照してください。</p>
       <p data-i18n="docs.types"><a href="/lib/components.d.ts">コンポーネント</a>、<a href="/lib/liquid-glass.d.ts">コア API</a>、<a href="/lib/glass-webgl.d.ts">WebGL レンダラー</a>の TypeScript 型定義を参照できます。</p>
     </section>
@@ -182,7 +226,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -207,7 +251,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-1');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=controls-12');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -288,10 +332,12 @@ createApp(App).mount('#app');
       <h2><span data-i18n="docs.slider">スライダー</span> <code>&lt;lg-slider&gt;</code></h2>
       <p data-i18n="docs.range">標準の範囲入力を使ったスライダーです。現在の値がわかるように、ガラスのつまみによるトラックの塗りつぶし部分の屈折を抑えています。</p>
       <div class="demo squircle">
-        <lg-slider value="40" label="音量" class="squircle"></lg-slider>
+        <lg-slider value="40" label="音量" class="squircle" show-value></lg-slider>
+        <lg-slider range show-value label="期間" value="20" end="80" step="5"></lg-slider>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slider min="0" max="100" step="1" value="40" label="音量"></lg-slider>
+<lg-slider min="0" max="100" step="1" value="40" label="音量" show-value></lg-slider>
+<lg-slider range show-value label="期間" value="20" end="80" step="5"></lg-slider>
       </script>
       <div class="props-wrap"><table class="props">
         <thead><tr><th>API</th><th><span data-i18n="docs.description">説明</span></th></tr></thead>
@@ -302,6 +348,7 @@ createApp(App).mount('#app');
           <tr><td><code>input</code>, <code>change</code></td><td><span data-i18n="docs.events">入力要素が発火するイベントで、バブリングします。</span></td></tr>
         </tbody>
       </table></div>
+      <div class="tag-row"><code>range</code><code>end</code><code>show-value</code><code>start-label</code><code>end-label</code><code>values</code></div>
     </section>
 
     <!-- ======================================================== segmented -->
@@ -376,10 +423,10 @@ createApp(App).mount('#app');
       <p data-i18n="fx.actionHelp">押すと矢印がボタンに溶け込みます。保存のデモが終わると元に戻ります。</p>
       <p data-i18n="docs.operation">action または confirm イベントで detail.waitUntil() に処理を登録します。処理中の重複送信は無視され、失敗時は再試行できます。reset() は中止を通知して状態を戻します。</p>
       <div class="demo fx-demo squircle">
-        <lg-action-button data-demo-task reset-after="2000" pending-label="処理中…" success-label="完了" error-label="再試行"><span data-i18n="fx.save">変更を保存</span></lg-action-button>
+        <lg-action-button sweep data-demo-task reset-after="2000" pending-label="処理中…" success-label="完了" error-label="再試行"><span data-i18n="fx.save">変更を保存</span></lg-action-button>
       </div>
       <script type="text/plain" data-code="html">
-<lg-action-button reset-after="2000">変更を保存</lg-action-button>
+<lg-action-button sweep reset-after="2000">変更を保存</lg-action-button>
 <script type="module">
   const control = document.querySelector('lg-action-button')
   control.addEventListener('action', event => {
@@ -393,11 +440,12 @@ createApp(App).mount('#app');
     <section id="slide-confirm">
       <h2><span data-i18n="fx.slideTitle">スライドで確定</span> <code>&lt;lg-slide-confirm&gt;</code></h2>
       <p data-i18n="fx.slideHelp">矢印を端までドラッグして離すと確定します。途中で離すとキャンセルできます。Enter またはスペースキーでも確定できます。</p>
+      <p data-i18n="fx.sweepHelp">sweep は成功時に一度だけ光を走らせます。スライド確認に strict を付けると、外で離したときにキャンセルされます。</p>
       <div class="demo fx-demo squircle">
-        <lg-slide-confirm data-demo-task reset-after="2000" pending-label="処理中…" success-label="完了" error-label="再試行"><span data-i18n="fx.slide">スライドで確定</span></lg-slide-confirm>
+        <lg-slide-confirm sweep data-demo-task reset-after="2000" pending-label="処理中…" success-label="完了" error-label="再試行"><span data-i18n="fx.slide">スライドで確定</span></lg-slide-confirm>
       </div>
       <script type="text/plain" data-code="html">
-<lg-slide-confirm reset-after="2000">スライドで確定</lg-slide-confirm>
+<lg-slide-confirm sweep reset-after="2000">スライドで確定</lg-slide-confirm>
 <script type="module">
   const control = document.querySelector('lg-slide-confirm')
   control.addEventListener('confirm', event => {
@@ -460,6 +508,1051 @@ createApp(App).mount('#app');
     </section>
 
     <!-- ======================================================== panel -->
+    <section id="search">
+      <h2><span data-i18n="fx.searchTitle">検索</span> <code>&lt;lg-search&gt;</code></h2>
+      <p data-i18n="fx.searchHelp">範囲を選んで入力すると結果を絞り込めます。矢印キーで移動し、Enter で選択します。</p>
+      <div class="demo fx-demo squircle">
+        <lg-search name="q" label="検索" placeholder="コンポーネントを検索" clear-label="クリア" scope-label="検索範囲" all-label="すべて" empty-label="該当なし">
+          <option data-scope="フォーム" data-i18n="fx.inputTitle">入力欄</option>
+          <option data-scope="フォーム" data-i18n="fx.selectTitle">選択リスト</option>
+          <option data-scope="パネル" data-i18n="fx.dialogTitle">ダイアログ</option>
+          <option data-scope="パネル" data-i18n="fx.sheetTitle">ボトムシート</option>
+          <option data-scope="パネル" data-i18n="fx.popTitle">ポップオーバー</option>
+        </lg-search>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-search name="q" label="検索" placeholder="コンポーネントを検索" clear-label="クリア" scope-label="検索範囲" all-label="すべて" empty-label="該当なし">
+  <option data-scope="フォーム">入力欄</option>
+  <option data-scope="フォーム">選択リスト</option>
+  <option data-scope="パネル">ダイアログ</option>
+  <option data-scope="パネル">ボトムシート</option>
+  <option data-scope="パネル">ポップオーバー</option>
+</lg-search>
+      </script>
+      <div class="tag-row"><code>setOptions(items)</code><code>provider(query,options)</code><code>loaderror</code><code>value</code><code>scope</code><code>data-scope</code><code>scopechange</code><code>pick</code><code>input</code><code>clear()</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="input">
+      <h2><span data-i18n="fx.inputTitle">入力欄</span> <code>&lt;lg-input&gt;</code></h2>
+      <p data-i18n="fx.inputHelp">入力するとクリアボタンが右に分かれます。消去後も入力欄にカーソルが残ります。</p>
+      <div class="demo fx-demo squircle">
+        <lg-input name="project" label="プロジェクト名" placeholder="プロジェクト名" value="Liquid Glass" clear-label="クリア"></lg-input>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-input name="project" label="プロジェクト名" placeholder="プロジェクト名" value="Liquid Glass" clear-label="クリア"></lg-input>
+      </script>
+      <div class="tag-row"><code>value</code><code>name</code><code>type</code><code>disabled</code><code>readonly</code><code>required</code><code>clear()</code><code>input</code><code>change</code><code>clear</code></div>
+    </section>
+
+    <section id="select">
+      <h2><span data-i18n="fx.selectTitle">選択リスト</span> <code>&lt;lg-select&gt;</code></h2>
+      <p data-i18n="fx.selectHelp">矢印キーで候補を確認し、Enter で決定、Esc でキャンセルします。</p>
+      <div class="demo fx-demo squircle">
+        <lg-select multiple searchable name="range" label="期間" placeholder="選択リスト">
+          <option value="day" data-i18n="demo.Day">日</option>
+          <option value="week" selected data-i18n="demo.Week">週</option>
+          <option value="month" data-i18n="demo.Month">月</option>
+        </lg-select>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-select multiple searchable name="range" label="期間" placeholder="選択リスト">
+  <option value="day">日</option>
+  <option value="week" selected>週</option>
+  <option value="month">月</option>
+</lg-select>
+      </script>
+      <div class="tag-row"><code>multiple</code><code>searchable</code><code>values</code><code>setOptions(items)</code><code>value</code><code>name</code><code>disabled</code><code>required</code><code>selected</code><code>input</code><code>change</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="dialog">
+      <h2><span data-i18n="fx.dialogTitle">ダイアログ</span> <code>&lt;lg-dialog&gt;</code></h2>
+      <p data-i18n="fx.dialogHelp">ダイアログで名前を編集できます。背景がぼやけ、閉じるとボタンにフォーカスが戻ります。</p>
+      <div class="demo fx-demo squircle">
+        <output class="fx-project">Liquid Glass</output>
+        <lg-dialog label="名前を変更" backdrop="none" data-rename>
+          <button slot="trigger" class="fx-open squircle" data-i18n="fx.rename">名前を変更</button>
+          <form method="dialog" class="fx-settings">
+            <strong data-i18n="fx.project">プロジェクト名</strong>
+            <lg-input label="プロジェクト名" required value="Liquid Glass" clear-label="クリア" backdrop="none"></lg-input>
+            <div class="fx-buttons">
+              <button type="button" data-lg-close class="fx-cancel squircle" data-i18n="demo.Close">閉じる</button>
+              <button value="save" class="fx-close squircle" data-i18n="fx.save">変更を保存</button>
+            </div>
+          </form>
+        </lg-dialog>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-dialog label="名前を変更">
+  <button slot="trigger">名前を変更</button>
+  <form method="dialog">
+    <lg-input label="プロジェクト名" value="Liquid Glass" required></lg-input>
+    <button type="button" data-lg-close>閉じる</button>
+    <button value="save">変更を保存</button>
+  </form>
+</lg-dialog>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>open</code><code>show()</code><code>close()</code><code>returnValue</code><code>data-lg-close</code></div>
+    </section>
+
+    <section id="tabbar">
+      <h2><span data-i18n="fx.tabbarTitle">タブバー</span> <code>&lt;lg-tabbar&gt;</code></h2>
+      <p data-i18n="fx.tabbarHelp">下部のバーでレンズをドラッグし、離すと表示が切り替わります。</p>
+      <div class="demo fx-demo squircle fx-views" data-lg-backdrop=".stage__img">
+        <img class="stage__img" src="/images/alpine.webp" alt="" loading="lazy">
+        <lg-tabbar aria-label="タブバー" data-views>
+          <button value="mountain" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg><span data-i18n="fx.mountain">山</span></button>
+          <button value="city"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg><span data-i18n="fx.city">街</span></button>
+          <button value="sea"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#droplet"/></svg><span data-i18n="fx.sea">海</span></button>
+        </lg-tabbar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-tabbar aria-label="タブバー">
+  <button value="mountain" aria-current="page">山</button>
+  <button value="city">街</button>
+  <button value="sea">海</button>
+</lg-tabbar>
+      </script>
+      <div class="tag-row"><code>collapse-on-scroll</code><code>fixed</code><code>value</code><code>change</code><code>aria-current</code><code>setCurrent(index)</code><code>refresh()</code></div>
+    </section>
+
+    <section id="datepicker">
+      <h2><span data-i18n="fx.datepickerTitle">日付ピッカー</span> <code>&lt;lg-datepicker&gt;</code></h2>
+      <p data-i18n="fx.datepickerHelp">列をドラッグするか矢印キーで操作します。慣性で回転し、月の日数に合わせて日付を調整します。</p>
+      <div class="demo fx-demo demo-datepicker squircle">
+        <lg-datepicker time="09:30" time-name="time" name="date" label="日付ピッカー" value="2028-02-29" min="2020-01-01" max="2040-12-31"></lg-datepicker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-datepicker time="09:30" time-name="time" name="date" label="日付ピッカー" value="2028-02-29" min="2020-01-01" max="2040-12-31"></lg-datepicker>
+      </script>
+      <div class="tag-row"><code>mode="month"</code><code>time</code><code>time-name</code><code>value</code><code>min</code><code>max</code><code>name</code><code>disabled</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="carousel">
+      <h2><span data-i18n="fx.carouselTitle">カルーセル</span> <code>&lt;lg-carousel&gt;</code></h2>
+      <p data-i18n="fx.carouselHelp">スワイプまたは矢印で写真を切り替えると、ガラスの縁で画像が屈折します。</p>
+      <div class="demo fx-demo demo-carousel squircle">
+        <lg-carousel loop label="カルーセル" previous-label="前へ" next-label="次へ">
+          <figure><img src="/images/alpine.webp" alt="" loading="lazy"><figcaption data-i18n="fx.mountain">山</figcaption></figure>
+          <figure><img src="/images/city-1200.jpg" alt="" loading="lazy"><figcaption data-i18n="fx.city">街</figcaption></figure>
+          <figure><img src="/images/beach-1200.jpg" alt="" loading="lazy"><figcaption data-i18n="fx.sea">海</figcaption></figure>
+        </lg-carousel>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-carousel loop label="カルーセル" previous-label="前へ" next-label="次へ">
+  <img src="mountain.jpg" alt="山">
+  <img src="city.jpg" alt="街">
+  <img src="sea.jpg" alt="海">
+</lg-carousel>
+      </script>
+      <div class="tag-row"><code>loop</code><code>index</code><code>goTo(index)</code><code>next()</code><code>previous()</code><code>change</code><code>previous-label</code><code>next-label</code></div>
+    </section>
+
+    <section id="accordion">
+      <h2><span data-i18n="fx.accordionTitle">アコーディオン</span> <code>&lt;lg-accordion&gt;</code></h2>
+      <p data-i18n="fx.accordionHelp">見出しを押すと、別のガラスパネルが開きます。multiple 属性で複数の項目を開けます。</p>
+      <div class="demo fx-demo demo-accordion squircle">
+        <lg-accordion>
+          <details open>
+            <summary data-i18n="fx.datepickerTitle">日付ピッカー</summary>
+            <p data-i18n="fx.datepickerHelp">列をドラッグするか矢印キーで操作します。慣性で回転し、月の日数に合わせて日付を調整します。</p>
+          </details>
+          <details>
+            <summary data-i18n="fx.carouselTitle">カルーセル</summary>
+            <p data-i18n="fx.carouselHelp">スワイプまたは矢印で写真を切り替えると、ガラスの縁で画像が屈折します。</p>
+          </details>
+          <details>
+            <summary data-i18n="fx.tabbarTitle">タブバー</summary>
+            <p data-i18n="fx.tabbarHelp">下部のバーでレンズをドラッグし、離すと表示が切り替わります。</p>
+          </details>
+        </lg-accordion>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-accordion>
+  <details open>
+    <summary>日付ピッカー</summary>
+    <lg-datepicker label="日付ピッカー" value="2028-02-29"></lg-datepicker>
+  </details>
+  <details>
+    <summary>期間</summary>
+    <lg-select label="期間">
+      <option value="day">日</option>
+      <option value="month">月</option>
+    </lg-select>
+  </details>
+</lg-accordion>
+      </script>
+      <div class="tag-row"><code>multiple</code><code>open(index)</code><code>close(index)</code><code>toggle(index)</code><code>openIndices</code><code>change</code></div>
+    </section>
+
+    <section id="scroll-area">
+      <h2><span data-i18n="fx.scroll-areaTitle">スクロール領域</span> <code>&lt;lg-scroll-area&gt;</code></h2>
+      <p data-i18n="fx.scroll-areaHelp">リストをスクロールすると、続きがある側だけがフェードします。</p>
+      <div class="demo fx-demo demo-scroll-area squircle">
+        <lg-scroll-area edge-blur label="スクロール領域">
+          <div data-i18n="fx.datepickerTitle">日付ピッカー</div>
+          <div data-i18n="fx.carouselTitle">カルーセル</div>
+          <div data-i18n="fx.accordionTitle">アコーディオン</div>
+          <div data-i18n="fx.searchTitle">検索</div>
+          <div data-i18n="fx.selectTitle">選択リスト</div>
+          <div data-i18n="fx.stepperTitle">ステッパー</div>
+          <div data-i18n="fx.progressTitle">進捗バー</div>
+        </lg-scroll-area>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-scroll-area edge-blur label="スクロール領域">
+  <div>日付ピッカー</div>
+  <div>カルーセル</div>
+  <div>アコーディオン</div>
+  <div>検索</div>
+  <div>選択リスト</div>
+  <div>ステッパー</div>
+  <div>進捗バー</div>
+</lg-scroll-area>
+      </script>
+      <div class="tag-row"><code>--lg-scroll-height</code><code>--lg-fade-top</code><code>--lg-fade-bottom</code><code>refresh()</code></div>
+    </section>
+
+    <section id="context-menu">
+      <h2><span data-i18n="fx.context-menuTitle">コンテキストメニュー</span> <code>&lt;lg-context-menu&gt;</code></h2>
+      <p data-i18n="fx.context-menuHelp">右クリック、長押し、または Shift+F10 で開きます。Escape で元のボタンにフォーカスが戻ります。</p>
+      <div class="demo fx-demo demo-context-menu squircle">
+        <lg-context-menu label="コンテキストメニュー">
+          <button slot="trigger" class="squircle" data-i18n="demo.File">ファイル</button>
+          <button value="open" data-i18n="demo.Open">開く…</button>
+          <button value="rename" data-i18n="fx.rename">名前を変更</button>
+          <hr>
+          <button value="close" data-i18n="demo.Close">閉じる</button>
+        </lg-context-menu>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-context-menu label="コンテキストメニュー">
+  <button slot="trigger">ファイル</button>
+  <button value="open">開く…</button>
+  <button value="rename">名前を変更</button>
+  <hr>
+  <button value="close">閉じる</button>
+</lg-context-menu>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>showAt(x,y)</code><code>close()</code><code>select</code><code>detail.value</code></div>
+    </section>
+
+    <section id="stepper">
+      <h2><span data-i18n="fx.stepperTitle">ステッパー</span> <code>&lt;lg-stepper&gt;</code></h2>
+      <p data-i18n="fx.stepperHelp">ボタンを長押しして連続で調整したり、数値を直接入力したりできます。</p>
+      <div class="demo fx-demo demo-stepper squircle">
+        <lg-stepper label="ステッパー" name="quantity" min="0" max="10" step="0.5" value="2" increase-label="増やす" decrease-label="減らす"></lg-stepper>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-stepper label="ステッパー" name="quantity" min="0" max="10" step="0.5" value="2" increase-label="増やす" decrease-label="減らす"></lg-stepper>
+      </script>
+      <div class="tag-row"><code>min</code><code>max</code><code>step</code><code>value</code><code>name</code><code>disabled</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="progress">
+      <h2><span data-i18n="fx.progressTitle">進捗バー</span> <code>&lt;lg-progress&gt;</code></h2>
+      <p data-i18n="fx.progressHelp">ステッパーで進捗を調整します。value を省略すると待機アニメーションが表示されます。</p>
+      <div class="demo fx-demo demo-progress squircle">
+        <div class="fx-progress">
+          <lg-progress label="進捗バー" max="100" value="60"></lg-progress>
+          <lg-stepper label="ステッパー" min="0" max="100" step="5" value="60" increase-label="増やす" decrease-label="減らす"></lg-stepper>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-progress label="進捗バー" max="100" value="60"></lg-progress>
+<lg-progress label="進捗バー"></lg-progress>
+      </script>
+      <div class="tag-row"><code>value</code><code>max</code><code>control.position</code></div>
+    </section>
+
+    <section id="checkbox">
+      <h2><span data-i18n="fx.checkboxTitle">チェックボックス</span> <code>&lt;lg-checkbox&gt;</code></h2>
+      <p data-i18n="fx.checkboxHelp">すべて選ぶことも個別に選ぶこともできます。一部だけ選ぶと横線が表示されます。</p>
+      <div class="demo fx-demo demo-checkbox squircle">
+        <form class="fx-checks squircle">
+          <lg-checkbox select-all="places"><span data-i18n="fx.all">すべて</span></lg-checkbox>
+          <lg-checkbox name="places" value="mountain" checked><span data-i18n="fx.mountain">山</span></lg-checkbox>
+          <lg-checkbox name="places" value="city"><span data-i18n="fx.city">街</span></lg-checkbox>
+          <lg-checkbox name="places" value="sea" checked><span data-i18n="fx.sea">海</span></lg-checkbox>
+        </form>
+      </div>
+      <script type="text/plain" data-code="html">
+<form>
+  <lg-checkbox select-all="places">すべて</lg-checkbox>
+  <lg-checkbox name="places" value="mountain" checked>山</lg-checkbox>
+  <lg-checkbox name="places" value="city">街</lg-checkbox>
+  <lg-checkbox name="places" value="sea" checked>海</lg-checkbox>
+</form>
+      </script>
+      <div class="tag-row"><code>checked</code><code>indeterminate</code><code>select-all</code><code>name</code><code>value</code><code>disabled</code><code>required</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="radio-group">
+      <h2><span data-i18n="fx.radio-groupTitle">ラジオボタングループ</span> <code>&lt;lg-radio-group&gt;</code></h2>
+      <p data-i18n="fx.radio-groupHelp">クリックまたは矢印キーで選択すると、レンズが選択項目に移動します。</p>
+      <div class="demo fx-demo demo-radio-group squircle">
+        <lg-radio-group name="period" label="期間" value="week">
+          <option value="day" data-i18n="demo.Day">日</option>
+          <option value="week" data-i18n="demo.Week">週</option>
+          <option value="month" data-i18n="demo.Month">月</option>
+        </lg-radio-group>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-radio-group name="period" label="期間" value="week">
+  <option value="day">日</option>
+  <option value="week">週</option>
+  <option value="month">月</option>
+</lg-radio-group>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>disabled</code><code>required</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="range-slider">
+      <h2><span data-i18n="fx.range-sliderTitle">範囲スライダー</span> <code>&lt;lg-range-slider&gt;</code></h2>
+      <p data-i18n="fx.range-sliderHelp">両端をドラッグして範囲を調整します。レンズは近づくと一体になり、離すと分かれます。</p>
+      <div class="demo fx-demo demo-range-slider squircle">
+        <lg-range-slider name="price" min="0" max="100" step="5" value="20" end="75"
+          start-label="最小値" end-label="最大値" show-value></lg-range-slider>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-range-slider name="price" min="0" max="100" step="5" value="20" end="75"
+  start-label="最小値" end-label="最大値" show-value></lg-range-slider>
+      </script>
+      <div class="tag-row"><code>min</code><code>max</code><code>step</code><code>value</code><code>end</code><code>values</code><code>show-value</code><code>start-label</code><code>end-label</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="timepicker">
+      <h2><span data-i18n="fx.timepickerTitle">時刻選択</span> <code>&lt;lg-timepicker&gt;</code></h2>
+      <p data-i18n="fx.timepickerHelp">時と分のホイールを動かすか、矢印キーや数字キーで時刻を設定します。</p>
+      <div class="demo fx-demo demo-timepicker squircle">
+        <lg-timepicker name="meeting" label="時刻選択" value="09:30" min="08:00" max="18:00"></lg-timepicker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-timepicker name="meeting" label="時刻選択" value="09:30" min="08:00" max="18:00"></lg-timepicker>
+      </script>
+      <div class="tag-row"><code>value</code><code>min</code><code>max</code><code>name</code><code>disabled</code><code>hour-label</code><code>minute-label</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="tooltip">
+      <h2><span data-i18n="fx.tooltipTitle">ツールチップ</span> <code>&lt;lg-tooltip&gt;</code></h2>
+      <p data-i18n="fx.tooltipHelp">ボタンにカーソルを合わせるか、フォーカスするか、長押しするとヒントが表示されます。Escape で閉じます。</p>
+      <div class="demo fx-demo demo-tooltip squircle">
+        <lg-tooltip>
+          <button slot="trigger" class="squircle" data-i18n="demo.Details">詳細</button>
+          <span data-i18n="fx.viewDetails">ファイルサイズと更新日</span>
+        </lg-tooltip>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-tooltip>
+  <button slot="trigger">詳細</button>
+  ファイルサイズと更新日
+</lg-tooltip>
+      </script>
+      <div class="tag-row"><code>trigger</code><code>delay</code><code>open</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="spinner">
+      <h2><span data-i18n="fx.spinnerTitle">読み込みインジケーター</span> <code>&lt;lg-spinner&gt;</code></h2>
+      <p data-i18n="fx.spinnerHelp">光の動きで処理中であることを示します。視差効果を減らす設定では静止します。</p>
+      <div class="demo fx-demo demo-spinner squircle">
+        <lg-spinner label="読み込み中" size="64"></lg-spinner>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-spinner label="読み込み中" size="64"></lg-spinner>
+      </script>
+      <div class="tag-row"><code>label</code><code>size</code><code>--lg-spinner-size</code></div>
+    </section>
+
+    <section id="counter">
+      <h2><span data-i18n="fx.counterTitle">カウンター</span> <code>&lt;lg-counter&gt;</code></h2>
+      <p data-i18n="fx.counterHelp">値を変えるとレンズの奥で数字が上下に回転します。</p>
+      <div class="demo fx-demo demo-counter squircle">
+        <div class="fx-count">
+          <button type="button" class="squircle" aria-label="減らす">−</button>
+          <lg-counter value="1280" label="カウンター"></lg-counter>
+          <button type="button" class="squircle" aria-label="増やす">+</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-counter value="1280" label="カウンター"></lg-counter>
+      </script>
+      <div class="tag-row"><code>value</code><code>digits</code><code>lang</code><code>label</code><code>increment()</code></div>
+    </section>
+
+    <section id="badge">
+      <h2><span data-i18n="fx.badgeTitle">バッジ</span> <code>&lt;lg-badge&gt;</code></h2>
+      <p data-i18n="fx.badgeHelp">99 を超えると 99+ と表示し、読み上げでは実際の数を伝えます。</p>
+      <div class="demo fx-demo demo-badge squircle">
+        <div class="fx-count">
+          <button type="button" class="squircle" aria-label="減らす">−</button>
+          <lg-badge value="98" max="99" label="バッジ"></lg-badge>
+          <button type="button" class="squircle" aria-label="増やす">+</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-badge value="98" max="99" label="バッジ"></lg-badge>
+      </script>
+      <div class="tag-row"><code>value</code><code>max</code><code>dot</code><code>hide-zero</code><code>label</code></div>
+    </section>
+
+    <section id="toolbar">
+      <h2><span data-i18n="fx.toolbarTitle">ツールバー</span> <code>&lt;lg-toolbar&gt;</code></h2>
+      <p data-i18n="fx.toolbarHelp">ツールを展開し、左右キーで移動できます。</p>
+      <div class="demo fx-demo demo-toolbar squircle">
+        <lg-toolbar drag-select lighting="dynamic" label="ツールバー" expand-label="その他の操作">
+          <button value="file" data-i18n="demo.File">ファイル</button>
+          <button value="edit" data-i18n="demo.Edit">編集</button>
+          <button value="save" data-extra data-i18n="fx.save">変更を保存</button>
+        </lg-toolbar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-toolbar drag-select lighting="dynamic" label="ツールバー" expand-label="その他の操作">
+  <button value="file">ファイル</button>
+  <button value="edit">編集</button>
+  <button value="save" data-extra>変更を保存</button>
+</lg-toolbar>
+      </script>
+      <div class="tag-row"><code>label</code><code>expand-label</code><code>data-extra</code><code>expanded</code><code>fixed</code><code>toggle()</code><code>select</code></div>
+    </section>
+
+    <section id="sidebar">
+      <h2><span data-i18n="fx.sidebarTitle">サイドバー</span> <code>&lt;lg-sidebar&gt;</code></h2>
+      <p data-i18n="fx.sidebarHelp">アイコンだけに折りたためます。スクロールすると端がぼかされます。</p>
+      <div class="demo fx-demo demo-sidebar squircle">
+        <lg-sidebar lighting="ambient" value="home" label="サイドバー" collapse-label="サイドバーの切り替え">
+          <button value="home"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#house"/></svg> <span data-i18n="nav.home">ホーム</span></button>
+          <button value="overview"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#grid"/></svg> <span data-i18n="demo.Overview">概要</span></button>
+          <button value="docs"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#book"/></svg> <span data-i18n="nav.docs">ドキュメント</span></button>
+          <button value="specs"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#layers"/></svg> <span data-i18n="demo.Specs">仕様</span></button>
+          <button value="file"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#note"/></svg> <span data-i18n="demo.File">ファイル</span></button>
+          <button value="edit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#tune"/></svg> <span data-i18n="demo.Edit">編集</span></button>
+        </lg-sidebar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-sidebar lighting="ambient" value="home" label="サイドバー" collapse-label="サイドバーの切り替え">
+  <button value="home">ホーム</button>
+  <button value="overview">概要</button>
+  <button value="docs">ドキュメント</button>
+  <button value="specs">仕様</button>
+  <button value="file">ファイル</button>
+  <button value="edit">編集</button>
+</lg-sidebar>
+      </script>
+      <div class="tag-row"><code>label</code><code>collapse-label</code><code>value</code><code>collapsed</code><code>toggle()</code><code>change</code></div>
+    </section>
+
+    <section id="speed-dial">
+      <h2><span data-i18n="fx.speed-dialTitle">スピードダイヤル</span> <code>&lt;lg-speed-dial&gt;</code></h2>
+      <p data-i18n="fx.speed-dialHelp">操作を展開し、Esc キーでメインボタンにフォーカスを戻します。</p>
+      <div class="demo fx-demo demo-speed-dial squircle">
+        <lg-speed-dial label="スピードダイヤル">
+          <button value="open" data-i18n="demo.Open">開く…</button>
+          <button value="edit" data-i18n="demo.Edit">編集</button>
+          <button value="save" data-i18n="fx.save">変更を保存</button>
+        </lg-speed-dial>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-speed-dial label="スピードダイヤル">
+  <button value="open">開く…</button>
+  <button value="edit">編集</button>
+  <button value="save">変更を保存</button>
+</lg-speed-dial>
+      </script>
+      <div class="tag-row"><code>label</code><code>slot="trigger"</code><code>open</code><code>disabled</code><code>fixed</code><code>show()</code><code>close()</code><code>toggle()</code><code>select</code></div>
+    </section>
+
+    <section id="glass-group">
+      <h2><span data-i18n="fx.glass-groupTitle">ガラスグループ</span> <code>&lt;lg-glass-group&gt;</code></h2>
+      <p data-i18n="fx.glass-groupHelp">間隔を変えると、3 つのガラスがつながったり離れたりします。</p>
+      <div class="demo fx-demo demo-glass-group squircle">
+        <div class="fx-group-demo">
+          <lg-glass-group quality="auto" gap="12" merge-distance="16">
+            <button aria-pressed="false" data-i18n="demo.Day">日</button>
+            <button aria-pressed="true" data-i18n="demo.Week">週</button>
+            <button aria-pressed="false" data-i18n="demo.Month">月</button>
+          </lg-glass-group>
+          <span class="fx-spacing" data-i18n="fx.spacing">間隔</span>
+          <lg-slider label="間隔" min="0" max="28" value="12" show-value></lg-slider>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-glass-group quality="auto" gap="12" merge-distance="16">
+  <button aria-pressed="false">日</button>
+  <button aria-pressed="true">週</button>
+  <button aria-pressed="false">月</button>
+</lg-glass-group>
+      </script>
+      <div class="tag-row"><code>gap</code><code>radius</code><code>merge-distance</code><code>mergeDistance</code><code>refresh()</code></div>
+    </section>
+
+    <section id="swipe-actions">
+      <h2><span data-i18n="fx.swipe-actionsTitle">スワイプ操作</span> <code>&lt;lg-swipe-actions&gt;</code></h2>
+      <p data-i18n="fx.swipe-actionsHelp">左右のスワイプ、メニューボタン、方向キーで操作を表示します。</p>
+      <div class="demo fx-demo demo-swipe-actions squircle">
+        <lg-swipe-actions label="その他の操作" lighting="dynamic">
+          <button slot="start" value="edit" data-i18n="demo.Edit">編集</button>
+          <span data-i18n="example.message">新着メッセージ</span>
+          <button slot="end" value="archive" data-i18n="fx.archive">アーカイブ</button>
+        </lg-swipe-actions>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-swipe-actions label="その他の操作" lighting="dynamic">
+  <button slot="start" value="edit">編集</button>
+  新着メッセージ
+  <button slot="end" value="archive">アーカイブ</button>
+</lg-swipe-actions>
+      </script>
+      <div class="tag-row"><code>slot="start"</code><code>slot="end"</code><code>disabled</code><code>full-swipe</code><code>side</code><code>show()</code><code>close()</code><code>select</code></div>
+    </section>
+
+    <section id="chip">
+      <h2><span data-i18n="fx.chipTitle">チップ</span> <code>&lt;lg-chip&gt;</code></h2>
+      <p data-i18n="fx.chipHelp">複数の条件を選択し、× で削除できます。リセットで一覧を戻します。</p>
+      <div class="demo fx-demo demo-chip squircle">
+        <div class="fx-chip-set">
+          <lg-chip name="scene" value="mountain" selected data-i18n="fx.mountain">山</lg-chip>
+          <lg-chip name="scene" value="city" data-i18n="fx.city">街</lg-chip>
+          <lg-chip name="scene" value="sea" removable remove-label="削除" data-i18n="fx.sea">海</lg-chip>
+          <button type="button" class="squircle" data-i18n="fx.reset">リセット</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-chip name="scene" value="mountain" selected>山</lg-chip>
+<lg-chip name="scene" value="city">街</lg-chip>
+<lg-chip name="scene" value="sea" removable remove-label="削除">海</lg-chip>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>selected</code><code>removable</code><code>remove-label</code><code>disabled</code><code>input</code><code>change</code><code>remove</code></div>
+    </section>
+
+    <section id="textarea">
+      <h2><span data-i18n="fx.textareaTitle">複数行入力</span> <code>&lt;lg-textarea&gt;</code></h2>
+      <p data-i18n="fx.textareaHelp">メモの長さに合わせて最大 5 行まで広がり、文字数を表示します。</p>
+      <div class="demo fx-demo demo-textarea squircle">
+        <lg-textarea label="複数行入力" placeholder="メモを入力" name="note" rows="3" max-rows="5" maxlength="240" show-count lighting="dynamic"></lg-textarea>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-textarea label="複数行入力" placeholder="メモを入力" name="note" rows="3" max-rows="5" maxlength="240" show-count lighting="dynamic"></lg-textarea>
+      </script>
+      <div class="tag-row"><code>rows</code><code>max-rows</code><code>show-count</code><code>maxlength</code><code>required</code><code>readonly</code><code>value</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="picker">
+      <h2><span data-i18n="fx.pickerTitle">ホイール選択</span> <code>&lt;lg-picker&gt;</code></h2>
+      <p data-i18n="fx.pickerHelp">ドラッグ、スクロール、方向キーで時間単位を選択します。</p>
+      <div class="demo fx-demo demo-picker squircle">
+        <lg-picker label="時間単位" name="unit" value="m">
+          <option value="s" data-i18n="fx.seconds">秒</option>
+          <option value="m" data-i18n="fx.minutes">分</option>
+          <option value="h" data-i18n="fx.hours">時間</option>
+        </lg-picker>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-picker label="時間単位" name="unit" value="m">
+  <option value="s">秒</option>
+  <option value="m">分</option>
+  <option value="h">時間</option>
+</lg-picker>
+      </script>
+      <div class="tag-row"><code>name</code><code>value</code><code>label</code><code>required</code><code>disabled</code><code>refresh()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="reorder-list">
+      <h2><span data-i18n="fx.reorder-listTitle">並べ替えリスト</span> <code>&lt;lg-reorder-list&gt;</code></h2>
+      <p data-i18n="fx.reorder-listHelp">ハンドルをドラッグするか、フォーカスして ↑ ↓ で移動します。Esc でドラッグを取り消せます。</p>
+      <div class="demo fx-demo demo-reorder-list squircle">
+        <lg-reorder-list label="並べ替えリスト" handle-label="移動" lighting="dynamic">
+          <div data-value="mountain" data-i18n="fx.mountain">山</div>
+          <div data-value="city" data-i18n="fx.city">街</div>
+          <div data-value="sea" data-i18n="fx.sea">海</div>
+        </lg-reorder-list>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-reorder-list label="並べ替えリスト" handle-label="移動" lighting="dynamic">
+  <div data-value="mountain">山</div>
+  <div data-value="city">街</div>
+  <div data-value="sea">海</div>
+</lg-reorder-list>
+      </script>
+      <div class="tag-row"><code>handle-label</code><code>data-fixed</code><code>disabled</code><code>move(from,to)</code><code>values</code><code>reorder</code><code>cancel()</code><code>refresh()</code></div>
+    </section>
+
+    <section id="page-control">
+      <h2><span data-i18n="fx.page-controlTitle">ページコントロール</span> <code>&lt;lg-page-control&gt;</code></h2>
+      <p data-i18n="fx.page-controlHelp">マーカーをなぞってプレビューし、指を離して切り替えます。矢印キーも使えます。</p>
+      <div class="demo fx-demo demo-page-control squircle">
+        <lg-page-control label="ページコントロール" count="12" index="3" lighting="dynamic"></lg-page-control>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-page-control label="ページコントロール" count="12" index="3" lighting="dynamic"></lg-page-control>
+      </script>
+      <script type="text/plain" data-code="html">
+<lg-carousel id="photos" label="カルーセル">
+  <div>山</div>
+  <div>街</div>
+  <div>海</div>
+</lg-carousel>
+<lg-page-control for="photos" label="ページコントロール"></lg-page-control>
+      </script>
+      <div class="tag-row"><code>count</code><code>index</code><code>max-visible</code><code>for</code><code>disabled</code><code>input</code><code>change</code><code>refresh()</code></div>
+    </section>
+
+    <section id="command-palette">
+      <h2><span data-i18n="fx.command-paletteTitle">コマンドパレット</span> <code>&lt;lg-command-palette&gt;</code></h2>
+      <p data-i18n="fx.command-paletteHelp">コンポーネントを検索し、Enter で該当する資料を開きます。入力欄の外では ⌘K または Ctrl+K で開けます。</p>
+      <div class="demo fx-demo demo-command-palette squircle">
+        <lg-command-palette shortcut label="コマンドパレット" placeholder="コマンドを検索" empty-label="該当なし" close-label="閉じる" backdrop="none">
+          <button type="button" slot="trigger" class="fx-open squircle" data-i18n="fx.command-paletteTitle">コマンドパレット</button>
+          <section aria-label="フォーム">
+            <a href="#input" data-i18n="fx.inputTitle">入力欄</a>
+            <a href="#textarea" data-i18n="fx.textareaTitle">複数行入力</a>
+          </section>
+          <section aria-label="パネル">
+            <a href="#dialog" data-i18n="fx.dialogTitle">ダイアログ</a>
+            <a href="#popover" data-i18n="fx.popTitle">ポップオーバー</a>
+          </section>
+        </lg-command-palette>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-command-palette shortcut label="コマンドパレット" placeholder="コマンドを検索" empty-label="該当なし" close-label="閉じる" backdrop="none">
+  <button type="button" slot="trigger">コマンドパレット</button>
+  <section aria-label="フォーム">
+    <a href="#input">入力欄</a>
+    <a href="#textarea">複数行入力</a>
+  </section>
+  <section aria-label="パネル">
+    <a href="#dialog">ダイアログ</a>
+    <a href="#popover">ポップオーバー</a>
+  </section>
+</lg-command-palette>
+      </script>
+      <div class="tag-row"><code>shortcut</code><code>trigger</code><code>data-keywords</code><code>open</code><code>show()</code><code>close()</code><code>refresh()</code><code>select</code></div>
+    </section>
+
+    <section id="pull-refresh">
+      <h2><span data-i18n="fx.pull-refreshTitle">引っ張って更新</span> <code>&lt;lg-pull-refresh&gt;</code></h2>
+      <p data-i18n="fx.pull-refreshHelp">リストの先頭で下に引き、ボタンが青くなったら離します。更新ボタンも使えます。</p>
+      <div class="demo fx-demo demo-pull-refresh squircle">
+        <lg-pull-refresh sweep data-demo-task label="更新" pending-label="更新中" error-label="再試行" threshold="72">
+          <div data-i18n="fx.counterTitle">カウンター</div>
+          <div data-i18n="fx.badgeTitle">バッジ</div>
+          <div data-i18n="fx.toolbarTitle">ツールバー</div>
+          <div data-i18n="fx.sidebarTitle">サイドバー</div>
+          <div data-i18n="fx.glass-groupTitle">ガラスグループ</div>
+        </lg-pull-refresh>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-pull-refresh sweep label="更新" pending-label="更新中" error-label="再試行" threshold="72">
+  <div>カウンター</div>
+  <div>バッジ</div>
+  <div>ツールバー</div>
+  <div>サイドバー</div>
+  <div>ガラスグループ</div>
+</lg-pull-refresh>
+      </script>
+      <script type="text/plain" data-code="js">
+const feed = document.querySelector('lg-pull-refresh')
+feed.action = async signal => {
+  await new Promise(resolve => setTimeout(resolve, 950))
+  if (signal.aborted) return
+  const list = feed.scroller
+  list.prepend(list.lastElementChild)
+  list.scrollTop = 0
+}
+      </script>
+      <div class="tag-row"><code>threshold</code><code>disabled</code><code>action(signal)</code><code>refresh</code><code>waitUntil()</code><code>state</code><code>reset()</code><code>--lg-pull-height</code></div>
+    </section>
+
+    <section id="edit-menu">
+      <h2><span data-i18n="fx.edit-menuTitle">編集メニュー</span> <code>&lt;lg-edit-menu&gt;</code></h2>
+      <p data-i18n="fx.edit-menuHelp">テキストを選択してコピーや強調表示ができます。Alt+F10 でメニューに移動します。</p>
+      <div class="demo fx-demo demo-edit-menu squircle">
+        <div class="fx-selection squircle">
+          <lg-edit-menu label="編集メニュー" expand-label="その他の操作">
+            <p slot="target" tabindex="0" data-i18n="fx.editText">光はガラスの縁で屈折します。</p>
+            <button value="copy" data-i18n="fx.copy">コピー</button>
+            <button value="highlight" data-i18n="fx.highlight">強調表示</button>
+            <button value="all" data-extra data-i18n="fx.selectAll">すべて選択</button>
+          </lg-edit-menu>
+          <button type="button" class="squircle" data-i18n="fx.selectAll">すべて選択</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-edit-menu label="編集メニュー" expand-label="その他の操作">
+  <p slot="target" tabindex="0">光はガラスの縁で屈折します。</p>
+  <button value="copy">コピー</button>
+  <button value="highlight">強調表示</button>
+  <button value="all" data-extra>すべて選択</button>
+</lg-edit-menu>
+      </script>
+      <script type="text/plain" data-code="js">
+const menu = document.querySelector('lg-edit-menu')
+menu.addEventListener('select', async ({ detail }) => {
+  const { value, text, range } = detail
+  if (value === 'copy') {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+    }
+  } else if (value === 'highlight') {
+    const mark = document.createElement('mark')
+    mark.append(range.extractContents())
+    range.insertNode(mark)
+    getSelection().removeAllRanges()
+  } else if (value === 'all') {
+    getSelection().selectAllChildren(menu.target)
+    menu.show()
+  }
+})
+      </script>
+      <div class="tag-row"><code>slot="target"</code><code>for</code><code>data-extra</code><code>disabled</code><code>select</code><code>text</code><code>range</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="morph">
+      <h2><span data-i18n="fx.morphTitle">共有要素のトランジション</span> <code>&lt;lg-morph&gt;</code></h2>
+      <p data-i18n="fx.morphHelp">文字サイズを押すとボタンがツールバーに変わります。サイズを調整し、閉じるか Esc で戻します。</p>
+      <div class="demo fx-demo demo-morph squircle">
+        <div class="fx-type">
+          <strong>Glass</strong>
+          <lg-morph label="文字サイズ" lighting="dynamic">
+            <button slot="trigger" data-i18n="fx.textSize">文字サイズ</button>
+            <button value="-2" aria-label="減らす">−</button>
+            <output>20</output>
+            <button value="2" aria-label="増やす">+</button>
+            <button data-lg-close data-i18n="demo.Close">閉じる</button>
+          </lg-morph>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div>
+  <strong>Glass</strong>
+  <lg-morph label="文字サイズ" lighting="dynamic">
+    <button slot="trigger">文字サイズ</button>
+    <button value="-2" aria-label="減らす">−</button>
+    <output>20</output>
+    <button value="2" aria-label="増やす">+</button>
+    <button data-lg-close>閉じる</button>
+  </lg-morph>
+</div>
+      </script>
+      <script type="text/plain" data-code="js">
+const tools = document.querySelector('lg-morph')
+const sample = tools.previousElementSibling
+const size = tools.querySelector('output')
+const [smaller, larger] = tools.querySelectorAll('button[value]')
+for (const button of [smaller, larger]) {
+  button.onclick = () => {
+    const next = Number(size.value) + Number(button.value)
+    size.value = String(next)
+    sample.style.fontSize = next + 'px'
+    smaller.disabled = next <= 14
+    larger.disabled = next >= 32
+  }
+}
+      </script>
+      <div class="tag-row"><code>slot="trigger"</code><code>data-lg-close</code><code>open</code><code>disabled</code><code>show()</code><code>close()</code><code>toggle()</code></div>
+    </section>
+
+    <section id="spotlight">
+      <h2><span data-i18n="fx.spotlightTitle">スポットライト</span> <code>&lt;lg-spotlight&gt;</code></h2>
+      <p data-i18n="fx.spotlightHelp">ガイドを開始すると、景色が順番に強調されます。強調された景色を選ぶか、次へ進みます。</p>
+      <div class="demo fx-demo demo-spotlight squircle">
+        <div class="fx-guide">
+          <div class="fx-guide-views">
+            <button type="button" class="squircle" id="view-mountain" aria-pressed="true" data-i18n="fx.mountain">山</button>
+            <button type="button" class="squircle" id="view-sea" aria-pressed="false" data-i18n="fx.sea">海</button>
+          </div>
+          <lg-spotlight for="view-mountain" label="スポットライト" close-label="閉じる" allow-interaction backdrop="none">
+            <button type="button" class="fx-open squircle" slot="trigger" data-i18n="fx.startGuide">ガイドを開始</button>
+            <span data-i18n="fx.tour">この景色を選ぶか、次へ進みます。</span>
+            <button type="button" class="squircle" value="next" data-i18n="fx.next">次へ</button>
+          </lg-spotlight>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div>
+  <div>
+    <button type="button" id="view-mountain" aria-pressed="true">山</button>
+    <button type="button" id="view-sea" aria-pressed="false">海</button>
+  </div>
+  <lg-spotlight for="view-mountain" label="スポットライト" close-label="閉じる" allow-interaction backdrop="none">
+    <button type="button" slot="trigger">ガイドを開始</button>
+    <span>この景色を選ぶか、次へ進みます。</span>
+    <button type="button" value="next">次へ</button>
+  </lg-spotlight>
+</div>
+      </script>
+      <script type="text/plain" data-code="js">
+const guide = document.querySelector('lg-spotlight')
+const views = [...guide.previousElementSibling.querySelectorAll('button')]
+guide.querySelector('[value="next"]').onclick = () => {
+  guide.show(views.find(item => item !== guide.target).id)
+}
+for (const view of views) {
+  view.onclick = () => {
+    for (const item of views) item.setAttribute('aria-pressed', String(item === view))
+    guide.close()
+    guide.setAttribute('for', view.id)
+  }
+}
+      </script>
+      <div class="tag-row"><code>for</code><code>padding</code><code>allow-interaction</code><code>close-label</code><code>open</code><code>disabled</code><code>show(id)</code><code>close()</code><code>refresh()</code></div>
+    </section>
+
+    <section id="large-title">
+      <h2><span data-i18n="fx.large-titleTitle">大きなタイトル</span> <code>&lt;lg-large-title&gt;</code></h2>
+      <p data-i18n="fx.large-titleHelp">リストをスクロールすると見出しが縮み、ガラスのナビゲーションバーに収まります。矢印で先頭や末尾に移動できます。</p>
+      <div class="demo fx-demo demo-large-title squircle">
+        <div class="fx-title-scroll squircle" tabindex="0">
+          <lg-large-title label="ライブラリ" backdrop="none">
+            <button slot="start" aria-label="末尾へ移動">↓</button>
+            <h3 data-i18n="fx.library">ライブラリ</h3>
+            <button slot="end" aria-label="先頭へ移動">↑</button>
+          </lg-large-title>
+          <a href="#toolbar" data-i18n="fx.toolbarTitle">ツールバー</a>
+          <a href="#badge" data-i18n="fx.badgeTitle">バッジ</a>
+          <a href="#picker" data-i18n="fx.pickerTitle">ホイール選択</a>
+          <a href="#reorder-list" data-i18n="fx.reorder-listTitle">並べ替えリスト</a>
+          <a href="#page-control" data-i18n="fx.page-controlTitle">ページコントロール</a>
+          <a href="#dialog" data-i18n="fx.dialogTitle">ダイアログ</a>
+          <a href="#textarea" data-i18n="fx.textareaTitle">複数行入力</a>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<div class="scrollport" tabindex="0">
+  <lg-large-title label="ライブラリ" backdrop="none">
+    <button slot="start" aria-label="末尾へ移動">↓</button>
+    <h3>ライブラリ</h3>
+    <button slot="end" aria-label="先頭へ移動">↑</button>
+  </lg-large-title>
+  <a href="#toolbar">ツールバー</a>
+  <a href="#badge">バッジ</a>
+  <a href="#picker">ホイール選択</a>
+  <a href="#reorder-list">並べ替えリスト</a>
+  <a href="#page-control">ページコントロール</a>
+  <a href="#dialog">ダイアログ</a>
+  <a href="#textarea">複数行入力</a>
+</div>
+      </script>
+      <script type="text/plain" data-code="css">
+.scrollport { height: 232px; overflow: auto; scroll-padding-top: 52px; }
+.scrollport > a { display: block; padding: 14px; }
+      </script>
+      <script type="text/plain" data-code="js">
+const port = document.querySelector('.scrollport')
+port.querySelector('[slot=start]').onclick = () => { port.scrollTop = port.scrollHeight }
+port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
+      </script>
+      <div class="tag-row"><code>slot="start"</code><code>slot="end"</code><code>progress</code><code>collapsed</code><code>refresh()</code><code>--lg-title-top</code></div>
+    </section>
+
+    <section id="text-magnifier">
+      <h2><span data-i18n="fx.text-magnifierTitle">テキスト拡大鏡</span> <code>&lt;lg-text-magnifier&gt;</code></h2>
+      <p data-i18n="fx.text-magnifierHelp">ドラッグして文字を選択すると、拡大鏡が選択範囲の端を追います。Esc で隠します。</p>
+      <div class="demo fx-demo demo-text-magnifier squircle">
+        <div class="fx-selection fx-zoom squircle">
+          <lg-text-magnifier zoom="2">
+            <p tabindex="0" data-i18n="fx.zoomText">湖面には山の峰と雲が映っています。</p>
+          </lg-text-magnifier>
+          <button type="button" class="squircle" data-i18n="fx.tryZoom">単語を選択</button>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-text-magnifier zoom="2">
+  <p tabindex="0">湖面には山の峰と雲が映っています。</p>
+</lg-text-magnifier>
+      </script>
+      <div class="tag-row"><code>for</code><code>zoom</code><code>disabled</code><code>open</code><code>show()</code><code>close()</code></div>
+    </section>
+
+    <section id="token-input">
+      <h2><span data-i18n="fx.token-inputTitle">タグ入力</span> <code>&lt;lg-token-input&gt;</code></h2>
+      <p data-i18n="fx.token-inputHelp">候補から選ぶか、タグを入力して Enter を押します。カンマ区切りで貼り付けると複数追加できます。</p>
+      <div class="demo fx-demo fx-collection demo-token-input squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-token-input name="tags" placeholder="タグを追加" remove-label="削除" lighting="dynamic" depth=".4">
+          <option selected value="mountain" data-i18n="fx.mountain">山</option>
+          <option selected value="city" data-i18n="fx.city">街</option>
+          <option value="sea" data-i18n="fx.sea">海</option>
+        </lg-token-input>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-token-input name="tags" placeholder="タグを追加" remove-label="削除" lighting="dynamic" depth=".4">
+  <option selected value="mountain">山</option>
+  <option selected value="city">街</option>
+  <option value="sea">海</option>
+</lg-token-input>
+      </script>
+      <div class="tag-row"><code>values</code><code>list-only</code><code>required</code><code>disabled</code><code>setOptions()</code><code>pick</code><code>remove</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="submenu">
+      <h2><span data-i18n="fx.submenuTitle">サブメニュー</span> <code>&lt;lg-submenu&gt;</code></h2>
+      <p data-i18n="fx.submenuHelp">ファイルメニューを開いて移動先を選びます。矢印キーで移動し、Esc でひとつ上に戻ります。</p>
+      <div class="demo fx-demo fx-collection demo-submenu squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <div class="fx-folder">
+          <lg-menu label="ファイル" class="squircle">
+            <lg-submenu label="移動先">
+              <button value="mountain" data-i18n="fx.mountain">山</button>
+              <button value="city" data-i18n="fx.city">街</button>
+              <button value="sea" data-i18n="fx.sea">海</button>
+            </lg-submenu>
+            <button value="archive" data-i18n="fx.archive">アーカイブ</button>
+          </lg-menu>
+          <output data-i18n="fx.library">ライブラリ</output>
+        </div>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-menu label="ファイル" class="squircle">
+  <lg-submenu label="移動先">
+    <button value="mountain">山</button>
+    <button value="city">街</button>
+    <button value="sea">海</button>
+  </lg-submenu>
+  <button value="archive">アーカイブ</button>
+</lg-menu>
+      </script>
+      <div class="tag-row"><code>label</code><code>disabled</code><code>open</code><code>show()</code><code>close()</code><code>select</code></div>
+    </section>
+
+    <section id="calendar">
+      <h2><span data-i18n="fx.calendarTitle">カレンダー</span> <code>&lt;lg-calendar&gt;</code></h2>
+      <p data-i18n="fx.calendarHelp">2 つの日付を選んで期間を指定します。Page Up と Page Down で月を移動できます。</p>
+      <div class="demo fx-demo fx-collection demo-calendar squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-calendar range first-day="1" name="from" end-name="to" value="2027-01-12" end="2027-01-16"
+          label="カレンダー" lighting="dynamic" depth=".5" dispersion=".12"></lg-calendar>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-calendar range first-day="1" name="from" end-name="to" value="2027-01-12" end="2027-01-16"
+  label="カレンダー" lighting="dynamic" depth=".5" dispersion=".12"></lg-calendar>
+      </script>
+      <div class="tag-row"><code>value</code><code>end</code><code>name</code><code>end-name</code><code>range</code><code>min</code><code>max</code><code>first-day</code><code>disabled-dates</code><code>setRange()</code><code>moveMonth()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="selection-list">
+      <h2><span data-i18n="fx.selection-listTitle">複数選択リスト</span> <code>&lt;lg-selection-list&gt;</code></h2>
+      <p data-i18n="fx.selection-listHelp">チェックボックスを縦にドラッグするか、Shift を押したまま範囲を選択します。上部に件数が表示されます。</p>
+      <div class="demo fx-demo fx-collection demo-selection-list squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-selection-list name="places" all-label="すべて選択" label="複数選択リスト" lighting="dynamic">
+          <div data-value="mountain" selected data-i18n="fx.mountain">山</div>
+          <div data-value="city" data-i18n="fx.city">街</div>
+          <div data-value="sea" data-i18n="fx.sea">海</div>
+        </lg-selection-list>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-selection-list name="places" all-label="すべて選択" label="複数選択リスト" lighting="dynamic">
+  <div data-value="mountain" selected>山</div>
+  <div data-value="city">街</div>
+  <div data-value="sea">海</div>
+</lg-selection-list>
+      </script>
+      <div class="tag-row"><code>data-value</code><code>values</code><code>editable</code><code>editing</code><code>selected</code><code>disabled</code><code>selectAll()</code><code>clear()</code><code>refresh()</code><code>change</code></div>
+    </section>
+
+    <section id="split-view">
+      <h2><span data-i18n="fx.split-viewTitle">分割ビュー</span> <code>&lt;lg-split-view&gt;</code></h2>
+      <p data-i18n="fx.split-viewHelp">仕切りをドラッグするか矢印キーで幅を変更します。画面が狭いときはアルバムとプレビューを切り替えられます。</p>
+      <div class="demo fx-demo fx-collection demo-split-view squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-split-view size="190" min="120" min-end="170" breakpoint="400" label="幅を変更" start-label="アルバム" end-label="プレビュー" lighting="dynamic">
+          <div slot="start" class="fx-albums">
+            <strong data-i18n="fx.albums">アルバム</strong>
+            <button type="button" class="squircle" data-photo="mountain" aria-pressed="true" data-i18n="fx.mountain">山</button>
+            <button type="button" class="squircle" data-photo="city" aria-pressed="false" data-i18n="fx.city">街</button>
+            <button type="button" class="squircle" data-photo="sea" aria-pressed="false" data-i18n="fx.sea">海</button>
+          </div>
+          <div slot="end" class="fx-print squircle" data-photo="mountain">
+            <output data-i18n="fx.mountain">山</output>
+          </div>
+        </lg-split-view>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-split-view size="190" min="120" min-end="170" breakpoint="400"
+  label="幅を変更" start-label="アルバム" end-label="プレビュー">
+  <div slot="start">アルバム</div>
+  <div slot="end">プレビュー</div>
+</lg-split-view>
+      </script>
+      <div class="tag-row"><code>size</code><code>min</code><code>min-end</code><code>breakpoint</code><code>collapsed</code><code>active</code><code>compact</code><code>disabled</code><code>toggle()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="palette">
+      <h2><span data-i18n="fx.paletteTitle">カラーパレット</span> <code>&lt;lg-palette&gt;</code></h2>
+      <p data-i18n="fx.paletteHelp">色をクリックするか矢印キーで選びます。チェックマークと色名で選択した色がわかります。</p>
+      <div class="demo fx-demo fx-collection demo-palette squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-palette name="color" columns="4" value="#065fe5" label="アクセントカラー" lighting="dynamic">
+          <option value="#000000" data-i18n="fx.black">ブラック</option>
+          <option value="#393939" data-i18n="fx.graphite">グラファイト</option>
+          <option value="#b7b7b7" data-i18n="fx.silver">シルバー</option>
+          <option value="#ffffff" data-i18n="fx.white">ホワイト</option>
+          <option value="#001c50" data-i18n="fx.midnight">ミッドナイトブルー</option>
+          <option value="#002c99" data-i18n="fx.indigo">インディゴブルー</option>
+          <option value="#0047bf" data-i18n="fx.cobalt">コバルトブルー</option>
+          <option value="#065fe5" data-i18n="fx.blue">ブルー</option>
+        </lg-palette>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-palette name="color" columns="4" value="#065fe5" label="アクセントカラー" lighting="dynamic">
+  <option value="#000000">ブラック</option>
+  <option value="#393939">グラファイト</option>
+  <option value="#b7b7b7">シルバー</option>
+  <option value="#ffffff">ホワイト</option>
+  <option value="#001c50">ミッドナイトブルー</option>
+  <option value="#002c99">インディゴブルー</option>
+  <option value="#0047bf">コバルトブルー</option>
+  <option value="#065fe5">ブルー</option>
+</lg-palette>
+      </script>
+      <div class="tag-row"><code>value</code><code>selectedLabel</code><code>columns</code><code>name</code><code>form</code><code>required</code><code>disabled</code><code>setOptions()</code><code>input</code><code>change</code></div>
+    </section>
+
+    <section id="nav-stack">
+      <h2><span data-i18n="fx.nav-stackTitle">ナビゲーションスタック</span> <code>&lt;lg-nav-stack&gt;</code></h2>
+      <p data-i18n="fx.nav-stackHelp">設定を開き、左端からスワイプするか Esc を押して戻ります。ページごとにスクロール位置を記憶します。</p>
+      <div class="demo fx-demo fx-collection demo-nav-stack squircle" data-lg-backdrop=".fx-pattern">
+        <div class="fx-pattern" aria-hidden="true"></div>
+        <lg-nav-stack label="設定" back-label="戻る" lighting="dynamic">
+          <div data-page="home" data-title="設定">
+            <button type="button" data-push="appearance" data-i18n="fx.appearance">外観</button>
+            <button type="button" data-push="accent" data-i18n="fx.accentColour">アクセントカラー</button>
+            <button type="button" data-push="alerts" data-i18n="fx.notifications">通知</button>
+          </div>
+          <div data-page="appearance" data-title="外観">
+            <button type="button" data-push="accent" data-i18n="fx.accentColour">アクセントカラー</button>
+            <lg-slider min="12" max="22" value="16" show-value label="文字サイズ"></lg-slider>
+          </div>
+          <div data-page="accent" data-title="アクセントカラー">
+            <lg-palette value="#065fe5" label="アクセントカラー">
+              <option value="#000000" data-i18n="fx.black">ブラック</option>
+              <option value="#393939" data-i18n="fx.graphite">グラファイト</option>
+              <option value="#0047bf" data-i18n="fx.cobalt">コバルトブルー</option>
+              <option value="#065fe5" data-i18n="fx.blue">ブルー</option>
+            </lg-palette>
+          </div>
+          <div data-page="alerts" data-title="通知">
+            <lg-switch checked><span data-i18n="fx.sounds">サウンド</span></lg-switch>
+            <lg-switch><span data-i18n="fx.reminders">リマインダー</span></lg-switch>
+          </div>
+        </lg-nav-stack>
+      </div>
+      <script type="text/plain" data-code="html">
+<lg-nav-stack label="設定" back-label="戻る">
+  <div data-page="home" data-title="設定">
+    <button type="button" data-push="alerts">通知</button>
+  </div>
+  <div data-page="alerts" data-title="通知">
+    <lg-switch checked>サウンド</lg-switch>
+    <lg-switch>リマインダー</lg-switch>
+  </div>
+</lg-nav-stack>
+      </script>
+      <div class="tag-row"><code>data-page</code><code>data-title</code><code>data-push</code><code>data-pop</code><code>back-label</code><code>disabled</code><code>current</code><code>depth</code><code>path</code><code>push()</code><code>pop()</code><code>popToRoot()</code><code>refresh()</code><code>beforechange</code><code>change</code></div>
+    </section>
+
     <section id="panel">
       <h2><span data-i18n="docs.panel">パネル</span> <code>&lt;lg-panel&gt;</code></h2>
       <p data-i18n="docs.card">任意の内容を置けるすりガラスのカード。内部のコントロールには <code>--lg-surface: transparent</code> を指定します。</p>
@@ -576,7 +1669,7 @@ createApp(App).mount('#app');
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-1';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=controls-12';
 
 toast("「写真」に保存しました", { icon: 'check' });
 
@@ -657,6 +1750,7 @@ if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
           <tr><td><code>bezel</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0.1–1</span></td><td><span data-i18n="docs.bezel">短辺の半分に対する曲面部分の幅の比率です。1 では曲面が中心まで広がります。</span></td></tr>
           <tr><td><code>curvature</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>2–6</span></td><td><span data-i18n="docs.profile">2 は丸く、値を上げると中央が平らで縁が鋭くなります。</span></td></tr>
           <tr><td><code>ior</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>1.3–2</span></td><td><span data-i18n="docs.ior">屈折率。中心に向かって屈折が弱まる度合いを調整します。</span></td></tr>
+          <tr><td><code>depth</code>, <code>dispersion</code>, <code>specular-secondary</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–1</span></td><td><span data-i18n="fx.rimHelp">深度は縁の屈折を、分散は縁の色ずれを、副ハイライトは反対側の明るさを調整します。</span></td></tr>
           <tr><td><code>chroma</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–0.3</span></td><td><span data-i18n="docs.chroma">縁の色ずれ。</span></td></tr>
           <tr><td><code>blur</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–8</span></td><td><span data-i18n="docs.blurPx">ぼかし（px）。</span></td></tr>
           <tr><td><code>specular</code>, <code>specular-width</code></td><td><span class="table-label" aria-hidden="true" data-i18n="docs.rangeHead">推奨範囲</span><span>0–1, 1–4</span></td><td><span data-i18n="docs.specular">縁のハイライトの強さと幅（px）。</span></td></tr>
@@ -671,7 +1765,7 @@ if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> は要素自体のピクセルをずらすレンズを追加します。レンズの移動時には変位マップを再利用します。形状や光学設定を変更すると、新しいマップが必要になる場合があります。</p>
       <p data-i18n="docs.spring">この例では <code>.card</code> 上のレンズの幅をアニメーションで変えます。カードを削除するときは、<code>press.stop()</code>、<code>glass.destroy()</code> の順に呼び出してください。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -703,9 +1797,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js?v=controls-1">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
+      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js?v=controls-12">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-1';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=controls-12';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -719,11 +1813,13 @@ renderer.start();
         <label hidden><span data-i18n="fx.fusion">レンズの融合</span><input type="range" min="0" max="100" value="55"></label>
         <span hidden data-i18n="fx.unavailable">WebGL は利用できません</span>
       </div>
+      <p data-i18n="fx.reflectionHelp">WebGL は縁の周囲から光を取り込みます。reflection は 0〜1 で指定でき、低画質では無効になります。</p>
       <p data-i18n="fx.unavailableHelp">スライダーで 2 枚のレンズを融合できます。光学設定は最初のレンズに従います。</p>
       <script type="text/plain" data-code="js">
 renderer.setLenses([
   { x: 20, y: 20, width: 104, height: 90, radius: 40,
-    squircle: true, blur: 3, blurGradient: 'top' },
+    squircle: true, blur: 3, blurGradient: 'top',
+    depth: .4, dispersion: .18, specularSecondary: .6, reflection: .7 },
   { x: 136, y: 20, width: 104, height: 90, radius: 40, squircle: true }
 ])
 renderer.setMergeDistance(38)
@@ -786,8 +1882,8 @@ done
       <a href="./" data-i18n="nav.docs">ドキュメント</a>
       <a href="../#playground" data-i18n="nav.playground">実験室</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=controls-1">components.js</a>
-      <a href="/lib/liquid-glass.js?v=controls-1">liquid-glass.js</a>
+      <a href="/lib/components.js?v=controls-12">components.js</a>
+      <a href="/lib/liquid-glass.js?v=controls-12">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

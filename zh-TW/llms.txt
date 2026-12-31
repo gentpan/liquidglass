@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass 是一套 JavaScript 程式庫，提供 15 個無須額外套件的 Web 元件。這些元件透過 SVG 位移貼圖模擬折射。若要處理影片或畫布內容，也可選用 WebGL 算繪器。
+> Liquid Glass 是一套 JavaScript 程式庫，提供 59 個無須額外套件的 Web 元件。這些元件透過 SVG 位移貼圖模擬折射。若要處理影片或畫布內容，也可選用 WebGL 算繪器。
 
 每個頁面只需以 `type="module"` 載入一次 `components.min.js`。在圖片和玻璃元件的共同容器上設定 `data-lg-backdrop="img"`，即可在 Chrome、Edge、Safari 和 Firefox 中看到圖片的折射效果。若將 `data-lg-backdrop` 的值留空，元件會使用容器的 CSS 背景。
 
 未指定背景時，`lg-panel` 等玻璃元件在 Chromium 中會折射下方的頁面內容。Safari 和 Firefox 則使用 `--lg-fallback`，預設呈現霧面玻璃效果。
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -31,6 +31,50 @@
 - [滑動確認 `lg-slide-confirm`](https://liquidglass.dev/zh-TW/docs/#slide-confirm)
 - [底部面板 `lg-sheet`](https://liquidglass.dev/zh-TW/docs/#sheet)
 - [彈出視窗 `lg-popover`](https://liquidglass.dev/zh-TW/docs/#popover)
+- [搜尋框 `lg-search`](https://liquidglass.dev/zh-TW/docs/#search)
+- [輸入框 `lg-input`](https://liquidglass.dev/zh-TW/docs/#input)
+- [下拉選單 `lg-select`](https://liquidglass.dev/zh-TW/docs/#select)
+- [對話框 `lg-dialog`](https://liquidglass.dev/zh-TW/docs/#dialog)
+- [底部導覽列 `lg-tabbar`](https://liquidglass.dev/zh-TW/docs/#tabbar)
+- [日期選擇器 `lg-datepicker`](https://liquidglass.dev/zh-TW/docs/#datepicker)
+- [輪播圖 `lg-carousel`](https://liquidglass.dev/zh-TW/docs/#carousel)
+- [摺疊面板 `lg-accordion`](https://liquidglass.dev/zh-TW/docs/#accordion)
+- [捲動區域 `lg-scroll-area`](https://liquidglass.dev/zh-TW/docs/#scroll-area)
+- [快顯功能表 `lg-context-menu`](https://liquidglass.dev/zh-TW/docs/#context-menu)
+- [數值步進器 `lg-stepper`](https://liquidglass.dev/zh-TW/docs/#stepper)
+- [進度列 `lg-progress`](https://liquidglass.dev/zh-TW/docs/#progress)
+- [核取方塊 `lg-checkbox`](https://liquidglass.dev/zh-TW/docs/#checkbox)
+- [單選群組 `lg-radio-group`](https://liquidglass.dev/zh-TW/docs/#radio-group)
+- [範圍滑桿 `lg-range-slider`](https://liquidglass.dev/zh-TW/docs/#range-slider)
+- [時間選擇器 `lg-timepicker`](https://liquidglass.dev/zh-TW/docs/#timepicker)
+- [工具提示 `lg-tooltip`](https://liquidglass.dev/zh-TW/docs/#tooltip)
+- [載入指示器 `lg-spinner`](https://liquidglass.dev/zh-TW/docs/#spinner)
+- [數字計數器 `lg-counter`](https://liquidglass.dev/zh-TW/docs/#counter)
+- [玻璃徽章 `lg-badge`](https://liquidglass.dev/zh-TW/docs/#badge)
+- [浮動工具列 `lg-toolbar`](https://liquidglass.dev/zh-TW/docs/#toolbar)
+- [玻璃側邊欄 `lg-sidebar`](https://liquidglass.dev/zh-TW/docs/#sidebar)
+- [浮動操作選單 `lg-speed-dial`](https://liquidglass.dev/zh-TW/docs/#speed-dial)
+- [玻璃融合容器 `lg-glass-group`](https://liquidglass.dev/zh-TW/docs/#glass-group)
+- [側滑操作 `lg-swipe-actions`](https://liquidglass.dev/zh-TW/docs/#swipe-actions)
+- [玻璃標籤 `lg-chip`](https://liquidglass.dev/zh-TW/docs/#chip)
+- [多行輸入框 `lg-textarea`](https://liquidglass.dev/zh-TW/docs/#textarea)
+- [滾輪選擇器 `lg-picker`](https://liquidglass.dev/zh-TW/docs/#picker)
+- [拖曳排序 `lg-reorder-list`](https://liquidglass.dev/zh-TW/docs/#reorder-list)
+- [分頁控制 `lg-page-control`](https://liquidglass.dev/zh-TW/docs/#page-control)
+- [命令面板 `lg-command-palette`](https://liquidglass.dev/zh-TW/docs/#command-palette)
+- [下拉更新 `lg-pull-refresh`](https://liquidglass.dev/zh-TW/docs/#pull-refresh)
+- [選取文字選單 `lg-edit-menu`](https://liquidglass.dev/zh-TW/docs/#edit-menu)
+- [共用元素轉場 `lg-morph`](https://liquidglass.dev/zh-TW/docs/#morph)
+- [聚焦導覽 `lg-spotlight`](https://liquidglass.dev/zh-TW/docs/#spotlight)
+- [大標題導覽 `lg-large-title`](https://liquidglass.dev/zh-TW/docs/#large-title)
+- [文字放大鏡 `lg-text-magnifier`](https://liquidglass.dev/zh-TW/docs/#text-magnifier)
+- [多標籤輸入框 `lg-token-input`](https://liquidglass.dev/zh-TW/docs/#token-input)
+- [階層選單 `lg-submenu`](https://liquidglass.dev/zh-TW/docs/#submenu)
+- [月曆與日期範圍 `lg-calendar`](https://liquidglass.dev/zh-TW/docs/#calendar)
+- [批次選取清單 `lg-selection-list`](https://liquidglass.dev/zh-TW/docs/#selection-list)
+- [可調分欄 `lg-split-view`](https://liquidglass.dev/zh-TW/docs/#split-view)
+- [色盤選擇器 `lg-palette`](https://liquidglass.dev/zh-TW/docs/#palette)
+- [區域導覽堆疊 `lg-nav-stack`](https://liquidglass.dev/zh-TW/docs/#nav-stack)
 - [面板 `lg-panel`](https://liquidglass.dev/zh-TW/docs/#panel)
 - [導覽列 `lg-navbar`](https://liquidglass.dev/zh-TW/docs/#navbar)
 - [選單列與選單 `lg-menubar` `lg-menu`](https://liquidglass.dev/zh-TW/docs/#menubar)
@@ -45,7 +89,7 @@
 - [瀏覽器支援](https://liquidglass.dev/zh-TW/docs/#support)
 - [無障礙](https://liquidglass.dev/zh-TW/docs/#a11y)
 - [AI 程式設計助手技能 · liquid-glass-web](https://liquidglass.dev/zh-TW/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-1)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

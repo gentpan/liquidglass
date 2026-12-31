@@ -1,11 +1,132 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
 import './header.js?v=locales-2';
-import { toast, renderLensMap } from '../lib/components.min.js?v=controls-1';
+import { toast, renderLensMap } from '../lib/components.min.js?v=controls-12';
 import { notifyCopy } from './toast/notify.js';
 import { t, localLabel } from './i18n.js?v=regions-2';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+for (const demo of $$('.fx-count')) {
+  const number = $('lg-counter,lg-badge', demo);
+  const [minus, plus] = $$('button', demo);
+  minus.addEventListener('click', () => { number.value = Math.max(0, number.value - 1); });
+  plus.addEventListener('click', () => { number.value += 1; });
+}
+for (const tools of $$('lg-toolbar,lg-speed-dial,lg-swipe-actions')) {
+  if (tools.closest('lg-edit-menu')) continue;
+  tools.addEventListener('select', e => toast(e.detail.item.textContent.trim(), { duration: 1400 }));
+}
+for (const demo of $$('.fx-type')) {
+  const sample = $('strong',demo);
+  const size = $('output',demo);
+  const [decrease,increase] = $$('button[value]',demo);
+  for (const button of [decrease,increase]) {
+    button.addEventListener('click',() => {
+      const next = Number(size.value) + Number(button.value);
+      size.value = String(next);
+      sample.style.setProperty('--sample-size',next+'px');
+      decrease.disabled = next <= 14;
+      increase.disabled = next >= 32;
+    });
+  }
+}
+for (const demo of $$('.fx-guide')) {
+  const guide = $('lg-spotlight',demo);
+  const views = $$('.fx-guide-views button',demo);
+  for (const view of views) {
+    view.addEventListener('click',() => {
+      for (const item of views) item.setAttribute('aria-pressed',String(item === view));
+      guide.close();
+      guide.setAttribute('for',view.id);
+    });
+  }
+  $('button[value=next]',guide).addEventListener('click',() => {
+    guide.show(views.find(item => item !== guide.target).id);
+  });
+}
+for (const port of $$('.fx-title-scroll')) {
+  $('[slot=start]',port).addEventListener('click',() => { port.scrollTop = port.scrollHeight; });
+  $('[slot=end]',port).addEventListener('click',() => { port.scrollTop = 0; });
+}
+for (const demo of $$('.fx-zoom')) {
+  const text = $('p',demo);
+  $('button',demo).addEventListener('click',() => {
+    const node = text.firstChild;
+    const words = typeof Intl.Segmenter === 'function'
+      ? [...new Intl.Segmenter(document.documentElement.lang,{granularity:'word'}).segment(node.data)].filter(w=>w.isWordLike) : [];
+    // Choose a complete word on one line even when CJK text wraps mid-word.
+    const probe = document.createRange();
+    const candidates = words.filter(w => {
+      probe.setStart(node,w.index);
+      probe.setEnd(node,w.index+w.segment.length);
+      return probe.getClientRects().length === 1;
+    });
+    const word = candidates[Math.floor(candidates.length/3)];
+    text.focus({preventScroll:true});
+    if (word) getSelection().setBaseAndExtent(node,word.index,node,word.index+word.segment.length);
+    else getSelection().selectAllChildren(text);
+    $('lg-text-magnifier',demo).show();
+  });
+}
+for (const demo of $$('.fx-selection:not(.fx-zoom)')) {
+  const menu = $('lg-edit-menu',demo);
+  const text = $('[slot="target"]',menu);
+  const selectAll = () => {
+    text.focus({preventScroll:true});
+    getSelection().selectAllChildren(text);
+    menu.show();
+  };
+  $(':scope > button',demo).addEventListener('click',selectAll);
+  menu.addEventListener('select',async e => {
+    const {value, range} = e.detail;
+    if (value === 'all') return selectAll();
+    if (value === 'copy') {
+      try {
+        await navigator.clipboard.writeText(e.detail.text);
+        notifyCopy(t().copied,true);
+      } catch {
+        notifyCopy(t().manual,false);
+      }
+    } else if (value === 'highlight') {
+      const mark = document.createElement('mark');
+      mark.append(range.extractContents());
+      range.insertNode(mark);
+      getSelection().removeAllRanges();
+    }
+  });
+}
+for (const demo of $$('.fx-chip-set')) {
+  const chips = $$('lg-chip',demo);
+  const reset = $(':scope > button',demo);
+  reset.addEventListener('click', () => {
+    for (const chip of chips) {
+      chip.selected = chip.hasAttribute('selected');
+      if (!chip.isConnected) demo.insertBefore(chip,reset);
+    }
+  });
+}
+for (const demo of $$('.fx-group-demo')) {
+  const group = $('lg-glass-group', demo);
+  const slider = $('lg-slider', demo);
+  slider.addEventListener('input', () => group.setAttribute('gap', slider.value));
+  group.addEventListener('click', e => {
+    const item = e.target.closest('button');
+    if (!item) return;
+    for (const button of $$('button', group)) button.setAttribute('aria-pressed', String(button === item));
+  });
+}
+
+for (const demo of $$('.fx-progress')) {
+  const bar = $('lg-progress', demo);
+  const stepper = $('lg-stepper', demo);
+  stepper.addEventListener('input', () => { if (Number.isFinite(stepper.value)) bar.value = stepper.value; });
+}
+for (const menu of $$('lg-context-menu')) {
+  const trigger = $('[slot="trigger"]', menu);
+  trigger.addEventListener('click', () => menu.show());
+  menu.addEventListener('select', e => { trigger.textContent = e.detail.item.textContent; });
+}
 
 /* ---------------------------------------------------------------- code blocks */
 
@@ -208,6 +329,25 @@ for (const stage of $$('.scene-desktop, .scene-game, .scene-notify, #toast-demo'
   }
   stage.addEventListener('select', (e) => {
     if (e.target.matches('lg-menu')) notify(e.detail.item.firstChild.textContent);
+  });
+}
+
+for (const albums of $$('.fx-albums')) {
+  const split = albums.closest('lg-split-view');
+  const print = $('.fx-print', split);
+  albums.addEventListener('click', e => {
+    const chosen = e.target.closest('button[data-photo]');
+    if (!chosen) return;
+    for (const button of $$('button', albums)) button.setAttribute('aria-pressed', button === chosen);
+    print.dataset.photo = chosen.dataset.photo;
+    $('output', print).textContent = chosen.textContent;
+    if (split.compact) split.active = 'end';
+  });
+}
+
+for (const example of $$('.fx-folder')) {
+  example.addEventListener('select', e => {
+    if (e.target.matches('lg-menu')) $('output',example).textContent = e.detail.item.textContent;
   });
 }
 
@@ -471,7 +611,7 @@ if (pgLens) {
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
         .join('\n  ');
-      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 
 <lg-lens
   ${attrs}>
@@ -488,6 +628,13 @@ if (pgLens) {
 
 // Demo actions stay local. The component owns cancellation and reset timing.
 for (const control of $$('[data-demo-task]')) {
+  if (control.matches('lg-pull-refresh')) {
+    control.addEventListener('success', () => {
+      const list = control.scroller;
+      list.prepend(list.lastElementChild);
+      list.scrollTop = 0;
+    });
+  }
   control.action = signal => new Promise(resolve => {
     const id = setTimeout(resolve, 950);
     signal.addEventListener('abort', () => { clearTimeout(id); resolve(); }, { once: true });
@@ -501,7 +648,7 @@ $('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
   const input = $('input', stage);
   start.disabled = true;
   try {
-    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=controls-1');
+    const { createGlassRenderer } = await import('../lib/glass-webgl.js?v=controls-12');
     const source = document.createElement('canvas');
     source.width = 1440;
     source.height = 576;
@@ -531,6 +678,7 @@ $('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
         x: (w - size + side * (size + gap)) / 2, y: (h-size)/2,
         width: size, height: size, radius: size/2, squircle: true,
         refraction: size*0.18, specular: 0.95, bezel: 0.56, chroma: 0.04,
+        depth: .4, dispersion: .18, specularSecondary: .6, reflection: .7,
         blur: size*0.014, blurGradient: 'top',
       })));
       renderer.setMergeDistance(size * 0.56);
@@ -547,3 +695,24 @@ $('#fx-start')?.addEventListener('click', async ({ currentTarget: start }) => {
     stage.lastElementChild.hidden = false;
   }
 });
+
+// The tab bar changes the same image that its glass surface samples.
+for (const bar of $$('lg-tabbar[data-views]')) {
+  const photo = $('.stage__img', bar.closest('.fx-views'));
+  const images = { mountain: 'alpine.webp', city: 'city-1200.jpg', sea: 'beach-1200.jpg' };
+  bar.addEventListener('change', () => {
+    photo.src = new URL('../images/' + images[bar.value], import.meta.url).href;
+  });
+}
+for (const dialog of $$('lg-dialog[data-rename]')) {
+  const input = $('lg-input', dialog);
+  const output = dialog.previousElementSibling;
+  dialog.addEventListener('open', () => {
+    input.value = output.textContent;
+    input.focus({ preventScroll: true });
+    input.control.select();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'save') output.textContent = input.value;
+  });
+}

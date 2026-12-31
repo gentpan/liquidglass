@@ -2,6 +2,12 @@
 
 Read this to tune parameters, explain an effect, or hand-write a filter where the bundled engine can't be used.
 
+## Edge depth, dispersion and reflection
+
+- Tune `depth`, `dispersion` and `specular-secondary` on glass surfaces from 0 to 1. The JavaScript options are `depth`, `dispersion` and `specularSecondary` (defaults 0, 0, 0.4). The WebGL option `reflection` mixes bright surroundings into dark rims. It defaults to 0 and is skipped at low quality.
+- Use `glass.flush()` after a same-size change to the CSS `cornerFrame`. Setting `lightAngle` or `specularSecondary` at creation prepares the reusable lighting map up front. Otherwise the first dynamic change can allocate it. Later direction changes reuse the map.
+- WebGL tracks decoded video frames where supported. Lens-only motion reuses the current texture. Automatic quality considers active rendering pressure, then restores the full resolution after settling. The optional renderer stays separate from the component bundle.
+
 ## Parameters
 
 | Parameter | Default | Meaning | Typical |
@@ -13,7 +19,11 @@ Read this to tune parameters, explain an effect, or hand-write a filter where th
 | `curvature` | 4 | surface profile exponent: 2 circular, 4 squircle-like, higher = steeper rim | 2–6 |
 | `ior` | 1.5 | index of refraction; how fast the bend fades inward | 1.3–2 |
 | `invert` | false | concave lens (content pushed outward) | — |
-| `chroma` | 0.12 | colour fringe: blue bends (1 + chroma)× as far as red; 0 skips the extra passes | 0–0.3 |
+| `depth` | 0 | additional refraction depth near the edge | 0–1 |
+| `dispersion` | 0 | colour separation weighted by the local bend | 0–1 |
+| `specularSecondary` | 0.4 | highlight on the opposite rim relative to the primary | 0–1 |
+| `reflection` | 0 | sample bright surroundings at the rim in WebGL | 0–1 |
+| `chroma` | 0.12 | colour fringe: blue bends (1 + chroma)× as far as red; 0 skips the extra passes when dispersion is also 0 | 0–0.3 |
 | `blur` | 0 | frost, px | 0–8 |
 | `specular` | 0.45 | rim highlight strength; 0 skips the pass | 0–1 |
 | `specularWidth` | 2 | width of the crisp rim line, px (a softer glow extends ~5×) | 1–4 |

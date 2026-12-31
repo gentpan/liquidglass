@@ -1,13 +1,13 @@
 # Liquid Glass for the Web
 
-> Liquid Glass는 외부 라이브러리 없이 사용할 수 있는 웹 컴포넌트 15개를 제공하는 JavaScript 라이브러리입니다. SVG 변위 맵으로 빛의 굴절을 구현하며, 동영상과 캔버스 콘텐츠에는 WebGL 렌더러를 선택해 사용할 수 있습니다.
+> Liquid Glass는 외부 라이브러리 없이 사용할 수 있는 웹 컴포넌트 59개를 제공하는 JavaScript 라이브러리입니다. SVG 변위 맵으로 빛의 굴절을 구현하며, 동영상과 캔버스 콘텐츠에는 WebGL 렌더러를 선택해 사용할 수 있습니다.
 
 페이지마다 `type="module"`을 지정해 `components.min.js`를 한 번만 불러오세요. 이미지와 유리 컴포넌트를 함께 감싸는 컨테이너에 `data-lg-backdrop="img"`를 설정하면 Chrome, Edge, Safari, Firefox에서 이미지에 굴절 효과가 적용됩니다. `data-lg-backdrop` 값을 비워 두면 컨테이너의 CSS 배경을 사용합니다.
 
 배경을 지정하지 않으면 Chromium에서는 `lg-panel` 같은 유리 컴포넌트 뒤의 페이지 내용이 굴절되어 보입니다. Safari와 Firefox에서는 `--lg-fallback`을 사용하며 기본적으로 배경을 반투명 유리처럼 흐리게 처리합니다.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -31,6 +31,50 @@
 - [밀어서 확인 `lg-slide-confirm`](https://liquidglass.dev/ko-KR/docs/#slide-confirm)
 - [하단 시트 `lg-sheet`](https://liquidglass.dev/ko-KR/docs/#sheet)
 - [팝오버 `lg-popover`](https://liquidglass.dev/ko-KR/docs/#popover)
+- [검색 `lg-search`](https://liquidglass.dev/ko-KR/docs/#search)
+- [입력란 `lg-input`](https://liquidglass.dev/ko-KR/docs/#input)
+- [선택 목록 `lg-select`](https://liquidglass.dev/ko-KR/docs/#select)
+- [대화 상자 `lg-dialog`](https://liquidglass.dev/ko-KR/docs/#dialog)
+- [하단 탭 바 `lg-tabbar`](https://liquidglass.dev/ko-KR/docs/#tabbar)
+- [날짜 선택기 `lg-datepicker`](https://liquidglass.dev/ko-KR/docs/#datepicker)
+- [캐러셀 `lg-carousel`](https://liquidglass.dev/ko-KR/docs/#carousel)
+- [아코디언 `lg-accordion`](https://liquidglass.dev/ko-KR/docs/#accordion)
+- [스크롤 영역 `lg-scroll-area`](https://liquidglass.dev/ko-KR/docs/#scroll-area)
+- [상황에 맞는 메뉴 `lg-context-menu`](https://liquidglass.dev/ko-KR/docs/#context-menu)
+- [숫자 조절기 `lg-stepper`](https://liquidglass.dev/ko-KR/docs/#stepper)
+- [진행률 `lg-progress`](https://liquidglass.dev/ko-KR/docs/#progress)
+- [체크박스 `lg-checkbox`](https://liquidglass.dev/ko-KR/docs/#checkbox)
+- [라디오 버튼 그룹 `lg-radio-group`](https://liquidglass.dev/ko-KR/docs/#radio-group)
+- [범위 슬라이더 `lg-range-slider`](https://liquidglass.dev/ko-KR/docs/#range-slider)
+- [시간 선택기 `lg-timepicker`](https://liquidglass.dev/ko-KR/docs/#timepicker)
+- [도구 설명 `lg-tooltip`](https://liquidglass.dev/ko-KR/docs/#tooltip)
+- [로딩 표시기 `lg-spinner`](https://liquidglass.dev/ko-KR/docs/#spinner)
+- [카운터 `lg-counter`](https://liquidglass.dev/ko-KR/docs/#counter)
+- [배지 `lg-badge`](https://liquidglass.dev/ko-KR/docs/#badge)
+- [도구 모음 `lg-toolbar`](https://liquidglass.dev/ko-KR/docs/#toolbar)
+- [사이드바 `lg-sidebar`](https://liquidglass.dev/ko-KR/docs/#sidebar)
+- [빠른 실행 메뉴 `lg-speed-dial`](https://liquidglass.dev/ko-KR/docs/#speed-dial)
+- [유리 그룹 `lg-glass-group`](https://liquidglass.dev/ko-KR/docs/#glass-group)
+- [밀어서 작업 `lg-swipe-actions`](https://liquidglass.dev/ko-KR/docs/#swipe-actions)
+- [칩 `lg-chip`](https://liquidglass.dev/ko-KR/docs/#chip)
+- [여러 줄 입력 `lg-textarea`](https://liquidglass.dev/ko-KR/docs/#textarea)
+- [휠 선택기 `lg-picker`](https://liquidglass.dev/ko-KR/docs/#picker)
+- [목록 순서 변경 `lg-reorder-list`](https://liquidglass.dev/ko-KR/docs/#reorder-list)
+- [페이지 이동 `lg-page-control`](https://liquidglass.dev/ko-KR/docs/#page-control)
+- [명령 팔레트 `lg-command-palette`](https://liquidglass.dev/ko-KR/docs/#command-palette)
+- [당겨서 새로고침 `lg-pull-refresh`](https://liquidglass.dev/ko-KR/docs/#pull-refresh)
+- [편집 메뉴 `lg-edit-menu`](https://liquidglass.dev/ko-KR/docs/#edit-menu)
+- [공유 요소 전환 `lg-morph`](https://liquidglass.dev/ko-KR/docs/#morph)
+- [집중 안내 `lg-spotlight`](https://liquidglass.dev/ko-KR/docs/#spotlight)
+- [큰 제목 탐색 `lg-large-title`](https://liquidglass.dev/ko-KR/docs/#large-title)
+- [텍스트 돋보기 `lg-text-magnifier`](https://liquidglass.dev/ko-KR/docs/#text-magnifier)
+- [태그 입력 `lg-token-input`](https://liquidglass.dev/ko-KR/docs/#token-input)
+- [하위 메뉴 `lg-submenu`](https://liquidglass.dev/ko-KR/docs/#submenu)
+- [달력 `lg-calendar`](https://liquidglass.dev/ko-KR/docs/#calendar)
+- [여러 항목 선택 `lg-selection-list`](https://liquidglass.dev/ko-KR/docs/#selection-list)
+- [분할 보기 `lg-split-view`](https://liquidglass.dev/ko-KR/docs/#split-view)
+- [색상 팔레트 `lg-palette`](https://liquidglass.dev/ko-KR/docs/#palette)
+- [탐색 스택 `lg-nav-stack`](https://liquidglass.dev/ko-KR/docs/#nav-stack)
 - [패널 `lg-panel`](https://liquidglass.dev/ko-KR/docs/#panel)
 - [탐색 막대 `lg-navbar`](https://liquidglass.dev/ko-KR/docs/#navbar)
 - [메뉴 막대와 메뉴 `lg-menubar` `lg-menu`](https://liquidglass.dev/ko-KR/docs/#menubar)
@@ -45,7 +89,7 @@
 - [브라우저 지원](https://liquidglass.dev/ko-KR/docs/#support)
 - [접근성](https://liquidglass.dev/ko-KR/docs/#a11y)
 - [AI 에이전트 스킬 · liquid-glass-web](https://liquidglass.dev/ko-KR/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-1)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=controls-12)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)

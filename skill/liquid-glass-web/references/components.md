@@ -32,7 +32,329 @@ With a marked backdrop every engine refracts (an aligned copy is bent). With non
 - Dragging a segmented control or navbar previews a selection. Releasing commits it. Buttons, panels and navbars can set `tone="auto"` over a readable image.
 - Set `lg-action-button.action` or `lg-slide-confirm.action` to a function accepting an AbortSignal and returning the operation's promise. Alternatively listen for `action` or `confirm` and register the promise via `event.detail.waitUntil()`. Use `pending-label`, `success-label`, `error-label` and `reset-after` (milliseconds). Call `reset()` to cancel or retry. The slider accepts Enter and Space.
 - Put a native button with `slot="trigger"` and a close button with `data-lg-close` inside `lg-sheet` or `lg-popover`. Both provide `show()`, `close()` and `open`. Sheet heights are viewport fractions, e.g. `snap-points="0.4 0.8"`. Use `snapTo(1)` to expand.
-- The optional WebGL renderer accepts `quality: 'auto'` and `mergeDistance` for two lenses. Set `blurGradient: 'top'` or `'bottom'` on a lens to taper its blur.
+- The optional WebGL renderer accepts `quality: 'auto'` and `mergeDistance` for two or more lenses. Set `blurGradient: 'top'` or `'bottom'` on a lens to taper its blur.
+
+### Fields and bottom navigation
+
+- Use `<lg-input label="Project" name="project" required></lg-input>` for a clearable field. Set `value` or call `clear()`. Fields expose their native `control`, participate in forms and emit native input and change events.
+- Put `<option data-scope="Places">City</option>` inside `lg-search` to enable local scoped suggestions. Listen for `scopechange` and `pick`. Set `clear-label`, `scope-label`, `all-label` and `empty-label` to translate the controls.
+- Use `lg-select` with direct native options for one or more choices. Both list controls support `show()`, `close()`, `open` and keyboard navigation.
+- Use `lg-dialog` for a centered modal with a slotted trigger. A nested `form method="dialog"` sets `returnValue` before the host fires `close`.
+- Put native links or buttons in `lg-tabbar`, with `aria-current="page"` on the initial destination. Read `value` on `change`. Use `fixed` to pin it above the bottom safe area.
+
+### Dates, carousels and accordions
+
+- `<lg-datepicker name="date" label="Date" value="2028-02-29"></lg-datepicker>` shows localized Gregorian wheels backed by a native date input. Use ISO dates for value, min and max. Listen for input and change.
+- Give `lg-carousel` one child per slide. Use zero-based `index`, `goTo(i)`, `previous()` and `next()`. Provide a label and localized previous-label and next-label. Refraction applies to the stationary viewport.
+- Use direct `details` children with `summary` headings in `lg-accordion`. Add multiple for independent sections. Read openIndices and call open(i), close(i) or toggle(i). A change event reports detail.index and detail.expanded.
+
+### Split layouts, colour choices and local navigation
+
+```html
+<lg-split-view size="200" min="120" min-end="160" breakpoint="420"
+  label="Resize panes" start-label="Albums" end-label="Preview">
+  <div slot="start">Albums</div>
+  <div slot="end">Preview</div>
+</lg-split-view>
+
+<lg-palette name="ink" columns="3" label="Ink" value="#065fe5">
+  <option value="#111111">Black</option>
+  <option value="#065fe5">Blue</option>
+  <option value="#ffffff">White</option>
+</lg-palette>
+
+<lg-nav-stack label="Settings" back-label="Back">
+  <div data-page="home" data-title="Settings">
+    <button type="button" data-push="alerts">Notifications</button>
+  </div>
+  <div data-page="alerts" data-title="Notifications">
+    <lg-switch checked>Sounds</lg-switch>
+  </div>
+</lg-nav-stack>
+```
+
+- Set the height of `lg-split-view` in CSS. Drag the separator or use Left and Right to change the first pane's width in pixels. Hold Shift for single-pixel steps. Enter or a double click toggles collapse. Below the breakpoint, set `active` to `start` or `end` to show one pane. User changes emit `input` and `change` with `{size, collapsed, compact, active}` in `detail`.
+- Give each palette option a CSS colour value and a readable label. Native radios support `form`, `required`, reset and validation. Read `value` and `selectedLabel` on change. Use `setOptions()` to replace the choices. Arrow keys follow the rendered grid.
+- Use unique `data-page` keys on direct children of `lg-nav-stack`. Navigate with `data-push`, `data-pop`, `push(key)`, `pop()` or `popToRoot()`. The stack preserves focus and scroll position without changing browser history. Escape and a swipe from the leading edge go back. Cancel `beforechange` to block navigation, or read `{from, to, path}` from the stack's `change` event. Check `event.target` when nested controls also emit changes.
+
+### Tags, calendars, nested menus and bulk selection
+
+```html
+<lg-token-input name="tags" placeholder="Add a tag" required>
+  <option value="design" selected>Design</option>
+  <option value="review">Review</option>
+</lg-token-input>
+
+<lg-calendar range name="from" end-name="to"
+  value="2028-02-29" end="2028-03-03" first-day="1"
+  min="2028-02-01" max="2028-12-31" disabled-dates="2028-03-10,2028-03-11">
+</lg-calendar>
+
+<lg-menu label="File">
+  <lg-submenu label="Export">
+    <button value="pdf">PDF</button>
+    <button value="svg">SVG</button>
+  </lg-submenu>
+  <button value="close">Close</button>
+</lg-menu>
+
+<lg-selection-list name="files" label="Files" all-label="Select all">
+  <div data-value="draft" selected>Draft</div>
+  <div data-value="print">Print</div>
+  <div data-value="locked" disabled>Locked</div>
+  <lg-toolbar slot="actions" label="File actions">
+    <button value="archive">Archive</button>
+  </lg-toolbar>
+</lg-selection-list>
+```
+
+- **Token input.** Press Enter to confirm text, use the arrow keys to navigate suggestions or paste comma-, semicolon- or newline-separated tags. Set `list-only` to restrict entries to enabled options. Backspace in an empty field focuses the last tag. Press again to remove it. The `remove` event is cancelable. Use `setOptions(items)` to update choices, `values` for confirmed tags and `control.value` for the draft. Only confirmed values submit.
+- **Calendar.** Dates use Gregorian `YYYY-MM-DD` strings. The language determines the headings and week start unless `first-day` is set (0 Sunday to 6 Saturday). Arrow keys move by day or week. Home and End jump to week boundaries. Page Up and Page Down move by month, or by year with Shift. In range mode the second pick completes the interval, even in reverse order. Picking across a blocked date starts a new range. Use `setRange(start, end)` and `moveMonth(delta)`. Listen for `input` on a pick and `change` on completion. Without `end-name`, both dates submit under `name`.
+- **Submenu.** Place inside `lg-menu`, `lg-context-menu` or another submenu. Hover, click or press the forward arrow to open. The reverse arrow and Escape return one level. Narrow layouts show a back button in the same space. Listen for one `select` on the root menu and read `event.detail.item` and `event.detail.value`.
+- **Selection list.** Give each row a unique, stable `data-value`. Shift-click, Shift with up/down, or drag along the checkboxes to select a range. The master checkbox skips disabled or hidden rows. Wrap links and swipe controls in rows to preserve their gestures. Use `editable` to offer an Edit button and `editing` to start in selection mode. Customize `edit-label` and `done-label` as needed. Optional `slot="actions"` content appears for a nonempty selection in edit mode. Use `selectAll()`, `clear()` and `values`. Read `FormData.getAll(name)` for both tags and selected rows.
+
+### Transitions and guidance
+
+```html
+<lg-morph label="Photo tools" lighting="dynamic">
+  <button slot="trigger">Photo tools</button>
+  <a data-lg-close href="https://liquidglass.dev/docs/#lens">Lens guide</a>
+  <button data-lg-close>Close</button>
+</lg-morph>
+
+<button type="button" id="photo-tools">Edit photo</button>
+<lg-spotlight for="photo-tools" label="Quick tour" close-label="Close">
+  <button slot="trigger">Start tour</button>
+  <span>Use this button to edit a photo.</span>
+</lg-spotlight>
+
+<lg-large-title label="Photos">
+  <h1>Photos</h1>
+  <button slot="end">Edit</button>
+</lg-large-title>
+<lg-text-magnifier zoom="2">
+  <p>The lake reflects every peak and cloud.</p>
+</lg-text-magnifier>
+```
+
+- **Shared element.** The trigger and its expanded controls share one glass surface. Call `show()`, `close()` or `toggle()`, or set `open`. A `data-lg-close` action or Escape restores the button and its focus. The `open` and `close` events report state changes. Reduced motion switches states immediately.
+- **Spotlight.** Set `for` to the ID of a visible target in the same document. Use `show('another-id')` to move the opening to the next target. `padding` adjusts the visual gap in pixels. The target stays blocked unless you add `allow-interaction`, which enables only the target and its descendants. The close button, Escape and a click outside dismiss the guide. Use `refresh()` after changing clipping ancestors.
+- **Large title.** Place the heading and optional `slot="start"` and `slot="end"` actions at the start of the page or a scrollable container. Keep its parent tall enough for sticky positioning. One heading moves into the glass bar as you scroll. Read `progress` (0–1) or `collapsed`, and set `--lg-title-top` to leave space above the bar.
+- **Text magnifier.** Wrap selectable, horizontal text or point `for` at a text container ID. The lens magnifies the line at the moving end of a native selection, within the focused text node. Set `zoom` from 1.2 to 3 (default 1.8). `show()` uses the current selection. `close()` and Escape leave that selection intact. Form controls and password fields are excluded. Rich layouts, images and vertical writing are outside the scope of the lens.
+
+### Lists, navigation and editing
+
+```html
+<lg-reorder-list label="Photos" handle-label="Move">
+  <div data-value="sea">Sea</div>
+  <div data-value="city">City</div>
+  <div data-value="cover" data-fixed>Cover</div>
+</lg-reorder-list>
+
+<lg-carousel id="photos" label="Photos">
+  <div>Sea</div>
+  <div>City</div>
+</lg-carousel>
+<lg-page-control for="photos" label="Photo"></lg-page-control>
+
+<lg-command-palette label="Commands" placeholder="Search commands" shortcut>
+  <button slot="trigger">Commands</button>
+  <section aria-label="Photos">
+    <button value="next" data-keywords="forward">Next photo</button>
+    <a href="https://liquidglass.dev/docs/#carousel">Carousel guide</a>
+  </section>
+</lg-command-palette>
+
+<lg-pull-refresh label="Refresh" threshold="72">
+  <div>First update</div>
+  <div>Second update</div>
+</lg-pull-refresh>
+
+<lg-edit-menu label="Edit selection">
+  <p slot="target" tabindex="0">Select some of this text.</p>
+  <button value="highlight">Highlight</button>
+  <button value="all" data-extra>Select all</button>
+</lg-edit-menu>
+```
+
+```js
+const list = document.querySelector('lg-reorder-list')
+list.addEventListener('reorder', ({ detail }) => console.log(detail.values))
+
+const palette = document.querySelector('lg-command-palette')
+palette.addEventListener('select', ({ detail }) => {
+  if (detail.value === 'next') document.getElementById('photos').next()
+})
+
+const feed = document.querySelector('lg-pull-refresh')
+feed.action = async signal => {
+  const response = await fetch('/updates.json', { signal })
+  if (!response.ok) throw Error(response.statusText)
+  const titles = await response.json()
+  if (signal.aborted) return
+  feed.scroller.replaceChildren(...titles.map(title => {
+    const row = document.createElement('div')
+    row.textContent = title
+    return row
+  }))
+}
+
+const menu = document.querySelector('lg-edit-menu')
+menu.addEventListener('select', ({ detail: { value, range } }) => {
+  if (value === 'highlight') {
+    const mark = document.createElement('mark')
+    mark.append(range.extractContents())
+    range.insertNode(mark)
+    getSelection().removeAllRanges()
+  } else if (value === 'all') {
+    getSelection().selectAllChildren(menu.target)
+    menu.show()
+  }
+})
+```
+
+- **Reorder.** Give each row a stable `data-value`. Drag or hold its handle, click two handles in order, or use ↑ and ↓. Space lifts a row for keyboard preview, Space drops it and Escape cancels. Fixed rows are boundaries. Wrap interactive controls such as `lg-swipe-actions` inside a row. `move(from, to)` uses zero-based indices. A committed move emits `reorder` with `from`, `to`, `item` and `values`.
+- **Page control.** Use `count` and a zero-based `index` for standalone navigation. With `for`, the linked carousel supplies both. Call `refresh()` after replacing the carousel. Drag to preview, release to commit or press Escape to restore. Read `detail.index` on `input` for previews and `change` for user commits. `max-visible` limits the marker window to 3–11 slots, default 7.
+- **Commands.** Add `shortcut` to opt into ⌘K or Ctrl+K outside editors. Type to filter labels, groups and `data-keywords`. Use ↑, ↓ and Enter or activate a button or link directly. The `select` event includes `item` and `value`. Call `refresh()` after changing commands in an open panel.
+- **Refresh.** The example expects a JSON array of titles. Set `--lg-pull-height` to size the internal scroll area. Pull from the top or activate the button. Return a promise from `action(signal)` or call `event.detail.waitUntil(promise)` synchronously in a `refresh` listener. While pending, duplicate requests are ignored. Rejection allows retry. `reset()` and removal abort the signal.
+- **Editing.** Use `slot="target"` or point `for` at an element ID. The menu follows a DOM text selection within that element and leaves the native context menu available. Input and textarea selections are excluded. Alt+F10 focuses the toolbar. Put secondary actions behind `data-extra`. Handle `select` with `item`, `value`, `text` and a cloned DOM `range`. The component never touches the clipboard itself.
+
+### List actions and input
+
+```html
+<lg-swipe-actions label="Message actions" lighting="dynamic">
+  <button slot="start" value="pin">Pin</button>
+  Team update
+  <button slot="end" value="archive">Archive</button>
+</lg-swipe-actions>
+<form>
+  <lg-chip name="region" value="north" selected>North</lg-chip>
+  <lg-chip name="region" value="west" removable>West</lg-chip>
+  <lg-textarea name="notes" label="Notes" rows="3" max-rows="5"
+    maxlength="240" show-count></lg-textarea>
+  <lg-picker name="unit" label="Time unit" value="m">
+    <option value="s">Seconds</option>
+    <option value="m">Minutes</option>
+    <option value="h">Hours</option>
+  </lg-picker>
+</form>
+```
+
+- Swipe a row or use its menu button and arrow keys. Call `show('start')`, `show('end')` or `close()`. Only one sibling stays open. The `select` event exposes `detail.item`, `value`, `side` and `fullSwipe`. Add `full-swipe` to click the first enabled action after dragging across 70% of the row. Leave it off for destructive actions. The application owns data changes and undo.
+- Chips use native checkboxes. Read or write `selected`, listen for `change` and cancel `remove` with `event.preventDefault()` to keep a removable chip. Delete and Backspace also request removal. Use `remove-label` to translate the verb.
+- Text areas use a native textarea and grow from `rows` to `max-rows` (defaults 3 and 8). `show-count` follows the native maxlength unit. Use `required`, `readonly`, `maxlength` and `form` as usual.
+- The single-column picker uses a native select and the same seven recycled rows as the date and time wheels. Give each option a unique value. Disabled and hidden options are skipped. Use arrow keys, Home/End, drag, click or wheel. Use `value` for programmatic changes and `change` for commits.
+
+### Backgrounds, motion and rendering cost
+
+- Keep one owner for each drag. A swipe inside a carousel leaves the carousel on its current page. When a full swipe is enabled, the highlighted action is the action that can run. Disabling or removing that action cancels the commit. Keep full swipe off for destructive actions.
+- Escape cancels active reordering or dismisses the innermost open panel first. When an edit menu and a magnifier target the same selection, the magnifier follows a drag and the menu appears after release.
+- Add `strict` to `lg-slide-confirm` to cancel if a drag leaves the track. Add `sweep` to `lg-action-button`, `lg-slide-confirm` or `lg-pull-refresh` for one local highlight on success. Both attributes are opt-in. Reduced motion suppresses the sweep.
+- Tune `depth`, `dispersion` and `specular-secondary` on glass surfaces from 0 to 1. The JavaScript options are `depth`, `dispersion` and `specularSecondary` (defaults 0, 0, 0.4). The WebGL option `reflection` mixes bright surroundings into dark rims. It defaults to 0 and is skipped at low quality.
+- Use `glass.flush()` after a same-size change to the CSS `cornerFrame`. Setting `lightAngle` or `specularSecondary` at creation prepares the reusable lighting map up front. Otherwise the first dynamic change can allocate it. Later direction changes reuse the map.
+- WebGL tracks decoded video frames where supported. Lens-only motion reuses the current texture. Automatic quality considers active rendering pressure, then restores the full resolution after settling. The optional renderer stays separate from the component bundle.
+
+- With an explicit image backdrop, `tone="auto"` samples brightness, contrast, highlights and fine detail to select ink and extra blur. Unreadable cross-origin photos retain the fallback tint. Class, inline style, load and size changes on the source update attached copies. For ancestor theme changes or external animation, import `invalidateBackdrop` from the components entry and call it with the source element.
+- Use `backdrop-layers="#photo, #texture"` for aligned image and CSS background layers, in document order. Set this on the glass host. Automatic ink samples readable images and solid colours in layer order with opacity. CSS gradients render in the copy but are omitted from the brightness estimate. Changing the source selectors or removing automatic tone updates live surfaces. For a live canvas or video, use the separate WebGL renderer.
+- Add `lighting="ambient"` for a rim highlight or `lighting="dynamic"` to follow pointer motion on a glass surface. The directional effect respects reduced motion. Set `quality="auto"` on a surface for adaptive SVG map resolution, `low` for a fixed lower resolution, or `high` for normal resolution. Glass groups default to auto. An explicit map scale overrides automatic sampling.
+- Glass groups follow CSS transforms as they animate. For a programmatic animation call `group.track(child.animate(keyframes, timing))`. Call `refresh()` after custom layout changes. Tracking follows two-dimensional affine transforms, including rotation and scale. Perspective transforms are outside this model. Paused offscreen groups synchronize when they approach the viewport.
+- Set `drag-select` on a toolbar or context menu to preview actions and release over one to activate it. Set `edge-blur` on a scroll area to add progressive blur to the existing fade. Adjust it with `--lg-edge-blur`.
+
+
+### Numbers, navigation and grouping
+
+```html
+<lg-counter id="total" value="999" digits="0" label="Downloads"></lg-counter>
+<lg-badge value="128" max="99" label="Unread" hide-zero></lg-badge>
+<lg-toolbar label="Editor" expand-label="More tools">
+  <button value="edit">Edit</button>
+  <button data-extra value="save">Save</button>
+</lg-toolbar>
+<lg-sidebar label="Library" value="all">
+  <button value="all">All files</button>
+  <button value="starred">Starred</button>
+</lg-sidebar>
+<lg-speed-dial label="Create" fixed>
+  <button value="note">Note</button>
+  <button value="folder">Folder</button>
+</lg-speed-dial>
+<lg-glass-group gap="8" merge-distance="16">
+  <button type="button">Day</button>
+  <button type="button">Week</button>
+</lg-glass-group>
+```
+
+- Set `value` on either number component. The counter also accepts `increment(by)` with a default step of 1. Formatting uses `lang` and `digits`. A capped badge announces the full count. For a text badge, supply text inside the element and omit `value`. Use `dot` with a descriptive `label` for a status indicator.
+- Toolbars and speed dials accept buttons or links. Listen for `select` and read `event.detail.item` and `event.detail.value`. Set `fixed` for floating placement. A toolbar reveals `data-extra` actions when `expanded` is set. A dial accepts a custom `<button slot="trigger">` and exposes `show()`, `close()` and `toggle()`.
+- The sidebar updates `value` and emits `change` on selection. Set `collapsed` to show only icons. Add an SVG, image or element with `slot="icon"` to each item, or let the first letter serve as its icon. Use `--lg-sidebar-height` and `--lg-sidebar-width` to size it.
+- A glass group draws one shared surface behind its direct children. Direct `lg-button` and `lg-chip` children automatically reuse that surface. Keep other child backgrounds transparent to reveal it. Set `gap` and `merge-distance` in CSS pixels. A merge distance of zero disables blending. Resizing and adding or removing children update the outline automatically. Call `refresh()` after moving children with custom transforms.
+
+
+### Selection, time and feedback
+
+```html
+<form>
+  <lg-checkbox select-all="places">All</lg-checkbox>
+  <lg-checkbox name="places" value="city" checked>City</lg-checkbox>
+  <lg-checkbox name="places" value="sea">Sea</lg-checkbox>
+
+  <lg-radio-group name="period" label="Period" value="week" required>
+    <option value="day">Day</option>
+    <option value="week">Week</option>
+  </lg-radio-group>
+
+  <lg-range-slider name="price" value="20" end="75" step="5"
+    start-label="Minimum" end-label="Maximum" show-value></lg-range-slider>
+  <lg-timepicker name="meeting" label="Time" value="09:30"
+    min="08:00" max="18:00"></lg-timepicker>
+</form>
+
+<lg-tooltip>
+  <button type="button" slot="trigger">Details</button>
+  File size and modification date
+</lg-tooltip>
+<lg-spinner label="Loading" size="48"></lg-spinner>
+```
+
+- Set a checkbox’s `checked` and `indeterminate` properties independently. A master with `select-all="places"` follows enabled checkboxes named `places` in the same form or parent. The master can remain unnamed. Read the checked values with `FormData.getAll('places')`.
+- Supply one `option` per radio choice. Set `value` on the group or mark an option `selected`. The selection lens follows long labels across multiple lines. Arrow keys skip disabled options. Home and End jump to the first and last available choices.
+- Read and write the range slider’s `values` pair. The endpoints default to the minimum and maximum. Both submit under the same name. Even when the two lenses merge, the handles remain independently focusable.
+- The time picker accepts 24-hour `HH:mm` values within a single day. It starts at the minimum or `00:00` when no value is supplied. Set `hour-label` and `minute-label` to override localized headings. Drag, scroll, tap, use arrow keys or type digits to adjust the wheels.
+- A tooltip uses a slotted trigger or an external CSS selector such as `trigger="#details"`. Set `delay` in milliseconds for pointer hover. Keyboard focus shows the hint immediately. Long press shows it until release. Escape dismisses it. Use a popover for interactive content.
+- Set the spinner’s `label` to describe the pending task. Set its size in pixels with `size` or use `--lg-spinner-size`. The highlight stays still when reduced motion is enabled. Use `lg-progress` for measurable progress.
+
+
+### Scroll areas, context menus and numeric controls
+
+```html
+<lg-scroll-area label="Documents">
+  <lg-context-menu label="Document actions">
+    <button slot="trigger">Report</button>
+    <button value="rename">Rename</button>
+    <button value="duplicate">Duplicate</button>
+  </lg-context-menu>
+</lg-scroll-area>
+<lg-stepper label="Quantity" name="quantity" min="0" max="10" step="0.5" value="2"></lg-stepper>
+<lg-progress label="Export" max="100" value="60"></lg-progress>
+```
+
+- `lg-scroll-area` keeps native scrolling and fades only edges that hide more content. Set `--lg-scroll-height`, `--lg-fade-top` and `--lg-fade-bottom`. Call `refresh()` after layout changes that leave the observed boxes unchanged.
+- Use right-click, a long press or Shift+F10 on the trigger to open `lg-context-menu`. Use `trigger="#target"` for an external anchor or call `showAt(clientX, clientY)`. The `select` event contains `detail.item` and `detail.value`. Escape restores focus. Text fields keep their native context menus.
+- `lg-stepper` uses a native number input. Hold a button to repeat, type a value or use the arrow keys. Set `increase-label` and `decrease-label` for translated button names.
+- `lg-progress` has a native progress element with a default maximum of 1. Omit `value` or set the property to `null` for an indeterminate task. Add `progress` to `lg-action-button` to show the bar while pending, or pass a fraction as the `progress` option to `toast()`.
+
+### Optional interactions
+
+Set the mode attributes in the initial markup. Existing single-value controls keep their defaults.
+
+- Add `range value="20" end="80" step="5" show-value` to `lg-slider`. Give the handles separate `start-label` and `end-label` attributes. Read or set `values` as a pair. Use `FormData.getAll(name)` to read both values.
+- Add `mode="month"` to `lg-datepicker` for `YYYY-MM` values. Add `time="09:30" time-name="meeting"` for hour and minute wheels and separate time submission. Type digits into a focused wheel in the displayed column order.
+- Add `loop` to `lg-carousel` to wrap at the ends. Horizontal trackpad gestures change slides. Vertical gestures still scroll the page.
+- Add `collapse-on-scroll` to `lg-tabbar` to follow the window, or pass a scroll container selector. Reversing direction or focusing the bar expands it.
+- Append native options or call `setOptions(items)` on `lg-search` and `lg-select`. Items can be strings, option nodes or objects with `value`, `label`, `disabled`, `selected` and `scope`. Add `searchable` and/or `multiple` to a select. Read `values` for all selected values.
+- Assign `search.provider` to load suggestions on demand. The provider receives the current query, scope and abort signal. It should return an array or a promise of one. The list drops stale responses and emits `loaderror` for failed requests.
+- A sheet snaps using drag distance and release speed. Start a downward pull at the top of the content to move the sheet. A popover can reverse its closing animation if reopened.
+- Each toast region shows three notifications before queuing more. Expand the queue with the count button. Hover and focus pause the timer. Swipe sideways or press Escape to dismiss. Use an action button to offer undo.
 
 ## Theming
 

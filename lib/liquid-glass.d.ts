@@ -20,12 +20,18 @@ export interface GlassOptions {
   ior?: number;
   /** true = concave lens. */
   invert?: boolean;
-  /** Colour fringe; 0 skips the extra passes. */
+  /** Shoulder depth of the edge refraction profile, 0..1. Default 0. */
+  depth?: number;
+  /** Additional edge-weighted colour separation, 0..1. Default 0. */
+  dispersion?: number;
+  /** Colour fringe. Zero chroma and dispersion skip the extra passes. */
   chroma?: number;
   /** Frost, CSS px. */
   blur?: number;
   /** Rim highlight 0..1. */
   specular?: number;
+  /** Opposite highlight strength relative to the primary, 0..1. Default 0.4. */
+  specularSecondary?: number;
   /** Rim highlight width, CSS px. */
   specularWidth?: number;
   /** Degrees; 0 = light from the right, -90 = from the top. */
@@ -34,7 +40,26 @@ export interface GlassOptions {
   mapScale?: number;
 }
 
-export interface CreateGlassOptions extends GlassOptions {
+export interface LensContours {
+  /** Superellipse bounds in lens-local CSS pixels. Supply a new array when layout changes. */
+  contours?: ReadonlyArray<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    radius?: number;
+    /** CSS 2D matrix from the contour's local border box to lens coordinates, replacing x/y. */
+    transform?: readonly [number, number, number, number, number, number];
+  }>;
+  /** Gap at which adjacent contours start to join, in CSS pixels. */
+  mergeDistance?: number;
+}
+
+export interface CreateGlassOptions extends GlassOptions, LensContours {
+  /** Auto lowers map resolution under sustained pressure and restores it after settling. */
+  quality?: 'auto' | 'low' | 'high';
+  /** Apply the decoded map's alpha to an aligned decorative layer. */
+  maskTarget?: HTMLElement;
   /** 'content' bends the target's own pixels (every engine); 'backdrop' uses backdrop-filter: url() (Chromium only). */
   mode?: 'content' | 'backdrop';
   /** Lens follows the target's own size. */
@@ -52,9 +77,10 @@ export interface CreateGlassOptions extends GlassOptions {
 }
 
 export interface Glass {
-  update(next?: GlassOptions & { hidden?: boolean }): void;
+  update(next?: GlassOptions & LensContours & { hidden?: boolean }): void;
+  /** Re-read the box and CSS contour and apply pending changes immediately. */
   flush(): void;
-  readonly params: Required<GlassOptions>;
+  readonly params: Required<GlassOptions> & LensContours;
   readonly filterId: string;
   destroy(): void;
 }
@@ -78,7 +104,7 @@ export const engine: 'blink' | 'webkit' | 'gecko' | 'unknown';
 export const reducedMotion: MediaQueryList | { matches: boolean };
 export function createGlass(target: HTMLElement, options?: CreateGlassOptions): Glass;
 export function renderLensMap(
-  options?: GlassOptions & { squircle?: boolean },
+  options?: GlassOptions & LensContours & { squircle?: boolean },
   scale?: number,
   encoding?: { opaque?: boolean; normalizedSpecular?: boolean },
 ): LensMap;

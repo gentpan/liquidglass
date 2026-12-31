@@ -39,9 +39,12 @@ export const DEFAULTS = Object.freeze({
   curvature: 4, // rim profile exponent: 2 = circular, 4 = squircle-like, higher = steeper rim
   ior: 1.5, // index of refraction; shapes how quickly the bend fades from the rim inward
   invert: false, // false = convex lens (magnifies), true = concave (content pushed outward)
+  depth: 0, // thicken the shoulder of the rim without moving its edge or the flat centre
+  dispersion: 0, // added colour separation weighted by the local bend at the rim
   chroma: 0.12, // colour fringe; blue bends (1 + chroma)x as far as red. 0 skips the extra passes
   blur: 0, // frost, CSS px
   specular: 0.45, // rim highlight 0..1. 0 skips the pass
+  specularSecondary: .4, // relative strength of the opposing highlight
   specularWidth: 2, // rim highlight width, CSS px
   lightAngle: -120, // degrees; 0 = light from the right, -90 = from the top. The lit rim is brightest, the far rim reflects dimly
   mapScale: 0, // map pixels per CSS px; 0 = devicePixelRatio capped at 2 (auto-capped on wide surfaces)
@@ -49,7 +52,8 @@ export const DEFAULTS = Object.freeze({
 
 // Keys that change the displacement map itself. Everything else (position, refraction, specular)
 // is a cheap attribute update on an existing filter.
-const MAP_KEYS = ['squircle', 'bezel', 'curvature', 'ior', 'invert', 'specularWidth', 'lightAngle'];
+const MAP_KEYS = ['squircle', 'bezel', 'curvature', 'ior', 'invert', 'specularWidth', 'depth'];
+const unit = n => Math.min(1, Math.max(0, Number(n) || 0));
 
 export const engine = detectEngine();
 
@@ -73,11 +77,12 @@ const profileCache = new Map();
 // Normalised bend m(s) for s = (distance from rim) / bezel in [0, 1], tabulated once per optics.
 // The glass surface height is h(s) = (1 - (1 - s)^k)^(1/k). A vertical ray hitting a surface tilted
 // by theta refracts to asin(sin(theta) / ior); the lateral offset grows with tan(theta - refracted).
-function profileTable(curvature, ior) {
+function profileTable(curvature, ior, depth) {
   // Below 1 the profile has no finite slope and an ior below 1 has no refraction (NaN bends).
   curvature = Math.max(1, Number(curvature) || 1);
   ior = Math.max(1.0001, Number(ior) || 1.5);
-  const key = `${curvature}|${ior}`;
+  depth = unit(depth);
+  const key = `${curvature}|${ior}|${depth}`;
   let table = profileCache.get(key);
   if (table) return table;
   const N = 512;
@@ -93,7 +98,10 @@ function profileTable(curvature, ior) {
     table[i] = bend;
     if (bend > max) max = bend;
   }
-  for (let i = 0; i <= N; i++) table[i] /= max || 1;
+  for (let i = 0; i <= N; i++) {
+    const bend = table[i] / (max || 1);
+    table[i] = bend + depth * bend * (1 - bend);
+  }
   table[N] = 0;
   // Continuous curvature/IOR controls can produce thousands of distinct keys.
   if (profileCache.size >= MAP_CACHE_SIZE) profileCache.delete(profileCache.keys().next().value);
@@ -101,12 +109,126 @@ function profileTable(curvature, ior) {
   return table;
 }
 
+// For a transformed contour the matrix includes the child's layout offset.
+// Keep its true local dimensions for the distance calculation and use the
+// enclosing rectangle only to reject cells outside the drawing region.
+function contourBox(box, radius) {
+  const { width, height, transform } = box;
+  if (!(width > 0 && height > 0)) return null;
+  const a = width / 2, b = height / 2;
+  const r = Math.max(0, Math.min(box.radius ?? radius, a, b));
+  if (!transform) return { ...box, a, b, r, half:Math.min(a,b), cx:box.x+a, cy:box.y+b, key:'' };
+  const [u,v,w,h,x,y] = transform;
+  const det = u*h - v*w;
+  if (!Number.isFinite(det) || Math.abs(det) < 1e-8 || !Number.isFinite(x+y)) return null;
+  const cx = x + u*a + w*b, cy = y + v*a + h*b;
+  const dx = Math.abs(u)*a + Math.abs(w)*b, dy = Math.abs(v)*a + Math.abs(h)*b;
+  const half = Math.min(Math.hypot(u,v)*a, Math.hypot(w,h)*b);
+  return { x:cx-dx, y:cy-dy, width:dx*2, height:dy*2, a, b, r, half, cx, cy,
+    inverse:[h/det,-v/det,-w/det,u/det], key:transform.join(',') };
+}
+
+function transformedDistance(box, x, y) {
+  const [a,b,c,d] = box.inverse;
+  const u = a*x + c*y, v = b*x + d*y;
+  const dx = Math.abs(u)-box.a+box.r, dy = Math.abs(v)-box.b+box.r;
+  const ox = Math.max(0,dx), oy = Math.max(0,dy);
+  const dist = Math.sqrt(Math.sqrt(ox**4+oy**4)) + Math.min(0, Math.max(dx,dy)) - box.r;
+  // Convert the local distance to CSS pixels along the inverse-transpose
+  // normal. This also preserves rim widths under skew/non-uniform scaling.
+  let gx = dx > dy ? 1 : 0, gy = 1-gx;
+  if (ox && oy) { gx = Math.sign(u)*ox**3; gy = Math.sign(v)*oy**3; }
+  return dist * Math.hypot(gx,gy) / Math.hypot(a*gx+b*gy,c*gx+d*gy);
+}
+
+// A union has no mirror symmetry. Compose signed distances first so refraction
+// and rim lighting both use the normal of the joined shape, even in a neck.
+function paintContours(p, px, w, h, opaque, normalized, lighting) {
+  const sx = p.width / w, sy = p.height / h;
+  const stride = w + 2;
+  const field = new Float32Array(stride * (h + 2)).fill(Infinity);
+  const blend = Math.max(0, p.mergeDistance || 0) * 2;
+  const boxes = p.contours.map(box => contourBox(box,p.radius)).filter(Boolean)
+    .sort((a,b) => a.x-b.x || a.y-b.y || a.width-b.width || a.height-b.height ||
+      a.r-b.r || a.key.localeCompare(b.key));
+  if (!boxes.length) return;
+  const owners = blend && boxes.length > 1 ? new Uint32Array(field.length) : null;
+  // Each cell keeps its own bezel. Interpolate it only inside smooth joins,
+  // so a small lens elsewhere cannot flatten the entire group's profile.
+  const half = boxes[0].half;
+  const halves = boxes.some(b => b.half !== half) ? new Float32Array(field.length) : null;
+  for (const [index, box] of boxes.entries()) {
+    const last = boxes[index-1];
+    if (last && last.x === box.x && last.y === box.y && last.width === box.width &&
+        last.height === box.height && last.r === box.r && last.key === box.key) continue;
+    const support = [];
+    const blendWith = other => {
+      const dx = Math.min(box.x+box.width,other.x+other.width) - Math.max(box.x,other.x);
+      const dy = Math.min(box.y+box.height,other.y+other.height) - Math.max(box.y,other.y);
+      const buried = Math.max(0, Math.min(1, dx/Math.min(box.width,other.width), dy/Math.min(box.height,other.height)));
+      return blend * (1 - buried*buried*(3-2*buried));
+    };
+    const {a,b,r,cx,cy} = box;
+    const pad = blend + 2 * Math.max(sx, sy);
+    const x0 = Math.max(-1, Math.floor((box.x - pad) / sx));
+    const x1 = Math.min(w, Math.ceil((box.x + box.width + pad) / sx));
+    const y0 = Math.max(-1, Math.floor((box.y - pad) / sy));
+    const y1 = Math.min(h, Math.ceil((box.y + box.height + pad) / sy));
+    for (let y = y0; y <= y1; y++) {
+      const py = (y + .5) * sy - cy;
+      const dy = Math.abs(py) - b + r;
+      const yy = Math.max(0, dy) ** 4;
+      for (let x = x0; x <= x1; x++) {
+        const ax = (x + .5) * sx - cx;
+        const dx = Math.abs(ax) - a + r;
+        const dist = box.inverse ? transformedDistance(box,ax,py) :
+          Math.sqrt(Math.sqrt(Math.max(0, dx) ** 4 + yy)) + Math.min(0, Math.max(dx, dy)) - r;
+        const i = (y + 1) * stride + x + 1;
+        const prev = field[i];
+        const k = owners && Math.abs(prev-dist) < blend ?
+          (support[owners[i]] ??= blendWith(boxes[owners[i]])) : 0;
+        const t = k ? Math.max(0, 1 - Math.abs(prev - dist) / k) : 0;
+        field[i] = Math.min(prev, dist) - .25 * k * t * t;
+        if (owners && dist < prev) owners[i] = index;
+        if (halves) {
+          const weight = dist < prev ? 1 - t / 2 : t / 2;
+          halves[i] += (box.half-halves[i])*weight;
+        }
+      }
+    }
+  }
+  const table = profileTable(p.curvature, p.ior, p.depth);
+  const rim = Math.max(.5, p.specularWidth);
+  const angle = p.lightAngle * Math.PI / 180;
+  const lx = Math.cos(angle), ly = Math.sin(angle);
+  const secondary = unit(p.specularSecondary);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y + 1) * stride + x + 1;
+      const d = field[i];
+      const alpha = Math.min(1, .5 - d / Math.max(sx, sy));
+      if (alpha <= 0) continue;
+      const dx = (field[i+1] - field[i-1]) / sx;
+      const dy = (field[i+stride] - field[i-stride]) / sy;
+      const length = Math.max(1.5, Math.hypot(dx, dy));
+      const nx = dx / length, ny = dy / length;
+      const inset = Math.max(0, -d);
+      const k = opaque ? alpha : 1;
+      const bevel = Math.max(.5, p.bezel * (halves ? halves[i] : half));
+      const bend = (p.invert ? 127 : -127) * k * table[Math.round(Math.min(1, inset / bevel) * (table.length-1))];
+      const shine = Math.max(0, 1-inset/rim) ** 2 + .3 * Math.max(0, 1-inset/(5*rim)) ** 2;
+      const light = shine * (normalized ? 1/MAX_RIM : p.specular);
+      write(px, (y*w+x)*4, nx, ny, bend, light, lx, ly, secondary, k, opaque ? 255 : Math.round(255*alpha), lighting);
+    }
+  }
+}
+
 /**
  * Paint the displacement map for a lens into a canvas.
  * Returns { canvas, width, height, scale }. SVG uses the canvas as a data URL and WebGL
  * uses it as a texture, so both renderers share one optical model.
  */
-export function renderLensMap(options = {}, scale = 1, { opaque = false, normalizedSpecular = false } = {}) {
+export function renderLensMap(options = {}, scale = 1, { opaque = false, normalizedSpecular = false, lighting } = {}) {
   const p = { ...DEFAULTS, ...options };
   const w = Math.max(2, Math.round(p.width * scale));
   const h = Math.max(2, Math.round(p.height * scale));
@@ -117,15 +239,21 @@ export function renderLensMap(options = {}, scale = 1, { opaque = false, normali
   const ctx = canvas.getContext('2d');
   const image = ctx.createImageData(w, h);
   const px = image.data;
-  if (opaque) {
+  if (opaque || lighting === 'basis') {
     // Pre-fill outside pixels with opaque neutral grey (no displacement, zero rim) so clipped
     // filters do not need feFlood + feComposite(over) passes on every frame.
     for (let o = 0; o < px.length; o += 4) {
       px[o] = NEUTRAL;
       px[o + 1] = NEUTRAL;
-      px[o + 2] = NEUTRAL;
+      px[o + 2] = lighting === 'basis' ? 0 : NEUTRAL;
       px[o + 3] = 255;
     }
+  }
+
+  if (p.contours) {
+    paintContours(p, px, w, h, opaque, normalizedSpecular, lighting);
+    ctx.putImageData(image, 0, 0);
+    return { canvas, width: w, height: h, scale };
   }
 
   const sx = p.width / w; // CSS px per map pixel (x); equals 1 / scale up to rounding
@@ -134,14 +262,15 @@ export function renderLensMap(options = {}, scale = 1, { opaque = false, normali
   const hh = p.height / 2;
   const r = Math.max(0, Math.min(p.radius, hw, hh));
   const bezel = Math.max(0.5, p.bezel * Math.min(hw, hh));
-  const table = profileTable(p.curvature, p.ior);
+  const table = profileTable(p.curvature, p.ior, p.depth);
   const N = table.length - 1;
   const rimWidth = Math.max(0.5, p.specularWidth);
   const aa = Math.max(sx, sy); // one map pixel of anti-aliasing at the rim
   const angle = (p.lightAngle * Math.PI) / 180;
   const lx = Math.cos(angle);
   const ly = Math.sin(angle);
-  const dir = p.invert ? -1 : 1;
+  const dir = p.invert ? 127 : -127;
+  const secondary = unit(p.specularSecondary);
 
   // The rounded rectangle is symmetric in both axes: compute the top-left quadrant only and mirror
   // it, flipping the sign of the x bend across the vertical axis and of the y bend across the
@@ -190,8 +319,7 @@ export function renderLensMap(options = {}, scale = 1, { opaque = false, normali
       const m = s >= 1 ? 0 : table[Math.min(N, Math.round(s * N))];
       // Convex glass samples from further inside (towards the centre) near the rim.
       const k = opaque ? alpha : 1;
-      const bx = Math.round(127 * m * nx * dir * k);
-      const by = Math.round(127 * m * ny * dir * k);
+      const bend = dir * m * k;
 
       // Rim highlight: a crisp line plus a softer inner glow, brightest where the rim faces the
       // light, with a dimmer reflection on the far side. When normalizedSpecular is set (used by
@@ -206,44 +334,54 @@ export function renderLensMap(options = {}, scale = 1, { opaque = false, normali
       const i2 = w - 1 - i;
       const j2 = h - 1 - j;
       // top-left: outward normal (-nx, -ny); sample towards +x/+y (inward)
-      write(px, (j * w + i) * 4, NEUTRAL + bx, NEUTRAL + by, rimLight(rim, -nx * lx - ny * ly, k), a);
-      if (i2 !== i) write(px, (j * w + i2) * 4, NEUTRAL - bx, NEUTRAL + by, rimLight(rim, nx * lx - ny * ly, k), a);
-      if (j2 !== j) write(px, (j2 * w + i) * 4, NEUTRAL + bx, NEUTRAL - by, rimLight(rim, -nx * lx + ny * ly, k), a);
-      if (i2 !== i && j2 !== j) write(px, (j2 * w + i2) * 4, NEUTRAL - bx, NEUTRAL - by, rimLight(rim, nx * lx + ny * ly, k), a);
+      write(px, (j*w+i)*4, -nx, -ny, bend, rim, lx, ly, secondary, k, a, lighting);
+      if (i2 !== i) write(px, (j*w+i2)*4, nx, -ny, bend, rim, lx, ly, secondary, k, a, lighting);
+      if (j2 !== j) write(px, (j2*w+i)*4, -nx, ny, bend, rim, lx, ly, secondary, k, a, lighting);
+      if (i2 !== i && j2 !== j) write(px, (j2*w+i2)*4, nx, ny, bend, rim, lx, ly, secondary, k, a, lighting);
     }
   }
   ctx.putImageData(image, 0, 0);
   return { canvas, width: w, height: h, scale };
 }
 
-// For the rim's blue channel, `facing` is the dot product of the outward normal and light direction.
-function rimLight(rim, facing, weight = 1) {
-  const shade = 0.12 + 0.88 * (facing > 0 ? facing : -0.4 * facing);
-  return NEUTRAL + Math.round(127 * Math.min(1, rim * shade) * weight);
-}
-
-function write(px, o, r, g, b, a) {
-  px[o] = r;
-  px[o + 1] = g;
-  px[o + 2] = b;
-  px[o + 3] = a;
+function write(px, o, nx, ny, bend, rim, lx, ly, secondary, weight, alpha, lighting) {
+  if (lighting === 'basis') {
+    // Direction-independent SVG light field. The filter can project these
+    // weighted normals onto any light vector without regenerating a PNG.
+    px[o] = NEUTRAL + Math.round(nx * rim * weight * 127);
+    px[o+1] = NEUTRAL + Math.round(ny * rim * weight * 127);
+    px[o+2] = Math.round(rim * weight * 255);
+    px[o+3] = 255;
+    return;
+  }
+  const facing = nx * lx + ny * ly;
+  const shade = lighting === 'omni' ? 1 : .12 + .88 * Math.max(facing, -secondary * facing);
+  px[o] = NEUTRAL + Math.round(bend * nx);
+  px[o+1] = NEUTRAL + Math.round(bend * ny);
+  px[o+2] = NEUTRAL + Math.round(127 * Math.min(1, rim * shade) * weight);
+  px[o+3] = alpha;
 }
 
 const mapCache = new Map();
+let mapBytes = 0;
+const MAP_BUDGET = 16 * 1024 * 1024;
 
 function mapKeyOf(p, mapW, mapH, mapR, scale, opaque) {
-  return `${mapW}|${mapH}|${mapR}|` + MAP_KEYS.map((k) => p[k]).join('|') + `|${scale}|${opaque ? 1 : 0}`;
+  return `${mapW}|${mapH}|${mapR}|` + MAP_KEYS.map((k) => p[k]).join('|') + `|${scale}|${opaque ? 1 : 0}` +
+    (p.contours ? JSON.stringify([p.mergeDistance, p.contours]) : '');
 }
 
 // Returns { key, url, decoded, ready }. The PNG is decoded through an <img> before the filter uses
 // it: feImage loads data URLs asynchronously, and WebKit caches whatever the filter produced while
 // the image was still missing (an empty result) until the filter id changes.
-function lensMap(p, mapW, mapH, mapR, scale, opaque, key) {
+function lensMap(p, mapW, mapH, mapR, scale, opaque, key, lighting) {
   let entry = mapCache.get(key);
   if (entry) {
     mapCache.delete(key); // refresh LRU position
   } else {
-    const url = renderLensMap({ ...p, width: mapW, height: mapH, radius: mapR }, scale, { opaque, normalizedSpecular: true }).canvas.toDataURL('image/png');
+    const url = renderLensMap({ ...p, width: mapW, height: mapH, radius: mapR,
+      lightAngle: DEFAULTS.lightAngle, specularSecondary: DEFAULTS.specularSecondary
+    }, scale, { opaque, normalizedSpecular: true, lighting }).canvas.toDataURL('image/png');
     entry = { key, url, decoded: false, ready: null };
     const img = new Image();
     img.src = url;
@@ -253,7 +391,14 @@ function lensMap(p, mapW, mapH, mapR, scale, opaque, key) {
       .then(() => {
         entry.decoded = true;
       });
-    if (mapCache.size >= MAP_CACHE_SIZE) mapCache.delete(mapCache.keys().next().value);
+    entry.bytes = Math.ceil(mapW*scale) * Math.ceil(mapH*scale) * 4 + url.length;
+    if (entry.bytes > MAP_BUDGET) return entry;
+    while (mapCache.size >= MAP_CACHE_SIZE || mapBytes + entry.bytes > MAP_BUDGET) {
+      const oldest = mapCache.keys().next().value;
+      mapBytes -= mapCache.get(oldest).bytes;
+      mapCache.delete(oldest);
+    }
+    mapBytes += entry.bytes;
   }
   mapCache.set(key, entry);
   return entry;
@@ -296,7 +441,7 @@ const CHANNELS = [
 //   refracted  = feDisplacementMap(source, bend)           (x3 with per-channel scale when chroma > 0)
 //   lit        = refracted + white * (2 * map.b - 1)        (rim highlight from the blue channel)
 //   result     = (lit IN lensShape) OVER (source OUT lensShape)
-function buildGraph(filter, p, { clipped = false } = {}) {
+function buildGraph(filter, p, { clipped = false, dynamic = false } = {}) {
   filter.replaceChildren();
   const lensRect = [];
   const add = (name, attrs, inLens) => {
@@ -327,10 +472,18 @@ function buildGraph(filter, p, { clipped = false } = {}) {
     source = 'frosted';
   }
 
-  const displace = [];
-  if (p.chroma > 0) {
+  const displace = [], spread = [];
+  if (p.chroma > 0 || p.dispersion > 0) {
     CHANNELS.forEach((values, i) => {
-      displace.push(add('feDisplacementMap', { in: source, in2: bendMap, xChannelSelector: 'R', yChannelSelector: 'G' }, true));
+      let map = bendMap;
+      if (p.dispersion > 0 && i !== 1) {
+        map = 'edge' + i;
+        const transfer = add('feComponentTransfer', { in: 'map', result: map }, true);
+        const channels = ['feFuncR','feFuncG'].map(tag => node(tag, { type:'table' }));
+        transfer.append(...channels);
+        spread.push({ channels, sign:i-1 });
+      }
+      displace.push(add('feDisplacementMap', { in: source, in2: map, xChannelSelector: 'R', yChannelSelector: 'G' }, true));
       add('feColorMatrix', { type: 'matrix', values, result: `ch${i}` }, true);
     });
     // Premultiplied sum: exact for opaque content, which is why the glass surface needs a background.
@@ -343,9 +496,13 @@ function buildGraph(filter, p, { clipped = false } = {}) {
   }
 
   let lit = 'refracted';
-  let rim = null;
+  let rim = null, basis = null, direction = null;
   if (p.specular > 0) {
-    rim = add('feColorMatrix', { in: 'map', type: 'matrix', result: 'rim' }, true);
+    if (dynamic) {
+      basis = add('feImage', { preserveAspectRatio:'none', result:'normals' }, true);
+      direction = add('feColorMatrix', { in:'normals', type:'matrix', result:'lighting' }, true);
+    }
+    rim = add('feColorMatrix', { in: dynamic ? 'lighting' : 'map', type: 'matrix', result: 'rim' }, true);
     add('feComposite', { in: 'rim', in2: 'refracted', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'lit' }, true);
     lit = 'lit';
   }
@@ -355,7 +512,26 @@ function buildGraph(filter, p, { clipped = false } = {}) {
     add('feComposite', { in: 'SourceGraphic', in2: 'lensShape', operator: 'out', result: 'outside' });
     add('feComposite', { in: 'lens', in2: 'outside', operator: 'over' });
   }
-  return { image, aspect, blur, displace, rim, lensRect };
+  return { image, aspect, blur, displace, spread, basis, direction, rim, lensRect };
+}
+
+// Opposite cubic curves separate red and blue only near strong bends. Keep
+// the centre neutral and compensate for WebKit's horizontal/vertical scales.
+function dispersionTables(graph, amount, kx, ky) {
+  const key = `${amount}|${kx}|${ky}`;
+  if (!graph.spread.length || key === graph.spreadKey) return;
+  graph.spreadKey = key;
+  for (const {channels, sign} of graph.spread) {
+    const d = sign * amount / 2;
+    channels.forEach((channel, axis) => {
+      const scale = (axis ? ky : kx) / (1 + Math.max(0,d));
+      const table = Array.from({length:33}, (_,i) => {
+        const x = i/16 - 2*NEUTRAL/255;
+        return (.5 + .5*scale*x*(1+d*x*x)).toFixed(6);
+      });
+      channel.setAttribute('tableValues', table.join(' '));
+    });
+  }
 }
 
 // WebKit renders a blank element with userSpaceOnUse. With primitiveUnits="objectBoundingBox",
@@ -437,6 +613,9 @@ export function createGlass(target, options = {}) {
   if (active) defsNode().appendChild(filter);
 
   let graph = null;
+  // Ordinary glass uses the baked default highlight. Opting into movable
+  // lighting adds one reusable normal field, regardless of angle count.
+  let dynamic = options.lightAngle !== undefined || options.specularSecondary !== undefined;
   let structure = '';
   let wanted = ''; // key of the newest map requested
   let requested = 0; // request counter, so a slow decode never replaces a newer map
@@ -480,18 +659,41 @@ export function createGlass(target, options = {}) {
     settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
   }
 
-  function show(entry, seq) {
+  function show(entry, seq, basis) {
     if (seq <= shown.seq || !graph) return false;
     graph.image.setAttribute('href', entry.url);
     graph.image.setAttributeNS(XLINK, 'xlink:href', entry.url);
+    if (basis) {
+      graph.basis.setAttribute('href', basis.url);
+      graph.basis.setAttributeNS(XLINK, 'xlink:href', basis.url);
+    }
+    if (options.maskTarget) options.maskTarget.style.maskImage = 'url("' + entry.url + '")';
     shown = { key: entry.key, seq };
     if (engine === 'webkit') settle();
     return true;
   }
 
+  // Lower the sampling cost only during sustained, slow geometry changes.
+  // Restore the full map once, after the last update. Idle lenses have no timer.
+  let lastChange = 0, slow = 0, restoreTimer;
+  let cheap = options.quality === 'low';
+  function adapt() {
+    const now = performance.now();
+    const elapsed = now - lastChange;
+    lastChange = now;
+    slow = elapsed > 23 && elapsed < 100 ? slow + 1 : Math.max(0, slow-1);
+    if (slow >= 5) cheap = true;
+    if (!cheap) return;
+    clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(() => {
+      slow = 0;
+      cheap = false;
+      schedule();
+    }, 180);
+  }
   function flush() {
     frame = 0;
-    if (destroyed || !active) return;
+    if (destroyed || !active || options.suspended?.()) return;
     if (flags.hidden) {
       if (useBackdropURL) {
         if (target.style.backdropFilter !== '') target.style.backdropFilter = '';
@@ -523,9 +725,11 @@ export function createGlass(target, options = {}) {
       clipped = borderRadius === `${radius}px` &&
         (!cornerShape || cornerShape === 'round' || cornerShape === 'superellipse(1)');
     }
-    const s = `${p.chroma > 0}|${p.blur > 0}|${p.specular > 0}|${clipped}`;
+    // Joined contours always need transparent gaps, even inside a CSS frame.
+    if (p.contours) clipped = false;
+    const s = `${p.chroma > 0}|${p.dispersion > 0}|${p.blur > 0}|${p.specular > 0}|${clipped}|${dynamic}`;
     if (s !== structure) {
-      graph = buildGraph(filter, p, { clipped });
+      graph = buildGraph(filter, p, { clipped, dynamic });
       structure = s;
       // Ignore pending decodes for the previous graph (its map may use different alpha).
       shown = { key: '', seq: requested };
@@ -549,6 +753,7 @@ export function createGlass(target, options = {}) {
     if (p.mapScale <= 0 && (maxDim * baseScale > 1024 || area * baseScale * baseScale > 131072)) {
       scale = maxDim <= 1536 && area <= 131072 ? Math.min(baseScale, 1) : Math.min(baseScale, 1536 / maxDim, Math.sqrt(131072 / area));
     }
+    if (cheap && p.mapScale <= 0) scale = Math.min(scale, .75);
     // Snap the lens to device pixels: fractional sub-regions shimmer while the lens moves.
     const snap = (v) => Math.round(v * dpr) / dpr;
     const x = snap(p.x);
@@ -560,11 +765,13 @@ export function createGlass(target, options = {}) {
     if (wanted !== key) {
       wanted = key;
       const entry = lensMap(optics, mapW, mapH, mapR, scale, clipped, key);
+      const basis = graph.basis && lensMap(optics, mapW, mapH, mapR, scale, clipped, key+'|basis', 'basis');
       const seq = ++requested;
-      if (entry.decoded) show(entry, seq);
+      if (entry.decoded && (!basis || basis.decoded)) show(entry, seq, basis);
       // While a squish animation requests a new map every frame, show the newest map that has
       // finished decoding (stretched to the current rect) instead of waiting for the latest one.
-      else entry.ready.then(() => !destroyed && show(entry, seq) && schedule());
+      else (basis ? Promise.all([entry.ready, basis.ready]) : entry.ready)
+        .then(() => !destroyed && show(entry, seq, basis) && schedule());
     }
     if (flags.clip) {
       const r = Math.min(p.radius, w / 2, h / 2);
@@ -575,9 +782,21 @@ export function createGlass(target, options = {}) {
 
     for (const n of graph.lensRect) setRect(n, x / W, y / H, w / W, h / H);
     const { scale: k, kx, ky } = bendScale(p.refraction, W, H);
-    const scales = graph.displace.length === 3 ? [k, k * (1 + p.chroma / 2), k * (1 + p.chroma)] : [k];
+    const dispersion = unit(p.dispersion);
+    dispersionTables(graph, dispersion, kx, ky);
+    const scales = graph.displace.length === 3 ?
+      [k, k * (1 + p.chroma / 2), k * (1 + p.chroma) * (1 + dispersion/2)] : [k];
     graph.displace.forEach((n, i) => n.setAttribute('scale', scales[i]));
-    if (graph.rim) {
+    if (graph.direction) {
+      const a = p.lightAngle * Math.PI / 180;
+      const x = Math.cos(a)*255/127, y = Math.sin(a)*255/127;
+      const bias = -(x+y)*NEUTRAL/255;
+      // R and G hold the positive parts of opposing light projections.
+      // B carries the ambient weight and the second matrix tints white.
+      graph.direction.setAttribute('values', `${x} ${y} 0 0 ${bias}  ${-x} ${-y} 0 0 ${-bias}  0 0 1 0 0  0 0 0 0 1`);
+      const g = p.specular * MAX_RIM;
+      graph.rim.setAttribute('values', `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${g*.88} ${g*.88*unit(p.specularSecondary)} ${g*.12} 0 0`);
+    } else if (graph.rim) {
       const gain = 2 * MAX_RIM * p.specular;
       const bias = (-(2 * NEUTRAL) / 255) * MAX_RIM * p.specular;
       graph.rim.setAttribute('values', `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ${gain} 0 ${bias}`);
@@ -587,7 +806,7 @@ export function createGlass(target, options = {}) {
     }
     if (graph.blur) {
       graph.blur.setAttribute('stdDeviation', `${p.blur / W} ${p.blur / H}`);
-      const pad = Math.ceil(p.refraction * (1 + p.chroma) + 3 * p.blur);
+      const pad = Math.ceil(p.refraction * (1 + p.chroma) * (1 + dispersion/2) + 3 * p.blur);
       setRect(graph.blur, (x - pad) / W, (y - pad) / H, (w + 2 * pad) / W, (h + 2 * pad) / H);
     }
 
@@ -618,6 +837,8 @@ export function createGlass(target, options = {}) {
       const hidden = next.hidden === undefined ? flags.hidden : !!next.hidden;
       // Skip no-op updates to avoid repainting the glass.
       if (hidden === flags.hidden && Object.keys(changes).every((k) => changes[k] === p[k])) return;
+      if (changes.lightAngle !== undefined || changes.specularSecondary !== undefined) dynamic = true;
+      if (options.quality === 'auto' && !hidden) adapt();
       Object.assign(p, changes);
       flags.hidden = hidden;
       if (!active && !destroyed) applyFallback();
@@ -626,6 +847,9 @@ export function createGlass(target, options = {}) {
     /** Apply pending changes now (e.g. before measuring or taking a screenshot). */
     flush() {
       if (frame) cancelAnimationFrame(frame);
+      // A caller can change the CSS contour without resizing the element.
+      // Re-measure on explicit flush only; animation ticks retain the cache.
+      if (!destroyed && active && !options.suspended?.()) box = measure();
       flush();
     },
     get params() {
@@ -638,7 +862,9 @@ export function createGlass(target, options = {}) {
       destroyed = true;
       if (frame) cancelAnimationFrame(frame);
       settleTimers.forEach(clearTimeout);
+      clearTimeout(restoreTimer);
       observer?.disconnect();
+      if (options.maskTarget) options.maskTarget.style.maskImage = '';
       filter.remove();
       target.style.filter = '';
       target.style.backdropFilter = '';
@@ -650,6 +876,8 @@ export function createGlass(target, options = {}) {
 
 function pick(o) {
   const out = {};
+  if (o.contours !== undefined) out.contours = o.contours;
+  if (o.mergeDistance !== undefined) out.mergeDistance = o.mergeDistance;
   for (const k in DEFAULTS) if (o[k] !== undefined) out[k] = o[k];
   return out;
 }

@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](zh.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Português](pt.md) · [Italiano](it.md)
 
-外部ライブラリ不要の 15 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
+外部ライブラリ不要の 59 個の Web コンポーネントで、ガラスのようなメニューやスイッチ、レンズを作成できます。屈折やぼかしをリアルタイムで調整し、生成された HTML をコピーして使えます。
 
 [ホーム](https://liquidglass.dev/ja-JP/) · [作例](https://liquidglass.dev/ja-JP/#components) · [実験室](https://liquidglass.dev/ja-JP/#playground) · [ドキュメント](https://liquidglass.dev/ja-JP/docs/) · [コア API](https://liquidglass.dev/ja-JP/docs/#api) · [AI エージェントのスキル](../skill/liquid-glass-web/SKILL.md)
 
@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-1"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=controls-12"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -71,6 +71,50 @@
 - [`lg-slide-confirm`](https://liquidglass.dev/ja-JP/docs/#slide-confirm) — 矢印を端までドラッグして離すと確定します。途中で離すとキャンセルできます。Enter またはスペースキーでも確定できます。
 - [`lg-sheet`](https://liquidglass.dev/ja-JP/docs/#sheet) — ハンドルをドラッグするか上下キーで高さを切り替えます。下へドラッグするか Esc で閉じます。
 - [`lg-popover`](https://liquidglass.dev/ja-JP/docs/#popover) — ボタンから展開し、下に余白がない場合は上に開きます。外側をクリックするか Esc で閉じます。
+- [`lg-input`](https://liquidglass.dev/ja-JP/docs/#input) — 入力するとクリアボタンが右に分かれます。消去後も入力欄にカーソルが残ります。
+- [`lg-search`](https://liquidglass.dev/ja-JP/docs/#search) — 範囲を選んで入力すると結果を絞り込めます。矢印キーで移動し、Enter で選択します。
+- [`lg-select`](https://liquidglass.dev/ja-JP/docs/#select) — 矢印キーで候補を確認し、Enter で決定、Esc でキャンセルします。
+- [`lg-dialog`](https://liquidglass.dev/ja-JP/docs/#dialog) — ダイアログで名前を編集できます。背景がぼやけ、閉じるとボタンにフォーカスが戻ります。
+- [`lg-tabbar`](https://liquidglass.dev/ja-JP/docs/#tabbar) — 下部のバーでレンズをドラッグし、離すと表示が切り替わります。
+- [`lg-datepicker`](https://liquidglass.dev/ja-JP/docs/#datepicker) — 列をドラッグするか矢印キーで操作します。慣性で回転し、月の日数に合わせて日付を調整します。
+- [`lg-carousel`](https://liquidglass.dev/ja-JP/docs/#carousel) — スワイプまたは矢印で写真を切り替えると、ガラスの縁で画像が屈折します。
+- [`lg-accordion`](https://liquidglass.dev/ja-JP/docs/#accordion) — 見出しを押すと、別のガラスパネルが開きます。multiple 属性で複数の項目を開けます。
+- [`lg-scroll-area`](https://liquidglass.dev/ja-JP/docs/#scroll-area) — リストをスクロールすると、続きがある側だけがフェードします。
+- [`lg-context-menu`](https://liquidglass.dev/ja-JP/docs/#context-menu) — 右クリック、長押し、または Shift+F10 で開きます。Escape で元のボタンにフォーカスが戻ります。
+- [`lg-stepper`](https://liquidglass.dev/ja-JP/docs/#stepper) — ボタンを長押しして連続で調整したり、数値を直接入力したりできます。
+- [`lg-progress`](https://liquidglass.dev/ja-JP/docs/#progress) — ステッパーで進捗を調整します。value を省略すると待機アニメーションが表示されます。
+- [`lg-checkbox`](https://liquidglass.dev/ja-JP/docs/#checkbox) — すべて選ぶことも個別に選ぶこともできます。一部だけ選ぶと横線が表示されます。
+- [`lg-radio-group`](https://liquidglass.dev/ja-JP/docs/#radio-group) — クリックまたは矢印キーで選択すると、レンズが選択項目に移動します。
+- [`lg-range-slider`](https://liquidglass.dev/ja-JP/docs/#range-slider) — 両端をドラッグして範囲を調整します。レンズは近づくと一体になり、離すと分かれます。
+- [`lg-timepicker`](https://liquidglass.dev/ja-JP/docs/#timepicker) — 時と分のホイールを動かすか、矢印キーや数字キーで時刻を設定します。
+- [`lg-tooltip`](https://liquidglass.dev/ja-JP/docs/#tooltip) — ボタンにカーソルを合わせるか、フォーカスするか、長押しするとヒントが表示されます。Escape で閉じます。
+- [`lg-spinner`](https://liquidglass.dev/ja-JP/docs/#spinner) — 光の動きで処理中であることを示します。視差効果を減らす設定では静止します。
+- [`lg-counter`](https://liquidglass.dev/ja-JP/docs/#counter) — 値を変えるとレンズの奥で数字が上下に回転します。
+- [`lg-badge`](https://liquidglass.dev/ja-JP/docs/#badge) — 99 を超えると 99+ と表示し、読み上げでは実際の数を伝えます。
+- [`lg-toolbar`](https://liquidglass.dev/ja-JP/docs/#toolbar) — ツールを展開し、左右キーで移動できます。
+- [`lg-sidebar`](https://liquidglass.dev/ja-JP/docs/#sidebar) — アイコンだけに折りたためます。スクロールすると端がぼかされます。
+- [`lg-speed-dial`](https://liquidglass.dev/ja-JP/docs/#speed-dial) — 操作を展開し、Esc キーでメインボタンにフォーカスを戻します。
+- [`lg-glass-group`](https://liquidglass.dev/ja-JP/docs/#glass-group) — 間隔を変えると、3 つのガラスがつながったり離れたりします。
+- [`lg-swipe-actions`](https://liquidglass.dev/ja-JP/docs/#swipe-actions) — 左右のスワイプ、メニューボタン、方向キーで操作を表示します。
+- [`lg-chip`](https://liquidglass.dev/ja-JP/docs/#chip) — 複数の条件を選択し、× で削除できます。リセットで一覧を戻します。
+- [`lg-textarea`](https://liquidglass.dev/ja-JP/docs/#textarea) — メモの長さに合わせて最大 5 行まで広がり、文字数を表示します。
+- [`lg-picker`](https://liquidglass.dev/ja-JP/docs/#picker) — ドラッグ、スクロール、方向キーで時間単位を選択します。
+- [`lg-reorder-list`](https://liquidglass.dev/ja-JP/docs/#reorder-list) — ハンドルをドラッグするか、フォーカスして ↑ ↓ で移動します。Esc でドラッグを取り消せます。
+- [`lg-page-control`](https://liquidglass.dev/ja-JP/docs/#page-control) — マーカーをなぞってプレビューし、指を離して切り替えます。矢印キーも使えます。
+- [`lg-command-palette`](https://liquidglass.dev/ja-JP/docs/#command-palette) — コンポーネントを検索し、Enter で該当する資料を開きます。入力欄の外では ⌘K または Ctrl+K で開けます。
+- [`lg-pull-refresh`](https://liquidglass.dev/ja-JP/docs/#pull-refresh) — リストの先頭で下に引き、ボタンが青くなったら離します。更新ボタンも使えます。
+- [`lg-edit-menu`](https://liquidglass.dev/ja-JP/docs/#edit-menu) — テキストを選択してコピーや強調表示ができます。Alt+F10 でメニューに移動します。
+- [`lg-morph`](https://liquidglass.dev/ja-JP/docs/#morph) — 文字サイズを押すとボタンがツールバーに変わります。サイズを調整し、閉じるか Esc で戻します。
+- [`lg-spotlight`](https://liquidglass.dev/ja-JP/docs/#spotlight) — ガイドを開始すると、景色が順番に強調されます。強調された景色を選ぶか、次へ進みます。
+- [`lg-large-title`](https://liquidglass.dev/ja-JP/docs/#large-title) — リストをスクロールすると見出しが縮み、ガラスのナビゲーションバーに収まります。矢印で先頭や末尾に移動できます。
+- [`lg-text-magnifier`](https://liquidglass.dev/ja-JP/docs/#text-magnifier) — ドラッグして文字を選択すると、拡大鏡が選択範囲の端を追います。Esc で隠します。
+- [`lg-token-input`](https://liquidglass.dev/ja-JP/docs/#token-input) — 候補から選ぶか、タグを入力して Enter を押します。カンマ区切りで貼り付けると複数追加できます。
+- [`lg-calendar`](https://liquidglass.dev/ja-JP/docs/#calendar) — 2 つの日付を選んで期間を指定します。Page Up と Page Down で月を移動できます。
+- [`lg-submenu`](https://liquidglass.dev/ja-JP/docs/#submenu) — ファイルメニューを開いて移動先を選びます。矢印キーで移動し、Esc でひとつ上に戻ります。
+- [`lg-selection-list`](https://liquidglass.dev/ja-JP/docs/#selection-list) — チェックボックスを縦にドラッグするか、Shift を押したまま範囲を選択します。上部に件数が表示されます。
+- [`lg-split-view`](https://liquidglass.dev/ja-JP/docs/#split-view) — 仕切りをドラッグするか矢印キーで幅を変更します。画面が狭いときはアルバムとプレビューを切り替えられます。
+- [`lg-palette`](https://liquidglass.dev/ja-JP/docs/#palette) — 色をクリックするか矢印キーで選びます。チェックマークと色名で選択した色がわかります。
+- [`lg-nav-stack`](https://liquidglass.dev/ja-JP/docs/#nav-stack) — 設定を開き、左端からスワイプするか Esc を押して戻ります。ページごとにスクロール位置を記憶します。
 - [`lg-panel`](https://liquidglass.dev/ja-JP/docs/#panel) — 任意の内容を置けるすりガラスのカード。内部のコントロールには `--lg-surface: transparent` を指定します。
 - [`lg-navbar`](https://liquidglass.dev/ja-JP/docs/#navbar) — リンクやボタンが並ぶナビゲーションバーです。ガラスのインジケーターはポインターを追い、バーから離れると現在の項目（`aria-current="page"`）に戻ります。
 - [`lg-menubar` + `lg-menu`](https://liquidglass.dev/ja-JP/docs/#menubar) — メニューバーの各メニューがすりガラスのパネルとして開き、項目の間をハイライトが滑らかに移動します。矢印キー、Enter キー、Esc キーで操作できます。
@@ -89,7 +133,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-1'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=controls-12'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+- Added a resizable split view, a form-ready colour palette and a navigation stack with interactive swipe-back. The library now provides 59 custom elements.
+- Added token input, a month grid with range selection, cascading menus and a bulk selection list.
+- Fixed nested swipes, mismatched full-swipe targets, disabled actions, stacked dismissal, and overlap between text tools. Added optional strict slide confirmation and a success sweep.
+- Aligned transformed surfaces and contours, preserved layer opacity, supported live backdrop changes, and deduplicated identical ink samples. Improved cropping and contrast decisions.
+- Stabilized merged lens gradients, highlights, spacing and clipping. Reused lighting maps and video frames, updated automatic resolution recovery and refreshed same-size CSS contours.
+- Added optical depth, edge dispersion, secondary highlights and optional WebGL environment reflections. No runtime dependencies were added.
+
+- Added reversible shared-element transitions, guided spotlights, collapsing navigation titles and text selection magnifiers.
+
+- Added reorderable lists, page controls with carousel previews, searchable command palettes, pull-to-refresh lists and selection-based edit menus.
+
+- Added swipe actions, selectable and removable chips, auto-growing text areas and single-column wheel pickers.
+- Unified SVG and WebGL merge distances and support for groups of two or more. Halve legacy WebGL merge distances to reproduce the old threshold. Added overlap suppression, animated bounds tracking and offscreen suspension.
+- Added layered backdrops, adaptive image frost, ambient and pointer lighting and automatic SVG quality control.
+- Fixed uneven segment drags, disabled choices, live navigation updates, background crop changes and sheet handoff. Added optional drag selection and scroll-edge blur.
+
+- Added rolling counters, compact badges, expandable toolbars, collapsible sidebars, speed dials and glass groups with a shared refraction map.
+
+- Added tri-state checkboxes with group selection, radio groups with a sliding lens, range sliders with merging handles, time pickers, tooltips and reduced-motion-aware spinners.
+
+- Fixed responsive backdrop alignment, transparent WebGL sources and context restoration. Shared lens maps and multiscale blur buffers now support demand-driven rendering.
+- Added scroll areas, context menus, numeric steppers and progress bars. Added range sliders, optional time wheels, looped carousels, cancellable search, multi-select, notification queues and velocity-aware sheet gestures.
+
+- Added a localized wheel date picker, a swipeable carousel with edge refraction and an accordion that separates into glass panels.
+
+- Added searchable suggestions with scopes, clearable inputs, single-select lists, modal dialogs and draggable bottom navigation. All five elements use native browser APIs.
+
 - Added four zero-dependency elements for async actions, slide confirmation, modal sheets and anchored popovers.
 - Added continuous segment and navbar dragging, acceleration-sensitive deformation, local press highlights and image-based automatic contrast.
 - WebGL now applies blur, supports vertical blur gradients and can blend a pair of superellipses. Optional adaptive quality reduces sustained rendering cost.
