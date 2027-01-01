@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>

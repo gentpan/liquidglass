@@ -20,7 +20,7 @@ export default {
   "docs.lead": "Liquid Glass for the Web 提供 68 个自定义元素，可在 Chrome、Safari 和 Firefox 中实时模拟 Apple 液态玻璃的折射效果。两个核心 ES 模块均无外部依赖。<code>liquid-glass.js</code> 负责折射渲染，<code>components.js</code> 定义各个组件。",
   "docs.technique": "组件通过 CSS 的 <code>filter</code> 属性应用 SVG 位移贴图，改变元素自身的像素位置。指定背景图片后，组件会对与原图对齐的副本应用滤镜。这种做法不依赖 <code>backdrop-filter: url()</code>，在三种浏览器引擎中都能呈现折射效果。",
   "docs.load": "每页只需引入一次，可选压缩版 <code>components.min.js</code> 或未压缩版 <code>components.js</code>。两者都会自动启用所有 <code>lg-*</code> 元素。",
-  "docs.self": "自托管只需下载 <a href=\"../lib/components.min.js?v=contours-18\" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href=\"../lib/liquid-glass.js?v=contours-18\" download>liquid-glass.js</a> 和 <a href=\"../lib/components.js?v=contours-18\" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。",
+  "docs.self": "自托管只需下载 <a href=\"../lib/components.min.js?v=contours-19\" download>components.min.js</a>，其中已包含折射引擎。若使用未压缩的源码，请将 <a href=\"../lib/liquid-glass.js?v=contours-18\" download>liquid-glass.js</a> 和 <a href=\"../lib/components.js?v=contours-19\" download>components.js</a> 放在同一目录，再引入 <code>components.js</code>。本站托管的文件支持跨域导入。",
   "docs.engine": "如果只需要折射引擎，可从 <code>liquid-glass.js</code> 导入 <code>createGlass</code>。用法见<a href=\"#api\">核心 API</a>。",
   "docs.types": "查看 TypeScript 类型声明：<a href=\"../lib/components.d.ts\">组件</a>、<a href=\"../lib/liquid-glass.d.ts\">核心 API</a> 和 <a href=\"../lib/glass-webgl.d.ts\">WebGL 渲染器</a>。",
   "docs.framework": "在 React、Next.js 和 Vue 中使用液态玻璃组件",

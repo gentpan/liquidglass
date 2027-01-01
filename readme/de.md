@@ -17,7 +17,7 @@ Speichere das Beispiel als HTML-Datei und öffne sie im Browser. Halte den Schal
 <html lang="de-DE">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Lautstärke"></lg-slider>

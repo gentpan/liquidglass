@@ -22,6 +22,43 @@ async function check(browser, exercise) {
   await page.close();
 }
 
+const testStableLayout = async function checkStableLayout(page,assert) {
+  await page.evaluate(()=>{
+    document.body.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;width:280px">' +
+      '<lg-chip selected>Mountain</lg-chip><lg-chip>City</lg-chip><lg-chip removable>Sea</lg-chip></div>' +
+      '<lg-pull-refresh label="Sync" pending-label="Refreshing" error-label="Try again"></lg-pull-refresh>';
+  });
+  const chips = page.locator('lg-chip');
+  const bounds = () => chips.evaluateAll(nodes=>nodes.map(n=>[n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight]));
+  const pull = page.locator('lg-pull-refresh');
+  for (const dir of ['ltr','rtl']) {
+    await page.evaluate(dir=>document.body.dir=dir,dir);
+    const before = await bounds();
+    for (const label of await chips.locator('label').all()) {
+      await label.click();
+      assert.deepEqual(await bounds(),before,'checking a chip moved the row');
+    }
+    assert.equal((await chips.locator('.lg-chip__remove:visible').boundingBox()).width,44);
+    await pull.evaluate(el=>{
+      if (document.body.dir==='rtl') {
+        el.style.width = '146px';
+        el.setAttribute('pending-label','Updating all messages');
+      }
+      el.action = () => new Promise((resolve,reject)=>{ el.fail = reject; });
+    });
+    const button = pull.getByRole('button',{name:'Sync',exact:true});
+    const idle = await button.boundingBox();
+    await button.click();
+    const busy = pull.getByRole('button',{name:/Refreshing|Updating all messages/});
+    assert.deepEqual(await busy.boundingBox(),idle);
+    assert.ok(await pull.evaluate(el=>el.button.offsetWidth<=el.offsetWidth-16));
+    await pull.evaluate(el=>el.fail(new Error('offline')));
+    const retry = pull.getByRole('button',{name:'Try again',exact:true});
+    assert.deepEqual(await retry.boundingBox(),idle);
+    await pull.evaluate(el=>el.reset());
+  }
+};
+
 const testSplit = async function checkSplit(page,assert) {
   await page.evaluate(()=>{
     document.body.innerHTML = '<div style="width:560px;transform-origin:0 0;transform:scale(.6)">' +
@@ -486,8 +523,8 @@ const testTransform = async (page,assert) => {
   for(const [name,type,options] of engines){
     const browser=await type.launch(options);
     try {
-      for (const exercise of [testSplit, testPalette, testNav]) await check(browser,exercise);
-      console.log('ok   '+name+' split view, colour palette and navigation stack');
+      for (const exercise of [testStableLayout, testSplit, testPalette, testNav]) await check(browser,exercise);
+      console.log('ok   '+name+' stable chip and refresh layout, split view, colour palette and navigation stack');
       for (const exercise of [testViewer, testCenter, testTransform]) await check(browser,exercise);
       console.log('ok   '+name+' image viewer, control centre and transform box');
     } finally {await browser.close()}

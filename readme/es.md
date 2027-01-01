@@ -17,7 +17,7 @@ Guarda el ejemplo en un archivo HTML y ábrelo en el navegador. Mantén pulsado 
 <html lang="es-ES">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volumen"></lg-slider>

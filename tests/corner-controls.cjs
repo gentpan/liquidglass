@@ -15,7 +15,7 @@ const fixture = `<!doctype html>
   <lg-slider value="37" label="Brightness"></lg-slider>
   <lg-segmented label="Period"><button value="d">Day</button><button value="w">Week</button></lg-segmented>
   <lg-button>Start</lg-button>
-  <lg-action-button>Save</lg-action-button>
+  <lg-action-button>Save changes</lg-action-button>
   <lg-search label="Search"></lg-search>
   <lg-navbar><button aria-current="page">Feed</button><button>Saved</button></lg-navbar>
   <lg-tabbar><button aria-current="page">Home</button><button>Library</button></lg-tabbar>
@@ -27,6 +27,8 @@ const fixture = `<!doctype html>
   <lg-panel radius="0">Square</lg-panel>
   <lg-panel id="compact" style="height:42px;width:64px;box-sizing:border-box">OK</lg-panel>
 </main>
+<lg-action-button progress error-label="Erneut versuchen">Speichern</lg-action-button>
+<div style="width:144px"><lg-action-button pending-label="Processing" success-label="OK">Save changes</lg-action-button></div>
 <script type="module" src="/lib/components.js"></script>`;
 
 // Check the rendered frame and its peers. A matching outer shell alone can
@@ -63,6 +65,71 @@ async function checkLayers(page, rules) {
   }
 }
 
+// Exercise both the copied homepage backdrop and the docs' standalone
+// surface. A scaleX can look the right width but stretch the corner itself.
+async function checkActionButtons(page) {
+  await page.waitForFunction(() => [...document.querySelectorAll('lg-action-button')]
+    .every(c => c.face.tint.offsetWidth));
+  for (const preset of ['classic','soft']) {
+    const results = await page.evaluate(async preset => {
+      document.body.dataset.lgShape = preset;
+      const frame = () => new Promise(requestAnimationFrame);
+      await frame();
+      const results = [];
+      for (const c of document.querySelectorAll('lg-action-button')) {
+        const {button,face,label} = c;
+        const width = button.offsetWidth;
+        const read = () => {
+          const box = n => n.getBoundingClientRect();
+          const center = n => box(n).x + box(n).width / 2;
+          results.push({state:c.state,width,actual:button.offsetWidth,available:c.parentElement.clientWidth,
+            height:button.offsetHeight,drop:c.drop.offsetWidth,lines:label.offsetHeight,
+            center:center(label)-center(face.tint),map:face.glass?.params.mapWidth,
+            radius:parseFloat(getComputedStyle(face.tint).getPropertyValue('--_lg-r')),
+            layers:[face.corner,face.tint,face.shadow].map(n=>[n.offsetWidth,box(n).width])});
+        };
+        read();
+        c.action = () => Promise.reject(Error('offline'));
+        await c.run();
+        await frame();
+        read();
+        let resolve;
+        c.action = () => new Promise(r=>{resolve=r;});
+        const task = c.run();
+        await frame();
+        read();
+        resolve();
+        await task;
+        await frame();
+        read();
+        c.reset();
+        await frame();
+        read();
+      }
+      delete document.body.dataset.lgShape;
+      return results;
+    },preset);
+    for (const s of results) {
+      const name = preset+' '+s.state+' '+s.available;
+      const width = s.width - (['idle','error'].includes(s.state) ? 56 : 0);
+      assert.equal(s.actual,s.width,name+' changed button width');
+      assert.ok(s.actual <= s.available,name+' overflow');
+      assert.equal(s.drop,48,name);
+      if (s.available > 200) {
+        assert.equal(s.height,48,name);
+        assert.ok(s.lines < 30,name+' wrapped label');
+      }
+      assert.equal(s.radius,preset==='classic'?20:24,name);
+      assert.ok(Math.abs(s.center)<1,name+' label off center');
+      for (const [layout,rendered] of s.layers) {
+        assert.equal(layout,width,name+' wrong frame width');
+        assert.ok(Math.abs(rendered-width)<1,name+' stretched contour');
+      }
+      if (s.map != null) assert.equal(s.map,width,name+' wrong optical map width');
+    }
+  }
+}
+
 async function check(browser) {
   const page = await browser.newPage({viewport:{width:1280,height:860},reducedMotion:'reduce'});
   const errors=[];
@@ -79,9 +146,10 @@ async function check(browser) {
   await page.goto('http://localhost/');
   const rules = [];
   for (const [k,tags] of [
-    [1.16,['switch','slider','segmented','button','action-button','search']],
+    [1.16,['switch','slider','segmented','button','search']],
     [1.34,['navbar','tabbar','tabs','toolbar','dock']],
   ]) for (const tag of tags) rules.push(['lg-'+tag+' .lg-corner',k]);
+  rules.push(['lg-action-button :is(.lg-task__body,.lg-task__drop) > .lg-surface .lg-corner',1.16]);
   rules.push(['lg-panel:not([radius]) > .lg-surface .lg-corner',1.46]);
   rules.push(['lg-switch :is(.lg-switch__track,.lg-switch__fill)',1.16]);
   rules.push(['lg-slider .lg-slider__track',1.16]);
@@ -133,6 +201,7 @@ async function check(browser) {
     return tag==='switch' ? el.checked : el.value;
   })),[true,38,'w','b']);
   await checkLayers(page,rules);
+  await checkActionButtons(page);
 
   // The site's .squircle rules and the minified bundle must agree, including
   // the floating panel's nested slider and the moving navbar selection.

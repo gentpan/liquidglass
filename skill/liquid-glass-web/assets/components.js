@@ -243,8 +243,17 @@ lg-action-button, lg-slide-confirm { position: relative; display: inline-flex; m
     rgb(255 255 255 / 46%) 50%,color-mix(in srgb,var(--lg-on) 20%,transparent) 56%,transparent 76%);
 }
 .lg-task__body, .lg-task__drop { position: relative; display: grid; place-items: center; min-height: 48px; }
-.lg-task__body { min-width: 96px; padding: 0 20px; }
-.lg-task__drop { flex: 0 0 48px; }
+lg-action-button, lg-action-button > .lg-task { min-width: min(152px, 100%); }
+lg-action-button > .lg-task { width: max-content; max-width: 100%; }
+.lg-task__body { flex: auto; min-width: 0; padding: 4px 12px; }
+/* Keep the original 20px inset and wrapped height of the idle label.
+   The other states share one invisible, zero-height width measurement. */
+.lg-task__body::before { content: attr(data-idle); visibility: hidden; padding-inline: 8px; overflow-wrap: anywhere; }
+.lg-task__body::before, .lg-task__body > .lg-task__label { grid-area: 1 / 1; }
+.lg-task__body::after, .lg-pull__button::before {
+  content: attr(data-labels); grid-area: 1 / 1; visibility: hidden; height: 0; white-space: pre; overflow: hidden;
+}
+.lg-task__drop { flex: none; width: 48px; }
 .lg-task__bridge { position: absolute; top: 0; left: -28px; width: 48px; height: 48px; background: var(--lg-action); transform: scaleY(0);
   clip-path: path('M0 0 C20 0 16 15 24 15 S28 0 48 0 V48 C28 48 32 33 24 33 S20 48 0 48 Z'); }
 .lg-task__label { position: relative; overflow-wrap: anywhere; }
@@ -722,11 +731,16 @@ lg-pull-refresh > .lg-surface .lg-surface__tint {
   background: color-mix(in srgb,var(--lg-surface) 78%,transparent); box-shadow: inset 0 0 0 1px rgb(128 128 128 / 20%);
 }
 .lg-pull__button {
-  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
-  justify-self: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 16px;
+  position: relative; isolation: isolate; display: inline-grid; grid-template-columns: minmax(0,1fr);
+  justify-self: center; min-width: 0; min-height: 44px; max-width: 100%; padding: 6px 16px;
   border: none; background: transparent; color: inherit; font: inherit; font-size: 15px; font-weight: 600;
   cursor: pointer; --lg-corner: 18px;
 }
+/* Measure the longest localized state in the same cell, including the
+   24px spinner and gap. Center the actual icon and label as a unit. */
+.lg-pull__button::before { padding-inline-start: 32px; }
+.lg-pull__caption { grid-area: 1 / 1; display: flex; min-width: 0; align-items: center; justify-content: center; gap: 8px; }
+.lg-pull__caption > :is(.lg-pull__mark,lg-spinner) { flex: none; width: 24px; justify-content: center; }
 .lg-pull__button > .lg-surface .lg-surface__tint { background: color-mix(in srgb,var(--lg-surface) 88%,transparent); }
 .lg-pull__button > .lg-surface { z-index: -1; }
 .lg-pull__mark:not([hidden]) { display: flex; color: var(--lg-on); }
@@ -785,13 +799,17 @@ lg-chip:not([hidden]) { display: inline-flex; align-items: center; vertical-alig
 lg-chip[data-selected]:not([hidden]) { color: white; }
 lg-chip[data-selected] > .lg-surface .lg-surface__tint { background: color-mix(in srgb,var(--lg-on) 94%,transparent); }
 lg-glass-group > lg-chip[data-selected] { background: var(--lg-on); }
-.lg-chip__label { position: relative; display: flex; align-items: center; min-height: 44px; min-width: 0; gap: 6px;
-  padding-inline: 14px; cursor: pointer; font-size: 15px; font-weight: 550; overflow-wrap: anywhere; user-select: none; }
-lg-chip[removable] .lg-chip__label { padding-inline-end: 2px; }
+/* Trade padding for the checkmark so a toggle never reflows adjacent chips. */
+.lg-chip__label { position: relative; display: flex; align-items: center; min-height: 44px; min-width: 0; gap: 2px;
+  padding-inline: 18px; cursor: pointer; font-size: 15px; font-weight: 550; overflow-wrap: anywhere; user-select: none; }
+lg-chip[data-selected] .lg-chip__label { padding-inline: 6px 12px; }
+lg-chip[removable] .lg-chip__label { padding-inline-end: 6px; }
+lg-chip[removable][data-selected] .lg-chip__label { padding-inline-end: 0; }
 .lg-chip__remove { --lg-corner: 16px; }
 .lg-chip__check, .lg-chip__remove[hidden], .lg-swipe__actions > [hidden] { display: none; }
-lg-chip[data-selected] .lg-chip__check { display: inline-flex; }
-.lg-chip__check svg, .lg-chip__remove svg { height: 18px; width: 18px; }
+lg-chip[data-selected] .lg-chip__check { display: inline-flex; flex: none; }
+.lg-chip__check svg { height: 16px; width: 16px; }
+.lg-chip__remove svg { height: 18px; width: 18px; }
 :is(lg-chip,lg-swipe-actions)[disabled] { opacity: .5; }
 :is(lg-chip,lg-swipe-actions)[disabled] * { cursor: default; }
 lg-textarea .lg-field { height: auto; display: grid; grid-template-columns: minmax(0,1fr); padding: 14px 16px; gap: 6px; }
@@ -1060,10 +1078,9 @@ lg-stepper > :disabled { opacity: .45; cursor: default; }
 lg-stepper > :focus-visible, lg-scroll-area:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: -2px; }
 lg-progress:not([hidden]) { display: block; position: relative; isolation: isolate; height: var(--lg-progress-height,14px); width: 100%; --lg-corner: 8px; }
 .lg-progress__track { position: absolute; inset: 2px; overflow: hidden; background: color-mix(in srgb, var(--lg-track) 65%, transparent); }
-.lg-progress__fill { position: absolute; inset: 0; transform-origin: left; background: var(--lg-on); overflow: hidden; }
-.lg-progress__fill:dir(rtl) { transform-origin: right; }
+.lg-progress__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--_lg-fill,100%); background: var(--lg-on); overflow: hidden; }
 .lg-progress__fill::after { content: ''; position: absolute; inset: 0; opacity: var(--lg-glint); background: linear-gradient(110deg,transparent 65%,white 95%,transparent); }
-lg-progress:not([value]) .lg-progress__fill { width: 40%; left: 30%; }
+lg-progress:not([value]) .lg-progress__fill { width: 40%; inset-inline-start: 30%; }
 @media (prefers-reduced-motion: no-preference) {
   lg-progress:not([value]) .lg-progress__fill { animation: lg-travel 1.5s ease-in-out infinite alternate; }
 }
@@ -2963,14 +2980,15 @@ class Surface {
     const w = Math.max(1, W + d.w);
     const h = Math.max(1, H + d.h);
     const r = Math.min(this.radius, w / 2, h / 2);
-    const mapR = Math.min(this.radius, W / 2, H / 2);
-    const key = `${x}|${y}|${w}|${h}|${r}|${W}|${H}|${mapR}`;
+    const mapWidth = W + (d.mapExtra ?? 0);
+    const mapR = Math.min(this.radius, mapWidth / 2, H / 2);
+    const key = `${x}|${y}|${w}|${h}|${r}|${W}|${H}|${mapR}|${mapWidth}`;
     if (key !== this.lastKey) {
       this.lastKey = key;
       place(this.shadow, x, y, w, h, r);
       place(this.tint, x, y, w, h, r);
       if (this.corner) positionFrame(this.corner, x, y, w, h, W + 2 * this.bleed, H + 2 * this.bleed);
-      const geometry = { width: w, height: h, radius: r, mapWidth: W, mapHeight: H, mapRadius: mapR };
+      const geometry = { width: w, height: h, radius: r, mapWidth, mapHeight: H, mapRadius: mapR };
       if (!this.corner && this.mode !== 'copy') {
         place(this.layer, x, y, w, h, r);
         this.glass?.update(geometry);
@@ -3275,13 +3293,18 @@ function pullSurface(target, root) {
 
 function pressSpring(target, onUpdate) {
   const spring = createSpring(0, onUpdate, { stiffness: 600, damping: 36 });
-  target.addEventListener('pointerdown', () => spring.set(1));
+  let keyboard = false;
+  target.addEventListener('pointerdown', () => { keyboard = false; spring.set(1); });
   target.addEventListener('keydown', (e) => {
-    if (e.key === ' ' || e.key === 'Enter') spring.set(1);
+    if (e.key === ' ' || e.key === 'Enter') { keyboard = true; spring.set(1); }
   });
   target.addEventListener('keyup', () => spring.set(0));
-  target.addEventListener('blur', () => spring.set(0));
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) target.addEventListener(type, () => spring.set(0));
+  // A child can transfer focus to a menu before keyup. A pointer press can
+  // also blur the previous child while still holding down the next one.
+  target.addEventListener('blur', e => {
+    if (keyboard || e.target === target) spring.set(0);
+  }, true);
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) target.addEventListener(type, () => spring.set(0));
   return spring;
 }
 
@@ -4712,12 +4735,16 @@ class AsyncControl extends LgElement {
     this.button.setAttribute('aria-disabled', String(this.disabled || this.state === 'pending' || this.state === 'success'));
   }
 
+  labelFor(state) {
+    const fallback = { pending: 'Working…', success: 'Done', error: 'Retry' };
+    return state === 'idle' ? this.idleLabel : this.getAttribute(state + '-label') || fallback[state];
+  }
+
   setState(state) {
     this.state = this.dataset.state = state;
     const pending = state === 'pending';
     const locked = pending || state === 'success';
-    const fallback = { pending: 'Working…', success: 'Done', error: 'Retry' };
-    const label = state === 'idle' ? this.idleLabel : this.getAttribute(state + '-label') || fallback[state];
+    const label = this.labelFor(state);
     this.label.textContent = label;
     this.mark.innerHTML = state === 'success' ? icon('check') : state === 'pending' ? '' : icon('arrow');
     this.button.disabled = this.disabled;
@@ -4809,9 +4836,23 @@ class AsyncControl extends LgElement {
 }
 
 class LgActionButton extends AsyncControl {
+  static observedAttributes = [...super.observedAttributes,'pending-label','success-label','error-label'];
+
+  reserveLabels() {
+    this.body.dataset.labels = ['pending','success','error'].map(state=>this.labelFor(state)).join('\n');
+  }
+
+  attributeChangedCallback(name) {
+    if (!name.endsWith('-label')) return super.attributeChangedCallback(name);
+    if (!this.body) return;
+    this.reserveLabels();
+    if (name === this.state+'-label') this.setState(this.state);
+  }
+
   build() {
     super.build();
-    this.body = el('span', 'lg-task__body');
+    this.body = el('span', 'lg-task__body', { 'data-idle': this.idleLabel });
+    this.reserveLabels();
     this.drop = el('span', 'lg-task__drop');
     this.body.append(this.label);
     this.drop.append(this.mark);
@@ -4823,23 +4864,26 @@ class LgActionButton extends AsyncControl {
       this.bar.hidden = true;
       this.body.append(this.bar);
     }
-    const options = { owner: this, bleed: 0, transformPress: true, optics: optics(this, { refraction: 12, blur: 2 }) };
-    // Give the aligned image room to grow into the drop (48px + 8px gap).
+    const options = { owner: this, bleed: 0, optics: optics(this, { refraction: 12, blur: 2 }) };
+    // Resize the actual frame into the arrow space. Scaling a press layer
+    // horizontally would stretch both ends, the shadow and the reflection.
     this.face = new Surface(this.body, { ...options, bleed: 56 });
+    this.sweepTrack = this.face.tint;
     this.bead = new Surface(this.drop, options);
     pressLight(this.button, this.face.tint);
     this.resetPull = pullSurface(this.button,this.face.root);
     this.press = pressSpring(this.button, (p) => {
       if (this.state === 'idle' || this.state === 'error') this.face.setDelta({ x: -2*p, w: 4*p, y: p, h: -2*p });
     });
-    // Grow the existing optical surface into the space occupied by the arrow.
-    // Neither layer needs a new map while the gap closes.
+    // Reuse the nearer endpoint's map while the spring moves. Both resting
+    // shapes have exact optics without encoding a map on every frame.
     this.join = createSpring(0, (t) => {
-      const span = this.drop.offsetWidth;
-      const gap = this.drop.offsetLeft - this.body.offsetWidth;
-      const extra = (span + gap) * t;
+      const span = this.button.offsetWidth - this.body.offsetWidth || 56;
+      const extra = span * t;
       this.bridge.style.transform = 'scaleY(' + Math.sin(Math.PI * clamp(t*2, 0, 1)) + ')';
-      this.face.setDelta({ w: extra, x: 0, y: 0, h: 0 });
+      this.face.setDelta({ w: extra, mapExtra: t >= .5 ? span : 0, x: 0, y: 0, h: 0 });
+      this.label.style.translate = extra / 2 + 'px';
+      if (this.bar) this.bar.style.translate = this.label.style.translate;
       this.bead.root.style.opacity = String(clamp((1-t)*2, 0, 1));
       this.mark.style.transform = 'translateX(' + (-4*t) + 'px)';
     }, { stiffness: 310, damping: 26 });
@@ -6956,7 +7000,8 @@ class LgProgress extends LgElement {
     this.append(this.control, this.track);
     this.surface = new Surface(this, { bleed: 0, optics: optics(this, { refraction: 4, blur: 2, bezel: .6 }) });
     this.motion = createSpring(0, (v, velocity) => {
-      this.fill.style.transform = 'scaleX(' + clamp(v, 0, 1) + ')';
+      // Resize the fill so its end curves keep their aspect ratio at low values.
+      this.fill.style.setProperty('--_lg-fill', clamp(v, 0, 1) * 100 + '%');
       this.fill.style.setProperty('--lg-glint', Math.min(1, .4 + Math.abs(velocity) / 5));
     }, { stiffness: 250, damping: 30 });
     this.attributeChangedCallback();
@@ -9309,7 +9354,9 @@ class LgPullRefresh extends AsyncControl {
     this.spinner = el('lg-spinner', '', { size: '24', role: 'presentation', 'aria-hidden': 'true', hidden: '' });
     this.label = el('span', 'lg-pull__label');
     this.status = el('span', 'lg-task__status', { role: 'status', 'aria-atomic': 'true' });
-    button.append(this.mark, this.spinner, this.label);
+    const caption = el('span', 'lg-pull__caption');
+    caption.append(this.mark, this.spinner, this.label);
+    button.append(caption);
     this.append(button, list, this.status);
     this.classList.add('lg-contour');
     this.surface = new Surface(this, { bleed: 0, optics: optics(this, { blur: 8, refraction: 13, bezel: .24 }) });
@@ -9373,8 +9420,11 @@ class LgPullRefresh extends AsyncControl {
     const pending = state === 'pending';
     this.state = this.dataset.state = state;
     const idle = this.getAttribute('label') || 'Refresh';
-    const label = pending ? this.getAttribute('pending-label') || 'Refreshing'
-      : state === 'error' ? this.getAttribute('error-label') || 'Retry' : idle;
+    const busy = this.getAttribute('pending-label') || 'Refreshing';
+    const retry = this.getAttribute('error-label') || 'Retry';
+    const labels = [idle,busy,retry].join('\n');
+    if (this.button.dataset.labels !== labels) this.button.dataset.labels = labels;
+    const label = pending ? busy : state === 'error' ? retry : idle;
     if (this.label.textContent !== label) this.label.textContent = label;
     this.button.disabled = this.disabled;
     this.button.setAttribute('aria-disabled', String(this.disabled || pending));

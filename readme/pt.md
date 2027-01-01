@@ -17,7 +17,7 @@ Salve o exemplo em um arquivo HTML e abra-o no navegador. Mantenha o interruptor
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>

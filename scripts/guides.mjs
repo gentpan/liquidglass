@@ -53,7 +53,7 @@ export function guide(code, messages) {
 <html lang="${lang.tag}">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="${site}/lib/components.min.js?v=contours-18"></script>
+<script type="module" src="${site}/lib/components.min.js?v=contours-19"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="${messages.ui.labels.Volume}"></lg-slider>
@@ -150,7 +150,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
     copy.usage, '', copy.fallback, '',
     '```html',
-    `<script type="module" src="${site}/lib/components.min.js?v=contours-18"></script>`,
+    `<script type="module" src="${site}/lib/components.min.js?v=contours-19"></script>`,
     '<lg-switch checked>Wi-Fi</lg-switch>',
     '```',
     '', '## ' + copy.docs, '',
@@ -158,7 +158,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '- ' + link(homeSections.get('components'), home + '#components'),
     '- ' + link(homeSections.get('how'), home + '#how'),
     ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
-    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-18'),
+    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-19'),
     '- ' + link('TypeScript · components.d.ts', site + '/lib/components.d.ts'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + copy.languages, '',

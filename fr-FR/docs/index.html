@@ -48,8 +48,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=contours-18">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-18">
-<script type="module" src="/assets/site.js?v=contours-18"></script>
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-19">
+<script type="module" src="/assets/site.js?v=contours-19"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">Installation</span></h2>
       <p data-i18n="docs.load">Chargez une seule version par page, le fichier minifié <code>components.min.js</code> ou le fichier source <code>components.js</code>. Les deux activent automatiquement tous les éléments <code>lg-*</code>.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"><\/script>
       </script>
-      <p data-i18n="docs.self">Pour un hébergement local, téléchargez <a href="/lib/components.min.js?v=contours-18" download>components.min.js</a>. Il contient le moteur. Pour la version non minifiée, placez <a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> et <a href="/lib/components.js?v=contours-18" download>components.js</a> dans le même dossier et importez <code>components.js</code>. Les fichiers hébergés sont aussi accessibles via CORS.</p>
+      <p data-i18n="docs.self">Pour un hébergement local, téléchargez <a href="/lib/components.min.js?v=contours-19" download>components.min.js</a>. Il contient le moteur. Pour la version non minifiée, placez <a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> et <a href="/lib/components.js?v=contours-19" download>components.js</a> dans le même dossier et importez <code>components.js</code>. Les fichiers hébergés sont aussi accessibles via CORS.</p>
       <p data-i18n="docs.engine">Pour le moteur seul, importez <code>createGlass</code> depuis <code>liquid-glass.js</code> et consultez l’<a href="#api">API principale</a>.</p>
       <p data-i18n="docs.types">Consultez les déclarations de types TypeScript pour les <a href="/lib/components.d.ts">composants</a>, l’<a href="/lib/liquid-glass.d.ts">API principale</a> et le <a href="/lib/glass-webgl.d.ts">moteur de rendu WebGL</a>.</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -1949,7 +1949,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-18';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-19';
 
 toast("Enregistré dans Photos", { icon: 'check' });
 
@@ -2163,7 +2163,7 @@ done
       <a href="./" data-i18n="nav.docs">Docs</a>
       <a href="../#playground" data-i18n="nav.playground">Atelier</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-18">components.js</a>
+      <a href="/lib/components.js?v=contours-19">components.js</a>
       <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>

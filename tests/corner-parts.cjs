@@ -84,6 +84,40 @@ async function check(browser) {
   }
   await handle.press('Escape');
   assert.equal(await page.locator('lg-reorder-list [data-lg-lift]').count(),0);
+  // The label or list owns the spring but its child input receives focus.
+  // Moving focus before keyup must release the pressed shape as well.
+  for (const tag of ['lg-checkbox','lg-radio-group']) {
+    const control = page.locator(tag).first();
+    await control.locator('input:enabled').first().focus();
+    await page.keyboard.down('Space');
+    try {
+      assert.equal(await control.evaluate(c=>c.press.value),1,tag);
+      await handle.focus();
+      assert.equal(await control.evaluate(c=>c.press.value),0,tag+' stuck on blur');
+    } finally { await page.keyboard.up('Space'); }
+  }
+  // A scaled full-width fill has the correct visible length but squashes
+  // both ends. Check its actual box, including a fill shorter than its height.
+  const fills = await page.locator('.fx-progress lg-progress').first().evaluate(bar => {
+    const samples = [];
+    for (const dir of ['ltr','rtl']) {
+      bar.dir = dir;
+      const track = bar.track.getBoundingClientRect();
+      for (const value of [20,1,0,100,null]) {
+        bar.value = value;
+        const fill = bar.fill.getBoundingClientRect();
+        const offset = dir === 'rtl' ? track.right-fill.right : fill.left-track.left;
+        samples.push({dir,value,width:fill.width,layout:bar.fill.offsetWidth,track:track.width,offset});
+      }
+    }
+    return samples;
+  });
+  for (const {dir,value,width,layout,track,offset} of fills) {
+    const label = 'progress ' + dir + ' ' + value;
+    assert.ok(track>0 && Math.abs(width-track*(value ?? 40)/100)<.1, label+' length');
+    assert.ok(Math.abs(width-layout)<1, label+' stretched corners');
+    assert.ok(Math.abs(offset-(value===null ? track*.3 : 0))<.1, label+' alignment');
+  }
   const unchanged = await page.evaluate(()=>{
     const selectors = ['.lg-cal__row button','.lg-palette__tile','.lg-date__band','.lg-view__trigger',
       '.lg-bulk__row','.lg-notes__archive','.lg-verify__digit','.lg-split__handle'];

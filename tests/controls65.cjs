@@ -88,6 +88,11 @@ async function check(browser) {
   assert.deepEqual(await page.evaluate(()=>[split.open,document.activeElement.value]),[true,'copy']);
   await page.keyboard.press('Escape');
   assert.ok(await page.evaluate(()=>!split.open && document.activeElement===split.primary));
+  // Enter moves focus into the menu before keyup can reach the trigger.
+  await menu.press('Enter');
+  assert.deepEqual(await page.evaluate(()=>[split.open,document.activeElement.value,
+    split.press.value,split.face.tint.offsetWidth-split.wrap.offsetWidth]),[true,'copy',0,0]);
+  await page.keyboard.press('Escape');
   await menu.click();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
@@ -97,8 +102,10 @@ async function check(browser) {
   for (const [from,to] of [[a,b],[b,a]]) {
     await page.mouse.move(from.x+from.width/2,from.y+17);
     await page.mouse.down();
+    assert.equal(await page.evaluate(()=>split.press.value),1);
     await page.mouse.move(to.x+to.width/2,to.y+17,{steps:3});
     await page.mouse.up();
+    assert.equal(await page.evaluate(()=>split.press.value),0);
   }
   assert.deepEqual(await events(),[]);
   assert.ok(await page.evaluate(()=>!split.open));

@@ -48,8 +48,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=contours-18">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-18">
-<script type="module" src="/assets/site.js?v=contours-18"></script>
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-19">
+<script type="module" src="/assets/site.js?v=contours-19"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">インストール</span></h2>
       <p data-i18n="docs.load">圧縮版の <code>components.min.js</code> または非圧縮版の <code>components.js</code> のどちらか一方をページで一度読み込むと、すべての <code>lg-*</code> 要素が自動で有効になります。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"><\/script>
       </script>
-      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=contours-18" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> と <a href="/lib/components.js?v=contours-18" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
+      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=contours-19" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> と <a href="/lib/components.js?v=contours-19" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
       <p data-i18n="docs.engine">エンジンだけ使う場合は <code>liquid-glass.js</code> から <code>createGlass</code> を読み込み、<a href="#api">コア API</a> を参照してください。</p>
       <p data-i18n="docs.types"><a href="/lib/components.d.ts">コンポーネント</a>、<a href="/lib/liquid-glass.d.ts">コア API</a>、<a href="/lib/glass-webgl.d.ts">WebGL レンダラー</a>の TypeScript 型定義を参照できます。</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-18');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -1949,7 +1949,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-18';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-19';
 
 toast("「写真」に保存しました", { icon: 'check' });
 
@@ -2163,7 +2163,7 @@ done
       <a href="./" data-i18n="nav.docs">ドキュメント</a>
       <a href="../#playground" data-i18n="nav.playground">実験室</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-18">components.js</a>
+      <a href="/lib/components.js?v=contours-19">components.js</a>
       <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>

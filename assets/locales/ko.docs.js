@@ -20,7 +20,7 @@ export default {
   "docs.lead": "Liquid Glass for the Web은 Chrome, Safari, Firefox에서 Apple Liquid Glass의 굴절 효과를 실시간으로 재현하는 사용자 정의 요소 68개를 제공합니다. 두 핵심 ES 모듈은 외부 라이브러리에 의존하지 않습니다. <code>liquid-glass.js</code>는 굴절을 처리하고 <code>components.js</code>는 각 요소를 정의합니다.",
   "docs.technique": "CSS <code>filter</code> 속성으로 SVG 변위 맵을 적용해 요소 자체의 픽셀 위치를 바꿉니다. 배경 이미지를 지정하면 원본과 위치를 맞춘 복사본에 필터를 적용합니다. <code>backdrop-filter: url()</code>에 의존하지 않아 세 브라우저 엔진에서 모두 작동합니다.",
   "docs.load": "페이지마다 압축 버전 <code>components.min.js</code> 또는 원본 <code>components.js</code> 중 하나를 한 번만 불러오세요. 모든 <code>lg-*</code> 요소가 자동으로 활성화됩니다.",
-  "docs.self": "직접 호스팅하려면 엔진이 포함된 <a href=\"../lib/components.min.js?v=contours-18\" download>components.min.js</a>만 다운로드하세요. 압축하지 않은 소스를 쓰려면 <a href=\"../lib/liquid-glass.js?v=contours-18\" download>liquid-glass.js</a>와 <a href=\"../lib/components.js?v=contours-18\" download>components.js</a>를 같은 폴더에 저장하고 <code>components.js</code>를 가져오세요. 호스팅된 파일은 교차 출처 가져오기를 지원합니다.",
+  "docs.self": "직접 호스팅하려면 엔진이 포함된 <a href=\"../lib/components.min.js?v=contours-19\" download>components.min.js</a>만 다운로드하세요. 압축하지 않은 소스를 쓰려면 <a href=\"../lib/liquid-glass.js?v=contours-18\" download>liquid-glass.js</a>와 <a href=\"../lib/components.js?v=contours-19\" download>components.js</a>를 같은 폴더에 저장하고 <code>components.js</code>를 가져오세요. 호스팅된 파일은 교차 출처 가져오기를 지원합니다.",
   "docs.engine": "엔진만 필요하면 <code>liquid-glass.js</code>에서 <code>createGlass</code>를 가져오세요. <a href=\"#api\">핵심 API</a>를 참고하세요.",
   "docs.types": "<a href=\"../lib/components.d.ts\">컴포넌트</a>, <a href=\"../lib/liquid-glass.d.ts\">핵심 API</a>, <a href=\"../lib/glass-webgl.d.ts\">WebGL 렌더러</a>의 TypeScript 타입 선언을 확인하세요.",
   "docs.framework": "React, Next.js, Vue에서 Liquid Glass 사용하기",

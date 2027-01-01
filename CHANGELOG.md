@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kept the action button's end curves intact as the arrow merges. Action and refresh buttons now reserve space for their status labels, and selecting a chip no longer moves its neighbours.
+- Preserved progress fill corners at low values and centred indeterminate progress in both text directions. Fixed stuck keyboard press feedback on split buttons, checkboxes and radio groups.
+
 - Extended `data-lg-shape` to selected parts of 40 more components. The presets now cover 52 of the 68 components. The other 16 retain their original shapes.
 
 - Aligned the optical edges and shadows of twelve controls with the homepage. Set `data-lg-shape="classic"` on an element or a container to keep the previous corners. Use `soft` to opt back in.

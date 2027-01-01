@@ -1,6 +1,6 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
 import './header.js?v=locales-2';
-import { toast, renderLensMap } from '../lib/components.min.js?v=contours-18';
+import { toast, renderLensMap } from '../lib/components.min.js?v=contours-19';
 import { notifyCopy } from './toast/notify.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -634,7 +634,7 @@ if (pgLens) {
       const attrs = Object.entries(params)
         .map(([k, v]) => `${k}="${v}"`)
         .join('\n  ');
-      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-18"></script>
+      code.update(`<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
 
 <lg-lens
   ${attrs}>
