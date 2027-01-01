@@ -53,7 +53,7 @@ export function guide(code, messages) {
 <html lang="${lang.tag}">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="${site}/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="${site}/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="${messages.ui.labels.Volume}"></lg-slider>
@@ -88,11 +88,15 @@ export function guide(code, messages) {
       '- ' + h('panel') + ' (K = 1.46) · `lg-panel`',
     ].join('\n'),
     h('shapeParts'),
-    '<details>\n<summary>' + h('shapeKept') + '</summary>\n\n`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`\n\n</details>',
-    h('shapeOverride'), h('cornerK'),
+    '<details>\n<summary>' + h('shapeExamples') + '</summary>\n\n' +
+      ['page-control','pull-refresh','morph','counter','progress','badge','pin-input','spotlight','text-magnifier','transform-box']
+        .map(tag => '- ' + link('`lg-' + tag + '`', docs + '#' + tag) + ' — ' + h('shape-' + tag)).join('\n') +
+      '\n\n</details>',
+    '<details>\n<summary>' + h('shapeKept') + '</summary>\n\n`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`\n\n</details>',
+    h('shapeFallback'), h('shapeOverride'), h('cornerK'),
     '## ' + h('api'), markdown(messages['how.f1.text']), h('create'), copy.lens,
     `\`\`\`js
-import { createGlass } from '${site}/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from '${site}/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })
@@ -150,7 +154,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '# Liquid Glass for the Web', '', '> ' + copy.summary, '',
     copy.usage, '', copy.fallback, '',
     '```html',
-    `<script type="module" src="${site}/lib/components.min.js?v=contours-19"></script>`,
+    `<script type="module" src="${site}/lib/components.min.js?v=contours-20"></script>`,
     '<lg-switch checked>Wi-Fi</lg-switch>',
     '```',
     '', '## ' + copy.docs, '',
@@ -158,7 +162,7 @@ export function discovery(code, homeSections, docSections, repo) {
     '- ' + link(homeSections.get('components'), home + '#components'),
     '- ' + link(homeSections.get('how'), home + '#how'),
     ...sections.map(([id, title]) => '- ' + link(title, docs + '#' + id)),
-    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-19'),
+    '- ' + link('components.min.js', site + '/lib/components.min.js?v=contours-20'),
     '- ' + link('TypeScript · components.d.ts', site + '/lib/components.d.ts'),
     '- ' + link('GitHub', repo), '- ' + link('MIT', repo + '/blob/main/LICENSE'),
     '', '## ' + copy.languages, '',

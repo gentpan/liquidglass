@@ -105,6 +105,24 @@ async function inspect() {
     const expected = renderLensMap({...box,cornerK:k},1,{normalizedSpecular:true}).canvas.toDataURL();
     await waitFor(() => current() === expected);
   }
+  // A percentage belongs to the frame's untransformed border box. Check
+  // the encoded optical map itself after a resize, not just the CSS clip.
+  bind(2);
+  host.style.height = '200px';
+  frame.style.transform = 'scale(.75,1.2)';
+  for (const [width,height,value,radius] of [
+    [160,160,'50%',80], [128,128,'50%',64], [160,96,'25%',24], [160,96,'25% 32px',32]
+  ]) {
+    frame.style.width = width+'px';
+    frame.style.height = height+'px';
+    if (native) frame.style.borderTopLeftRadius = value;
+    else frame.style.setProperty('--_lg-r',value);
+    glass.update({width,height});
+    glass.flush();
+    check(glass.params.radius === radius, 'Percentage radius '+value+' on '+width+'x'+height);
+    const expected = renderLensMap({ ...box,width,height,radius,cornerK:2 },1,{normalizedSpecular:true}).canvas.toDataURL();
+    await waitFor(() => current() === expected);
+  }
   if (!native) {
     frame.style.clipPath = 'none';
     glass.flush();

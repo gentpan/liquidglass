@@ -2,10 +2,13 @@
 
 ## Unreleased
 
+- Extended `soft` and `classic` to page controls, pull-to-refresh panels, morphing controls, counters, progress bars, numeric badges, PIN inputs, spotlights, text magnifiers and transform boxes. In all, 62 of the 68 components support both presets.
+- Stabilised the page count when the number of digits changes and kept corners from stretching during morph transitions. Corrected percentage radii in the dial’s optical map and improved rendering in browsers without native superellipse support.
+
 - Kept the action button's end curves intact as the arrow merges. Action and refresh buttons now reserve space for their status labels, and selecting a chip no longer moves its neighbours.
 - Preserved progress fill corners at low values and centred indeterminate progress in both text directions. Fixed stuck keyboard press feedback on split buttons, checkboxes and radio groups.
 
-- Extended `data-lg-shape` to selected parts of 40 more components. The presets now cover 52 of the 68 components. The other 16 retain their original shapes.
+- Extended `data-lg-shape` to selected parts of 40 more components, including the top corners of sheets and the outer edges of split buttons.
 
 - Aligned the optical edges and shadows of twelve controls with the homepage. Set `data-lg-shape="classic"` on an element or a container to keep the previous corners. Use `soft` to opt back in.
 - Added `cornerK` to SVG and WebGL lenses, including merged contours and cutouts. Added a polygon fallback for browsers without native superellipse corners. No runtime dependencies were added.

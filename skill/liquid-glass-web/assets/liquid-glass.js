@@ -617,6 +617,17 @@ function setRect(n, x, y, w, h) {
 // The standalone bundle and the separately imported engine share the same SVG id space.
 const filterCounter = Symbol.for('liquidglass.dev.filterCounter');
 
+// Computed border radii can retain percentages. Resolve against the local
+// frame (not its transformed screen bounds or the larger backdrop copy).
+// A lens uses a single radius, so use the smaller of the two CSS axes.
+function frameRadius(frame, value) {
+  if (!value.includes('%')) return parseFloat(value);
+  const [x, y = x] = value.trim().split(/\s+/);
+  const rx = parseFloat(x), ry = parseFloat(y);
+  return Math.min(x.endsWith('%') ? frame.offsetWidth * rx / 100 : rx,
+    y.endsWith('%') ? frame.offsetHeight * ry / 100 : ry);
+}
+
 function readCorners(frame) {
   const css = getComputedStyle(frame);
   const shape = css.cornerTopLeftShape;
@@ -624,11 +635,11 @@ function readCorners(frame) {
   // describe a curved outline. Ignore inherited hints on unclipped frames.
   if (!shape && css.clipPath && css.clipPath !== 'none') {
     const k = parseFloat(css.getPropertyValue('--_lg-k'));
-    const r = parseFloat(css.getPropertyValue('--_lg-r'));
+    const r = frameRadius(frame, css.getPropertyValue('--_lg-r'));
     if (Number.isFinite(k) && Number.isFinite(r)) return { radius: Math.max(0,r), cornerK: cornerK(k,1) };
   }
   const k = shape === 'squircle' ? 2 : parseFloat(shape?.match(/^superellipse\(([^)]+)\)$/)?.[1]);
-  return { radius: parseFloat(css.borderTopLeftRadius) || 0, cornerK: cornerK(k,1) };
+  return { radius: frameRadius(frame, css.borderTopLeftRadius) || 0, cornerK: cornerK(k,1) };
 }
 
 // CSS inset() cannot express a superellipse. Match the endpoint tangents
@@ -898,7 +909,10 @@ export function createGlass(target, options = {}) {
     }
     if (flags.clip) writeStyle('clip-path',lensClip(optics,W,H,x,y,w,h));
     if (!shown.key) return; // first map not ready yet: leave the element unfiltered
-    if (options.maskTarget) writeStyle('mask-image','url("' + shown.url + '")',options.maskTarget);
+    if (options.maskTarget) {
+      const mask = 'maskImage' in options.maskTarget.style ? 'mask-image' : '-webkit-mask-image';
+      writeStyle(mask,'url("' + shown.url + '")',options.maskTarget);
+    }
 
     for (const n of graph.lensRect) setRect(n, x / W, y / H, w / W, h / H);
     const { scale: k, kx, ky } = bendScale(p.refraction, W, H);

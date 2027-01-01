@@ -17,7 +17,7 @@ Salva l’esempio in un file HTML e aprilo nel browser. Tieni premuto l’interr
 <html lang="it-IT">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -141,14 +141,32 @@ Questi 12 componenti usano per impostazione predefinita angoli più morbidi a fo
 - Navigazione e barre degli strumenti (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - Pannello (K = 1.46) · `lg-panel`
 
-Altri 40 componenti applicano queste curve solo ad alcune parti. Ad esempio, `lg-sheet` arrotonda solo gli angoli superiori e `lg-split-button` arrotonda le estremità mantenendo diritta la linea di separazione. In totale, 52 componenti supportano entrambi gli stili.
+Altri 50 componenti applicano queste curve solo ad alcune parti. Ad esempio, `lg-sheet` arrotonda solo gli angoli superiori e `lg-split-button` arrotonda le estremità mantenendo diritta la linea di separazione. In totale, 62 componenti su 68 supportano entrambi gli stili.
 
 <details>
-<summary>16 componenti che mantengono la forma originale</summary>
+<summary>Parti a cui si applicano gli stili in 10 componenti</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/it-IT/docs/#page-control) — Cornice degli indicatori e del numero di pagina
+- [`lg-pull-refresh`](https://liquidglass.dev/it-IT/docs/#pull-refresh) — Pannello dell’elenco e pulsante di aggiornamento
+- [`lg-morph`](https://liquidglass.dev/it-IT/docs/#morph) — Pulsante quando il componente è chiuso e barra degli strumenti quando è aperto
+- [`lg-counter`](https://liquidglass.dev/it-IT/docs/#counter) — Cornice delle cifre a scorrimento
+- [`lg-progress`](https://liquidglass.dev/it-IT/docs/#progress) — Traccia e riempimento. Le estremità del riempimento restano curve anche quando l’avanzamento è minimo.
+- [`lg-badge`](https://liquidglass.dev/it-IT/docs/#badge) — Solo il badge numerico. Il punto di stato mantiene la sua forma.
+- [`lg-pin-input`](https://liquidglass.dev/it-IT/docs/#pin-input) — Caselle delle cifre e cornice mobile del focus
+- [`lg-spotlight`](https://liquidglass.dev/it-IT/docs/#spotlight) — Pannello della guida e pulsante di chiusura. Il ritaglio segue l’elemento evidenziato.
+- [`lg-text-magnifier`](https://liquidglass.dev/it-IT/docs/#text-magnifier) — Cornice della lente e area del testo ingrandito
+- [`lg-transform-box`](https://liquidglass.dev/it-IT/docs/#transform-box) — Pannello esterno e area visibile. Il riquadro di selezione e le maniglie mantengono la loro forma.
 
 </details>
+
+<details>
+<summary>6 componenti che mantengono la forma originale</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+I browser che non supportano le superellissi in modo nativo ritagliano i livelli decorativi con poligoni per approssimare la curva.
 
 Imposta `data-lg-shape="classic"` sul componente o su un elemento antenato per ripristinare gli angoli originali. Su un discendente, usa `data-lg-shape="soft"` per sostituire l’impostazione ereditata con la nuova curva.
 
@@ -163,7 +181,7 @@ La proprietà CSS `filter` applica un filtro SVG all’elemento. Al suo interno,
 Inserisci questo codice in un blocco `<script type="module">` dopo l’esempio della foto. La lente si sposta fino a `x = 120`. Fai doppio clic sulla foto per rimuovere la lente.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

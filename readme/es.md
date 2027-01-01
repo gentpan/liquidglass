@@ -17,7 +17,7 @@ Guarda el ejemplo en un archivo HTML y ábrelo en el navegador. Mantén pulsado 
 <html lang="es-ES">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volumen"></lg-slider>
@@ -141,14 +141,32 @@ Estos 12 componentes usan por defecto esquinas más suaves con forma de supereli
 - Navegación y barras de herramientas (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - Panel (K = 1.46) · `lg-panel`
 
-Otros 40 componentes aplican estas curvas a partes concretas. Por ejemplo, `lg-sheet` suaviza solo las esquinas superiores y `lg-split-button` suaviza los extremos sin curvar la línea divisoria. En total, 52 componentes admiten ambos estilos.
+Otros 50 componentes aplican estas curvas a partes concretas. Por ejemplo, `lg-sheet` suaviza solo las esquinas superiores y `lg-split-button` suaviza los extremos sin curvar la línea divisoria. En total, 62 de los 68 componentes admiten ambos estilos.
 
 <details>
-<summary>16 componentes que conservan su forma original</summary>
+<summary>Partes a las que se aplican los estilos en 10 componentes</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/es-ES/docs/#page-control) — Marco de los indicadores y el número de página
+- [`lg-pull-refresh`](https://liquidglass.dev/es-ES/docs/#pull-refresh) — Panel de la lista y botón de actualización
+- [`lg-morph`](https://liquidglass.dev/es-ES/docs/#morph) — Botón al contraer el componente y barra de herramientas al expandirlo
+- [`lg-counter`](https://liquidglass.dev/es-ES/docs/#counter) — Marco de los dígitos en movimiento
+- [`lg-progress`](https://liquidglass.dev/es-ES/docs/#progress) — Pista y relleno. Los extremos del relleno se mantienen curvos incluso cuando el progreso es mínimo.
+- [`lg-badge`](https://liquidglass.dev/es-ES/docs/#badge) — Solo la insignia numérica. El punto de estado conserva su forma.
+- [`lg-pin-input`](https://liquidglass.dev/es-ES/docs/#pin-input) — Casillas de los dígitos y marco de foco móvil
+- [`lg-spotlight`](https://liquidglass.dev/es-ES/docs/#spotlight) — Panel de ayuda y botón de cierre. El recorte sigue al elemento resaltado.
+- [`lg-text-magnifier`](https://liquidglass.dev/es-ES/docs/#text-magnifier) — Marco de la lupa y zona de texto ampliado
+- [`lg-transform-box`](https://liquidglass.dev/es-ES/docs/#transform-box) — Panel exterior y área visible. El marco de selección y los controles de ajuste conservan su forma.
 
 </details>
+
+<details>
+<summary>6 componentes que conservan su forma original</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+Los navegadores sin compatibilidad nativa con superelipses recortan las capas decorativas con polígonos para aproximar la curva.
 
 Aplica `data-lg-shape="classic"` al componente o a un elemento antecesor para recuperar la forma anterior. Usa `data-lg-shape="soft"` en un descendiente para sustituir el ajuste heredado por la nueva curva.
 
@@ -163,7 +181,7 @@ La propiedad CSS `filter` aplica un filtro SVG al elemento. Dentro del filtro, `
 Coloca este código dentro de un bloque `<script type="module">` después del ejemplo de la foto. La lente se desplaza hasta `x = 120`. Haz doble clic en la foto para quitarla.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

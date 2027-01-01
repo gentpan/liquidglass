@@ -42,6 +42,27 @@ async function check(browser) {
   const page = await open(browser);
   const angle = page.getByRole('slider',{name:'Angle'});
   assert.equal(await angle.count(),1);
+  // The fixed dial shape follows its own size under either preset. Its
+  // 50% radius is 80px at 160px, independent of the oversized glass copy.
+  for (const [preset,size] of [['soft',160],['classic',160],['soft',200]]) {
+    await page.evaluate(([preset,size])=>{
+      form.dataset.lgShape = preset;
+      dial.style.setProperty('--lg-dial-size',size+'px');
+    },[preset,size]);
+    await page.waitForFunction(size=>dial.surface.glass?.params.width===size &&
+      dial.surface.glass.params.radius===size/2,size);
+    const ok = await page.evaluate(size=>{
+      const {corner,tint,shadow,glass} = dial.surface;
+      const native = CSS.supports('corner-shape','superellipse(1.16)');
+      return glass.params.cornerK===2 && [corner,tint,shadow].every(el=>{
+        const css = getComputedStyle(el);
+        return el.offsetWidth===size && el.offsetHeight===size && (native ?
+          css.borderTopLeftRadius==='50%' && ['squircle','superellipse(2)'].includes(css.cornerTopLeftShape) :
+          css.clipPath!=='none' && parseFloat(css.getPropertyValue('--_lg-r'))===size/2);
+      });
+    },size);
+    assert.ok(ok,'Inconsistent dial contours for '+preset+' at '+size);
+  }
   assert.equal(await angle.getAttribute('max'),'359');
   assert.deepEqual(await page.read(),[350,'350','350°','350°',0]);
   await angle.press('End');

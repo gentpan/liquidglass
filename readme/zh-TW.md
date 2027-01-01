@@ -17,7 +17,7 @@
 <html lang="zh-TW">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -141,14 +141,32 @@
 - 導覽與工具列 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - 面板 (K = 1.46) · `lg-panel`
 
-另有 40 個元件僅在部分位置採用柔和曲線。例如，`lg-sheet` 只調整上方兩角，`lg-split-button` 讓兩端更圓滑，並保留筆直的分隔線。共 52 個元件支援切換弧度。
+另有 50 個元件僅在部分位置採用柔和曲線。例如，`lg-sheet` 只調整上方兩角，`lg-split-button` 讓兩端更圓滑，並保留筆直的分隔線。68 個元件中有 62 個支援切換弧度。
 
 <details>
-<summary>保留原有輪廓的 16 個元件</summary>
+<summary>10 個元件的弧度調整範圍</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/zh-TW/docs/#page-control) — 頁碼指示點和頁數周圍的外框
+- [`lg-pull-refresh`](https://liquidglass.dev/zh-TW/docs/#pull-refresh) — 清單面板和重新整理按鈕
+- [`lg-morph`](https://liquidglass.dev/zh-TW/docs/#morph) — 收合時的按鈕和展開後的工具列
+- [`lg-counter`](https://liquidglass.dev/zh-TW/docs/#counter) — 捲動數字的外框
+- [`lg-progress`](https://liquidglass.dev/zh-TW/docs/#progress) — 軌道和填滿區域，即使進度很小也保留兩端的弧度
+- [`lg-badge`](https://liquidglass.dev/zh-TW/docs/#badge) — 只調整數字徽章，狀態點維持原樣
+- [`lg-pin-input`](https://liquidglass.dev/zh-TW/docs/#pin-input) — 各個數字格和隨焦點移動的外框
+- [`lg-spotlight`](https://liquidglass.dev/zh-TW/docs/#spotlight) — 導覽面板和關閉按鈕，醒目提示區域仍與目標對齊
+- [`lg-text-magnifier`](https://liquidglass.dev/zh-TW/docs/#text-magnifier) — 放大鏡外框和放大文字的顯示區域
+- [`lg-transform-box`](https://liquidglass.dev/zh-TW/docs/#transform-box) — 外層面板和可視區域，選取框與操作控點維持原樣
 
 </details>
+
+<details>
+<summary>保留原有輪廓的 6 個元件</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+瀏覽器不支援原生超橢圓時，元件會用多邊形裁切裝飾層，模擬這條曲線。
 
 在元件或任一祖先元素上設定 `data-lg-shape="classic"` 即可還原原有弧度。在後代元素上設定 `data-lg-shape="soft"` 可覆寫繼承的設定，單獨使用新版弧度。
 
@@ -163,7 +181,7 @@
 在圖片範例後方加入 `<script type="module">`，將下方程式碼放在這個標籤內。透鏡會移至 `x = 120` 的位置。按兩下圖片即可移除透鏡。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

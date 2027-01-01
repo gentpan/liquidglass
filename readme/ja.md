@@ -17,7 +17,7 @@
 <html lang="ja-JP">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="音量"></lg-slider>
@@ -141,14 +141,32 @@
 - ナビゲーションとツールバー (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - パネル (K = 1.46) · `lg-panel`
 
-ほかの 40 個のコンポーネントでは、特定の部分にこの曲線を使います。例えば、`lg-sheet` は上の 2 つの角だけを丸め、`lg-split-button` は両端を丸めても区切り線は直線のままです。合計 52 個のコンポーネントで角の形を切り替えられます。
+ほかの 50 個のコンポーネントでは、特定の部分にこの曲線を使います。例えば、`lg-sheet` は上の 2 つの角だけを丸め、`lg-split-button` は両端を丸めても区切り線は直線のままです。全 68 個のうち 62 個で角の形を切り替えられます。
 
 <details>
-<summary>元の形を保つ 16 個のコンポーネント</summary>
+<summary>10 個のコンポーネントで曲線が適用される部分</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/ja-JP/docs/#page-control) — ページの目印とページ数を囲む枠
+- [`lg-pull-refresh`](https://liquidglass.dev/ja-JP/docs/#pull-refresh) — リストのパネルと更新ボタン
+- [`lg-morph`](https://liquidglass.dev/ja-JP/docs/#morph) — 閉じた状態のボタンと展開時のツールバー
+- [`lg-counter`](https://liquidglass.dev/ja-JP/docs/#counter) — スクロールする数字を囲む枠
+- [`lg-progress`](https://liquidglass.dev/ja-JP/docs/#progress) — トラックと進捗バー。進捗がわずかでも両端の曲線を保ちます。
+- [`lg-badge`](https://liquidglass.dev/ja-JP/docs/#badge) — 数字のバッジのみ。ドットの形は変わりません。
+- [`lg-pin-input`](https://liquidglass.dev/ja-JP/docs/#pin-input) — 各桁の入力欄と移動するフォーカス枠
+- [`lg-spotlight`](https://liquidglass.dev/ja-JP/docs/#spotlight) — ガイドパネルと閉じるボタン。切り抜きは対象に合わせて動きます。
+- [`lg-text-magnifier`](https://liquidglass.dev/ja-JP/docs/#text-magnifier) — レンズの枠と拡大したテキストの表示領域
+- [`lg-transform-box`](https://liquidglass.dev/ja-JP/docs/#transform-box) — 外側のパネルと表示領域。選択枠とハンドルの形は変わりません。
 
 </details>
+
+<details>
+<summary>元の形を保つ 6 個のコンポーネント</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+超楕円をネイティブにサポートしていないブラウザでは、装飾レイヤーを多角形に切り抜いて曲線を再現します。
 
 コンポーネントまたは祖先要素に `data-lg-shape="classic"` を指定すると、従来の角の形に戻ります。子孫要素に `data-lg-shape="soft"` を指定すると、継承した設定を上書きして新しい曲線を使えます。
 
@@ -163,7 +181,7 @@ CSS の `filter` プロパティで要素に SVG フィルターを適用しま�
 画像の例の後に `<script type="module">` タグを追加し、その中に次のコードを記述します。レンズが `x = 120` の位置に移動します。画像をダブルクリックするとレンズが消えます。
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

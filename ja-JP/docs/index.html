@@ -48,8 +48,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=contours-18">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-19">
-<script type="module" src="/assets/site.js?v=contours-19"></script>
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-20">
+<script type="module" src="/assets/site.js?v=contours-20"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">インストール</span></h2>
       <p data-i18n="docs.load">圧縮版の <code>components.min.js</code> または非圧縮版の <code>components.js</code> のどちらか一方をページで一度読み込むと、すべての <code>lg-*</code> 要素が自動で有効になります。</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"><\/script>
       </script>
-      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=contours-19" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> と <a href="/lib/components.js?v=contours-19" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
+      <p data-i18n="docs.self">自分で配信するには、エンジンを含む <a href="/lib/components.min.js?v=contours-20" download>components.min.js</a> をダウンロードします。非圧縮版を使う場合は、<a href="/lib/liquid-glass.js?v=contours-20" download>liquid-glass.js</a> と <a href="/lib/components.js?v=contours-20" download>components.js</a> を同じフォルダーに保存し、<code>components.js</code> を読み込みます。配信版はクロスオリジンでの読み込みにも対応しています。</p>
       <p data-i18n="docs.engine">エンジンだけ使う場合は <code>liquid-glass.js</code> から <code>createGlass</code> を読み込み、<a href="#api">コア API</a> を参照してください。</p>
       <p data-i18n="docs.types"><a href="/lib/components.d.ts">コンポーネント</a>、<a href="/lib/liquid-glass.d.ts">コア API</a>、<a href="/lib/glass-webgl.d.ts">WebGL レンダラー</a>の TypeScript 型定義を参照できます。</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -296,11 +296,27 @@ createApp(App).mount('#app');
         <li><strong data-i18n="docs.navigationBars">ナビゲーションとツールバー</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
         <li><strong data-i18n="docs.panel">パネル</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
       </ul>
-      <p data-i18n="docs.shapeParts">ほかの 40 個のコンポーネントでは、特定の部分にこの曲線を使います。例えば、<code>lg-sheet</code> は上の 2 つの角だけを丸め、<code>lg-split-button</code> は両端を丸めても区切り線は直線のままです。合計 52 個のコンポーネントで角の形を切り替えられます。</p>
+      <p data-i18n="docs.shapeParts">ほかの 50 個のコンポーネントでは、特定の部分にこの曲線を使います。例えば、<code>lg-sheet</code> は上の 2 つの角だけを丸め、<code>lg-split-button</code> は両端を丸めても区切り線は直線のままです。全 68 個のうち 62 個で角の形を切り替えられます。</p>
       <details>
-        <summary data-i18n="docs.shapeKept">元の形を保つ 16 個のコンポーネント</summary>
-        <p><a href="#badge"><code>lg-badge</code></a>, <a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#counter"><code>lg-counter</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#morph"><code>lg-morph</code></a>, <a href="#page-control"><code>lg-page-control</code></a>, <a href="#pin-input"><code>lg-pin-input</code></a>, <a href="#progress"><code>lg-progress</code></a>, <a href="#pull-refresh"><code>lg-pull-refresh</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a>, <a href="#spotlight"><code>lg-spotlight</code></a>, <a href="#text-magnifier"><code>lg-text-magnifier</code></a>, <a href="#transform-box"><code>lg-transform-box</code></a></p>
+        <summary data-i18n="docs.shapeExamples">10 個のコンポーネントで曲線が適用される部分</summary>
+        <ul>
+          <li><a href="#page-control"><code>lg-page-control</code></a> · <span data-i18n="docs.shape-page-control">ページの目印とページ数を囲む枠</span></li>
+          <li><a href="#pull-refresh"><code>lg-pull-refresh</code></a> · <span data-i18n="docs.shape-pull-refresh">リストのパネルと更新ボタン</span></li>
+          <li><a href="#morph"><code>lg-morph</code></a> · <span data-i18n="docs.shape-morph">閉じた状態のボタンと展開時のツールバー</span></li>
+          <li><a href="#counter"><code>lg-counter</code></a> · <span data-i18n="docs.shape-counter">スクロールする数字を囲む枠</span></li>
+          <li><a href="#progress"><code>lg-progress</code></a> · <span data-i18n="docs.shape-progress">トラックと進捗バー。進捗がわずかでも両端の曲線を保ちます。</span></li>
+          <li><a href="#badge"><code>lg-badge</code></a> · <span data-i18n="docs.shape-badge">数字のバッジのみ。ドットの形は変わりません。</span></li>
+          <li><a href="#pin-input"><code>lg-pin-input</code></a> · <span data-i18n="docs.shape-pin-input">各桁の入力欄と移動するフォーカス枠</span></li>
+          <li><a href="#spotlight"><code>lg-spotlight</code></a> · <span data-i18n="docs.shape-spotlight">ガイドパネルと閉じるボタン。切り抜きは対象に合わせて動きます。</span></li>
+          <li><a href="#text-magnifier"><code>lg-text-magnifier</code></a> · <span data-i18n="docs.shape-text-magnifier">レンズの枠と拡大したテキストの表示領域</span></li>
+          <li><a href="#transform-box"><code>lg-transform-box</code></a> · <span data-i18n="docs.shape-transform-box">外側のパネルと表示領域。選択枠とハンドルの形は変わりません。</span></li>
+        </ul>
       </details>
+      <details>
+        <summary data-i18n="docs.shapeKept">元の形を保つ 6 個のコンポーネント</summary>
+        <p><a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a></p>
+      </details>
+      <p data-i18n="docs.shapeFallback">超楕円をネイティブにサポートしていないブラウザでは、装飾レイヤーを多角形に切り抜いて曲線を再現します。</p>
       <p data-i18n="docs.shapeOverride">コンポーネントまたは祖先要素に <code>data-lg-shape="classic"</code> を指定すると、従来の角の形に戻ります。子孫要素に <code>data-lg-shape="soft"</code> を指定すると、継承した設定を上書きして新しい曲線を使えます。</p>
       <script type="text/plain" data-code="html">
 <div data-lg-shape="classic">
@@ -1949,7 +1965,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-19';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-20';
 
 toast("「写真」に保存しました", { icon: 'check' });
 
@@ -2045,7 +2061,7 @@ if (stage) toast("新着メッセージ", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> は要素自体のピクセルをずらすレンズを追加します。レンズの移動時には変位マップを再利用します。形状や光学設定を変更すると、新しいマップが必要になる場合があります。</p>
       <p data-i18n="docs.spring">この例では <code>.card</code> 上のレンズの幅をアニメーションで変えます。カードを削除するときは、<code>press.stop()</code>、<code>glass.destroy()</code> の順に呼び出してください。</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -2078,9 +2094,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js?v=contours-18">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
+      <p data-i18n="docs.webgl">再生中の <code>&lt;video&gt;</code> やキャンバスの内容に屈折効果を加えるには、<a href="/lib/glass-webgl.js?v=contours-20">glass-webgl.js</a> を使います。SVG 版と同じ変位マップでレンズを WebGL に描画します。映像が引き伸ばされないよう、出力キャンバスの縦横比を入力に合わせてください。</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-18';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-20';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2163,8 +2179,8 @@ done
       <a href="./" data-i18n="nav.docs">ドキュメント</a>
       <a href="../#playground" data-i18n="nav.playground">実験室</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-19">components.js</a>
-      <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-20">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-20">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

@@ -17,7 +17,7 @@ Enregistrez cet exemple dans un fichier HTML et ouvrez-le dans votre navigateur.
 <html lang="fr-FR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -141,14 +141,32 @@ Par défaut, ces 12 composants adoptent des angles plus doux en forme de superel
 - Navigation et barres d’outils (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - Panneau (K = 1.46) · `lg-panel`
 
-40 autres composants appliquent ces courbes à certaines parties seulement. Par exemple, `lg-sheet` adoucit uniquement les angles supérieurs et `lg-split-button` arrondit les extrémités en gardant le trait de séparation droit. Au total, 52 composants proposent les deux styles.
+50 autres composants appliquent ces courbes à certaines parties seulement. Par exemple, `lg-sheet` adoucit uniquement les angles supérieurs et `lg-split-button` arrondit les extrémités en gardant le trait de séparation droit. Au total, 62 composants sur 68 proposent les deux styles.
 
 <details>
-<summary>16 composants qui conservent leur forme initiale</summary>
+<summary>Parties concernées dans 10 composants</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/fr-FR/docs/#page-control) — Cadre autour des repères et du numéro de page
+- [`lg-pull-refresh`](https://liquidglass.dev/fr-FR/docs/#pull-refresh) — Panneau de la liste et bouton d’actualisation
+- [`lg-morph`](https://liquidglass.dev/fr-FR/docs/#morph) — Bouton en mode réduit et barre d’outils en mode déployé
+- [`lg-counter`](https://liquidglass.dev/fr-FR/docs/#counter) — Cadre autour des chiffres défilants
+- [`lg-progress`](https://liquidglass.dev/fr-FR/docs/#progress) — Piste et barre de progression. Même très courte, la barre garde ses extrémités arrondies.
+- [`lg-badge`](https://liquidglass.dev/fr-FR/docs/#badge) — Badge numérique uniquement. Le point d’état conserve sa forme.
+- [`lg-pin-input`](https://liquidglass.dev/fr-FR/docs/#pin-input) — Cases des chiffres et cadre qui suit le focus
+- [`lg-spotlight`](https://liquidglass.dev/fr-FR/docs/#spotlight) — Panneau d’aide et bouton de fermeture. La découpe suit la cible.
+- [`lg-text-magnifier`](https://liquidglass.dev/fr-FR/docs/#text-magnifier) — Cadre de la loupe et zone d’affichage du texte agrandi
+- [`lg-transform-box`](https://liquidglass.dev/fr-FR/docs/#transform-box) — Panneau extérieur et zone d’affichage. Le cadre de sélection et les poignées conservent leur forme.
 
 </details>
+
+<details>
+<summary>6 composants qui conservent leur forme initiale</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+Les navigateurs qui ne gèrent pas les superellipses en mode natif découpent les calques décoratifs à l’aide de polygones pour reproduire la courbe.
 
 Appliquez `data-lg-shape="classic"` au composant ou à un élément ancêtre pour rétablir les angles d’origine. Sur un descendant, `data-lg-shape="soft"` remplace le réglage hérité par la nouvelle courbe.
 
@@ -163,7 +181,7 @@ La propriété CSS `filter` applique un filtre SVG à l’élément. La primitiv
 Placez ce code dans un bloc `<script type="module">` après l’exemple de la photo. La lentille se déplace jusqu’à `x = 120`. Double-cliquez sur la photo pour la retirer.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

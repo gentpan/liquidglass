@@ -13,9 +13,9 @@
  *
  * Toast icons are from Lucide (ISC license).
  */
-import { DEFAULTS, createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js?v=contours-18';
+import { DEFAULTS, createGlass, createSpring, engine, reducedMotion, renderLensMap } from './liquid-glass.js?v=contours-20';
 
-export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js?v=contours-18';
+export { createGlass, createSpring, renderLensMap, engine, DEFAULTS } from './liquid-glass.js?v=contours-20';
 
 /* ------------------------------------------------------------------------------------------------ */
 /* Styles                                                                                             */
@@ -217,7 +217,7 @@ lg-navbar > a { -webkit-user-drag: none; }
 [data-lg-ink="light"] { --lg-on-glass: white; --lg-tint: rgb(0 0 0 / 45%); }
 [data-lg-ink] > .lg-surface .lg-surface__tint { transition: background-color .22s; }
 
-/* New controls use a native continuous corner where available, square elsewhere. */
+/* Profiled controls also get a polygonal clip when native curves are missing. */
 :is(lg-action-button,lg-slide-confirm,lg-sheet,lg-popover), .lg-task, .lg-task *, .lg-overlay, .lg-overlay * { box-sizing: border-box; }
 .lg-contour, lg-segmented:not(.squircle), lg-segmented:not(.squircle) .lg-seg__option,
 lg-navbar:not(.squircle) > :is(button,a), .lg-button__el:not(.squircle) { border-radius: 0; }
@@ -485,6 +485,7 @@ lg-text-magnifier[for]:not([hidden]) { display: contents; }
 }
 .lg-mag__view {
   position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
   mask-image: linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
 }
 .lg-mag__strip { position: absolute; left: 50%; top: 50%; width: max-content; line-height: 1.3; transform-origin: left center; }
@@ -501,34 +502,34 @@ lg-text-magnifier[for]:not([hidden]) { display: contents; }
 }
 
 lg-morph:not([hidden]) {
-  display: inline-grid; grid-template-columns: minmax(0,1fr); vertical-align: middle;
+  position: relative; isolation: isolate; display: inline-grid; grid-template-columns: minmax(0,1fr); vertical-align: middle;
   max-width: 100%; min-width: 0; color: var(--lg-text); --lg-corner: 22px;
 }
 lg-morph[disabled] { opacity: .55; }
-.lg-morph__frame { position: relative; isolation: isolate; min-width: 0; transform-origin: 0 0; }
+.lg-morph__frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 .lg-morph__frame > .lg-surface .lg-surface__tint {
   background: color-mix(in srgb,var(--lg-surface) 80%,transparent);
   box-shadow: inset 0 0 0 1px rgb(128 128 128 / 19%);
 }
-.lg-morph__frame > [hidden] { display: none; }
+lg-morph > [hidden] { display: none; }
 .lg-morph__body:not([hidden]) {
   position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   padding: 5px; gap: 4px; box-sizing: border-box; overflow-wrap: anywhere;
 }
-.lg-morph__frame > button, .lg-morph__body > :is(button,a) {
+lg-morph > button[slot="trigger"], .lg-morph__body > :is(button,a) {
   position: relative; box-sizing: border-box; min-height: 44px; max-width: 100%;
   padding: 8px 14px; color: inherit; background: transparent; border: 0; border-radius: 0;
   font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; overflow-wrap: anywhere;
 }
-.lg-morph__frame > button { min-height: 48px; padding-inline: 20px; width: 100%; }
+lg-morph > button[slot="trigger"] { min-height: 48px; padding-inline: 20px; width: 100%; }
 .lg-morph__body > a:not([hidden]) { display: inline-flex; align-items: center; }
-.lg-morph__frame > button:enabled:hover, .lg-morph__body > :is(button:enabled,a):hover { background: var(--lg-on); color: white; }
+lg-morph > button[slot="trigger"]:enabled:hover, .lg-morph__body > :is(button:enabled,a):hover { background: var(--lg-on); color: white; }
 .lg-morph__body > :disabled { cursor: default; opacity: .55; }
-.lg-morph__frame > button:disabled { cursor: default; }
-.lg-morph__frame > button:focus-visible, .lg-morph__body > :is(button,a):focus-visible,
+lg-morph > button[slot="trigger"]:disabled { cursor: default; }
+lg-morph > button[slot="trigger"]:focus-visible, .lg-morph__body > :is(button,a):focus-visible,
 .lg-morph__body:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: -2px; }
 @supports (corner-shape: squircle) {
-  .lg-morph__frame > button { border-radius: var(--lg-corner); corner-shape: squircle; }
+  lg-morph > button[slot="trigger"] { border-radius: var(--lg-corner); corner-shape: squircle; }
   .lg-morph__body > :is(button,a) { border-radius: 16px; corner-shape: squircle; }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -623,7 +624,11 @@ lg-page-control > .lg-surface .lg-surface__tint {
 .lg-pages__dots > [data-active]::after {
   background: var(--lg-on); opacity: 1; scale: 1.48; box-shadow: inset 0 1px 1px rgb(255 255 255 / .42);
 }
-.lg-pages__status { position: relative; flex: none; font: 600 13px/1.3 system-ui; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lg-pages__status { position: relative; flex: none; font: 600 13px/1.3 system-ui; font-variant-numeric: tabular-nums;
+  white-space: nowrap; text-align: end; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+/* The final page is the widest tabular label. Measure it with the live font
+   so dragging across a digit boundary never moves the dots under the pointer. */
+.lg-pages__status::before { content: attr(data-limit); display: block; height: 0; visibility: hidden; }
 @supports (corner-shape: squircle) {
   .lg-pages__dots > span::after { corner-shape: squircle; border-radius: 50%; }
 }
@@ -910,7 +915,10 @@ lg-speed-dial[open] .lg-dial__plus { rotate: 45deg; }
 .lg-dial__menu > :is(button,a):not(:disabled):hover { color: white; }
 .lg-dial__text { position: relative; min-width: 0; }
 lg-glass-group:not([hidden]) { flex-wrap: wrap; gap: var(--lg-group-gap,8px); --lg-corner: 0px; }
-lg-glass-group > .lg-surface { mask-size: 100% 100%; mask-repeat: no-repeat; mask-image: linear-gradient(transparent,transparent); }
+lg-glass-group > .lg-surface {
+  -webkit-mask: linear-gradient(transparent,transparent) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(transparent,transparent) 0 0 / 100% 100% no-repeat;
+}
 lg-glass-group > .lg-surface .lg-surface__tint { box-shadow: none; }
 lg-glass-group > .lg-surface .lg-surface__shadow { box-shadow: none; }
 lg-glass-group > :not(.lg-surface) { position: relative; }
@@ -975,10 +983,10 @@ lg-tooltip { display: contents; }
   --lg-corner: 15px; box-shadow: var(--lg-shadow-2); z-index: 1002; text-align: start; }
 .lg-tip__text { position: relative; }
 lg-spinner:not([hidden]) { display: inline-grid; vertical-align: middle; position: relative; isolation: isolate; width: var(--lg-spinner-size,48px); aspect-ratio: 1; --lg-corner: calc(var(--lg-spinner-size,48px) * .4); }
-.lg-spinner__ring { position: absolute; inset: 18%; padding: max(2px,calc(var(--lg-spinner-size,48px) * .07)); overflow: hidden; isolation: isolate; transform: translateZ(0);
-  clip-path: polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,11% 11%,89% 11%,89% 89%,11% 89%,11% 11%); }
+.lg-spinner__ring { position: absolute; inset: 18%; --_lg-stroke: max(2px,calc(var(--lg-spinner-size,48px) * .07));
+  padding: var(--_lg-stroke); overflow: hidden; isolation: isolate; transform: translateZ(0); }
 .lg-spinner__ring::before { content: ''; position: absolute; inset: -50%; background: conic-gradient(from 60deg,transparent,var(--lg-on) 68% 93%,white 97%,transparent); }
-@supports (corner-shape: squircle) {
+@supports (corner-shape: superellipse(1.16)) {
   .lg-radio__row::before { border-radius: 6px; corner-shape: squircle; }
   .lg-spinner__ring { border-radius: 50%; corner-shape: squircle; clip-path: none;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
@@ -1046,13 +1054,15 @@ lg-scroll-area[edge-blur]::before, lg-scroll-area[edge-blur]::after {
 }
 lg-scroll-area[edge-blur]::before {
   top: 0; height: min(var(--lg-fade),var(--lg-top,0px)); margin-bottom: calc(-1 * min(var(--lg-fade),var(--lg-top,0px)));
+  -webkit-mask-image: linear-gradient(black,transparent);
   mask-image: linear-gradient(black,transparent);
 }
 lg-scroll-area[edge-blur]::after {
   bottom: 0; height: min(var(--lg-fade),var(--lg-bottom,0px)); margin-top: calc(-1 * min(var(--lg-fade),var(--lg-bottom,0px)));
+  -webkit-mask-image: linear-gradient(transparent,black);
   mask-image: linear-gradient(transparent,black);
 }
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   lg-scroll-area { -webkit-mask-image: none; mask-image: none; }
   lg-scroll-area[edge-blur]::before, lg-scroll-area[edge-blur]::after { display: none; }
 }
@@ -1078,7 +1088,7 @@ lg-stepper > :disabled { opacity: .45; cursor: default; }
 lg-stepper > :focus-visible, lg-scroll-area:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: -2px; }
 lg-progress:not([hidden]) { display: block; position: relative; isolation: isolate; height: var(--lg-progress-height,14px); width: 100%; --lg-corner: 8px; }
 .lg-progress__track { position: absolute; inset: 2px; overflow: hidden; background: color-mix(in srgb, var(--lg-track) 65%, transparent); }
-.lg-progress__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--_lg-fill,100%); background: var(--lg-on); overflow: hidden; }
+.lg-progress__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(100% * var(--_lg-fill,1)); background: var(--lg-on); overflow: hidden; }
 .lg-progress__fill::after { content: ''; position: absolute; inset: 0; opacity: var(--lg-glint); background: linear-gradient(110deg,transparent 65%,white 95%,transparent); }
 lg-progress:not([value]) .lg-progress__fill { width: 40%; inset-inline-start: 30%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1927,6 +1937,32 @@ lg-panel { --_lg-size: calc(24px + var(--_lg-soft)*10px); }
     content: ""; position: absolute; inset: 0; background: black; clip-path: polygon(var(--_lg-points));
   }
   .lg-profile.lg-lens-shadow { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 14%)); }
+  /* A clipped rectangular inset shadow loses its corners. Use the same
+     outline on both sides of the stroke, including the spinner's hole. */
+  .lg-spinner__ring { clip-path: var(--_lg-ring); }
+  .lg-pages__dots > span::after { clip-path: polygon(var(--_lg-points)); }
+  /* A clipped fallback popover can lose its backdrop blur. Keep the
+     target's label from showing through the guide's instructions. */
+  .lg-spot__panel > .lg-surface:has(.lg-surface__glass--fallback) .lg-surface__tint { background: var(--lg-surface); }
+  lg-checkbox:not([data-on]) .lg-check__box .lg-surface__tint { --_lg-stroke: 1.5px; box-shadow: none; }
+  .lg-verify__digit { --_lg-stroke: 1px; --_lg-cap: var(--_lg-cell-cap,26px); box-shadow: none; }
+  .lg-verify__digit[data-current],.lg-verify .lg-choice-glass .lg-surface__tint { --_lg-stroke: 2px; box-shadow: none; }
+  lg-checkbox:not([data-on]) .lg-check__box .lg-surface__tint::after,
+  .lg-verify__digit::before,.lg-verify .lg-choice-glass .lg-surface__tint::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; clip-path: var(--_lg-ring); background: currentColor;
+  }
+  .lg-verify__digit::before { background: rgb(0 0 0 / .21); }
+  .lg-verify__digit[data-current]::before,.lg-verify .lg-choice-glass .lg-surface__tint::before { background: var(--lg-on); }
+  :is(.lg-spot__exit,lg-morph > [slot=trigger],.lg-morph__body > :is(button,a)):focus-visible {
+    --_lg-stroke: 2px; position: relative; outline-color: transparent;
+  }
+  :is(.lg-spot__exit,lg-morph > [slot=trigger],.lg-morph__body > :is(button,a)):focus-visible::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; clip-path: var(--_lg-ring); background: var(--lg-focus);
+  }
+  /* The fill can be shorter than the track is tall, especially near 0%. */
+  .lg-progress__track { container-type: size; --_lg-cap: max(0px,calc(var(--lg-progress-height,14px)/2 - 2px)); }
+  .lg-progress__fill { --_lg-cap: min(50cqh,calc(50cqw * var(--_lg-fill,1))); }
+  lg-progress:not([value]) .lg-progress__fill { --_lg-cap: min(50cqh,20cqw); }
   lg-segmented .lg-seg__option:focus-visible,lg-search .lg-field__clear:focus-visible,
   lg-search .lg-field__scope:focus-visible { outline-offset: -4px; }
   :is(lg-switch,lg-slider,lg-range-slider) input:focus-visible ~ .lg-thumb { outline: 2px solid var(--lg-focus); outline-offset: -6px; }
@@ -1944,7 +1980,9 @@ const shapedControls = [
   'lg-tooltip,lg-context-menu,lg-stepper,lg-datepicker,lg-accordion,lg-input,lg-select',
   'lg-dialog,lg-slide-confirm,lg-sheet,lg-popover,lg-sidebar,lg-speed-dial,lg-menubar',
   'lg-menu,lg-toast,lg-reorder-list,lg-command-palette,lg-image-viewer,lg-control-center,lg-media-controls',
-  'lg-notification-stack',
+  'lg-notification-stack,lg-page-control,lg-counter,lg-pull-refresh,lg-progress,lg-morph',
+  'lg-badge,lg-pin-input,lg-spotlight,.lg-mag__lens,lg-transform-box',
+  'lg-checkbox,lg-spinner,lg-dial',
 ].join(',');
 
 function profileStyles() {
@@ -2050,9 +2088,33 @@ function profileStyles() {
   part('bar',surface('.lg-view__bar,.lg-media'),5);
   part('small','.lg-view__bar > button,.lg-media > .lg-media__play',6,true);
   part('panel',surface('.lg-notes__card')+',.lg-notes__row,.lg-notes__rows',5);
+  // Change only the surrounding glass. The page markers, rolling glyphs,
+  // selection handles and the spotlight's target keep their own geometry.
+  part('bar',surface('lg-counter,lg-page-control'),4);
+  part('panel',surface('lg-pull-refresh,lg-transform-box,.lg-spot__panel'),6);
+  part('panel','.lg-tx__stage',6,true);
+  part('small',surface('lg-pull-refresh > .lg-pull__button'),4);
+  part('small','lg-spotlight .lg-spot__exit',6,true);
+  part('small',surface('lg-morph:not([open]) > .lg-morph__frame'),2);
+  part('small','lg-morph > button[slot="trigger"]',2,true);
+  part('bar',surface('lg-morph[open] > .lg-morph__frame'),1);
+  part('small','.lg-morph__body > :is(button,a)',4,true,'16px');
+  part('small',surface('lg-progress'),0);
+  part('small','.lg-progress__track,.lg-progress__fill',0,true);
+  part('small',surface('lg-badge:not([dot])'),2);
+  part('rest',surface('lg-badge[dot]'),0);
+  part('bar','.lg-verify__digit',1,true);
+  part('bar',layers('.lg-verify > .lg-choice-glass'),1);
+  part('bar',surface('.lg-mag__lens'),6);
+  part('bar','.lg-mag__view',6,true);
+  // Preserve the original K=2 outlines in either preset.
+  part('rest',surface('.lg-check__box,lg-spinner'),0);
   if (!native) {
+    part('rest',layers('lg-dial'),0,false,'var(--_lg-cap,0px)');
+    part('rest','.lg-pages__dots > span',0,false,'4px');
+    part('rest','.lg-spinner__ring',0,false,'var(--lg-spinner-size,48px) * .32');
     painted.push('.lg-dial__trigger','.lg-swipe__actions','.lg-notes__row','.lg-sub__panel','.lg-tip','.lg-menu__trigger',
-      ':is(lg-dialog,lg-command-palette,lg-context-menu) > .lg-overlay');
+      ':is(lg-dialog,lg-command-palette,lg-context-menu) > .lg-overlay','.lg-spot__panel');
     const selector = ':root :is('+painted.join(',')+')';
     styles += selector+'{clip-path:polygon(var(--_lg-points));}'+selector+':focus-visible{outline-offset:-3px;}';
   }
@@ -2071,20 +2133,30 @@ function profileStyles() {
       // Square, non-interactive frames are clipped instead of placing a
       // mask over the entire component (which could cut off focus/dropdowns).
       styles += '--_lg-r:min(var(--_lg-size),var(--_lg-cap,9999px));';
-      const axis = (i,flip) => {
+      const axis = (i,flip,inset) => {
         // Standalone decorations (e.g. a one-character tooltip) have no
         // place() pass. Limit each axis there to avoid crossing corners.
         const r = 'min(50%,var(--_lg-r))';
-        const v = i===0 ? '0px' : i===8 ? r : r+' * var(--_lg-'+name+i+')';
-        return 'calc('+(flip?'100% - ':'')+v+')';
+        const start = inset ? 'min(var(--_lg-stroke),'+r+')' : '0px';
+        const v = i===0 ? start : i===8 ? r :
+          (inset ? start+' + ('+r+' - '+start+')' : r)+' * var(--_lg-'+name+i+')';
+        return flip ? 'calc(100% - ('+v+'))' : 'calc('+v+')';
       };
-      const points = [];
-      for (let q=0;q<4;q++) for (let i=0;i<=8;i++) {
+      const outline = inset => Array.from({length:36},(_,index)=>{
+        const q = Math.floor(index/9), i = index%9;
         const j = q%2===0 ? i : 8-i;
-        points.push(axis(j,q===1||q===2)+' '+axis(8-j,q>=2));
-      }
+        return axis(j,q===1||q===2,inset)+' '+axis(8-j,q>=2,inset);
+      });
+      const points = outline(false);
       if (name==='bar') styles += '--_lg-top-points:'+points.slice(0,18).join(',')+',100% 100%,0 100%;';
       styles += '--_lg-points:'+points.concat(points[0]).join(',')+';border-radius:0;}';
+      if (name==='bar' || name==='rest' || name==='small') {
+        const inner = outline(true);
+        const rings = name==='small' ? '.lg-spot__exit,lg-morph > [slot=trigger],.lg-morph__body > :is(button,a)' :
+          name==='bar' ? '.lg-verify__digit,.lg-verify .lg-choice-glass .lg-surface__tint' :
+          '.lg-spinner__ring,lg-checkbox:not([data-on]) .lg-check__box .lg-surface__tint';
+        styles += rings+'{--_lg-ring:polygon(evenodd,var(--_lg-points),'+inner.concat(inner[0]).join(',')+');}';
+      }
     }
   }
   return styles;
@@ -2102,7 +2174,11 @@ function framedGlass(target, options) {
 function observeProfiles() {
   const observer = new MutationObserver(records => {
     const frames = new Set();
-    for (const {target} of records) {
+    for (const {target,attributeName} of records) {
+      // A magnifier floats under body, outside its component's inheritance tree.
+      if (attributeName==='data-lg-shape') {
+        for (const m of openMagnifiers) if (target.contains(m)) m.syncShape();
+      }
       for (const frame of target.querySelectorAll('.lg-corner.lg-profile,.lg-carousel__view.lg-profile')) frames.add(frame);
     }
     for (const frame of frames) profiledGlass.get(frame)?.flush();
@@ -2980,15 +3056,18 @@ class Surface {
     const w = Math.max(1, W + d.w);
     const h = Math.max(1, H + d.h);
     const r = Math.min(this.radius, w / 2, h / 2);
-    const mapWidth = W + (d.mapExtra ?? 0);
-    const mapR = Math.min(this.radius, mapWidth / 2, H / 2);
-    const key = `${x}|${y}|${w}|${h}|${r}|${W}|${H}|${mapR}|${mapWidth}`;
+    // A shared-element transition animates real layout dimensions while
+    // reusing one optical map for the destination.
+    const mapWidth = this.mapSize?.width ?? W + (d.mapExtra ?? 0);
+    const mapHeight = this.mapSize?.height ?? H;
+    const mapR = Math.min(this.radius, mapWidth / 2, mapHeight / 2);
+    const key = `${x}|${y}|${w}|${h}|${r}|${W}|${H}|${mapR}|${mapWidth}|${mapHeight}`;
     if (key !== this.lastKey) {
       this.lastKey = key;
       place(this.shadow, x, y, w, h, r);
       place(this.tint, x, y, w, h, r);
       if (this.corner) positionFrame(this.corner, x, y, w, h, W + 2 * this.bleed, H + 2 * this.bleed);
-      const geometry = { width: w, height: h, radius: r, mapWidth, mapHeight: H, mapRadius: mapR };
+      const geometry = { width: w, height: h, radius: r, mapWidth, mapHeight, mapRadius: mapR };
       if (!this.corner && this.mode !== 'copy') {
         place(this.layer, x, y, w, h, r);
         this.glass?.update(geometry);
@@ -4619,9 +4698,13 @@ class LgLens extends LgElement {
       this.render();
     }, { stiffness: 600, damping: 36 });
     const follow = (e, immediate) => {
-      const r = this.getBoundingClientRect();
-      this.xs.set(e.clientX - r.left, { immediate });
-      this.ys.set(e.clientY - r.top, { immediate });
+      // Pointer coordinates are in viewport pixels, even when a parent
+      // scales or rotates the preview. The lens uses content coordinates.
+      const box = localBox(this, new Map());
+      if (!box) return;
+      const point = box.matrix.inverse().transformPoint({x:e.clientX,y:e.clientY});
+      this.xs.set(point.x - this.clientLeft, { immediate });
+      this.ys.set(point.y - this.clientTop, { immediate });
     };
     this.addEventListener('pointermove', (e) => follow(e, false));
     this.addEventListener('pointerdown', (e) => {
@@ -4629,12 +4712,13 @@ class LgLens extends LgElement {
       follow(e, false);
     });
     this.addEventListener('pointerup', () => this.ps.set(0));
-    const release = () => {
+    const release = this.release = () => {
       this.ps.set(0);
       this.goHome();
     };
     this.addEventListener('pointerleave', release);
     this.addEventListener('pointercancel', release);
+    this.addEventListener('lostpointercapture', release);
   }
 
   attach() {
@@ -4642,10 +4726,12 @@ class LgLens extends LgElement {
     this.glass = createGlass(this.content, { ...optics(this, { refraction: 26, bezel: 0.6, curvature: 4, chroma: 0.15, specular: 0.5, specularWidth: 2 }), radius: radiusOf(this, r) });
     this.observer = new ResizeObserver(() => this.goHome(true));
     this.observer.observe(this);
+    window.addEventListener('blur', this.release);
     this.goHome(true);
   }
 
   detach() {
+    window.removeEventListener('blur', this.release);
     this.glass?.destroy();
     this.glass = null;
     this.ps.set(0, { immediate: true });
@@ -6705,8 +6791,10 @@ class LgScrollArea extends LgElement {
     if (this.hasAttribute('label')) this.setAttribute('aria-label', this.getAttribute('label'));
     if (this.hasAttribute('aria-label') && !this.hasAttribute('role')) this.setAttribute('role', 'region');
     this.refresh = () => {
-      const top = Math.max(0, this.scrollTop);
-      const bottom = Math.max(0, this.scrollHeight - this.clientHeight - top);
+      // WebKit reports overscroll outside the actual scroll range.
+      const range = Math.max(0, this.scrollHeight - this.clientHeight);
+      const top = clamp(this.scrollTop, 0, range);
+      const bottom = range - top;
       this.style.setProperty('--lg-top', (top < 1 ? 0 : top) + 'px');
       this.style.setProperty('--lg-bottom', (bottom < 1 ? 0 : bottom) + 'px');
     };
@@ -7001,7 +7089,7 @@ class LgProgress extends LgElement {
     this.surface = new Surface(this, { bleed: 0, optics: optics(this, { refraction: 4, blur: 2, bezel: .6 }) });
     this.motion = createSpring(0, (v, velocity) => {
       // Resize the fill so its end curves keep their aspect ratio at low values.
-      this.fill.style.setProperty('--_lg-fill', clamp(v, 0, 1) * 100 + '%');
+      this.fill.style.setProperty('--_lg-fill', clamp(v, 0, 1));
       this.fill.style.setProperty('--lg-glint', Math.min(1, .4 + Math.abs(velocity) / 5));
     }, { stiffness: 250, damping: 30 });
     this.attributeChangedCallback();
@@ -8103,7 +8191,7 @@ class LgGlassGroup extends LgElement {
       if (child === this.surface.root || child.hidden) continue;
       const box = child.getBoundingClientRect();
       if (!box.width || !box.height) continue;
-      if (child.getAnimations().some(a => running(a) && a.effect?.getKeyframes().some(frame =>
+      if (child.getAnimations?.().some(a => running(a) && a.effect?.getKeyframes?.().some(frame =>
         'transform' in frame || 'scale' in frame || 'translate' in frame || 'rotate' in frame))) moving = true;
       bounds.push([child,box]);
       const shape = localBox(child,transforms,box);
@@ -8136,7 +8224,8 @@ class LgGlassGroup extends LgElement {
       // Non-Chromium backdrop mode still needs the same continuous outline.
       const scale = Math.min(1, 1536 / Math.max(width,height), Math.sqrt(131072 / (width * height)));
       const { canvas } = renderLensMap({ width, height, contours, mergeDistance, cutouts:this.surface.optics.cutouts }, scale);
-      this.surface.root.style.maskImage = 'url("' + canvas.toDataURL() + '")';
+      const style = this.surface.root.style;
+      style.setProperty('maskImage' in style ? 'mask-image' : '-webkit-mask-image','url("' + canvas.toDataURL() + '")');
     }
   }
   attach() {
@@ -8706,6 +8795,7 @@ class LgPageControl extends LgElement {
     this.carousel = target instanceof LgCarousel && target.slides ? target : null;
     this.carousel?.addEventListener('change',this.onCarousel);
     const n = this.total = this.carousel?.slides.length ?? this.readCount();
+    this.status.dataset.limit = n + ' / ' + n;
     const limit = clamp(Math.floor(Number(this.getAttribute('max-visible')) || 7),3,11);
     this.visible = Math.min(n,limit);
     if (this.dots.childElementCount !== this.visible)
@@ -9457,6 +9547,11 @@ class LgTextMagnifier extends LgElement {
   set disabled(on) { this.toggleAttribute('disabled',on); }
   get open() { return !!this.lens?.isConnected; }
   get zoom() { return clamp(Number(this.getAttribute('zoom')) || 1.8,1.2,3); }
+  syncShape() {
+    const source = this.closest('[data-lg-shape="classic"],[data-lg-shape="soft"]');
+    const preset = source?.dataset.lgShape ?? 'soft';
+    if (this.lens.dataset.lgShape !== preset) this.lens.dataset.lgShape = preset;
+  }
   set zoom(value) { if (Number.isFinite(value)) this.setAttribute('zoom',value); }
   get target() {
     const id = this.getAttribute('for');
@@ -9559,6 +9654,7 @@ class LgTextMagnifier extends LgElement {
     strip.style.whiteSpace = /^(pre|pre-wrap|break-spaces)$/.test(css.whiteSpace) ? 'pre' : 'nowrap';
     if (!this.open) {
       openMagnifiers.add(this);
+      this.syncShape();
       document.body.append(lens);
       lens.showPopover?.();
       this.observer.observe(target);
@@ -9630,7 +9726,7 @@ class LgMorph extends LgElement {
   toggle() { this.open = !this.open; }
 
   build() {
-    const frame = this.frame = el('div','lg-morph__frame');
+    const frame = this.frame = el('div','lg-morph__frame',{'aria-hidden':'true'});
     const body = this.body = el('div','lg-morph__body',{
       id:'lg-morph-' + ++overlayId,role:'group',tabindex:'-1',hidden:'',
     });
@@ -9643,8 +9739,9 @@ class LgMorph extends LgElement {
     trigger.setAttribute('aria-controls',body.id);
     body.append(...this.childNodes);
     prepareActions(body);
-    frame.append(trigger,body);
-    this.append(frame);
+    // The real controls set the destination layout immediately. Animate only
+    // the glass so the controls never stretch or wrap during a transition.
+    this.append(frame,trigger,body);
     this.surface = new Surface(frame,{owner:this,bleed:4,optics:optics(this,{blur:7,refraction:14,bezel:.32})});
     trigger.addEventListener('click',() => this.show());
     body.addEventListener('click',e => {
@@ -9655,9 +9752,12 @@ class LgMorph extends LgElement {
     });
   }
   cancelMotion() {
-    this.motion?.cancel();
+    if (!this.motion) return;
+    reducedMotion.removeEventListener('change',this.finishMotion);
+    this.motion.onfinish = this.motion.oncancel = null;
+    this.motion.cancel();
     this.fade?.cancel();
-    this.motion = this.fade = null;
+    this.motion = this.fade = this.finishMotion = this.surface.mapSize = null;
   }
   sync(interactive) {
     const {frame,body,trigger} = this;
@@ -9667,26 +9767,42 @@ class LgMorph extends LgElement {
     const open = this.open && !this.disabled;
     trigger.setAttribute('aria-expanded',String(open));
     if (body.hidden === !open) return;
-    const first = interactive && !reducedMotion.matches && frame.getBoundingClientRect();
+    const first = interactive && !reducedMotion.matches && localBox(frame,new Map());
     this.cancelMotion();
     trigger.hidden = open;
     body.hidden = !open;
     if (!interactive) return;
-    const last = frame.getBoundingClientRect();
-    this.surface.update();
-    if (first.width && first.height && last.width && last.height) {
-      const dx = (first.left-last.left)*frame.offsetWidth/last.width;
-      const dy = (first.top-last.top)*frame.offsetHeight/last.height;
-      const from = 'translate(' + dx + 'px,' + dy + 'px) scale(' + first.width/last.width + ',' + first.height/last.height + ')';
-      const motion = this.motion = frame.animate([{transform:from},{transform:'none'}],
-        {duration:open ? 360 : 280,easing:'cubic-bezier(.2,.8,.25,1.12)'});
-      this.fade = (open ? body : trigger).animate([{opacity:0},{opacity:1}],{duration:open ? 190 : 150});
-      motion.onfinish = () => {
-        if (this.motion !== motion) return;
-        this.motion = this.fade = null;
+    const bounds = first && frame.getBoundingClientRect();
+    const last = bounds && localBox(frame,new Map(),bounds);
+    if (first?.width && first.height && last?.width && last.height) {
+      const {e:x,f:y} = last.matrix.inverse().multiply(first.matrix);
+      const from = {left:x+'px',top:y+'px',width:first.width+'px',height:first.height+'px'};
+      // Leave room for the small spring overshoot and the optical bleed.
+      // A flush edge or a wrapping toolbar should settle without overshooting.
+      const room = Math.min(bounds.left,document.documentElement.clientWidth-bounds.right);
+      const bounce = room > this.surface.bleed + bounds.width*.03 && Math.abs(first.height-last.height) < 24;
+      const timing = {duration:open ? 360 : 280,easing:bounce ? 'cubic-bezier(.2,.8,.25,1.12)' : 'cubic-bezier(.2,.8,.25,1)'};
+      // The surface observer tracks the real frame edges on each resize.
+      // Keep one destination refraction map throughout, including reversals.
+      this.surface.mapSize = {width:frame.offsetWidth,height:frame.offsetHeight};
+      const motion = this.motion = frame.animate([from,{left:'0px',top:'0px',width:'100%',height:'100%'}],timing);
+      const fade = [{opacity:0},{opacity:1}];
+      // Reveal the toolbar inside the growing glass. The trigger owns its
+      // polygonal clip on fallback engines, including its hover background.
+      if (open) {
+        const inset = [y,last.width-x-first.width,last.height-y-first.height,x].map(n=>Math.max(0,n)+'px');
+        fade[0].clipPath = 'inset('+inset.join(' ')+')';
+        fade[1].clipPath = 'inset(0px)';
+      }
+      this.fade = (open ? body : trigger).animate(fade,timing);
+      this.finishMotion = motion.onfinish = motion.oncancel = () => {
+        this.cancelMotion();
         this.surface.update();
       };
+      reducedMotion.addEventListener('change',this.finishMotion);
     }
+    this.surface.update();
+    this.surface.glass?.flush();
     let focus = trigger;
     if (open) {
       const targets = [...body.querySelectorAll('button,a[href],input,select,textarea,[tabindex],[contenteditable]')]
@@ -9898,6 +10014,7 @@ class LgSpotlight extends LgElement {
     this.panel.style.maxWidth = Math.max(0,w-24)+'px';
     this.body.style.maxHeight = Math.max(44,(above ? top-y : y+h-bottom)-24)+'px';
     const p = this.panel.getBoundingClientRect();
+    if (usePolygon) this.panel.style.setProperty('--_lg-cap',Math.min(p.width,p.height)/2+'px');
     this.panel.style.left = clamp((left+right-p.width)/2,x+12,x+w-p.width-12)+'px';
     this.panel.style.top = clamp(above ? top-p.height-12 : bottom+12,y+12,y+h-p.height-12)+'px';
     if (this.surface.mode === 'copy') this.surface.update();
@@ -12347,6 +12464,7 @@ class LgPinInput extends LgElement {
   attach() {
     this.resize = new ResizeObserver(()=>{
       const step = this.length>1 ? this.cells[1].offsetLeft-this.cells[0].offsetLeft : this.row.offsetWidth;
+      if (usePolygon) this.row.style.setProperty('--_lg-cell-cap',this.cells[0].offsetWidth/2+'px');
       this.row.style.setProperty('--lg-step',step+'px');
       this.sync(true);
     });

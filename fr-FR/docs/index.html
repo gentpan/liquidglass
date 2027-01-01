@@ -48,8 +48,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=contours-18">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-19">
-<script type="module" src="/assets/site.js?v=contours-19"></script>
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-20">
+<script type="module" src="/assets/site.js?v=contours-20"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">Installation</span></h2>
       <p data-i18n="docs.load">Chargez une seule version par page, le fichier minifié <code>components.min.js</code> ou le fichier source <code>components.js</code>. Les deux activent automatiquement tous les éléments <code>lg-*</code>.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"><\/script>
       </script>
-      <p data-i18n="docs.self">Pour un hébergement local, téléchargez <a href="/lib/components.min.js?v=contours-19" download>components.min.js</a>. Il contient le moteur. Pour la version non minifiée, placez <a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a> et <a href="/lib/components.js?v=contours-19" download>components.js</a> dans le même dossier et importez <code>components.js</code>. Les fichiers hébergés sont aussi accessibles via CORS.</p>
+      <p data-i18n="docs.self">Pour un hébergement local, téléchargez <a href="/lib/components.min.js?v=contours-20" download>components.min.js</a>. Il contient le moteur. Pour la version non minifiée, placez <a href="/lib/liquid-glass.js?v=contours-20" download>liquid-glass.js</a> et <a href="/lib/components.js?v=contours-20" download>components.js</a> dans le même dossier et importez <code>components.js</code>. Les fichiers hébergés sont aussi accessibles via CORS.</p>
       <p data-i18n="docs.engine">Pour le moteur seul, importez <code>createGlass</code> depuis <code>liquid-glass.js</code> et consultez l’<a href="#api">API principale</a>.</p>
       <p data-i18n="docs.types">Consultez les déclarations de types TypeScript pour les <a href="/lib/components.d.ts">composants</a>, l’<a href="/lib/liquid-glass.d.ts">API principale</a> et le <a href="/lib/glass-webgl.d.ts">moteur de rendu WebGL</a>.</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -296,11 +296,27 @@ createApp(App).mount('#app');
         <li><strong data-i18n="docs.navigationBars">Navigation et barres d’outils</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
         <li><strong data-i18n="docs.panel">Panneau</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
       </ul>
-      <p data-i18n="docs.shapeParts">40 autres composants appliquent ces courbes à certaines parties seulement. Par exemple, <code>lg-sheet</code> adoucit uniquement les angles supérieurs et <code>lg-split-button</code> arrondit les extrémités en gardant le trait de séparation droit. Au total, 52 composants proposent les deux styles.</p>
+      <p data-i18n="docs.shapeParts">50 autres composants appliquent ces courbes à certaines parties seulement. Par exemple, <code>lg-sheet</code> adoucit uniquement les angles supérieurs et <code>lg-split-button</code> arrondit les extrémités en gardant le trait de séparation droit. Au total, 62 composants sur 68 proposent les deux styles.</p>
       <details>
-        <summary data-i18n="docs.shapeKept">16 composants qui conservent leur forme initiale</summary>
-        <p><a href="#badge"><code>lg-badge</code></a>, <a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#counter"><code>lg-counter</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#morph"><code>lg-morph</code></a>, <a href="#page-control"><code>lg-page-control</code></a>, <a href="#pin-input"><code>lg-pin-input</code></a>, <a href="#progress"><code>lg-progress</code></a>, <a href="#pull-refresh"><code>lg-pull-refresh</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a>, <a href="#spotlight"><code>lg-spotlight</code></a>, <a href="#text-magnifier"><code>lg-text-magnifier</code></a>, <a href="#transform-box"><code>lg-transform-box</code></a></p>
+        <summary data-i18n="docs.shapeExamples">Parties concernées dans 10 composants</summary>
+        <ul>
+          <li><a href="#page-control"><code>lg-page-control</code></a> · <span data-i18n="docs.shape-page-control">Cadre autour des repères et du numéro de page</span></li>
+          <li><a href="#pull-refresh"><code>lg-pull-refresh</code></a> · <span data-i18n="docs.shape-pull-refresh">Panneau de la liste et bouton d’actualisation</span></li>
+          <li><a href="#morph"><code>lg-morph</code></a> · <span data-i18n="docs.shape-morph">Bouton en mode réduit et barre d’outils en mode déployé</span></li>
+          <li><a href="#counter"><code>lg-counter</code></a> · <span data-i18n="docs.shape-counter">Cadre autour des chiffres défilants</span></li>
+          <li><a href="#progress"><code>lg-progress</code></a> · <span data-i18n="docs.shape-progress">Piste et barre de progression. Même très courte, la barre garde ses extrémités arrondies.</span></li>
+          <li><a href="#badge"><code>lg-badge</code></a> · <span data-i18n="docs.shape-badge">Badge numérique uniquement. Le point d’état conserve sa forme.</span></li>
+          <li><a href="#pin-input"><code>lg-pin-input</code></a> · <span data-i18n="docs.shape-pin-input">Cases des chiffres et cadre qui suit le focus</span></li>
+          <li><a href="#spotlight"><code>lg-spotlight</code></a> · <span data-i18n="docs.shape-spotlight">Panneau d’aide et bouton de fermeture. La découpe suit la cible.</span></li>
+          <li><a href="#text-magnifier"><code>lg-text-magnifier</code></a> · <span data-i18n="docs.shape-text-magnifier">Cadre de la loupe et zone d’affichage du texte agrandi</span></li>
+          <li><a href="#transform-box"><code>lg-transform-box</code></a> · <span data-i18n="docs.shape-transform-box">Panneau extérieur et zone d’affichage. Le cadre de sélection et les poignées conservent leur forme.</span></li>
+        </ul>
       </details>
+      <details>
+        <summary data-i18n="docs.shapeKept">6 composants qui conservent leur forme initiale</summary>
+        <p><a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a></p>
+      </details>
+      <p data-i18n="docs.shapeFallback">Les navigateurs qui ne gèrent pas les superellipses en mode natif découpent les calques décoratifs à l’aide de polygones pour reproduire la courbe.</p>
       <p data-i18n="docs.shapeOverride">Appliquez <code>data-lg-shape="classic"</code> au composant ou à un élément ancêtre pour rétablir les angles d’origine. Sur un descendant, <code>data-lg-shape="soft"</code> remplace le réglage hérité par la nouvelle courbe.</p>
       <script type="text/plain" data-code="html">
 <div data-lg-shape="classic">
@@ -1949,7 +1965,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-19';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-20';
 
 toast("Enregistré dans Photos", { icon: 'check' });
 
@@ -2045,7 +2061,7 @@ if (stage) toast("Nouveau message", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code> ajoute une lentille qui déplace les pixels de l’élément. La lentille réutilise la carte de déplacement lorsqu’elle se déplace. Modifier sa forme ou ses réglages optiques peut nécessiter une nouvelle carte.</p>
       <p data-i18n="docs.spring">Cet exemple anime la largeur de la lentille sur <code>.card</code>. Lorsque vous retirez la carte, appelez <code>press.stop()</code>, puis <code>glass.destroy()</code>.</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -2078,9 +2094,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">Pour appliquer la réfraction à un élément <code>&lt;video&gt;</code> en cours de lecture ou au contenu d’un canevas, utilisez <a href="/lib/glass-webgl.js?v=contours-18">glass-webgl.js</a>. Le module dessine la lentille en WebGL avec les mêmes cartes de déplacement que le moteur SVG. Conservez les proportions de la source dans le canevas de sortie pour éviter d’étirer l’image.</p>
+      <p data-i18n="docs.webgl">Pour appliquer la réfraction à un élément <code>&lt;video&gt;</code> en cours de lecture ou au contenu d’un canevas, utilisez <a href="/lib/glass-webgl.js?v=contours-20">glass-webgl.js</a>. Le module dessine la lentille en WebGL avec les mêmes cartes de déplacement que le moteur SVG. Conservez les proportions de la source dans le canevas de sortie pour éviter d’étirer l’image.</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-18';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-20';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2163,8 +2179,8 @@ done
       <a href="./" data-i18n="nav.docs">Docs</a>
       <a href="../#playground" data-i18n="nav.playground">Atelier</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-19">components.js</a>
-      <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-20">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-20">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

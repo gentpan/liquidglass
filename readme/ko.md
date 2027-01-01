@@ -17,7 +17,7 @@
 <html lang="ko-KR">
 <meta charset="utf-8">
 <title>Liquid Glass</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="음량"></lg-slider>
@@ -141,14 +141,32 @@
 - 탐색 및 도구 모음 (K = 1.34) · `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`
 - 패널 (K = 1.46) · `lg-panel`
 
-다른 40개 컴포넌트는 일부에만 이 곡선을 적용합니다. 예를 들어 `lg-sheet`는 위쪽 두 모서리만 부드럽게 처리하고, `lg-split-button`은 양 끝에 곡선을 적용하면서 구분선은 직선으로 유지합니다. 총 52개 컴포넌트에서 모서리 모양을 전환할 수 있습니다.
+다른 50개 컴포넌트는 일부에만 이 곡선을 적용합니다. 예를 들어 `lg-sheet`는 위쪽 두 모서리만 부드럽게 처리하고, `lg-split-button`은 양 끝에 곡선을 적용하면서 구분선은 직선으로 유지합니다. 전체 68개 중 62개 컴포넌트에서 모서리 모양을 전환할 수 있습니다.
 
 <details>
-<summary>기존 모양을 유지하는 16개 컴포넌트</summary>
+<summary>컴포넌트 10개의 곡선 적용 범위</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/ko-KR/docs/#page-control) — 페이지 표시점과 페이지 수를 둘러싼 테두리
+- [`lg-pull-refresh`](https://liquidglass.dev/ko-KR/docs/#pull-refresh) — 목록 패널과 새로고침 버튼
+- [`lg-morph`](https://liquidglass.dev/ko-KR/docs/#morph) — 접었을 때의 버튼과 펼쳤을 때의 도구 모음
+- [`lg-counter`](https://liquidglass.dev/ko-KR/docs/#counter) — 스크롤되는 숫자를 둘러싼 테두리
+- [`lg-progress`](https://liquidglass.dev/ko-KR/docs/#progress) — 트랙과 진행 막대. 막대가 짧을 때도 양 끝의 곡선이 유지됩니다.
+- [`lg-badge`](https://liquidglass.dev/ko-KR/docs/#badge) — 숫자 배지에만 적용됩니다. 상태 표시점의 모양은 그대로 유지됩니다.
+- [`lg-pin-input`](https://liquidglass.dev/ko-KR/docs/#pin-input) — 각 숫자 입력칸과 이동하는 포커스 테두리
+- [`lg-spotlight`](https://liquidglass.dev/ko-KR/docs/#spotlight) — 안내 패널과 닫기 버튼. 강조 영역은 계속 대상을 따라갑니다.
+- [`lg-text-magnifier`](https://liquidglass.dev/ko-KR/docs/#text-magnifier) — 돋보기 테두리와 확대된 글자 표시 영역
+- [`lg-transform-box`](https://liquidglass.dev/ko-KR/docs/#transform-box) — 바깥쪽 패널과 뷰포트. 선택 테두리와 핸들의 모양은 그대로 유지됩니다.
 
 </details>
+
+<details>
+<summary>기존 모양을 유지하는 6개 컴포넌트</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
+
+</details>
+
+초타원을 기본 지원하지 않는 브라우저에서는 장식 레이어를 다각형으로 잘라 곡선을 표현합니다.
 
 컴포넌트나 상위 요소에 `data-lg-shape="classic"`을 지정하면 이전 모서리 모양으로 돌아갑니다. 하위 요소에 `data-lg-shape="soft"`를 지정하면 상속된 설정을 재정의하고 새 곡선을 적용합니다.
 
@@ -163,7 +181,7 @@ CSS `filter` 속성으로 요소에 SVG 필터를 적용합니다. 필터 안의
 이미지 예제 뒤에 `<script type="module">` 태그를 추가하고 그 안에 다음 코드를 넣으세요. 렌즈가 `x = 120` 위치로 이동합니다. 이미지를 두 번 클릭하면 렌즈가 사라집니다.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

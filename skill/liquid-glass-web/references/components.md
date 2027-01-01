@@ -451,9 +451,20 @@ Set the mode attributes in the initial markup. Existing single-value controls ke
 
 Continuous corners use the `soft` preset by default. The small controls (`lg-switch`, `lg-slider`, `lg-segmented`, `lg-button`, `lg-action-button`, `lg-search`) use CSS superellipse K = 1.16. Navigation and tools (`lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock`) use 1.34. A floating `lg-panel` uses 1.46. The library coordinates optical and decorative layers and uses a polygon fallback where native corner shapes are unavailable.
 
-Another 40 components use these curves on selected parts. For example, `lg-sheet` softens the top corners and `lg-split-button` keeps its divider straight. In total, 52 components support the two presets.
+Another 50 components use these curves on selected parts. For example, `lg-sheet` softens the top corners and `lg-split-button` keeps its divider straight. In all, 62 of the 68 components support both presets.
 
-16 components that keep their original shape · `lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`.
+- `lg-page-control` — Frame around the page markers and page count
+- `lg-pull-refresh` — List panel and refresh button
+- `lg-morph` — Button when closed and toolbar when open
+- `lg-counter` — Frame around the rolling digits
+- `lg-progress` — Track and fill, including short fills
+- `lg-badge` — Number badge only. The dot keeps its shape.
+- `lg-pin-input` — Digit cells and the moving focus indicator
+- `lg-spotlight` — Guide panel and close button. The cutout follows the target.
+- `lg-text-magnifier` — Lens frame and the magnified text area
+- `lg-transform-box` — Outer panel and viewport. The selection frame and handles keep their shape.
+
+6 components that keep their original shape · `lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`.
 
 Set `data-lg-shape="classic"` on a component, container or document root to keep the previous outline. Set `data-lg-shape="soft"` on a descendant to opt it back in. A live attribute change also updates the optical maps. Leave off the standalone `radius` override to use the preset.
 

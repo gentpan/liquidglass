@@ -48,8 +48,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=optic-2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/toast/original-toast.css">
 <link rel="stylesheet" href="/assets/site.css?v=contours-18">
-<link rel="modulepreload" href="/lib/components.min.js?v=contours-19">
-<script type="module" src="/assets/site.js?v=contours-19"></script>
+<link rel="modulepreload" href="/lib/components.min.js?v=contours-20">
+<script type="module" src="/assets/site.js?v=contours-20"></script>
 <script defer src="https://tongji.giantaccel.com/script.js" data-website-id="9d48feba-e469-494e-b0c3-b32e81ed1942"></script>
 </head>
 <body>
@@ -216,9 +216,9 @@
       <h2><span data-i18n="docs.install">설치</span></h2>
       <p data-i18n="docs.load">페이지마다 압축 버전 <code>components.min.js</code> 또는 원본 <code>components.js</code> 중 하나를 한 번만 불러오세요. 모든 <code>lg-*</code> 요소가 자동으로 활성화됩니다.</p>
       <script type="text/plain" data-code="html">
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"><\/script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"><\/script>
       </script>
-      <p data-i18n="docs.self">직접 호스팅하려면 엔진이 포함된 <a href="/lib/components.min.js?v=contours-19" download>components.min.js</a>만 다운로드하세요. 압축하지 않은 소스를 쓰려면 <a href="/lib/liquid-glass.js?v=contours-18" download>liquid-glass.js</a>와 <a href="/lib/components.js?v=contours-19" download>components.js</a>를 같은 폴더에 저장하고 <code>components.js</code>를 가져오세요. 호스팅된 파일은 교차 출처 가져오기를 지원합니다.</p>
+      <p data-i18n="docs.self">직접 호스팅하려면 엔진이 포함된 <a href="/lib/components.min.js?v=contours-20" download>components.min.js</a>만 다운로드하세요. 압축하지 않은 소스를 쓰려면 <a href="/lib/liquid-glass.js?v=contours-20" download>liquid-glass.js</a>와 <a href="/lib/components.js?v=contours-20" download>components.js</a>를 같은 폴더에 저장하고 <code>components.js</code>를 가져오세요. 호스팅된 파일은 교차 출처 가져오기를 지원합니다.</p>
       <p data-i18n="docs.engine">엔진만 필요하면 <code>liquid-glass.js</code>에서 <code>createGlass</code>를 가져오세요. <a href="#api">핵심 API</a>를 참고하세요.</p>
       <p data-i18n="docs.types"><a href="/lib/components.d.ts">컴포넌트</a>, <a href="/lib/liquid-glass.d.ts">핵심 API</a>, <a href="/lib/glass-webgl.d.ts">WebGL 렌더러</a>의 TypeScript 타입 선언을 확인하세요.</p>
     </section>
@@ -235,7 +235,7 @@ import { useEffect, useRef } from 'react';
 export default function Settings() {
   const ref = useRef(null);
   useEffect(() => {
-    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+    import(/* webpackIgnore: true */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
     const el = ref.current;
     const log = (e) => console.log(e.target.checked);
     el.addEventListener('change', log);
@@ -260,7 +260,7 @@ export default defineConfig({
 import { createApp } from 'vue';
 import App from './App.vue';
 
-import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-19');
+import(/* @vite-ignore */ 'https://liquidglass.dev/lib/components.min.js?v=contours-20');
 createApp(App).mount('#app');
       </script>
     </section>
@@ -296,11 +296,27 @@ createApp(App).mount('#app');
         <li><strong data-i18n="docs.navigationBars">탐색 및 도구 모음</strong> <code>K = 1.34</code> · <a href="#navbar"><code>lg-navbar</code></a>, <a href="#tabbar"><code>lg-tabbar</code></a>, <a href="#tabs"><code>lg-tabs</code></a>, <a href="#toolbar"><code>lg-toolbar</code></a>, <a href="#dock"><code>lg-dock</code></a></li>
         <li><strong data-i18n="docs.panel">패널</strong> <code>K = 1.46</code> · <a href="#panel"><code>lg-panel</code></a></li>
       </ul>
-      <p data-i18n="docs.shapeParts">다른 40개 컴포넌트는 일부에만 이 곡선을 적용합니다. 예를 들어 <code>lg-sheet</code>는 위쪽 두 모서리만 부드럽게 처리하고, <code>lg-split-button</code>은 양 끝에 곡선을 적용하면서 구분선은 직선으로 유지합니다. 총 52개 컴포넌트에서 모서리 모양을 전환할 수 있습니다.</p>
+      <p data-i18n="docs.shapeParts">다른 50개 컴포넌트는 일부에만 이 곡선을 적용합니다. 예를 들어 <code>lg-sheet</code>는 위쪽 두 모서리만 부드럽게 처리하고, <code>lg-split-button</code>은 양 끝에 곡선을 적용하면서 구분선은 직선으로 유지합니다. 전체 68개 중 62개 컴포넌트에서 모서리 모양을 전환할 수 있습니다.</p>
       <details>
-        <summary data-i18n="docs.shapeKept">기존 모양을 유지하는 16개 컴포넌트</summary>
-        <p><a href="#badge"><code>lg-badge</code></a>, <a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#counter"><code>lg-counter</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#morph"><code>lg-morph</code></a>, <a href="#page-control"><code>lg-page-control</code></a>, <a href="#pin-input"><code>lg-pin-input</code></a>, <a href="#progress"><code>lg-progress</code></a>, <a href="#pull-refresh"><code>lg-pull-refresh</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a>, <a href="#spotlight"><code>lg-spotlight</code></a>, <a href="#text-magnifier"><code>lg-text-magnifier</code></a>, <a href="#transform-box"><code>lg-transform-box</code></a></p>
+        <summary data-i18n="docs.shapeExamples">컴포넌트 10개의 곡선 적용 범위</summary>
+        <ul>
+          <li><a href="#page-control"><code>lg-page-control</code></a> · <span data-i18n="docs.shape-page-control">페이지 표시점과 페이지 수를 둘러싼 테두리</span></li>
+          <li><a href="#pull-refresh"><code>lg-pull-refresh</code></a> · <span data-i18n="docs.shape-pull-refresh">목록 패널과 새로고침 버튼</span></li>
+          <li><a href="#morph"><code>lg-morph</code></a> · <span data-i18n="docs.shape-morph">접었을 때의 버튼과 펼쳤을 때의 도구 모음</span></li>
+          <li><a href="#counter"><code>lg-counter</code></a> · <span data-i18n="docs.shape-counter">스크롤되는 숫자를 둘러싼 테두리</span></li>
+          <li><a href="#progress"><code>lg-progress</code></a> · <span data-i18n="docs.shape-progress">트랙과 진행 막대. 막대가 짧을 때도 양 끝의 곡선이 유지됩니다.</span></li>
+          <li><a href="#badge"><code>lg-badge</code></a> · <span data-i18n="docs.shape-badge">숫자 배지에만 적용됩니다. 상태 표시점의 모양은 그대로 유지됩니다.</span></li>
+          <li><a href="#pin-input"><code>lg-pin-input</code></a> · <span data-i18n="docs.shape-pin-input">각 숫자 입력칸과 이동하는 포커스 테두리</span></li>
+          <li><a href="#spotlight"><code>lg-spotlight</code></a> · <span data-i18n="docs.shape-spotlight">안내 패널과 닫기 버튼. 강조 영역은 계속 대상을 따라갑니다.</span></li>
+          <li><a href="#text-magnifier"><code>lg-text-magnifier</code></a> · <span data-i18n="docs.shape-text-magnifier">돋보기 테두리와 확대된 글자 표시 영역</span></li>
+          <li><a href="#transform-box"><code>lg-transform-box</code></a> · <span data-i18n="docs.shape-transform-box">바깥쪽 패널과 뷰포트. 선택 테두리와 핸들의 모양은 그대로 유지됩니다.</span></li>
+        </ul>
       </details>
+      <details>
+        <summary data-i18n="docs.shapeKept">기존 모양을 유지하는 6개 컴포넌트</summary>
+        <p><a href="#checkbox"><code>lg-checkbox</code></a>, <a href="#dial"><code>lg-dial</code></a>, <a href="#glass-group"><code>lg-glass-group</code></a>, <a href="#lens"><code>lg-lens</code></a>, <a href="#scroll-area"><code>lg-scroll-area</code></a>, <a href="#spinner"><code>lg-spinner</code></a></p>
+      </details>
+      <p data-i18n="docs.shapeFallback">초타원을 기본 지원하지 않는 브라우저에서는 장식 레이어를 다각형으로 잘라 곡선을 표현합니다.</p>
       <p data-i18n="docs.shapeOverride">컴포넌트나 상위 요소에 <code>data-lg-shape="classic"</code>을 지정하면 이전 모서리 모양으로 돌아갑니다. 하위 요소에 <code>data-lg-shape="soft"</code>를 지정하면 상속된 설정을 재정의하고 새 곡선을 적용합니다.</p>
       <script type="text/plain" data-code="html">
 <div data-lg-shape="classic">
@@ -1949,7 +1965,7 @@ port.querySelector('[slot=end]').onclick = () => { port.scrollTop = 0 }
         </div>
       </div>
       <script type="text/plain" data-code="js">
-import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-19';
+import { toast } from 'https://liquidglass.dev/lib/components.min.js?v=contours-20';
 
 toast("사진 앱에 저장했습니다", { icon: 'check' });
 
@@ -2045,7 +2061,7 @@ if (stage) toast("새 메시지", { icon: 'bell', container: stage });
       <p data-i18n="docs.create"><code>createGlass(element, options)</code>는 요소 자체의 픽셀 위치를 바꾸는 렌즈를 추가합니다. 렌즈를 이동할 때는 변위 맵을 재사용합니다. 모양이나 광학 설정을 변경하면 새 맵이 필요할 수 있습니다.</p>
       <p data-i18n="docs.spring">이 예제는 <code>.card</code> 위의 렌즈 너비를 애니메이션으로 변경합니다. 카드를 제거할 때 <code>press.stop()</code>을 호출한 다음 <code>glass.destroy()</code>를 호출하세요.</p>
       <script type="text/plain" data-code="js">
-import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18';
+import { createGlass, createSpring } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20';
 
 const card = document.querySelector('.card');
 const glass = createGlass(card, {
@@ -2078,9 +2094,9 @@ press.set(1);
 
     <section id="webgl">
       <h2>WebGL <code>glass-webgl.js</code></h2>
-      <p data-i18n="docs.webgl">재생 중인 <code>&lt;video&gt;</code>나 캔버스에 굴절 효과를 적용하려면 <a href="/lib/glass-webgl.js?v=contours-18">glass-webgl.js</a>를 사용하세요. SVG 렌더러와 같은 변위 맵으로 WebGL에서 렌즈를 그립니다. 화면이 늘어나지 않도록 출력 캔버스의 가로세로 비율을 원본과 맞추세요.</p>
+      <p data-i18n="docs.webgl">재생 중인 <code>&lt;video&gt;</code>나 캔버스에 굴절 효과를 적용하려면 <a href="/lib/glass-webgl.js?v=contours-20">glass-webgl.js</a>를 사용하세요. SVG 렌더러와 같은 변위 맵으로 WebGL에서 렌즈를 그립니다. 화면이 늘어나지 않도록 출력 캔버스의 가로세로 비율을 원본과 맞추세요.</p>
       <script type="text/plain" data-code="js">
-import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-18';
+import { createGlassRenderer } from 'https://liquidglass.dev/lib/glass-webgl.js?v=contours-20';
 
 const video = document.querySelector('video');
 const output = document.querySelector('canvas');
@@ -2163,8 +2179,8 @@ done
       <a href="./" data-i18n="nav.docs">문서</a>
       <a href="../#playground" data-i18n="nav.playground">실험실</a>
       <a href="https://github.com/gentpan/liquidglass">GitHub</a>
-      <a href="/lib/components.js?v=contours-19">components.js</a>
-      <a href="/lib/liquid-glass.js?v=contours-18">liquid-glass.js</a>
+      <a href="/lib/components.js?v=contours-20">components.js</a>
+      <a href="/lib/liquid-glass.js?v=contours-20">liquid-glass.js</a>
       <span class="footer__profiles">
         <a href="https://x.com/gentpan" target="_blank" rel="noopener" aria-label="X · @gentpan"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#x-social"/></svg>@gentpan</a>
         <a href="https://xifeng.net/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=alpine-1#globe"/></svg>xifeng.net</a>

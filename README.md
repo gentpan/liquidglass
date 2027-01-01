@@ -17,7 +17,7 @@ Save this example as an HTML file and open it in a browser. Press and hold the s
 <html lang="en">
 <meta charset="utf-8">
 <title>Liquid Glass controls</title>
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 
 <lg-switch checked>Wi-Fi</lg-switch>
 <lg-slider value="40" label="Volume"></lg-slider>
@@ -98,12 +98,28 @@ The default `soft` preset matches the live homepage. The glass, tint, shadow and
 | `lg-navbar`, `lg-tabbar`, `lg-tabs`, `lg-toolbar`, `lg-dock` | 1.34 |
 | `lg-panel` | 1.46 |
 
-Another 40 components use these curves on selected parts. For example, `lg-sheet` softens the top corners and `lg-split-button` keeps its divider straight. In total, 52 components support the two presets.
+Another 50 components use these curves on selected parts. For example, `lg-sheet` softens the top corners and `lg-split-button` keeps its divider straight. In all, 62 of the 68 components support both presets.
 
 <details>
-<summary>16 components that keep their original shape</summary>
+<summary>Where the presets apply in 10 components</summary>
 
-`lg-badge`, `lg-checkbox`, `lg-counter`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-morph`, `lg-page-control`, `lg-pin-input`, `lg-progress`, `lg-pull-refresh`, `lg-scroll-area`, `lg-spinner`, `lg-spotlight`, `lg-text-magnifier`, `lg-transform-box`
+- [`lg-page-control`](https://liquidglass.dev/docs/#page-control) — Frame around the page markers and page count
+- [`lg-pull-refresh`](https://liquidglass.dev/docs/#pull-refresh) — List panel and refresh button
+- [`lg-morph`](https://liquidglass.dev/docs/#morph) — Button when closed and toolbar when open
+- [`lg-counter`](https://liquidglass.dev/docs/#counter) — Frame around the rolling digits
+- [`lg-progress`](https://liquidglass.dev/docs/#progress) — Track and fill, including short fills
+- [`lg-badge`](https://liquidglass.dev/docs/#badge) — Number badge only. The dot keeps its shape.
+- [`lg-pin-input`](https://liquidglass.dev/docs/#pin-input) — Digit cells and the moving focus indicator
+- [`lg-spotlight`](https://liquidglass.dev/docs/#spotlight) — Guide panel and close button. The cutout follows the target.
+- [`lg-text-magnifier`](https://liquidglass.dev/docs/#text-magnifier) — Lens frame and the magnified text area
+- [`lg-transform-box`](https://liquidglass.dev/docs/#transform-box) — Outer panel and viewport. The selection frame and handles keep their shape.
+
+</details>
+
+<details>
+<summary>6 components that keep their original shape</summary>
+
+`lg-checkbox`, `lg-dial`, `lg-glass-group`, `lg-lens`, `lg-scroll-area`, `lg-spinner`
 
 </details>
 
@@ -116,7 +132,7 @@ The engine computes a displacement map from the lens shape. The SVG `feDisplacem
 Run this code in a `<script type="module">` block after the photo example. It moves the lens to `x = 120`. Double-click the photo to remove the lens.
 
 ```js
-import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-18'
+import { createGlass } from 'https://liquidglass.dev/lib/liquid-glass.js?v=contours-20'
 
 const photo = document.querySelector('.hero > img')
 const lens = createGlass(photo, { x: 40, y: 20, width: 160, height: 96, radius: 48 })

@@ -120,7 +120,7 @@ async function check(browser) {
   }
   const unchanged = await page.evaluate(()=>{
     const selectors = ['.lg-cal__row button','.lg-palette__tile','.lg-date__band','.lg-view__trigger',
-      '.lg-bulk__row','.lg-notes__archive','.lg-verify__digit','.lg-split__handle'];
+      '.lg-bulk__row','.lg-notes__archive','.lg-tx__frame','.lg-split__handle'];
     return selectors.filter(selector=>{
       const node = document.querySelector(selector);
       return !node || parseFloat(getComputedStyle(node).getPropertyValue('--_lg-r'))>0;

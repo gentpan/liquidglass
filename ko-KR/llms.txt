@@ -7,7 +7,7 @@
 배경을 지정하지 않으면 Chromium에서는 `lg-panel` 같은 유리 컴포넌트 뒤의 페이지 내용이 굴절되어 보입니다. Safari와 Firefox에서는 `--lg-fallback`을 사용하며 기본적으로 배경을 반투명 유리처럼 흐리게 처리합니다.
 
 ```html
-<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-19"></script>
+<script type="module" src="https://liquidglass.dev/lib/components.min.js?v=contours-20"></script>
 <lg-switch checked>Wi-Fi</lg-switch>
 ```
 
@@ -98,7 +98,7 @@
 - [브라우저 지원](https://liquidglass.dev/ko-KR/docs/#support)
 - [접근성](https://liquidglass.dev/ko-KR/docs/#a11y)
 - [AI 에이전트 스킬 · liquid-glass-web](https://liquidglass.dev/ko-KR/docs/#skill)
-- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=contours-19)
+- [components.min.js](https://liquidglass.dev/lib/components.min.js?v=contours-20)
 - [TypeScript · components.d.ts](https://liquidglass.dev/lib/components.d.ts)
 - [GitHub](https://github.com/gentpan/liquidglass)
 - [MIT](https://github.com/gentpan/liquidglass/blob/main/LICENSE)
