@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { parse, parseFragment } from 'parse5';
 import { languages, route } from './languages.mjs';
+import { formatStars } from './stars.mjs';
 
 const editions = Object.entries(languages);
 const origin = 'https://liquidglass.dev';
@@ -253,6 +254,8 @@ async function output(path, text) {
 
 export async function buildPages(pkg, repo) {
   const templates = await Promise.all(['header', 'footer'].map(part => readFile('scripts/partials/' + part + '.html', 'utf8')));
+  const { count } = JSON.parse(await readFile('scripts/stars.json', 'utf8'));
+  const starsText = formatStars(count);
   const urls = [];
   const homeSections = new Map();
   for (const docs of [false, true]) {
@@ -274,7 +277,7 @@ export async function buildPages(pkg, repo) {
           .replace('{{language}}', lang.name).replace('{{flag}}', lang.flag)
           .replaceAll('{{languageLabel}}', messages.ui?.language ?? 'Language')
           .replace('{{starsLabel}}', messages.ui?.stars ?? '{{stars}} stars')
-          .replaceAll('{{stars}}', '59')
+          .replace('{{stars}}', String(count)).replace('{{starsText}}', starsText)
           .replace('{{languages}}', languageMenu(code, docs));
         html = html.slice(0, from + marker.length) + '\n' + content + html.slice(to);
       }

@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const REPO_API = 'https://api.github.com/repos/gentpan/liquidglass';
+const GITHUB_API = 'https://api.github.com/**';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 
 const FIXTURE = `<!doctype html><meta charset="utf-8"><body>
@@ -864,29 +864,34 @@ test('site and docs fit narrow screens and switch to Chinese paths', async ({ pa
   }
 });
 
-test('GitHub stars refresh from the public repository and survive a failed refresh', async ({ page, base }) => {
-  let requests = 0;
-  await page.route(REPO_API, route => {
-    requests++;
-    return route.fulfill({
-      status: requests === 1 ? 200 : 403,
-      headers: { 'Access-Control-Allow-Origin': '*' },
-      json: requests === 1 ? { stargazers_count: 1234 } : {},
-    });
+test('GitHub stars match the static snapshot on first and repeat visits, even with a legacy cache', async ({ page, base }) => {
+  const requests = [];
+  await page.route(GITHUB_API, route => {
+    requests.push(route.request().url());
+    return route.abort();
   });
-  await page.goto(base + '/');
-  await page.waitForSelector('.btn-github[aria-label="GitHub · 1234 stars"]');
-  await page.goto(base + '/docs/');
-  const count = page.locator('[data-stars]');
-  assert.equal(await count.textContent(), '1.2K');
-  assert.equal(requests, 1);
-  await page.evaluate(() => {
-    const key = 'stars:/gentpan/liquidglass';
-    localStorage.setItem(key, JSON.stringify({ value: 1234, time: Date.now() - 16 * 60 * 1000 }));
-  });
-  await Promise.all([page.waitForResponse(REPO_API), page.reload()]);
-  assert.equal(requests, 2);
-  assert.equal(await count.textContent(), '1.2K');
+  let stars;
+  for (const pathname of ['/', '/docs/', '/zh-CN/', '/zh-CN/docs/', '/']) {
+    const response = await page.goto(base + pathname);
+    const snapshot = await page.evaluate(html => {
+      const link = new DOMParser().parseFromString(html, 'text/html').querySelector('.btn-github');
+      return { text: link.querySelector('[data-stars]').textContent, label: link.getAttribute('aria-label') };
+    }, await response.text());
+    if (stars === undefined) {
+      stars = Number(snapshot.label.match(/\d+/)?.[0]);
+      assert.ok(Number.isSafeInteger(stars) && stars >= 0);
+      // Simulate a different count left by the old header before the next visit.
+      await page.evaluate(value => {
+        localStorage.setItem('stars:/gentpan/liquidglass', JSON.stringify({ value, time: Date.now() }));
+      }, stars === 1234 ? 0 : 1234);
+    }
+    const label = pathname.startsWith('/zh-CN/') ? `GitHub · 星标数 ${stars}` : `GitHub · ${stars} stars`;
+    const text = stars.toLocaleString('en-US', { notation: stars >= 1000 ? 'compact' : 'standard', maximumFractionDigits: 1 });
+    assert.deepEqual(snapshot, { text, label }, pathname);
+    assert.equal(await page.locator('[data-stars]').innerText(), text, pathname);
+    assert.equal(await page.locator('.btn-github').getAttribute('aria-label'), label, pathname);
+    assert.deepEqual(requests, [], pathname);
+  }
 });
 
 test('themes, flags and keyboard language selection persist across pages', async ({ page, base }) => {
@@ -3449,8 +3454,8 @@ test('large title follows document scroll, an inset, long RTL labels and reduced
   let failed = 0;
   for (const { name, fn } of tests) {
     const page = await browser.newPage({ locale: 'en-US' });
-    // Keep the suite offline. The star-count test overrides this route.
-    await page.route(REPO_API, route => route.abort());
+    // Page visits must never depend on the GitHub API.
+    await page.route(GITHUB_API, route => route.abort());
     // Do not count automated visits in production analytics.
     await page.route('https://tongji.giantaccel.com/**', route => route.abort());
     page.setDefaultTimeout(8000);

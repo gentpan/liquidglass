@@ -22,6 +22,13 @@ rsync -rlptz --delete --no-owner --no-group -e "$SSH" \
   --exclude='*' \
   ./ "$SERVER:$DEST/"
 
+# Preserve the latest production count across builds with an older snapshot.
+$SSH "$SERVER" 'set -e
+  if [ -f /var/lib/liquidglass-stars/stars.json ]; then
+    cd /var/www/liquidglass.dev
+    STATE_DIRECTORY=/var/lib/liquidglass-stars /usr/local/bin/node /opt/liquidglass-stars/stars.mjs --cached
+  fi'
+
 # Install the Caddy site only when it differs; an invalid config is rolled back, never reloaded.
 if ! $SSH "$SERVER" "cmp -s - /etc/caddy/sites/liquidglass.dev.caddy" < deploy/liquidglass.dev.caddy; then
   $SSH "$SERVER" "cat > /tmp/liquidglass.dev.caddy" < deploy/liquidglass.dev.caddy

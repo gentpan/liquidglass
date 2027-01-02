@@ -1,5 +1,4 @@
 // liquidglass.dev page behaviour: language, code blocks, demos, playground.
-import './header.js?v=locales-2';
 import { toast, renderLensMap } from '../lib/components.min.js?v=contours-20';
 import { notifyCopy } from './toast/notify.js';
 
